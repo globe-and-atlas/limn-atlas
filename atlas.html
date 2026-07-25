@@ -1,0 +1,2341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Limn Atlas | Globe & Atlas · Remote-Sensing Capability Atlas</title>
+  <meta name="description" content="24 environmental remote-sensing capability families containing 91 documented methods, variants, components, and research specifications with explicit maturity and validation status.">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Config (instance ID) -->
+  <script src="config-v1.js"></script>
+  <script>window.CONFIG = window.CONFIG || {};</script>
+
+  <!-- html2canvas for PNG export -->
+  <script src="https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+  <!-- Base Limn styles (variables, glass panels, etc.) -->
+  <link rel="stylesheet" href="style.css?v=3">
+
+  <style>
+    /* ── Atlas-specific layout ────────────────────────────────────────── */
+    .atlas-layout {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* ── Sidebar ──────────────────────────────────────────────────────── */
+    #atlas-sidebar {
+      width: 326px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      background: rgba(10, 11, 16, 0.95);
+      border-right: 1px solid rgba(255,255,255,0.08);
+      z-index: 1000;
+      overflow: hidden;
+    }
+
+    .sidebar-header {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      flex-shrink: 0;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(0,210,255,0.13), transparent 38%),
+        linear-gradient(180deg, rgba(255,255,255,0.025), transparent);
+    }
+
+    .sidebar-header .brand {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #00D2FF;
+      letter-spacing: -0.5px;
+    }
+
+    .sidebar-header .brand-sub {
+      font-size: 11px;
+      color: #64748B;
+      margin-top: 2px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .search-row {
+      padding: 10px 12px 8px;
+      flex-shrink: 0;
+    }
+
+    #idx-search {
+      width: 100%;
+      padding: 7px 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 13px;
+      font-family: 'Instrument Sans', sans-serif;
+      outline: none;
+    }
+    #idx-search:focus { border-color: rgba(0,210,255,0.4); }
+    #idx-search::placeholder { color: #64748B; }
+
+    .coord-row {
+      display: flex;
+      gap: 6px;
+      padding: 0 12px 8px;
+      flex-shrink: 0;
+    }
+    #atlas-coord-input {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      outline: none;
+    }
+    #atlas-coord-input:focus { border-color: rgba(0,210,255,0.4); }
+    #atlas-coord-input::placeholder { color: #64748B; }
+    #atlas-coord-input.is-invalid { border-color: rgba(255,87,87,0.6); }
+    #atlas-coord-go {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      background: rgba(0,210,255,0.12);
+      border: 1px solid rgba(0,210,255,0.3);
+      border-radius: 8px;
+      color: #00D2FF;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+    }
+    #atlas-coord-go:hover { background: rgba(0,210,255,0.2); }
+
+    .sidebar-mode-switch {
+      display: grid;
+      grid-template-columns: 1.1fr 0.85fr 0.95fr;
+      gap: 4px;
+      padding: 0 12px 8px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-mode {
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 7px;
+      padding: 6px 5px;
+      background: rgba(255,255,255,0.025);
+      color: #718096;
+      font: 600 10px/1 'JetBrains Mono', monospace;
+      letter-spacing: 0.15px;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .sidebar-mode:hover {
+      color: #DCE7F3;
+      border-color: rgba(255,255,255,0.18);
+    }
+
+    .sidebar-mode.active {
+      color: #071016;
+      border-color: #00D2FF;
+      background: #00D2FF;
+      box-shadow: 0 0 18px rgba(0,210,255,0.16);
+    }
+
+    .sidebar-framing {
+      padding: 0 14px 7px;
+      color: #66788C;
+      font: 500 10px/1.35 'Instrument Sans', sans-serif;
+      flex-shrink: 0;
+    }
+
+    #domain-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 0 16px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.12) transparent;
+    }
+    #domain-list::-webkit-scrollbar { width: 4px; }
+    #domain-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 2px; }
+
+    /* Domain section */
+    .domain-section {
+      margin: 0 6px 5px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+    .domain-section:hover { border-color: rgba(255,255,255,0.045); }
+    .domain-section.collapsed .domain-body { display: none; }
+
+    .domain-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 9px;
+      background: none;
+      border: none;
+      color: #94A3B8;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: 'Instrument Sans', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: color 0.15s, background 0.15s;
+      text-align: left;
+    }
+    .domain-header:hover { color: #fff; background: rgba(255,255,255,0.04); }
+
+    .domain-icon { font-size: 14px; }
+
+    .domain-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .domain-live {
+      margin-left: auto;
+      color: #00FFB2;
+      font: 500 9px/1 'JetBrains Mono', monospace;
+      white-space: nowrap;
+    }
+
+    .domain-count {
+      margin-left: 0;
+      background: rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 1px 7px;
+      font-size: 10px;
+      color: #64748B;
+    }
+
+    .domain-body {
+      padding: 2px 8px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* Index buttons */
+    .atlas-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 8px;
+      cursor: pointer;
+      color: #E2E8F0;
+      font-family: 'Instrument Sans', sans-serif;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+      text-align: left;
+    }
+    .atlas-btn:hover {
+      background: rgba(0,210,255,0.08);
+      border-color: rgba(0,210,255,0.25);
+      color: #fff;
+    }
+    .atlas-btn.active {
+      background: rgba(0,210,255,0.14);
+      border-color: rgba(0,210,255,0.5);
+      color: #00D2FF;
+    }
+    .atlas-btn.stub { opacity: 0.65; }
+    .atlas-btn.stub .btn-platform { color: #F59E0B; }
+
+    .btn-acronym {
+      font-size: 13px;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: -0.3px;
+    }
+
+    .btn-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-platform {
+      font-size: 10px;
+      color: #64748B;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .btn-novelty {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.3px;
+    }
+    .tier-t1 { background: rgba(0,210,255,0.15); color: #00D2FF; }
+    .tier-t2 { background: rgba(0,255,178,0.12); color: #00FFB2; }
+    .tier-t3 { background: rgba(255,143,0,0.15); color: #FF8F00; }
+    .tier-c1 { background: rgba(0,210,255,0.15); color: #00D2FF; }
+    .tier-c2 { background: rgba(0,255,178,0.12); color: #00FFB2; }
+    .tier-c3 { background: rgba(255,143,0,0.15); color: #FF8F00; }
+    .tier-demo { background: rgba(148,163,184,0.18); color: #CBD5E1; letter-spacing: 0.5px; }
+
+    .btn-role {
+      font: 700 8px/1 'JetBrains Mono', monospace;
+      padding: 3px 5px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.22px;
+      white-space: nowrap;
+    }
+    .role-badge-primary { background: rgba(0,210,255,0.16); color: #5DE4FF; }
+    .role-badge-variant { background: rgba(0,255,178,0.11); color: #68E8B9; }
+    .role-badge-component { background: rgba(148,163,184,0.14); color: #AFC0D3; }
+    .role-badge-reference { background: rgba(103,232,249,0.10); color: #9EEAF7; }
+    .role-badge-research-model { background: rgba(245,158,11,0.12); color: #F2BC62; }
+    .role-badge-retired { background: rgba(239,68,68,0.12); color: #F18A8A; }
+    .atlas-btn.role-primary { border-left: 2px solid rgba(0,210,255,0.62); }
+    .atlas-btn.role-retired .btn-acronym { text-decoration: line-through; text-decoration-thickness: 1px; }
+
+    /* ── Map area ─────────────────────────────────────────────────────── */
+    #atlas-map-area {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #atlas-map {
+      width: 100%;
+      height: 100%;
+    }
+
+    #atlas-map-mirror {
+      height: 100%;
+    }
+
+    /* ── HUD Controls (top-right) ─────────────────────────────────────── */
+    .atlas-hud {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 700;
+    }
+
+    .hud-panel {
+      background: rgba(10, 11, 20, 0.82);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-label {
+      font-size: 10px;
+      color: #64748B;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      min-width: 44px;
+    }
+
+    .hud-input {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 4px 8px;
+      outline: none;
+    }
+    .hud-input:focus { border-color: rgba(0,210,255,0.4); }
+
+    select.date-dropdown {
+      color-scheme: dark;
+      max-width: 190px;
+    }
+
+    #opacity-slider {
+      -webkit-appearance: none;
+      width: 80px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.15);
+      outline: none;
+      cursor: pointer;
+    }
+    #opacity-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #00D2FF;
+      cursor: pointer;
+    }
+
+    .hud-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 7px;
+      color: #94A3B8;
+      font-size: 12px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-family: 'Instrument Sans', sans-serif;
+      transition: background 0.12s, color 0.12s;
+    }
+    .hud-btn:hover { background: rgba(0,210,255,0.1); color: #00D2FF; }
+    /* Grouped action row (Pause + Map share one panel) */
+    .hud-actions { padding: 6px; gap: 6px; }
+    .hud-actions .hud-btn {
+      flex: 1;
+      text-align: center;
+      white-space: nowrap;
+    }
+    /* "Render here" state — tiles are paused, button redraws on click */
+    .hud-btn.armed {
+      background: rgba(0,210,255,0.16);
+      border-color: rgba(0,210,255,0.5);
+      color: #00D2FF;
+    }
+    .hud-btn.is-active {
+      background: rgba(0,255,178,0.13);
+      border-color: rgba(0,255,178,0.42);
+      color: #00FFB2;
+    }
+
+    .hud-btn.capture-active {
+      background: rgba(0,210,255,0.18);
+      border-color: rgba(0,210,255,0.52);
+      color: #00D2FF;
+    }
+
+    .atlas-bookmark-focus-point {
+      filter: drop-shadow(0 0 5px rgba(0,210,255,0.42));
+      cursor: pointer;
+    }
+
+    .atlas-bookmark-focus-point.is-active {
+      filter: drop-shadow(0 0 8px rgba(0,255,178,0.72));
+    }
+
+    .atlas-bookmark-focus-tooltip {
+      background: rgba(10, 11, 20, 0.92);
+      border: 1px solid rgba(0,210,255,0.28);
+      border-radius: 6px;
+      color: #E2E8F0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      box-shadow: none;
+    }
+
+    .atlas-sentinel-panel {
+      align-items: stretch;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 218px;
+    }
+
+    .atlas-sentinel-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .atlas-sentinel-source {
+      width: 100%;
+      border: 1px solid rgba(148,163,184,0.24);
+      border-radius: 6px;
+      background: rgba(15,23,42,0.72);
+      color: #CBD5E1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      line-height: 1;
+      padding: 6px 8px;
+      outline: none;
+    }
+
+    .atlas-sentinel-source:focus-visible {
+      border-color: rgba(0,210,255,0.72);
+      box-shadow: 0 0 0 2px rgba(0,210,255,0.16);
+    }
+
+    .atlas-sentinel-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #94A3B8;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .atlas-sentinel-toggle input {
+      accent-color: #00D2FF;
+      width: 14px;
+      height: 14px;
+    }
+
+    .atlas-sentinel-panel.is-armed .atlas-sentinel-toggle {
+      color: #00D2FF;
+    }
+
+    .atlas-sentinel-zoom {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .atlas-sentinel-zoom span {
+      color: #64748B;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      min-width: 30px;
+    }
+
+    #atlas-sentinel-min-zoom {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 86px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.15);
+      outline: none;
+      cursor: pointer;
+    }
+
+    #atlas-sentinel-min-zoom::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #00D2FF;
+      cursor: pointer;
+    }
+
+    .atlas-sentinel-status {
+      color: #64748B;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      line-height: 1.35;
+    }
+
+    /* ── Legend (bottom-left of map) ──────────────────────────────────── */
+    .atlas-legend {
+      position: absolute;
+      bottom: 30px;
+      left: 14px;
+      background: rgba(10, 11, 20, 0.82);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 10px 14px;
+      z-index: 650;
+      min-width: 180px;
+      transition: bottom 0.25s ease;
+    }
+
+    .legend-acronym {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: #00D2FF;
+      margin-bottom: 6px;
+    }
+
+    .legend-name {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      color: #94A3B8;
+      margin-top: -3px;
+      margin-bottom: 2px;
+      line-height: 1.3;
+    }
+
+    .legend-location,
+    .legend-coords,
+    .legend-formula,
+    .legend-bands {
+      display: none;
+    }
+
+    .legend-bar {
+      height: 6px;
+      border-radius: 3px;
+      width: 100%;
+      background: linear-gradient(to right, #111, #00D2FF);
+      margin-bottom: 3px;
+    }
+
+    .legend-scale {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      color: #94A3B8;
+      letter-spacing: 0.2px;
+    }
+
+    #sensor-note {
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 4px;
+      line-height: 1.4;
+      max-width: 260px;
+    }
+    #sensor-note:empty { margin-top: 0; }
+    #sensor-note.cov-note--pending { color: #F59E0B; }
+    #sensor-note.cov-note--sensor  { color: #94A3B8; }
+
+    #tile-status {
+      display: none;
+      font-size: 10px;
+      color: #94A3B8;
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 5px;
+      line-height: 1.4;
+      max-width: 260px;
+    }
+    #tile-status.visible { display: block; }
+    #tile-status.error { color: #FB7185; }
+    #tile-status.info { color: #94A3B8; }
+    #tile-status.loading { color: #00D2FF; }
+
+    .date-window-display {
+      font-size: 10px;
+      color: #475569;
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 3px;
+      letter-spacing: -0.2px;
+    }
+
+    /* ── LinkedIn capture mode ───────────────────────────────────────── */
+    /* Frame guide: spotlight on the 1200×628 crop region */
+    #capture-frame-guide {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: transparent;
+      box-shadow: 0 0 0 9999px rgba(7, 10, 18, 0.46);
+      border: 1.5px solid rgba(0, 210, 255, 0.5);
+      z-index: 670;
+      pointer-events: none;
+    }
+    .atlas-layout.capture-mode #capture-frame-guide { display: block; }
+
+    .capture-card {
+      display: none;
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      z-index: 720;
+      width: min(360px, calc(100vw - 48px));
+      background: rgba(7, 10, 18, 0.90);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 10px;
+      box-shadow: 0 20px 56px rgba(0,0,0,0.48);
+      color: #E2E8F0;
+      overflow: hidden;
+    }
+
+    .capture-card.collapsed {
+      width: auto;
+      border-radius: 20px;
+    }
+
+    .capture-card.collapsed .capture-card-title-group {
+      display: none !important;
+    }
+
+    .capture-card.collapsed .capture-card-head {
+      border-bottom: none;
+      padding: 6px;
+    }
+
+    .capture-card.collapsed .capture-card-body {
+      display: none !important;
+    }
+
+    .capture-card-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .capture-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px 10px;
+      border-bottom: 1px solid rgba(148,163,184,0.12);
+    }
+
+    .capture-collapse-btn {
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      border: 1px solid rgba(148,163,184,0.18);
+      border-radius: 50%;
+      background: transparent;
+      color: #64748B;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .capture-collapse-btn:hover {
+      color: #E2E8F0;
+      border-color: rgba(148,163,184,0.45);
+    }
+
+    .capture-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.75px;
+      text-transform: uppercase;
+      color: #00D2FF;
+      opacity: 0.7;
+    }
+
+    #capture-title {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #fff;
+    }
+
+    #capture-name {
+      display: none;
+    }
+
+    .capture-exit {
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      border: 1px solid rgba(148,163,184,0.18);
+      border-radius: 50%;
+      background: transparent;
+      color: #64748B;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .capture-exit:hover {
+      color: #E2E8F0;
+      border-color: rgba(148,163,184,0.45);
+    }
+
+    .capture-card-body {
+      padding: 12px 12px 13px;
+    }
+
+    .capture-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 0 0 10px;
+    }
+
+    .capture-mode-btn {
+      border: 1px solid rgba(148,163,184,0.2);
+      border-radius: 6px;
+      background: rgba(255,255,255,0.06);
+      color: #94A3B8;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      line-height: 1;
+      min-width: 72px;
+      min-height: 38px;
+      padding: 10px 10px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .capture-mode-btn:hover {
+      color: #E2E8F0;
+      border-color: rgba(0,210,255,0.3);
+    }
+
+    .capture-mode-btn.active {
+      background: rgba(0,210,255,0.14);
+      border-color: rgba(0,210,255,0.48);
+      color: #00D2FF;
+    }
+
+    .capture-mode-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+      color: #64748B;
+      border-color: rgba(148,163,184,0.14);
+      background: rgba(255,255,255,0.035);
+    }
+
+    .capture-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: -2px 0 10px;
+      color: #64748B;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .capture-split-control {
+      display: none;
+    }
+    .capture-split-control.visible { display: flex; }
+    .capture-split-control.disabled { opacity: 0.5; }
+
+    #capture-split-slider,
+    #capture-opacity-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      min-width: 132px;
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.16);
+      outline: none;
+      cursor: pointer;
+    }
+
+    #capture-split-slider::-webkit-slider-thumb,
+    #capture-opacity-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #00D2FF;
+      cursor: pointer;
+    }
+
+    #capture-split-slider::-moz-range-thumb,
+    #capture-opacity-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border: 0;
+      border-radius: 50%;
+      background: #00D2FF;
+      cursor: pointer;
+    }
+
+    #capture-split-slider:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    #capture-status {
+      display: none;
+      margin: -2px 0 10px;
+      border: 1px solid rgba(251,191,36,0.22);
+      border-radius: 6px;
+      background: rgba(251,191,36,0.08);
+      color: #FCD34D;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      line-height: 1.35;
+      padding: 7px 8px;
+    }
+
+    #capture-status.visible {
+      display: block;
+    }
+
+    .capture-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 11px;
+    }
+
+    .capture-chip {
+      border: 1px solid rgba(148,163,184,0.18);
+      border-radius: 5px;
+      background: rgba(255,255,255,0.06);
+      color: #CBD5E1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.25;
+      padding: 4px 7px;
+    }
+
+    #capture-provider-label {
+      border-color: rgba(0,210,255,0.28);
+      color: #00D2FF;
+      background: rgba(0,210,255,0.08);
+    }
+
+    .capture-hook-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 13px;
+    }
+
+    #capture-hook {
+      flex: 1;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: #F1F5F9;
+    }
+
+    .capture-tip-btn {
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(148,163,184,0.22);
+      background: transparent;
+      color: #64748B;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: color 0.15s, border-color 0.15s;
+      margin-top: 1px;
+    }
+    .capture-tip-btn:hover,
+    .capture-tip-btn[aria-expanded="true"] {
+      color: #00D2FF;
+      border-color: rgba(0,210,255,0.4);
+    }
+
+    #capture-prompt {
+      display: none;
+      margin-bottom: 13px;
+      border-left: 2px solid rgba(0,255,178,0.45);
+      padding-left: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #94A3B8;
+    }
+    #capture-prompt.visible { display: block; }
+
+    .capture-divider {
+      height: 1px;
+      background: rgba(148,163,184,0.12);
+      margin: 0 0 11px;
+    }
+
+    .capture-save-btn {
+      display: block;
+      width: 100%;
+      margin-top: 11px;
+      padding: 13px 14px;
+      border: none;
+      border-radius: 7px;
+      background: #00D2FF;
+      color: #07080F;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s;
+      text-align: center;
+    }
+    .capture-save-btn:hover { background: #33DEFF; }
+    .capture-save-btn:active { background: #00B8DF; }
+    .capture-save-btn:disabled { opacity: 0.45; cursor: wait; }
+
+    /* Hide UI chrome before PNG export */
+    .atlas-layout.capture-clean .capture-card,
+    .atlas-layout.capture-clean .capture-rail,
+    .atlas-layout.capture-clean .capture-split-divider,
+    .atlas-layout.capture-clean .capture-split-labels,
+    .atlas-layout.capture-clean #capture-frame-guide {
+      display: none !important;
+    }
+
+    .capture-rail {
+      display: none;
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 690;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .capture-rail span {
+      background: rgba(7, 10, 18, 0.72);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      color: #CBD5E1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.35px;
+      padding: 6px 8px;
+      text-transform: uppercase;
+    }
+
+    .capture-rail-line {
+      width: 56px;
+      height: 1px;
+      background: linear-gradient(to right, rgba(148,163,184,0.18), rgba(0,210,255,0.72));
+    }
+
+    .capture-split-divider {
+      display: none;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--capture-split, 50%);
+      z-index: 680;
+      width: 2px;
+      transform: translateX(-1px);
+      background: rgba(255,255,255,0.88);
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.24), 0 0 18px rgba(0,210,255,0.35);
+      pointer-events: none;
+    }
+
+    .capture-split-divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 22px;
+      height: 42px;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 11px;
+      background: rgba(7,10,18,0.68);
+    }
+
+    .capture-split-labels {
+      display: none;
+      position: absolute;
+      bottom: 24px;
+      left: 0;
+      right: 0;
+      z-index: 690;
+      pointer-events: none;
+    }
+
+    .capture-split-labels span {
+      background: rgba(7, 10, 18, 0.72);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      color: #CBD5E1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.35px;
+      padding: 6px 8px;
+      text-transform: uppercase;
+    }
+
+    .capture-split-labels span:first-child {
+      position: absolute;
+      right: calc(100% - var(--capture-split, 50%) + 12px);
+      bottom: 0;
+    }
+
+    .capture-split-labels span:last-child {
+      position: absolute;
+      left: calc(var(--capture-split, 50%) + 12px);
+      bottom: 0;
+    }
+
+    .atlas-layout.capture-mode #atlas-sidebar,
+    .atlas-layout.capture-mode .atlas-hud,
+    .atlas-layout.capture-mode #toggle-info,
+    .atlas-layout.capture-mode #info-panel {
+      display: none;
+    }
+
+    @keyframes capture-card-in {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .atlas-layout.capture-mode .capture-card {
+      display: block;
+      animation: capture-card-in 0.2s ease-out forwards;
+    }
+
+    .atlas-layout.capture-mode.capture-view-context .capture-overlay-control {
+      display: none;
+    }
+
+    .atlas-layout.capture-mode .capture-rail {
+      display: flex;
+    }
+
+    .atlas-layout.capture-mode.capture-view-split .capture-rail,
+    .atlas-layout.capture-mode.capture-view-mirror .capture-rail {
+      display: none;
+    }
+
+    .atlas-layout.capture-mode.capture-view-split .capture-split-divider,
+    .atlas-layout.capture-mode.capture-view-split .capture-split-labels,
+    .atlas-layout.capture-mode.capture-view-mirror .capture-split-divider,
+    .atlas-layout.capture-mode.capture-view-mirror .capture-split-labels {
+      display: flex;
+    }
+
+    .atlas-layout.capture-mode.capture-view-mirror .capture-split-control {
+      display: none;
+    }
+
+    /* Screenshot info overlay */
+    .capture-info-box {
+      display: none;
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      z-index: 710;
+      width: min(520px, calc(100vw - 48px));
+      background: rgba(7, 10, 18, 0.90);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 12px;
+      padding: 16px 18px;
+      color: #E2E8F0;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .atlas-layout.capture-mode .capture-info-box {
+      display: flex;
+      left: calc(var(--capture-offset-x, 24px) + 24px);
+      top: calc(var(--capture-offset-y, 24px) + 24px);
+    }
+
+    .capture-info-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(148,163,184,0.12);
+      padding-bottom: 6px;
+      gap: 10px;
+    }
+
+    #capture-info-title {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .capture-info-close {
+      width: 20px;
+      height: 20px;
+      border: none;
+      background: transparent;
+      color: #64748B;
+      font-size: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .capture-info-close:hover {
+      color: #fff;
+    }
+
+    .capture-info-body {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .capture-info-row {
+      display: grid;
+      grid-template-columns: 90px minmax(0, 1fr);
+      gap: 12px;
+      align-items: baseline;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .capture-info-row:last-child {
+      border-bottom: none;
+    }
+
+    .capture-info-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #00D2FF;
+      opacity: 0.55;
+      margin-bottom: 2px;
+    }
+
+    .info-sensor-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(0, 210, 255, 0.12);
+      border: 1px solid rgba(0, 210, 255, 0.25);
+      color: #00D2FF;
+      margin-left: 8px;
+      display: inline-block;
+      vertical-align: middle;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .info-icon {
+      color: #64748B;
+      flex-shrink: 0;
+    }
+
+    .info-meta-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      color: #64748B;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .capture-info-item {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #E2E8F0;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+    }
+
+    .capture-info-item.formula-value {
+      color: #00D2FF;
+      font-weight: 500;
+      background: rgba(0, 210, 255, 0.06);
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 210, 255, 0.12);
+      display: inline-block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      vertical-align: middle;
+    }
+
+    /* Collapse trigger */
+    .capture-info-trigger-btn {
+      display: none;
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      z-index: 710;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(7, 10, 18, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #fff;
+      font-size: 16px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      padding: 0;
+    }
+
+    .capture-info-trigger-btn:hover {
+      background: rgba(0, 210, 255, 0.15);
+      border-color: rgba(0, 210, 255, 0.4);
+    }
+
+    .atlas-layout.capture-mode .capture-info-trigger-btn {
+      left: calc(var(--capture-offset-x, 24px) + 24px);
+      top: calc(var(--capture-offset-y, 24px) + 24px);
+    }
+
+    .atlas-layout.capture-clean #capture-info-trigger,
+    .atlas-layout.capture-clean .capture-info-close {
+      display: none !important;
+    }
+
+    .atlas-layout.capture-mode .leaflet-layer.capture-interpretation-layer {
+      filter: saturate(1.45) contrast(1.22) brightness(1.04);
+    }
+
+    .atlas-layout.capture-mode.capture-overlay-unavailable .capture-rail,
+    .atlas-layout.capture-mode.capture-overlay-unavailable .capture-split-divider,
+    .atlas-layout.capture-mode.capture-overlay-unavailable .capture-split-labels,
+    .atlas-layout.capture-mode.capture-overlay-unavailable .atlas-legend {
+      display: none;
+    }
+
+    .atlas-layout.capture-mode .atlas-legend {
+      left: calc(var(--capture-offset-x, 22px) + 22px);
+      bottom: calc(var(--capture-offset-y, 22px) + 22px);
+      min-width: 300px;
+      max-width: 380px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      z-index: 710;
+      background: rgba(7, 10, 18, 0.86);
+    }
+
+    .atlas-layout.capture-mode .legend-name {
+      font-size: 12px;
+      margin-bottom: 2px;
+      color: #E2E8F0;
+    }
+
+    .atlas-layout.capture-mode .legend-location {
+      display: block;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 11px;
+      margin-bottom: 2px;
+      color: #E2E8F0;
+    }
+
+    .atlas-layout.capture-mode .legend-coords {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      margin-bottom: 8px;
+      color: #94A3B8;
+    }
+
+    .atlas-layout.capture-mode .legend-formula {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: #00D2FF;
+      background: rgba(0, 210, 255, 0.06);
+      border: 1px solid rgba(0, 210, 255, 0.12);
+      padding: 3px 6px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .atlas-layout.capture-mode .legend-bands {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: #94A3B8;
+      margin-bottom: 10px;
+    }
+
+    .atlas-layout.capture-mode.capture-view-context .atlas-legend {
+      display: none;
+    }
+
+    .atlas-layout.capture-mode .legend-acronym {
+      font-size: 18px;
+      margin-bottom: 9px;
+    }
+
+    .atlas-layout.capture-mode .legend-bar {
+      height: 10px;
+      border-radius: 5px;
+      margin-bottom: 6px;
+    }
+
+    .atlas-layout.capture-mode .legend-scale {
+      font-size: 10px;
+    }
+
+    .atlas-layout.capture-mode #sensor-note,
+    .atlas-layout.capture-mode #date-window-display,
+    .atlas-layout.capture-mode #tile-status {
+      font-size: 10px;
+      max-width: 300px;
+    }
+
+    .atlas-layout.capture-mode .leaflet-control-zoom {
+      display: none;
+    }
+
+    .atlas-layout.capture-mode .leaflet-control-attribution {
+      opacity: 0.42;
+      font-size: 9px;
+    }
+
+    .hud-value {
+      font-size: 11px;
+      color: #94A3B8;
+      font-family: 'JetBrains Mono', monospace;
+      min-width: 30px;
+      text-align: right;
+    }
+
+    #maxcc-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 72px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.15);
+      outline: none;
+      cursor: pointer;
+    }
+    #maxcc-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #00FFB2;
+      cursor: pointer;
+    }
+
+    .window-pills {
+      display: flex;
+      gap: 3px;
+    }
+    .window-pill {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 5px;
+      color: #64748B;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 3px 7px;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+    .window-pill:hover { background: rgba(0,210,255,0.08); color: #94A3B8; }
+    .window-pill.active {
+      background: rgba(0,255,178,0.12);
+      border-color: rgba(0,255,178,0.35);
+      color: #00FFB2;
+    }
+
+    /* ── Info Panel (bottom, slides up) ───────────────────────────────── */
+    #info-panel {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10, 11, 20, 0.92);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      z-index: 600;
+      padding: 0 20px 16px;
+      transition: transform 0.25s ease;
+      height: var(--info-panel-h, 220px);
+      overflow: hidden;
+    }
+    #info-panel.hidden { transform: translateY(100%); }
+
+    #info-resize-handle {
+      position: sticky;
+      top: 0;
+      height: 10px;
+      margin: 0 -20px 8px;
+      cursor: ns-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(10,11,20,0.92);
+      z-index: 2;
+    }
+    #info-resize-handle::after {
+      content: '';
+      width: 36px;
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.15);
+      transition: background 0.15s;
+    }
+    #info-resize-handle:hover::after,
+    #info-resize-handle.dragging::after {
+      background: rgba(0,210,255,0.5);
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+      height: calc(100% - 18px);
+      overflow-y: auto;
+    }
+
+    .info-linkedin-section { display: none; }
+
+    .info-title-block { min-width: 220px; }
+
+    #info-acronym {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 600;
+      color: #00D2FF;
+      line-height: 1.1;
+    }
+
+    #info-name {
+      font-size: 12px;
+      color: #94A3B8;
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .info-badges {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .info-badge {
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: rgba(255,255,255,0.07);
+      color: #94A3B8;
+    }
+
+    .info-trust--strong,
+    .info-trust--gold {
+      background: rgba(0,255,178,0.12);
+      color: #00FFB2;
+      border: 1px solid rgba(0,255,178,0.24);
+    }
+
+    .info-trust--silver {
+      background: rgba(148,163,184,0.14);
+      color: #CBD5E1;
+      border: 1px solid rgba(148,163,184,0.26);
+    }
+
+    .info-trust--bronze,
+    .info-trust--context {
+      background: rgba(217,134,79,0.12);
+      color: #d9864f;
+      border: 1px solid rgba(217,134,79,0.24);
+    }
+
+    .info-body { flex: 1; min-width: 260px; }
+
+    .info-field-label {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #64748B;
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 8px;
+    }
+    .info-field-label:first-child { margin-top: 0; }
+
+    .info-field-value {
+      font-size: 12px;
+      color: #CBD5E1;
+      font-family: 'Instrument Sans', sans-serif;
+      line-height: 1.5;
+    }
+
+    #info-formula {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #00FFB2;
+    }
+
+    #info-bands {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #00D2FF;
+      letter-spacing: 0.3px;
+    }
+
+    #info-bookmark {
+      font-size: 11px;
+      color: #64748B;
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 6px;
+    }
+
+    .gt-post-card {
+      margin-top: 5px;
+      border: 1px solid rgba(0,210,255,0.18);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(0,210,255,0.08), rgba(0,255,178,0.04)),
+        rgba(15,23,42,0.42);
+      overflow: hidden;
+    }
+
+    .gt-post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(148,163,184,0.14);
+    }
+
+    .gt-post-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #00D2FF;
+    }
+
+    .gt-post-rule {
+      margin-top: 2px;
+      font-size: 11px;
+      color: #94A3B8;
+      line-height: 1.35;
+    }
+
+    .gt-copy-btn {
+      flex: 0 0 auto;
+      border: 1px solid rgba(0,255,178,0.28);
+      border-radius: 6px;
+      background: rgba(0,255,178,0.08);
+      color: #00FFB2;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      padding: 5px 8px;
+      cursor: pointer;
+    }
+
+    .gt-copy-btn:hover {
+      background: rgba(0,255,178,0.14);
+      border-color: rgba(0,255,178,0.44);
+    }
+
+    .gt-post-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: rgba(148,163,184,0.12);
+    }
+
+    .gt-post-cell {
+      min-width: 0;
+      background: rgba(10,11,20,0.58);
+      padding: 8px 10px;
+    }
+
+    .gt-post-label {
+      display: block;
+      margin-bottom: 3px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.55px;
+      text-transform: uppercase;
+      color: #64748B;
+    }
+
+    .gt-post-value {
+      font-size: 11px;
+      color: #CBD5E1;
+      line-height: 1.42;
+    }
+
+    .gt-draft {
+      margin: 0;
+      padding: 9px 10px;
+      color: #E2E8F0;
+      background: rgba(2,6,23,0.36);
+      border-top: 1px solid rgba(148,163,184,0.12);
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 11px;
+      line-height: 1.48;
+      white-space: pre-wrap;
+    }
+
+    @media (max-width: 980px) {
+      .gt-post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .atlas-layout.capture-mode .capture-rail { display: none; }
+      .capture-card {
+        top: auto;
+        right: auto;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(360px, calc(100vw - 28px));
+      }
+      .capture-info-box,
+      .capture-info-trigger-btn {
+        top: 14px;
+        left: 14px;
+      }
+      .capture-mode-btn {
+        flex: 1 1 96px;
+        min-height: 44px;
+      }
+      .capture-split-labels {
+        inset: 14px 14px auto 14px;
+      }
+      .capture-split-labels span {
+        font-size: 9px;
+        max-width: 46%;
+        white-space: normal;
+      }
+      .atlas-layout.capture-mode .atlas-legend {
+        left: 14px;
+        bottom: 14px;
+        min-width: 220px;
+      }
+    }
+
+    .evidence-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .evidence-group-title {
+      margin: 8px 0 3px;
+      color: #64748B;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .evidence-link {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 30px;
+      padding: 6px 8px;
+      border: 1px solid rgba(148,163,184,0.14);
+      border-radius: 6px;
+      background: rgba(15,23,42,0.42);
+      color: #CBD5E1;
+      text-decoration: none;
+      overflow: hidden;
+    }
+
+    .evidence-link:hover {
+      border-color: rgba(0,210,255,0.36);
+      color: #E2E8F0;
+    }
+
+    .evidence-type {
+      flex: 0 0 auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      color: #00D2FF;
+      background: rgba(0,210,255,0.1);
+      border-radius: 4px;
+      padding: 2px 5px;
+    }
+
+    .evidence-label {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    #toggle-info {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 500;
+      background: rgba(10, 11, 20, 0.82);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      color: #64748B;
+      font-size: 12px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-family: 'Instrument Sans', sans-serif;
+      transition: color 0.12s;
+    }
+    #toggle-info:hover { color: #00D2FF; }
+
+    /* ── Coverage line + About ────────────────────────────────────────── */
+    .coverage-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    #coverage-summary {
+      font-size: 10px;
+      color: #94A3B8;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    #about-btn {
+      background: none;
+      border: none;
+      color: #00D2FF;
+      font-size: 11px;
+      font-family: 'Instrument Sans', sans-serif;
+      cursor: pointer;
+      padding: 0;
+      white-space: nowrap;
+      transition: opacity 0.12s;
+    }
+    #about-btn:hover { opacity: 0.7; }
+
+    /* Coverage dots (shared by sidebar buttons + About panel) */
+    .cov-dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .cov-dot--live    { background: #00D2FF; box-shadow: 0 0 6px rgba(0,210,255,0.6); }
+    .cov-dot--pending { background: #F59E0B; }
+    .cov-dot--sensor  { background: #64748B; }
+    .cov-dot--demo    { background: transparent; box-shadow: inset 0 0 0 2px #CBD5E1; }
+
+    /* About overlay */
+    #about-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(4, 6, 12, 0.6);
+      backdrop-filter: blur(4px);
+    }
+    #about-overlay.hidden { display: none; }
+
+    #about-panel {
+      position: relative;
+      max-width: 560px;
+      max-height: 84vh;
+      overflow-y: auto;
+      background: rgba(12, 14, 22, 0.97);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 26px 28px 22px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+    }
+    #about-panel h2 {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 0 12px;
+      letter-spacing: -0.4px;
+    }
+    .about-intro {
+      font-size: 13px;
+      color: #CBD5E1;
+      line-height: 1.6;
+      margin: 0 0 18px;
+    }
+    .about-intro strong { color: #fff; }
+
+    .about-section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #64748B;
+      margin: 16px 0 2px;
+    }
+    .about-nov-intro {
+      font-size: 12px;
+      color: #94A3B8;
+      line-height: 1.5;
+      margin: 4px 0 10px;
+    }
+    .about-nov-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-bottom: 9px;
+    }
+    .about-nov-row .btn-novelty { margin-top: 2px; flex-shrink: 0; }
+    .about-nov-row p {
+      font-size: 12px;
+      color: #94A3B8;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .about-nov-row strong { color: #E2E8F0; }
+    .about-nov-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #64748B;
+    }
+
+    .about-tier {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 12px 0;
+    }
+    .about-tier-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .about-tier-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      min-width: 26px;
+    }
+    .about-tier-name {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+    .about-tier p {
+      font-size: 12px;
+      color: #94A3B8;
+      line-height: 1.55;
+      margin: 0;
+      padding-left: 15px;
+    }
+    .about-foot {
+      font-size: 11px;
+      color: #64748B;
+      font-style: italic;
+      margin: 14px 0 0;
+      line-height: 1.5;
+    }
+    #about-close {
+      position: absolute;
+      top: 12px; right: 14px;
+      background: none;
+      border: none;
+      color: #64748B;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.12s;
+    }
+    #about-close:hover { color: #fff; }
+
+    /* Coverage dot on sidebar buttons */
+    .btn-acronym .cov-dot { margin-right: 6px; vertical-align: middle; }
+    /* Dim only sensor-limited entries hardest; implementation-pending sit between live and sensor */
+    .atlas-btn.cov-pending { opacity: 0.85; }
+    .atlas-btn.cov-pending .btn-platform { color: #F59E0B; }
+  </style>
+</head>
+<body>
+  <div class="atlas-layout">
+
+    <!-- ── Sidebar ───────────────────────────────────────────────────── -->
+    <aside id="atlas-sidebar">
+      <div class="sidebar-header">
+        <div class="brand">Limn Atlas</div>
+        <div class="brand-sub">Globe &amp; Atlas · 24 capability families · 91 documented methods</div>
+        <div class="coverage-line">
+          <span id="coverage-summary">—</span>
+          <button id="about-btn" type="button">What&#39;s mappable? ›</button>
+        </div>
+      </div>
+      <div class="search-row">
+        <input id="idx-search" type="text" placeholder="Search methods, families, sensors…" autocomplete="off">
+      </div>
+      <div class="coord-row">
+        <input id="atlas-coord-input" type="text" placeholder="lat, lng" autocomplete="off" inputmode="decimal" aria-label="Go to coordinates">
+        <button id="atlas-coord-go" type="button" aria-label="Go to coordinates">GO</button>
+      </div>
+      <div class="sidebar-mode-switch" aria-label="Atlas navigation view">
+        <button class="sidebar-mode active" type="button" data-sidebar-mode="capabilities" aria-pressed="true">Capabilities</button>
+        <button class="sidebar-mode" type="button" data-sidebar-mode="domains" aria-pressed="false">Domains</button>
+        <button class="sidebar-mode" type="button" data-sidebar-mode="research" aria-pressed="false">Research</button>
+      </div>
+      <div class="sidebar-framing">Browse the physical question first. Method roles describe catalog structure—not novelty or validation.</div>
+      <div id="domain-list"></div>
+    </aside>
+
+    <div id="atlas-map-area">
+      <div id="atlas-map"></div>
+      <div id="atlas-map-mirror" style="display: none;"></div>
+
+
+
+      <!-- HUD Controls -->
+      <div class="atlas-hud">
+        <div class="hud-panel">
+          <span class="hud-label">Date</span>
+          <select id="date-input" class="hud-input date-dropdown"></select>
+        </div>
+        <div class="hud-panel">
+          <span class="hud-label">Opacity</span>
+          <input id="opacity-slider" type="range" min="0" max="1" step="0.05" value="0.85">
+        </div>
+        <div class="hud-panel">
+          <span class="hud-label">Cloud</span>
+          <input id="maxcc-slider" type="range" min="10" max="80" step="5" value="30">
+          <span id="maxcc-value" class="hud-value">30%</span>
+        </div>
+        <div class="hud-panel">
+          <span class="hud-label">Window</span>
+          <div class="window-pills">
+            <button class="window-pill" data-days="7">7d</button>
+            <button class="window-pill active" data-days="15">15d</button>
+            <button class="window-pill" data-days="30">30d</button>
+            <button class="window-pill" data-days="60">60d</button>
+          </div>
+        </div>
+        <div class="hud-panel atlas-sentinel-panel" aria-label="Atlas Sentinel Hub credit guard">
+          <div class="atlas-sentinel-row">
+            <span class="hud-label">Sentinel</span>
+            <label class="atlas-sentinel-toggle" for="atlas-toggle-sentinel-live" title="Switch Atlas to guarded Sentinel Hub WMS tiles">
+              <input type="checkbox" id="atlas-toggle-sentinel-live">
+              <span>WMS</span>
+            </label>
+            <div class="atlas-sentinel-zoom">
+              <span id="atlas-sentinel-min-zoom-val">Z14+</span>
+              <input id="atlas-sentinel-min-zoom" type="range" min="3" max="17" step="1" value="14" aria-label="Minimum Atlas Sentinel Hub zoom">
+            </div>
+          </div>
+          <select id="atlas-sentinel-source" class="atlas-sentinel-source" aria-label="Atlas Sentinel WMS source">
+            <option value="configured">Configured</option>
+            <option value="viewer">Viewer</option>
+          </select>
+          <div id="atlas-sentinel-status" class="atlas-sentinel-status">GEE active</div>
+        </div>
+        <div class="hud-panel hud-actions">
+          <button id="toggle-pause" class="hud-btn" title="Pause tiles to pan and zoom without using Copernicus credits">⏸ Pause tiles</button>
+          <button id="toggle-bookmark-focus" class="hud-btn" type="button" aria-pressed="false" title="Show bookmark focus points">Focus pts</button>
+          <button id="toggle-capture" class="hud-btn" type="button" aria-pressed="false" title="Hide controls and frame the selected index for a LinkedIn screenshot">Capture</button>
+          <button id="toggle-base" class="hud-btn">🗺 Map</button>
+        </div>
+      </div>
+
+      <!-- Toggle info panel -->
+      <button id="toggle-info">ℹ Index Info</button>
+
+      <!-- Legend -->
+      <div class="atlas-legend">
+        <div class="legend-acronym" id="legend-label">—</div>
+        <div class="legend-name" id="legend-name-label"></div>
+        <div class="legend-location" id="legend-location-label"></div>
+        <div class="legend-coords" id="legend-coords-label"></div>
+        <div class="legend-formula" id="legend-formula-label"></div>
+        <div class="legend-bands" id="legend-bands-label"></div>
+        <div class="legend-bar" id="legend-gradient"></div>
+        <div class="legend-scale">
+          <span id="legend-low">Low</span>
+          <span id="legend-high">High</span>
+        </div>
+        <div id="sensor-note"></div>
+        <div id="date-window-display" class="date-window-display"></div>
+        <div id="tile-status" aria-live="polite"></div>
+      </div>
+
+      <div id="capture-frame-guide" aria-hidden="true"></div>
+
+      <!-- LinkedIn screenshot capture overlay -->
+      <div id="capture-card" class="capture-card" aria-live="polite">
+        <div class="capture-card-head">
+          <div class="capture-card-title-group">
+            <div id="capture-title">—</div>
+            <div id="capture-name">—</div>
+          </div>
+          <div class="capture-card-actions">
+            <button id="capture-collapse-btn" class="capture-collapse-btn" type="button" title="Minimize panel">−</button>
+            <button id="exit-capture" class="capture-exit" type="button" title="Exit capture mode">✕</button>
+          </div>
+        </div>
+        <div class="capture-card-body">
+          <div class="capture-hook-row">
+            <div id="capture-hook">—</div>
+            <button class="capture-tip-btn" id="capture-tip-toggle" type="button" aria-expanded="false" aria-controls="capture-prompt" title="Posting tip">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.4"/>
+                <line x1="7" y1="6" x2="7" y2="10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <circle cx="7" cy="3.75" r="0.75" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+          <div id="capture-prompt" role="note">—</div>
+
+          <div class="capture-divider"></div>
+
+          <div class="capture-controls" aria-label="Capture comparison mode">
+            <button class="capture-mode-btn active" type="button" data-capture-view="overlay">Overlay</button>
+            <button class="capture-mode-btn" type="button" data-capture-view="context">Context</button>
+            <button class="capture-mode-btn" type="button" data-capture-view="split">Swipe</button>
+            <button class="capture-mode-btn" type="button" data-capture-view="mirror">Mirror</button>
+          </div>
+          <label class="capture-slider-row capture-split-control" for="capture-split-slider">
+            Split
+            <input id="capture-split-slider" type="range" min="25" max="75" step="1" value="50">
+          </label>
+          <label class="capture-slider-row capture-overlay-control" for="capture-opacity-slider">
+            Opacity
+            <input id="capture-opacity-slider" type="range" min="0.1" max="1" step="0.05" value="0.85">
+          </label>
+          <div id="capture-status" role="status"></div>
+
+          <div class="capture-meta">
+            <span class="capture-chip" id="capture-place">—</span>
+            <span class="capture-chip" id="capture-mode-label">—</span>
+            <span class="capture-chip" id="capture-provider-label">Provider</span>
+          </div>
+
+          <button id="capture-save-btn" class="capture-save-btn" type="button">Save PNG</button>
+        </div>
+      </div>
+      <div class="capture-rail" aria-hidden="true">
+        <span>Satellite context</span>
+        <div class="capture-rail-line"></div>
+        <span id="capture-overlay-label">Index overlay</span>
+      </div>
+      <div class="capture-split-divider" aria-hidden="true"></div>
+      <div class="capture-split-labels" aria-hidden="true">
+        <span>Satellite context</span>
+        <span id="capture-split-overlay-label">Index overlay</span>
+      </div>
+
+      <!-- Info Panel (slides up from bottom) -->
+      <div id="info-panel">
+        <div id="info-resize-handle" title="Drag to resize"></div>
+        <div class="info-row">
+          <div class="info-title-block">
+            <div id="info-acronym">—</div>
+            <div id="info-name"></div>
+            <div class="info-badges">
+              <span class="info-badge" id="info-platform"></span>
+              <span class="info-badge" id="info-novelty"></span>
+              <span class="info-badge info-trust" id="info-trust"></span>
+            </div>
+            <div id="info-bookmark"></div>
+          </div>
+          <div class="info-body">
+            <div class="info-field-label">Bands</div>
+            <div class="info-field-value" id="info-bands"></div>
+            <div class="info-field-label">Capability family</div>
+            <div class="info-field-value" id="info-capability"></div>
+            <div class="info-field-label">Method role</div>
+            <div class="info-field-value" id="info-method-role"></div>
+            <div class="info-field-label">Formula</div>
+            <div class="info-field-value" id="info-formula"></div>
+            <div class="info-field-label">Formula status</div>
+            <div class="info-field-value" id="info-formula-status"></div>
+            <div class="info-field-label">Validation status</div>
+            <div class="info-field-value" id="info-validation-status"></div>
+            <div class="info-field-label">G&amp;A article use</div>
+            <div class="info-field-value" id="info-article-status"></div>
+            <div class="info-field-label">Scene timing</div>
+            <div class="info-field-value" id="info-scene-timing"></div>
+            <div class="info-field-label">Observable</div>
+            <div class="info-field-value" id="info-physics"></div>
+            <div class="info-field-label">Intended use &amp; inference limit</div>
+            <div class="info-field-value" id="info-benefit"></div>
+            <div class="info-field-label">Authorship &amp; priority</div>
+            <div class="info-field-value" id="info-authorship"></div>
+            <div class="info-field-label">Does not claim</div>
+            <div class="info-field-value" id="info-do-not-claim"></div>
+            <div class="info-field-label info-linkedin-section">LinkedIn Ground Truth</div>
+            <div class="info-field-value info-linkedin-section" id="info-linkedin-ground-truth">
+              <div class="gt-post-card">
+                <div class="gt-post-header">
+                  <div>
+                    <div class="gt-post-kicker">Weekly post shape</div>
+                    <div class="gt-post-rule">One image. One observation. One reason it matters. One interpretive prompt.</div>
+                  </div>
+                  <button id="copy-linkedin-ground-truth" class="gt-copy-btn" type="button">Copy draft</button>
+                </div>
+                <div class="gt-post-grid">
+                  <div class="gt-post-cell">
+                    <span class="gt-post-label">Visual anchor</span>
+                    <span class="gt-post-value" id="gt-visual-anchor">—</span>
+                  </div>
+                  <div class="gt-post-cell">
+                    <span class="gt-post-label">Observation</span>
+                    <span class="gt-post-value" id="gt-observation">—</span>
+                  </div>
+                  <div class="gt-post-cell">
+                    <span class="gt-post-label">Why it matters</span>
+                    <span class="gt-post-value" id="gt-why">—</span>
+                  </div>
+                  <div class="gt-post-cell">
+                    <span class="gt-post-label">Interpretive prompt</span>
+                    <span class="gt-post-value" id="gt-question">—</span>
+                  </div>
+                </div>
+                <pre class="gt-draft" id="gt-linkedin-draft"></pre>
+              </div>
+            </div>
+            <div class="info-field-label">Event Context &amp; References</div>
+            <div class="info-field-value" id="info-evidence"></div>
+            <div class="info-field-label">Reviewed Display Bookmark</div>
+            <div class="info-field-value" id="info-justification"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- About / Coverage overlay -->
+      <div id="about-overlay" class="hidden">
+        <div id="about-panel" role="dialog" aria-modal="true" aria-labelledby="about-title">
+          <button id="about-close" type="button" aria-label="Close">×</button>
+          <h2 id="about-title">How Atlas coverage works</h2>
+          <p class="about-intro">
+            Atlas organizes <strong>91 documented environmental remote-sensing methods</strong> into
+            <strong><span id="about-count-families">—</span> capability families</strong> across 12 environmental
+            domains, plus <strong>live Sentinel-1 SAR and Sentinel-5P air-quality
+            demonstrators</strong>. Each index was designed for the sensors best suited to its
+            phenomenon — so not all map live here. Atlas streams tiles from public Copernicus WMS
+            endpoints: <strong>Sentinel-2 L2A</strong> (optical), <strong>Sentinel-1
+            GRD</strong> (radar, all-weather), and <strong>Sentinel-5P TROPOMI</strong>
+            (atmospheric trace gases). Indices computable from those map live; the rest stay in
+            the catalog as documented research specifications. A live rendering is a screening
+            proxy, not evidence of target accuracy or scientific priority. Family membership
+            indicates a shared physical question or decision—not scientific equivalence.
+          </p>
+
+          <p class="about-section-label">Method roles inside each capability</p>
+          <p class="about-nov-intro">The default sidebar shows working methods and components.
+            Future retrievals, calibration models, and retired formulas have their own Research view.</p>
+          <div class="about-nov-row"><span class="btn-role role-badge-primary">Primary</span><p><strong id="about-role-primary">—</strong> clearest current family representatives.</p></div>
+          <div class="about-nov-row"><span class="btn-role role-badge-variant">Variant</span><p><strong id="about-role-variant">—</strong> alternate formulations or interpretations.</p></div>
+          <div class="about-nov-row"><span class="btn-role role-badge-component">Component</span><p><strong id="about-role-component">—</strong> useful input/context features, weaker as standalone products.</p></div>
+          <div class="about-nov-row"><span class="btn-role role-badge-reference">Reference</span><p><strong id="about-role-reference">—</strong> established comparison layers.</p></div>
+          <div class="about-nov-row"><span class="btn-role role-badge-research-model">Research</span><p><strong id="about-role-research-model">—</strong> future models requiring additional implementation or evidence.</p></div>
+          <div class="about-nov-row"><span class="btn-role role-badge-retired">Retired</span><p><strong id="about-role-retired">—</strong> legacy formulas preserved for traceability.</p></div>
+
+          <p class="about-section-label">Implementation coverage across the 91 methods</p>
+
+          <div class="about-tier">
+            <div class="about-tier-head">
+              <span class="cov-dot cov-dot--live"></span>
+              <span class="about-tier-count" id="about-count-live">—</span>
+              <span class="about-tier-name">Live screening proxies</span>
+            </div>
+            <p>Entry-specific formulas that render through the current public services. Each has
+              a reviewed display bookmark and event context. Rendering demonstrates software and
+              display behavior only; it does not establish specificity, accuracy, or transferability.</p>
+          </div>
+
+          <div class="about-tier">
+            <div class="about-tier-head">
+              <span class="cov-dot cov-dot--pending"></span>
+              <span class="about-tier-count" id="about-count-pending">—</span>
+              <span class="about-tier-name">Executable or calibration work · not live</span>
+            </div>
+            <p>Executable code or a defined calibration workflow exists, but the Atlas does not
+              expose it as a live scientific result. True Color is shown until the declared
+              implementation and prerequisites are complete.</p>
+          </div>
+
+          <div class="about-tier">
+            <div class="about-tier-head">
+              <span class="cov-dot cov-dot--sensor"></span>
+              <span class="about-tier-count" id="about-count-sensor">—</span>
+              <span class="about-tier-name">Formula or workflow specified</span>
+            </div>
+            <p>These need an instrument the public Sentinel-2 service can't provide:
+              hyperspectral imagers (EMIT, EnMAP, PACE, PRISMA, DESIS), thermal (ECOSTRESS,
+              Landsat&nbsp;TIRS), atmospheric trace-gas (TROPOMI, GOES), SAR / lidar / gravimetry
+              (Sentinel-1, NISAR, ICESat-2, GRACE-FO), or commercial high-res (Planet). They're
+              M1 research entries — Atlas shows True Color context at a representative location.</p>
+          </div>
+
+          <p class="about-section-label">What the C1 / C2 / C3 badges mean</p>
+          <p class="about-nov-intro">Contribution type is separate from implementation maturity.
+            These are provisional descriptions, not priority findings:</p>
+
+          <div class="about-nov-row">
+            <span class="btn-novelty tier-c1">C1</span>
+            <p><strong>Proposed formulation</strong> <span class="about-nov-count" id="about-nov-t1"></span> —
+              Atlas documents a named formula or workflow; scientific priority is not asserted.</p>
+          </div>
+          <div class="about-nov-row">
+            <span class="btn-novelty tier-c2">C2</span>
+            <p><strong>Adapted formalization</strong> <span class="about-nov-count" id="about-nov-t2"></span> —
+              Atlas converts related or fragmented methods into an explicit specification and
+              records the adaptation.</p>
+          </div>
+          <div class="about-nov-row">
+            <span class="btn-novelty tier-c3">C3</span>
+            <p><strong>Sensor-enabled implementation concept</strong> <span class="about-nov-count" id="about-nov-t3"></span> —
+              Atlas specifies how newer open observations could operationalize prior physics or methods.</p>
+          </div>
+
+          <p class="about-section-label">Separate from the 91</p>
+
+          <div class="about-tier">
+            <div class="about-tier-head">
+              <span class="cov-dot cov-dot--demo"></span>
+              <span class="about-tier-count" id="about-count-demo">—</span>
+              <span class="about-tier-name">Live sensor demonstrators</span>
+            </div>
+            <p>Established, single-scene techniques (radar water/urban/
+              vegetation; NO₂ and SO₂ retrievals) added purely to show the Sentinel-1 and
+              Sentinel-5P pipelines work. Badged <strong>DEMO</strong> and grouped in their own
+              "· Live" domains, so the proposed catalog stays exactly <strong>91</strong>.</p>
+          </div>
+
+          <p class="about-foot">
+            All figures are computed live from the catalog: the three tiers above always sum to
+            the 91 documented methods, and demonstrators are tallied apart. No current
+            catalog entry has reached independent V1 evaluation.
+          </p>
+        </div>
+      </div>
+
+    </div><!-- /map-area -->
+  </div><!-- /atlas-layout -->
+
+  <script type="module">
+    import { initAtlas } from './src/atlas-app.js?v=85';
+    document.addEventListener('DOMContentLoaded', () => initAtlas().catch(err => console.error('[Limn Atlas] init failed:', err)));
+  </script>
+</body>
+</html>

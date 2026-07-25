@@ -1,0 +1,23 @@
+{
+  "name": "limn-atlas",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server/gee_tile_server.mjs",
+    "test": "npm run test:families && npm run test:formula && npm run test:lfmpi && npm run test:smpdi",
+    "test:families": "node tests/test_atlas_capability_families.mjs",
+    "test:formula": "node tests/test_atlas_formula_v2.mjs",
+    "test:lfmpi": "node tests/test_atlas_lfmpi.mjs",
+    "test:smpdi": "node tests/test_atlas_smpdi.mjs",
+    "test:gee": "node tests/test_atlas_gee_smoke.mjs",
+    "test:sentinel-toggle": "node tests/test_atlas_sentinel_toggle.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.14.0"
+  },
+  "dependencies": {
+    "@google/earthengine": "^1.7.30",
+    "dotenv": "^17.4.2"
+  }
+}

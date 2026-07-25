@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+.env
+.tmp/
+dist/
+build/
+*.log
+
+# Credentials — never commit real config files; use config.example.js as template
+config.js
+config-v1.js
+app-config.js
+
+venv/
+*.pyc
+__pycache__/
