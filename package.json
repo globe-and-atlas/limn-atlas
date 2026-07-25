@@ -5,11 +5,12 @@
   "private": true,
   "scripts": {
     "start": "node server/gee_tile_server.mjs",
-    "test": "npm run test:families && npm run test:formula && npm run test:lfmpi && npm run test:smpdi",
+    "test": "npm run test:families && npm run test:formula && npm run test:lfmpi && npm run test:smpdi && npm run test:bookmark-dates",
     "test:families": "node tests/test_atlas_capability_families.mjs",
     "test:formula": "node tests/test_atlas_formula_v2.mjs",
     "test:lfmpi": "node tests/test_atlas_lfmpi.mjs",
     "test:smpdi": "node tests/test_atlas_smpdi.mjs",
+    "test:bookmark-dates": "node tests/test_verified_bookmark_dates.mjs",
     "test:gee": "node tests/test_atlas_gee_smoke.mjs",
     "test:sentinel-toggle": "node tests/test_atlas_sentinel_toggle.mjs"
   },

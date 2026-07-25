@@ -1,35 +1,220 @@
 # Limn Atlas
 
-A browser-based viewer for the [Global Spectral Index Atlas](https://github.com/globe-and-atlas/remote-sensing-research) (GSIA) — a systematic registry of 91 proposed spectral indices across 12 environmental domains (wildfire, freshwater quality, marine & coastal, agriculture, mining, urban infrastructure, permafrost, tropical forest, dryland, wetland, hyperspectral-enabled detection, and cross-sensor fusion).
+A browser-based registry and rendering surface for **91 proposed environmental remote-sensing index specifications** across twelve domains, organized into 24 capability families.
 
-This is a **simplified viewer**, not a produced-water screening tool: each index entry navigates to a curated bookmark and renders true-color Sentinel-2 imagery for context. It does not implement or render per-index formula math — the formulas themselves live in the [Atlas registry](https://github.com/globe-and-atlas/remote-sensing-research) and its published preprint (ESS Open Archive DOI: [10.22541/essoar.15004217](https://doi.org/10.22541/essoar.15004217)).
+Atlas is not a detector catalogue. It is a **hypothesis registry**: every record states what it actually computes, what it cannot establish, how mature the implementation is, and what evidence would be required to promote it. Records that fail, get superseded, or are retired stay visible rather than disappearing.
+
+Atlas is published as a preprint — *The Global Spectral Index Atlas (GSIA)*, [ESS Open Archive](https://essopenarchive.org/doc/007f7377-d063-474f-9ba0-d776c927729e). This repository is its live implementation surface. Registry source and the machine-readable supplement live at [globe-and-atlas/remote-sensing-research](https://github.com/globe-and-atlas/remote-sensing-research).
+
+**This app renders live per-index formula math.** 37 of the 91 records execute a real Sentinel-2 evalscript — an on-the-fly formula, not a static true-color lookup — and the remaining 54 are documented as non-live or specified concepts rather than silently defaulting to imagery. Every renderable evalscript is checked by a static band-declaration and output-shape audit before it ships.
+
+---
+
+## What an Atlas output means
+
+Three statements must be kept distinct, and the interface is built around that separation:
+
+1. **Direct observation** — what the input product and formula actually calculate: a reflectance ratio, a band-index value, a backscatter difference.
+2. **Proxy interpretation** — the physical condition hypothesized to influence that calculation: canopy dryness, suspended material, surface change.
+3. **Environmental inference** — the target condition a user may want: toxicity, pollutant attribution, structural failure, pH, carbon stock.
+
+Most records connect 1 and 2 through physical reasoning. **The step from 2 to 3 is generally uncalibrated and untested.** A colored overlay is not a concentration map, a causal diagnosis, or a regulatory finding.
+
+Every record carries two paired clauses, surfaced in the info panel as **Observable** and **Intended use & inference limit**.
+
+**No record has completed independent validation.** All 91 read `Not independently evaluated (below V1)`.
+
+---
 
 ## What it does
 
-- Browses the 91-index GSIA catalog by domain, capability family, and method role (primary / variant / component / reference / research-model / retired)
-- Live Sentinel-1 SAR and Sentinel-5P TROPOMI demonstrator overlays for indices that support them
-- Renders true-color Sentinel-2 context imagery via Google Earth Engine for any catalog entry
-- Cites its own evidence: each index links to `atlas-evidence.js` / `atlas-verification.js` trust and citation metadata rather than asserting unverified performance
+- **Renders 37 live screening proxies** as Sentinel-2 overlays, each with its own evalscript, gradient, and reviewed example location
+- **Separates proposed from implemented formulas** — where a record's concept requires terrain, rainfall, time series, or a sensor the live layer does not read, the interface says so instead of implying the full method runs
+- **Organizes by capability family**, so algebraic variants, supporting components, and future workflows are not presented as 91 independent inventions
+- **Publishes authorship and priority per record** — explicit claims where they exist, and the registry-wide "priority not established" default elsewhere
+- **Links each record to reviewed event sources**, with the Sentinel search window distinguished from the event date, and events predating Sentinel-2 marked as unobservable
+- **Demonstrates three Sentinel-1 and two Sentinel-5P products** (S1-OWF, S1-URB, S1-VVS, S5P-NO2, S5P-SO2), deliberately excluded from the 91 because they demonstrate sensor access rather than propose a formulation
+
+---
+
+## Registry structure
+
+### Implementation maturity
+
+| Code | State | Count | Meaning |
+|---|---|---:|---|
+| M3 | Demonstrated | 37 | Renders live; reviewed example with date, location, provenance |
+| M2 | Executable | 16 | Entry-specific code runs, but is not exposed as a live layer |
+| M1 | Specified / retired | 38 | Documented research object or retired formula; not a live calculation |
+| V1 | Independently evaluated | 0 | Requires labels, hard negatives, holdouts, uncertainty, baselines |
+| V2 | Externally replicated | 0 | Independent data or team reproduces useful performance |
+
+**M3 does not imply accuracy.** A record can regress if a dependency becomes unavailable.
+
+### Method roles
+
+Each record carries exactly one role, so redundancy is inspectable rather than hidden:
+
+| Role | Count | Meaning |
+|---|---:|---|
+| Primary | 15 | Clearest current representative of its family — not a validated winner |
+| Variant | 10 | Alternate formulation or target interpretation in the same family |
+| Component | 12 | Useful context or input; weak as a standalone decision product |
+| Reference | 1 | Established sensor product retained for interpretation |
+| Research model | 51 | Requires retrieval, calibration, temporal, spatial, or fusion operations not implemented |
+| Retired | 2 | Preserved for traceability, removed from live scientific use |
+
+### Contribution class
+
+Neutral descriptors that **do not assert scientific priority**: **C1** proposed formulation (68), **C2** adapted formalization (22), **C3** sensor-enabled implementation concept (1). All carry `Provisional; entry-level prior-art review pending`.
+
+Targeted prior-art review found related earlier work in several domains, so catalogue-wide "first formula" claims are not made.
+
+### Domain coverage
+
+| Domain | Records | Live (M3) |
+|---|---:|---:|
+| Wildfire & Post-Fire | 7 | 3 |
+| Water Quality & Freshwater | 11 | 5 |
+| Marine & Coastal | 10 | 6 |
+| Agriculture & Food | 7 | 4 |
+| Mining & Industrial | 8 | 1 |
+| Urban & Infrastructure | 8 | 5 |
+| Permafrost & Arctic | 7 | 5 |
+| Tropical Forest | 6 | 2 |
+| Dryland & Arid | 6 | 1 |
+| Wetland & Peatland | 6 | 5 |
+| Hyperspectral-Enabled | 8 | 0 |
+| Cross-Sensor Fusion | 7 | 0 |
+| **Total** | **91** | **37** |
+
+Hyperspectral and fusion domains have no live layers by design — they specify workflows requiring EMIT, EnMAP, PACE, InSAR, or NISAR that a single-scene Sentinel-2 evalscript cannot perform.
+
+---
+
+## Formula schema v2
+
+The distinction that makes the registry honest:
+
+| Field | Meaning |
+|---|---|
+| `proposedFormula` | The full method, including sensors and operators not yet implemented |
+| `implementedFormula` | **Exactly what the evalscript computes**, including gates, coefficients, and thresholds |
+| `formulaStatus` | Live screening proxy / Executable but non-live / Not implemented / Rebuild required |
+| `requiredInputs` | What the **live** layer needs — not the aspiration |
+| `temporalOperator` / `spatialOperator` | Single-scene and per-pixel unless stated |
+| `units`, `calibrationStatus`, `validationStatus` | Uncalibrated dimensionless screening score, below V1 |
+
+`FORMULA_V2_OVERRIDES` in `src/atlas-indices.js` carries the corrections. Where a record's name or description once implied more than the code does, the override supplies honest text and the original stays in `legacyFormula` for traceability.
+
+A worked example — a dryland index advertised an `NDTI > −0.2` term that was never implemented, because NDTI needs a band the script never loaded:
+
+```javascript
+dlpehi: {
+  name: 'Sparse-Vegetation and Bare-Soil Dryland Context',
+  implementedFormula: 'I[0.05<NDVI<0.35] × I[−0.3<NDWI<0.1] × max(0, BSI + 0.1) × 5',
+  proposedFormula: 'Oviposition-habitat model combining soil moisture, sparse-vegetation
+                    cover, and soil texture with a rainfall gate (e.g. GPM) and validated
+                    against ground locust survey records',
+  requiredInputs: ['Sentinel-2 L2A'],
+}
+```
+
+---
 
 ## Running it
 
 ```bash
 npm install
-node server/gee_tile_server.mjs   # tile server on :4177
-open atlas.html
+cp config.example.js config-v1.js   # fill in real credentials; never commit this file
+node server/gee_tile_server.mjs      # tile server on :4177
 ```
 
-Copy `config.example.js` to `config-v1.js` and fill in real credentials (never commit `config-v1.js`). The tile server needs Earth Engine service-account credentials — see `readServiceAccount()` in `server/gee_tile_server.mjs` for the accepted env vars.
+Open `http://127.0.0.1:4177/atlas.html`.
+
+The tile server renders live Sentinel-2 evalscripts through Google Earth Engine and needs a service-account credential. See `readServiceAccount()` in `server/gee_tile_server.mjs` for the accepted environment variables.
+
+`config-v1.js` and `.env` are gitignored. Never commit service-account JSON, private keys, or tokens.
+
+---
+
+## Bookmarks and evidence
+
+Each record links to reviewed incident or domain sources. Two things are deliberately **not** conflated:
+
+- **`eventDate`** — when the documented incident occurred
+- **`date`** — the end of the Sentinel-2 **search window**, never an acquisition timestamp
+
+Of 90 source-reviewed event references, 21 predate Sentinel-2A's launch (2015-06-23) — the earliest by seventeen years. Those carry `date: null` and `sentinelObservable: false`: the site stays inspectable, the event does not. Nine more falling before the dense L2A archive are flagged `sparse`.
+
+An event source establishes that something happened in a place and period. It **cannot** establish pixel labels, causal correspondence, absence of confounders, or detector accuracy. Display QC measures visibility, brightness, and coverage — those are rendering properties, not true-positive rates.
+
+---
+
+## Key files
+
+```text
+atlas.html                    # App entry point (no build step)
+src/
+  atlas-indices.js            # 91 records, evalscripts, FORMULA_V2_OVERRIDES, reconcileAtlasIndex()
+  atlas-app.js                # Map, info panel, capability navigation, authorship rendering
+  atlas-evidence.js           # Evidence packs and citation-counting rules
+  atlas-verification.js       # Verification tiers
+  atlas-sar-demos.js          # Three Sentinel-1 demonstrations
+  atlas-s5p-demos.js          # Two Sentinel-5P demonstrations
+  authorshipClaims.js         # Per-record claim / doNotClaim / why
+  verifiedBookmarks.js        # Source-reviewed event references
+  auth.js                     # CDSE OAuth token management
+  sentinel-catalog.js         # Date-selector Sentinel scene filtering
+server/gee_tile_server.mjs    # Google Earth Engine tile server (true-color rendering)
+execution/
+  audit_atlas_evalscripts.py            # Band-declaration and output-shape audit
+  audit_atlas_evidence.py               # Evidence-pack source coverage
+  qc_atlas_bookmarks.py                 # WMS pixel QC (--keys for targeted re-runs)
+  qc_atlas_candidate_bookmarks.py       # Candidate bookmark screening
+  capture_atlas_articles.py             # Article-lead capture workflow
+  enrich_atlas_indices.py               # Registry enrichment tooling
+  reconcile_preprint_supplement.py      # Registry vs published supplement (needs a
+                                         # sibling checkout of remote-sensing-research)
+  generate_preprint_supplement.py       # Regenerate the supplement CSV
+```
+
+---
 
 ## Tests
 
 ```bash
-npm test
+npm test                                        # families + formula + LFMPI + SMPDI + bookmark dates
+node tests/test_atlas_capability_families.mjs   # Family membership, method-role counts, no orphans
+node tests/test_atlas_formula_v2.mjs            # v2 schema, retirement rules, live-formula reconciliation
+node tests/test_atlas_gee_smoke.mjs             # GEE provider smoke test
+node tests/test_atlas_sentinel_toggle.mjs       # Sentinel Hub WMS toggle
+node tests/test_atlas_lfmpi.mjs                 # Water rejection and live-vegetation gate
+node tests/test_atlas_smpdi.mjs                 # Floating-material gates
+node tests/test_verified_bookmark_dates.mjs     # No bookmark offers a pre-Sentinel-2 date
+
+python3 execution/audit_atlas_evalscripts.py    # Must report 37 audited, 0 flagged
 ```
 
-## Relationship to Limn
+An evalscript that references `sample.Bxx` without declaring it in `setup()` evaluates to **0** in the Sentinel Hub engine — silently corrupting the math and any downstream verdict. The static audit exists to catch exactly that.
 
-Limn (the produced-water screening tool this Atlas viewer was extracted from) and Limn Atlas are separate products with separate claims. Limn's produced-water work — including its formulas, validation studies, and negative results — is documented separately and is out of scope here.
+---
+
+## Citing
+
+- **Preprint:** *The Global Spectral Index Atlas* — [ESS Open Archive](https://essopenarchive.org/doc/007f7377-d063-474f-9ba0-d776c927729e)
+- **Registry source and supplement:** [globe-and-atlas/remote-sensing-research](https://github.com/globe-and-atlas/remote-sensing-research)
+- **Audited implementation snapshot:** this repository, tag `gsia-v3-audit`
+
+Counts are properties of a versioned snapshot, not permanent properties of the project. Check drift with `reconcile_preprint_supplement.py` (needs a sibling checkout of `remote-sensing-research`) before citing a specific figure.
+
+---
+
+## Contributing corrections
+
+The registry is designed to be corrected. Useful contributions include: a record whose `implementedFormula` does not match its evalscript; a stated input the code never samples; a physical rationale that misattributes a spectral feature; prior art that should change a contribution class; or a confounder that should be documented.
+
+Corrections are recorded, not quietly applied — see the preprint's version history for the correction pathway in practice. A registry that records its own failures is doing its job.
 
 ## License
 
