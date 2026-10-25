@@ -4,9 +4,9 @@ A browser-based registry and rendering surface for **91 proposed environmental r
 
 Atlas is not a detector catalogue. It is a **hypothesis registry**: every record states what it actually computes, what it cannot establish, how mature the implementation is, and what evidence would be required to promote it. Records that fail, get superseded, or are retired stay visible rather than disappearing.
 
-Atlas is published as a preprint — *The Global Spectral Index Atlas (GSIA)*, [ESS Open Archive](https://essopenarchive.org/doc/007f7377-d063-474f-9ba0-d776c927729e). This repository is its live implementation surface. Registry source and the machine-readable supplement live at [globe-and-atlas/remote-sensing-research](https://github.com/globe-and-atlas/remote-sensing-research).
+Atlas is published as a preprint — *The Global Spectral Index Atlas (GSIA)*, [current version 3](https://doi.org/10.22541/essoar.15004217/v3). This repository is its live implementation surface. Registry source and the machine-readable supplement live at [globe-and-atlas/remote-sensing-research](https://github.com/globe-and-atlas/remote-sensing-research).
 
-**This app renders live per-index formula math.** 37 of the 91 records execute a real Sentinel-2 evalscript — an on-the-fly formula, not a static true-color lookup — and the remaining 54 are documented as non-live or specified concepts rather than silently defaulting to imagery. Every renderable evalscript is checked by a static band-declaration and output-shape audit before it ships.
+**Live formula overlays require the Sentinel WMS switch.** The default Earth Engine view shows True Color context for every entry. When Sentinel WMS is armed, 37 of the 91 records can execute a per-index evalscript; the remaining 54 are documented as non-live or specified concepts. Every renderable evalscript is checked by a static band-declaration and output-shape audit before it ships.
 
 ---
 
@@ -126,15 +126,15 @@ dlpehi: {
 
 ```bash
 npm install
-cp config.example.js config-v1.js   # fill in real credentials; never commit this file
+cp .env.example .env                  # fill server credentials only
 node server/gee_tile_server.mjs      # tile server on :4177
 ```
 
 Open `http://127.0.0.1:4177/atlas.html`.
 
-The tile server renders live Sentinel-2 evalscripts through Google Earth Engine and needs a service-account credential. See `readServiceAccount()` in `server/gee_tile_server.mjs` for the accepted environment variables.
+The default Earth Engine view renders True Color context and needs a service-account credential. Live Atlas formulas use the guarded Sentinel WMS switch. The built-in WMS instance advertises `SENTINEL-2-L2A`; optical evalscripts now require its SCL and CLM quality bands. An alternate WMS instance must supply the same bands and surface-reflectance product. See `readServiceAccount()` in `server/gee_tile_server.mjs` for accepted Earth Engine environment variables.
 
-`config-v1.js` and `.env` are gitignored. Never commit service-account JSON, private keys, or tokens.
+The optional scene-date catalog uses `CDSE_CLIENT_ID` and `CDSE_CLIENT_SECRET` from the server's `.env`. The browser receives only dates from `/api/catalog/dates`; it never receives the OAuth secret or token. The server will not serve `.env` or the legacy `config-v1.js`. Never commit service-account JSON, private keys, or tokens.
 
 ---
 
@@ -164,9 +164,9 @@ src/
   atlas-s5p-demos.js          # Two Sentinel-5P demonstrations
   authorshipClaims.js         # Per-record claim / doNotClaim / why
   verifiedBookmarks.js        # Source-reviewed event references
-  auth.js                     # CDSE OAuth token management
-  sentinel-catalog.js         # Date-selector Sentinel scene filtering
+  sentinel-catalog.js         # First-party scene-date client
 server/gee_tile_server.mjs    # Google Earth Engine tile server (true-color rendering)
+server/catalog_dates.mjs      # Server-side CDSE OAuth and scene-date search
 execution/
   audit_atlas_evalscripts.py            # Band-declaration and output-shape audit
   audit_atlas_evidence.py               # Evidence-pack source coverage
@@ -184,7 +184,7 @@ execution/
 ## Tests
 
 ```bash
-npm test                                        # families + formula + LFMPI + SMPDI + bookmark dates
+npm test                                        # registry, formulas, dates, catalog, cloud masks
 node tests/test_atlas_capability_families.mjs   # Family membership, method-role counts, no orphans
 node tests/test_atlas_formula_v2.mjs            # v2 schema, retirement rules, live-formula reconciliation
 node tests/test_atlas_gee_smoke.mjs             # GEE provider smoke test
@@ -192,6 +192,8 @@ node tests/test_atlas_sentinel_toggle.mjs       # Sentinel Hub WMS toggle
 node tests/test_atlas_lfmpi.mjs                 # Water rejection and live-vegetation gate
 node tests/test_atlas_smpdi.mjs                 # Floating-material gates
 node tests/test_verified_bookmark_dates.mjs     # No bookmark offers a pre-Sentinel-2 date
+node tests/test_atlas_catalog_service.mjs       # Server-side token and catalog pagination
+node tests/test_atlas_cloud_mask.mjs            # Optical cloud rejection and S5P isolation
 
 python3 execution/audit_atlas_evalscripts.py    # Must report 37 audited, 0 flagged
 ```
@@ -202,7 +204,7 @@ An evalscript that references `sample.Bxx` without declaring it in `setup()` eva
 
 ## Citing
 
-- **Preprint:** *The Global Spectral Index Atlas* — [ESS Open Archive](https://essopenarchive.org/doc/007f7377-d063-474f-9ba0-d776c927729e)
+- **Preprint:** *The Global Spectral Index Atlas*, version 3 — [ESS Open Archive](https://doi.org/10.22541/essoar.15004217/v3)
 - **Registry source and supplement:** [globe-and-atlas/remote-sensing-research](https://github.com/globe-and-atlas/remote-sensing-research)
 - **Audited implementation snapshot:** this repository, tag `gsia-v3-audit`
 

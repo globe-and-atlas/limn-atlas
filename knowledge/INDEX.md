@@ -3,8 +3,10 @@
 | File | Type | Summary |
 |------|------|---------|
 | [context.md](context.md) | domain | Project identity, stack, constraints |
-| [SESSION.md](SESSION.md) | log | Active work and checkpoints |
-| [DECISIONS.md](DECISIONS.md) | log | Architecture and scope decisions |
-| [ERRORS.md](ERRORS.md) | log | Errors, causes, and fixes |
+| [SESSION.md](SESSION.md) | log | Active work and checkpoints; 2026-10-25 Atlas QC follow-up |
+| [DECISIONS.md](DECISIONS.md) | log | Architecture and scope decisions; 2026-10-25 server-side catalog and L2A QA |
+| [ERRORS.md](ERRORS.md) | log | Errors, causes, and fixes; 2026-10-25 credential, cloud, date, and server corrections |
+| [domain/deps.md](domain/deps.md) | domain | 2026-10-25 dependency updates and residual upstream audit findings |
+| [REFLECTIONS.jsonl](REFLECTIONS.jsonl) | reflection | 2026-10-25 QC baseline and verification lessons |
 
 Add domain or procedural files as real knowledge emerges.

@@ -13,6 +13,8 @@ assert.deepEqual(setup().output, { bands: 4 });
 
 const vegetatedIsland = {
   dataMask: 1,
+  SCL: 4,
+  CLM: 0,
   B03: 0.08,
   B04: 0.05,
   B08: 0.45,
@@ -23,6 +25,8 @@ const vegetatedIsland = {
 
 const brightBareCoast = {
   dataMask: 1,
+  SCL: 5,
+  CLM: 0,
   B03: 0.18,
   B04: 0.20,
   B08: 0.26,
@@ -33,6 +37,8 @@ const brightBareCoast = {
 
 const floatingMat = {
   dataMask: 1,
+  SCL: 6,
+  CLM: 0,
   B03: 0.09,
   B04: 0.04,
   B08: 0.18,

@@ -35,7 +35,7 @@ except ImportError:  # pragma: no cover - optional local convenience only.
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT_ROOT = ROOT / ".tmp" / "atlas_article_captures"
 DEFAULT_WMS_URL = "https://sh.dataspace.copernicus.eu/ogc/wms/959ea2c5-5892-4b36-82b3-76e6bdb93c8a"
-DEFAULT_WMS_LAYER = "AGRICULTURE"
+DEFAULT_WMS_LAYER = "SENTINEL-2-L2A"
 DEFAULT_TARGETS = ["bhdfsi", "lfmpi", "peti", "epdi", "ecaci", "tdrasi"]
 TARGET_ALIASES = {"edpi": "epdi", "bh-dfsi": "bhdfsi", "sf-eii": "sfeii", "tdr-asi": "tdrasi"}
 CATALOG_URL = "https://sh.dataspace.copernicus.eu/api/v1/catalog/1.0.0/search"

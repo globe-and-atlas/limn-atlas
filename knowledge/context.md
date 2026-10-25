@@ -4,7 +4,7 @@
 
 - Name: `limn-atlas`
 - Profile: static frontend (no build step) + Node WMS/GEE tile helper server
-- Deploy: static files (`atlas.html`, `src/`), optional `node server/gee_tile_server.mjs` for Earth Engine tiles
+- Deploy: `node server/gee_tile_server.mjs` serves the Atlas UI, public configuration, catalog dates, and Earth Engine tiles
 - Runtime: Vanilla JS ES modules, no framework, no bundler
 
 ## Purpose
@@ -22,7 +22,7 @@ implementation cited from the GSIA preprint.
 - No record has completed independent validation (V1/V2 = 0 of 91) — the
   interface must never imply otherwise.
 - WMS overlays use a single public Sentinel Hub WMS endpoint/layer
-  (`sh.dataspace.copernicus.eu`, layer `AGRICULTURE`) with the evalscript
+  (`sh.dataspace.copernicus.eu`, layer `SENTINEL-2-L2A`) with the evalscript
   passed as a base64 query param — the layer name is a routing artifact, not
   a semantic label.
 - Existing QC (`execution/qc_atlas_bookmarks.py`) measures overlay *signal

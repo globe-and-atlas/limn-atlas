@@ -1,5 +1,5 @@
-// Copy this file to config-v1.js and fill in your real credentials.
-// config-v1.js is gitignored — never commit real credentials.
+// Example of public browser settings only. CDSE and Earth Engine credentials
+// belong in the tile server environment, never in browser JavaScript.
 //
 // The Atlas viewer renders tiles via Google Earth Engine. Real Earth Engine
 // service-account credentials belong on your backend (server/gee_tile_server.mjs)
@@ -20,18 +20,11 @@ window.CONFIG = {
     ATLAS_VIEWER_INSTANCE_ID: "",
     ATLAS_VIEWER_WMS_URL: "",
 
-    // Optional Sentinel Hub / CDSE fallback credentials.
-    // Get credentials at: https://dataspace.copernicus.eu/ → Dashboard → OAuth Clients
-    CDSE_CLIENT_ID: "YOUR_COPERNICUS_CLIENT_ID_HERE",
-    CDSE_CLIENT_SECRET: "YOUR_COPERNICUS_CLIENT_SECRET_HERE",
-
     // Optional Sentinel Hub WMS settings.
     // Leave blank to use the built-in fallback WMS endpoint.
     SH_WMS_URL: "",
-    // Layer name to request from your Sentinel Hub instance. The bundled default,
-    // "AGRICULTURE", is Sentinel-2 L1C (no SCL band, top-of-atmosphere reflectance).
-    // If you add your own Sentinel-2 L2A layer in the Sentinel Hub Configuration
-    // Utility (Source: "Sentinel-2 - L2A"), set its layer name here.
-    SH_WMS_LAYER: "AGRICULTURE",
-    ATLAS_WMS_LAYER: "AGRICULTURE"
+    // Optical formulas use L2A reflectance, SCL scene classification, and CLM.
+    // An alternate WMS instance must provide an equivalent Sentinel-2 L2A layer.
+    SH_WMS_LAYER: "SENTINEL-2-L2A",
+    ATLAS_WMS_LAYER: "SENTINEL-2-L2A"
 };

@@ -13,6 +13,8 @@ assert.deepEqual(setup().output, { bands: 4 });
 
 const waterLike = {
   dataMask: 1,
+  SCL: 6,
+  CLM: 0,
   B02: 0.05,
   B03: 0.12,
   B04: 0.03,
@@ -23,6 +25,8 @@ const waterLike = {
 
 const dryVegetatedFuel = {
   dataMask: 1,
+  SCL: 4,
+  CLM: 0,
   B02: 0.04,
   B03: 0.06,
   B04: 0.05,
@@ -33,6 +37,8 @@ const dryVegetatedFuel = {
 
 const bareSoil = {
   dataMask: 1,
+  SCL: 5,
+  CLM: 0,
   B02: 0.08,
   B03: 0.10,
   B04: 0.15,

@@ -1,5 +1,79 @@
 # Tasks — Visual Alignment QC
 
+## 2026-10-25 — Priority-graded Atlas remediation
+
+### Contract
+- Directives: existing Atlas QC scripts in `execution/`; no runtime catalog directive found.
+- Runtime scripts: `server/gee_tile_server.mjs` plus a first-party catalog module.
+- Output: corrected standalone Atlas implementation and a P0/P1/P2 QC report in the task outputs folder.
+- Safety: never expose CDSE client secrets in browser assets or test output.
+- Safety: preserve the pre-existing `knowledge/SESSION.md` edit.
+- Safety: do not publish or redeploy the scientific registry.
+
+### P0 — Credential flow
+- [x] Browser code contains no CDSE client secret field.
+- [x] Browser code makes no request to `corsproxy.io`.
+- [x] The first-party catalog endpoint rejects unsupported collections.
+- [x] The first-party catalog endpoint reads credentials only from server environment variables.
+- [x] The catalog endpoint response contains no access token.
+- [x] Catalog endpoint tests pass with stubbed upstream responses.
+
+### P1 — Imagery and provenance
+- [x] The default Sentinel-2 WMS carrier is L2A.
+- [x] Renderable optical evalscripts reject cloud-classified pixels.
+- [x] The SACI aerosol script retains its S5P-AER layer behavior.
+- [x] A catalog probe filters dates for the active sensor collection.
+- [x] A Sentinel-5P view leaves scene dates unverified.
+- [x] A pending Sentinel-1 record showing Sentinel-2 context uses Sentinel-2 catalog dates.
+- [x] A superseded catalog response cannot change the newly selected bookmark.
+- [x] A date selector change updates the rendered tile search window.
+- [x] A date selector change leaves the selected option equal to the active search target.
+- [x] The current v3 supplement reconciles with the live registry.
+
+### P2 — Usability and dependencies
+- [x] The page has one main landmark.
+- [x] A keyboard skip link reaches the main content.
+- [x] The About dialog receives focus when opened.
+- [x] The About dialog returns focus when closed.
+- [x] Available dependency fixes are applied without downgrading Earth Engine to an unsupported generation.
+- [x] The final report uses P0/P1/P2 finding identifiers.
+
+### Verification
+- [x] `npm test` passes.
+- [x] `npm run test:gee` passes.
+- [x] `npm run test:sentinel-toggle` passes.
+- [x] `python3 execution/audit_atlas_evalscripts.py` passes.
+- [x] A malformed URL returns HTTP 400 without terminating the server.
+- [x] A fresh verifier reviews the final code and report.
+
+## 2026-10-25 — Atlas QC follow-up: honest date availability
+
+### Contract
+- Target directive: none found for date-selection behavior.
+- Expected output: Atlas date selector distinguishes verified scene dates from unverified search targets.
+- Safety: retain the existing user changes in `knowledge/SESSION.md`.
+- Safety: keep credentials out of browser test fixtures.
+
+### Validation Contract
+- [x] A failed acquisition probe leaves date options without `[S]` markers.
+- [x] A failed acquisition probe displays an explanation beside the date selector.
+- [x] The date selector has an accessible name.
+- [x] The opacity slider has an accessible name.
+- [x] The cloud slider has an accessible name.
+- [x] A `#date=YYYY-MM-DD` deep link selects that date when it is present in the selector.
+- [x] A renderable index under the default GEE provider identifies the map as True Color context.
+- [x] `npm test` exits successfully.
+- [x] `npm run test:sentinel-toggle` exits successfully.
+- [x] A fresh reviewer verifies the date-selector behavior after the fix.
+
+### Checklist
+- [x] Correct the fallback presentation.
+- [x] Name the visible range controls.
+- [x] Add a browser assertion for the failed-probe state.
+- [x] Correct the date deep-link target.
+- [x] Clarify the default imagery mode in the interface.
+- [x] Run the relevant checks.
+
 ## Validation Contract — Visual Alignment QC
 
 Scope: all indices where `index.canRender === true` in `src/atlas-indices.js`

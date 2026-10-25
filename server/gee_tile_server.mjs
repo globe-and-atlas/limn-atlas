@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CatalogError, createCatalogService } from './catalog_dates.mjs';
 
 const ee = eeImport.default || eeImport;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -19,6 +20,7 @@ const SINGLE_DATE_LOOKBACK_DAYS = Number(process.env.GEE_SINGLE_DATE_LOOKBACK_DA
 const SINGLE_DATE_FORWARD_DAYS = Number(process.env.GEE_SINGLE_DATE_FORWARD_DAYS || 15);
 const S2_COLLECTION = process.env.GEE_S2_COLLECTION || 'COPERNICUS/S2_SR_HARMONIZED';
 const S2_BANDS = ['B02', 'B03', 'B04', 'B05', 'B06', 'B07', 'B08', 'B8A', 'B11', 'B12'];
+const catalogDates = createCatalogService();
 
 let eeReadyPromise = null;
 const dynamicMapCache = new Map();
@@ -333,6 +335,14 @@ async function handleGeeTile(req, res, urlPath, searchParams) {
 
 function serveStatic(urlPath, res) {
     const relativePath = urlPath === '/' ? 'atlas.html' : urlPath.slice(1);
+    const publicFile = relativePath === 'atlas.html'
+        || relativePath === 'style.css'
+        || /^src\/[a-z0-9_-]+\.js$/i.test(relativePath);
+    if (!publicFile) {
+        res.writeHead(404, { 'Content-Type': 'text/plain' });
+        res.end('Not found');
+        return;
+    }
     const filePath = path.normalize(path.join(ROOT, relativePath));
     if (!filePath.startsWith(ROOT) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
         res.writeHead(404, { 'Content-Type': 'text/plain' });
@@ -350,11 +360,47 @@ function serveStatic(urlPath, res) {
 }
 
 const server = http.createServer(async (req, res) => {
-    const requestUrl = new URL(req.url, `http://${req.headers.host || '127.0.0.1'}`);
-    const urlPath = decodeURIComponent(requestUrl.pathname);
+    let requestUrl;
+    let urlPath;
+    try {
+        requestUrl = new URL(req.url, `http://${req.headers.host || '127.0.0.1'}`);
+        urlPath = decodeURIComponent(requestUrl.pathname);
+    } catch {
+        res.writeHead(400, { 'Content-Type': 'text/plain' });
+        res.end('Invalid request URL');
+        return;
+    }
 
     if (urlPath.startsWith('/api/gee/tiles/')) {
         await handleGeeTile(req, res, urlPath, requestUrl.searchParams);
+        return;
+    }
+
+    if (urlPath === '/api/config/public.js') {
+        const publicConfig = {
+            ATLAS_IMAGE_PROVIDER: 'gee',
+            ATLAS_GEE_TILE_ENDPOINT: '/api/gee/tiles',
+            ATLAS_WMS_SOURCE: 'configured',
+            ATLAS_WMS_LAYER: process.env.ATLAS_WMS_LAYER || 'SENTINEL-2-L2A',
+            SH_WMS_URL: process.env.ATLAS_WMS_URL || '',
+            ATLAS_VIEWER_WMS_URL: process.env.ATLAS_VIEWER_WMS_URL || '',
+            ATLAS_SENTINEL_MIN_ZOOM: Number(process.env.ATLAS_SENTINEL_MIN_ZOOM || 14),
+        };
+        res.writeHead(200, { 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' });
+        res.end(`window.CONFIG = ${JSON.stringify(publicConfig).replaceAll('<', '\\u003c')};`);
+        return;
+    }
+
+    if (urlPath === '/api/catalog/dates') {
+        try {
+            const result = await catalogDates(requestUrl.searchParams);
+            res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify(result));
+        } catch (error) {
+            const status = error instanceof CatalogError ? error.status : 500;
+            res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ error: error instanceof CatalogError ? error.message : 'Catalog request failed.' }));
+        }
         return;
     }
 

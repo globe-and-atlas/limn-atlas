@@ -15,7 +15,6 @@ import { S5P_DEMO_INDICES, S5P_DEMO_DOMAIN } from './atlas-s5p-demos.js?v=2';
 import { countsAsAtlasCitation, getAtlasEvidence, getAtlasTrust } from './atlas-evidence.js?v=4';
 import { authorshipClaims } from './authorshipClaims.js?v=1';
 import { verifiedBookmarks } from './verifiedBookmarks.js?v=1';
-import { getCDSEToken } from './auth.js';
 import { fetchValidSentinelDates } from './sentinel-catalog.js';
 
 // The 91 proposed specifications plus the live Sentinel-1 SAR and Sentinel-5P
@@ -27,7 +26,7 @@ const ATLAS_DOMAINS = [...NOVEL_DOMAINS, SAR_DEMO_DOMAIN, S5P_DEMO_DOMAIN];
 const DEFAULT_GEE_TILE_ENDPOINT = '/api/gee/tiles';
 const DEFAULT_SH_WMS_URL = 'https://sh.dataspace.copernicus.eu/ogc/wms/959ea2c5-5892-4b36-82b3-76e6bdb93c8a';
 const DEFAULT_SENTINEL_VIEWER_INSTANCE_ID = '83a6b821-c0ad-43b1-848f-06f7b6b528a7';
-const DEFAULT_WMS_LAYER = 'AGRICULTURE';
+const DEFAULT_WMS_LAYER = 'SENTINEL-2-L2A';
 const DEFAULT_SENTINEL_MIN_ZOOM = 14;
 const CONTEXT_TRUE_COLOR_EVALSCRIPT = `//VERSION=3
 function setup() {
@@ -157,13 +156,15 @@ const state = {
   sidebarMode: 'capabilities',
   validSentinelDates: null, // Set of 'YYYY-MM-DD' strings with a real S1/S2 scene; null until first probe resolves
 };
+let atlasProbeSequence = 0;
+let atlasProbeTimer = null;
 
 const ATLAS_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const ATLAS_START_YEAR = 2020;
+const ATLAS_START_YEAR = 2015;
 const ATLAS_ALL_DATES = (() => {
   const out = [];
   const today = new Date();
-  let iterDate = new Date(Date.UTC(ATLAS_START_YEAR, 0, 1));
+  let iterDate = new Date(Date.UTC(2015, 5, 23)); // Sentinel-2A launch
   while (iterDate <= today) {
     const y = iterDate.getUTCFullYear();
     const m = iterDate.getUTCMonth();
@@ -177,8 +178,8 @@ const ATLAS_ALL_DATES = (() => {
 })();
 
 // Populates the Atlas date <select> with grouped-by-month options. When `validSet` is provided,
-// only dates present in it render (tagged ' [S]') — the fail-open unfiltered list is used before
-// the first catalog probe resolves.
+// only dates present in it render (tagged ' [S]') — unfiltered dates are search targets without
+// a verified scene marker.
 function populateAtlasDateOptions(selectEl, validSet) {
   if (!selectEl) return;
   selectEl.innerHTML = '';
@@ -236,6 +237,7 @@ function rebuildAtlasDateSelector(validSet) {
   const dateInput = document.getElementById('date-input');
   if (!dateInput) return;
 
+  const oldDate = state.date;
   const prevDate = dateInput.value || state.date;
   populateAtlasDateOptions(dateInput, validSet);
 
@@ -244,20 +246,34 @@ function rebuildAtlasDateSelector(validSet) {
     dateInput.value = snapped;
     state.date = snapped;
   }
+  return state.date !== oldDate;
+}
+
+function scheduleAtlasProbe() {
+  clearTimeout(atlasProbeTimer);
+  const sequence = ++atlasProbeSequence;
+  atlasProbeTimer = setTimeout(() => probeAtlasAcquisitions(sequence), 800);
 }
 
 // Probes the CDSE STAC catalog for the current map view and rebuilds the date selector. Mirrors
 // Limn's probeAcquisitions() (src/report.js) — kept as a sibling implementation rather than a
 // shared function because Atlas has no compare-mode selects and a single string-valued date state.
-async function probeAtlasAcquisitions() {
+async function probeAtlasAcquisitions(sequence) {
   if (!map) return;
-
-  let validDates = new Set();
-  let isTrialMode = false;
+  const idx = ATLAS_INDICES.find(index => index.key === activeKey);
+  // Availability must describe the imagery actually requested, not the
+  // sensor named in a pending research proposal that renders S2 context.
+  const carrier = isGeeProvider() ? 'SENTINEL-2-L2A' : (idx ? getWmsCarrierLayer(idx) : atlasConfig.wmsLayer);
+  const collection = carrier === 'SENTINEL1-GRD'
+    ? 'sentinel-1-grd'
+    : carrier === 'SENTINEL-2-L2A'
+      ? 'sentinel-2-l2a'
+      : null;
+  let validDates = null;
 
   try {
+    if (!collection) throw new Error('No date catalog is configured for this sensor.');
     const center = map.getCenter();
-    const token = await getCDSEToken();
     const bbox = [center.lng - 0.05, center.lat - 0.05, center.lng + 0.05, center.lat + 0.05];
 
     const latest = new Date();
@@ -265,22 +281,21 @@ async function probeAtlasAcquisitions() {
     const fromISO = `${past.toISOString().split('.')[0]}Z`;
     const toISO = `${latest.toISOString().split('.')[0]}Z`;
 
-    const result = await fetchValidSentinelDates(bbox, fromISO, toISO, token);
-    validDates = result.validDates;
-    isTrialMode = result.authError;
+    validDates = await fetchValidSentinelDates(bbox, fromISO, toISO, collection);
   } catch (e) {
-    console.warn('[Atlas Probe] failed (switching to trial mode for UI tags):', e);
-    isTrialMode = true;
+    console.warn('[Atlas Probe] failed; scene dates remain unverified:', e);
   }
-
-  if (isTrialMode || validDates.size === 0) {
-    ATLAS_ALL_DATES.forEach((d, i) => {
-      if (i % 5 === 0) validDates.add(d.value); // roughly S2/S1 combined revisit cadence
-    });
+  if (sequence !== atlasProbeSequence) return;
+  const verified = validDates?.size > 0;
+  state.validSentinelDates = verified ? validDates : null;
+  const changed = rebuildAtlasDateSelector(state.validSentinelDates);
+  const availability = document.getElementById('atlas-date-availability');
+  if (availability) {
+    availability.textContent = verified
+      ? `${collection === 'sentinel-1-grd' ? 'S1' : 'S2'} catalog dates; rendered tiles use the selected time window.`
+      : 'No catalog scenes confirmed; dates are search targets.';
   }
-
-  state.validSentinelDates = validDates;
-  rebuildAtlasDateSelector(validDates);
+  if (changed && !state.paused) renderActive();
 }
 
 window.getAtlasProviderState = () => {
@@ -1354,12 +1369,22 @@ function setBookmarkFocusVisible(visible) {
 }
 
 function sensorNote(idx) {
+  if (isGeeProvider()) {
+    return 'True Color context only. Switch Sentinel on to request a live index overlay.';
+  }
   const tier = coverageTier(idx);
   if (tier === 'live') return '';
   if (tier === 'pending') {
     return 'An executable formula or calibration workflow exists, but it is not a live scientific result. Showing True Color context here.';
   }
   return `M1 specification requiring ${idx.platformShort}; showing True Color context rather than an implemented index.`;
+}
+
+function updateSensorNote(idx) {
+  const note = document.getElementById('sensor-note');
+  if (!note || !idx) return;
+  note.textContent = sensorNote(idx);
+  note.className = `cov-note cov-note--${coverageTier(idx)}`;
 }
 
 function extractProviderErrorMessage(text) {
@@ -1798,13 +1823,16 @@ function selectIndex(key) {
   state.date = bm.date;
   const dateInputEl = document.getElementById('date-input');
   if (dateInputEl) {
-    // The curated bookmark date may not survive AOI-based Sentinel-date filtering; if the dropdown
-    // has no option for it, show the nearest date it does have instead of leaving it blank.
-    const hasOption = !!dateInputEl.querySelector(`option[value="${bm.date}"]`);
-    dateInputEl.value = hasOption ? bm.date : (closestAtlasDateValue(bm.date, state.validSentinelDates) || bm.date);
+    // The previous catalog result belongs to the previous location or sensor.
+    state.validSentinelDates = null;
+    populateAtlasDateOptions(dateInputEl, null);
+    dateInputEl.value = bm.date;
+    const availability = document.getElementById('atlas-date-availability');
+    if (availability) availability.textContent = 'Dates are search targets; checking scene catalog.';
   }
 
   map.setView([bm.lat, bm.lng], bm.zoom, { animate: true });
+  scheduleAtlasProbe();
 
   // Apply WMS (evalscript or TC fallback shown transparently).
   // When paused, skip the tile request entirely so panning/browsing is free.
@@ -1816,9 +1844,7 @@ function selectIndex(key) {
   } else {
     applyAtlasTiles(idx, bm.date);
   }
-  const note = document.getElementById('sensor-note');
-  note.textContent = sensorNote(idx);
-  note.className = `cov-note cov-note--${coverageTier(idx)}`;
+  updateSensorNote(idx);
 
   // Update legend
   const grad = document.getElementById('legend-gradient');
@@ -1874,7 +1900,10 @@ function selectIndex(key) {
 function renderActive() {
   if (!activeKey) return;
   const idx = ATLAS_INDICES.find(i => i.key === activeKey);
-  if (idx) applyAtlasTiles(idx, state.date);
+  if (idx) {
+    applyAtlasTiles(idx, state.date);
+    updateSensorNote(idx);
+  }
 }
 
 // Control-change refresh (date/cloud/window) — suppressed while paused.
@@ -2185,7 +2214,7 @@ function initMap() {
   });
 
   map.on('moveend', () => {
-    setTimeout(() => probeAtlasAcquisitions(), 1600);
+    scheduleAtlasProbe();
   });
 
   // Base layer toggle
@@ -2413,7 +2442,9 @@ function initControls() {
       }
       refreshAtlasConfig();
       updateAtlasSentinelUI();
+      updateSensorNote(ATLAS_INDICES.find(index => index.key === activeKey));
       if (!state.paused) renderActive();
+      scheduleAtlasProbe();
     });
   }
 
@@ -2498,15 +2529,43 @@ function initControls() {
 
   // About / coverage overlay
   const aboutOverlay = document.getElementById('about-overlay');
-  const openAbout = () => aboutOverlay.classList.remove('hidden');
-  const closeAbout = () => aboutOverlay.classList.add('hidden');
+  const aboutPanel = document.getElementById('about-panel');
+  const aboutClose = document.getElementById('about-close');
+  let aboutReturnFocus = null;
+  const openAbout = () => {
+    aboutReturnFocus = document.activeElement;
+    aboutOverlay.classList.remove('hidden');
+    aboutClose.focus();
+  };
+  const closeAbout = () => {
+    aboutOverlay.classList.add('hidden');
+    if (aboutReturnFocus?.isConnected) aboutReturnFocus.focus();
+    aboutReturnFocus = null;
+  };
   document.getElementById('about-btn').addEventListener('click', openAbout);
-  document.getElementById('about-close').addEventListener('click', closeAbout);
+  aboutClose.addEventListener('click', closeAbout);
   aboutOverlay.addEventListener('click', (e) => {
     if (e.target === aboutOverlay) closeAbout(); // click backdrop to dismiss
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !aboutOverlay.classList.contains('hidden')) closeAbout();
+    if (aboutOverlay.classList.contains('hidden')) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeAbout();
+    } else if (e.key === 'Tab') {
+      const focusable = Array.from(aboutPanel.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+        .filter(element => element.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !aboutPanel.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !aboutPanel.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   });
 }
 
@@ -2539,9 +2598,15 @@ function applyUrlHashState() {
   }
 
   const date = params.get('date');
-  if (date) {
-    const select = document.getElementById('atlas-date-select');
+  if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    const select = document.getElementById('date-input');
     if (select) {
+      if (!Array.from(select.options).some(option => option.value === date)) {
+        state.validSentinelDates = null;
+        populateAtlasDateOptions(select, null);
+        const availability = document.getElementById('atlas-date-availability');
+        if (availability) availability.textContent = 'Linked date is an unverified search target.';
+      }
       select.value = date;
       state.date = date;
       refreshTiles();

@@ -32,7 +32,7 @@ JSON_OUT = OUT_DIR / "atlas_bookmark_qc.json"
 MD_OUT = OUT_DIR / "atlas_bookmark_qc.md"
 
 DEFAULT_WMS_URL = "https://sh.dataspace.copernicus.eu/ogc/wms/959ea2c5-5892-4b36-82b3-76e6bdb93c8a"
-DEFAULT_WMS_LAYER = "AGRICULTURE"
+DEFAULT_WMS_LAYER = "SENTINEL-2-L2A"
 
 
 @dataclass

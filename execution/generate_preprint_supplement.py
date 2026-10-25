@@ -27,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PREPRINT_DIR = ROOT.parent / "remote-sensing-research" / "preprint"
-PREVIOUS = PREPRINT_DIR / "gsia_preprint_v2_status_supplement_2026-07-21.csv"
+PREVIOUS = PREPRINT_DIR / "gsia_preprint_v3_status_supplement_2026-07-25.csv"
 
 COLUMNS = [
     "record_id", "record_name", "domain_id", "domain_label", "capability_id",

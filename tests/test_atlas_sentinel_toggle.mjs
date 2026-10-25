@@ -16,6 +16,7 @@ const CHROME_PATHS = [
 let atlasGeeTileHits = 0;
 let configuredWmsTileHits = 0;
 let viewerWmsTileHits = 0;
+const catalogCollections = [];
 
 function contentType(filePath) {
   const ext = path.extname(filePath).toLowerCase();
@@ -35,7 +36,7 @@ function createStaticServer() {
     const requestUrl = new URL(req.url, 'http://127.0.0.1');
     const urlPath = decodeURIComponent(requestUrl.pathname);
 
-    if (urlPath === '/config-v1.js') {
+    if (urlPath === '/api/config/public.js') {
       res.writeHead(200, { 'Content-Type': 'text/javascript' });
       res.end(`window.CONFIG = Object.assign(window.CONFIG || {}, {
         IMAGE_PROVIDER: "gee",
@@ -48,6 +49,13 @@ function createStaticServer() {
         SENTINEL_MIN_ZOOM: 14,
         ALLOW_SENTINEL_FALLBACK: false
       });`);
+      return;
+    }
+
+    if (urlPath === '/api/catalog/dates') {
+      catalogCollections.push(requestUrl.searchParams.get('collection'));
+      res.writeHead(503, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'test catalog unavailable' }));
       return;
     }
 
@@ -362,6 +370,10 @@ try {
   if (blocked.provider !== 'sentinelhub' || !blocked.sentinelLiveTiles) {
     throw new Error(`Atlas should be armed under the zoom guard, got ${JSON.stringify(blocked)}`);
   }
+  const armedNote = await page.$eval('#sensor-note', element => element.textContent);
+  if (armedNote.includes('True Color context only')) {
+    throw new Error(`Atlas kept the GEE context note after Sentinel was armed: ${armedNote}`);
+  }
   if (blocked.guardStatus?.reason !== 'zoom') {
     throw new Error(`Atlas should block armed Sentinel below the zoom gate, got ${JSON.stringify(blocked.guardStatus)}`);
   }
@@ -499,6 +511,10 @@ try {
   if (restored.provider !== 'gee') {
     throw new Error(`Atlas Sentinel toggle-off should restore GEE, got ${restored.provider}`);
   }
+  const restoredNote = await page.$eval('#sensor-note', element => element.textContent);
+  if (!restoredNote.includes('True Color context only')) {
+    throw new Error(`Atlas should restore the GEE context note: ${restoredNote}`);
+  }
   if (restored.sentinelLiveTiles) {
     throw new Error('Atlas Sentinel toggle-off should disarm live tiles.');
   }
@@ -515,6 +531,35 @@ try {
   }
   if (viewerWmsTileHits !== viewerHitsAfterDisarm) {
     throw new Error('Atlas source switch requested WMS tiles while Sentinel was disarmed.');
+  }
+
+  await page.evaluate(() => {
+    document.querySelector('[data-sidebar-mode="domains"]').click();
+    document.querySelector('[data-key="sowf"]').click();
+    const toggle = document.getElementById('atlas-toggle-sentinel-live');
+    toggle.checked = true;
+    toggle.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  await new Promise(resolve => setTimeout(resolve, 1200));
+  if (catalogCollections.at(-1) !== 'sentinel-1-grd') {
+    throw new Error(`Live S1 demonstrator did not use S1 catalog: ${JSON.stringify(catalogCollections)}`);
+  }
+
+  await page.evaluate(() => {
+    document.querySelector('[data-key="fgdci"]').click();
+  });
+  await new Promise(resolve => setTimeout(resolve, 1200));
+  if (catalogCollections.at(-1) !== 'sentinel-2-l2a') {
+    throw new Error(`Pending S1 proof target renders S2 context and must probe S2 dates: ${JSON.stringify(catalogCollections)}`);
+  }
+
+  for (const key of ['s5pno2', 's5pso2']) {
+    const before = catalogCollections.length;
+    await page.evaluate(indexKey => document.querySelector(`[data-key="${indexKey}"]`).click(), key);
+    await new Promise(resolve => setTimeout(resolve, 1200));
+    if (catalogCollections.length !== before) {
+      throw new Error(`${key} has no configured catalog and must not claim S1/S2 dates: ${JSON.stringify(catalogCollections)}`);
+    }
   }
 
   if (pageErrors.length) {

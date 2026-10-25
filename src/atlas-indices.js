@@ -5,14 +5,22 @@
    scientific validation as separate fields.
    ========================================================================== */
 
-const genEvalscript = (bands, logic) => `//VERSION=3
+const genEvalscript = (bands, logic, { allowSnow = false } = {}) => {
+  const optical = bands.some(band => /^B(?:0[1-9]|1[0-2]|8A)$/.test(band));
+  const inputs = optical ? [...bands, 'SCL', 'CLM'] : bands;
+  const clearPixel = optical
+    ? `if (sample.CLM !== 0 || !(sample.SCL === 4 || sample.SCL === 5 || sample.SCL === 6${allowSnow ? ' || sample.SCL === 11' : ''})) return [0,0,0,0];`
+    : '';
+  return `//VERSION=3
 function setup() {
-  return { input: [${bands.map(b=>`'${b}'`).join(', ')}, "dataMask"], output: { bands: 4 }, upsampling: "BILINEAR", downsampling: "BILINEAR" };
+  return { input: [${inputs.map(b=>`'${b}'`).join(', ')}, "dataMask"], output: { bands: 4 }, upsampling: "BILINEAR", downsampling: "BILINEAR" };
 }
 function evaluatePixel(sample) {
   if (sample.dataMask === 0) return [0,0,0,0];
+  ${clearPixel}
   ${logic}
 }`;
+};
 
 const TC = genEvalscript(['B04','B03','B02'],
   `return [sample.B04*2.5, sample.B03*2.5, sample.B02*2.5, 1];`);
@@ -1162,7 +1170,7 @@ const RAW_ATLAS_INDICES = [
   let snow=sample.B02>0.4&&sample.B03>0.4?1:0;
   let algae=(sample.B04-sample.B03)/(sample.B04+sample.B03+0.001);
   let val=snow*Math.max(0,algae+0.05)*10;
-  return ${cb('Math.min(1,val)',[[0,17,16,24],[0.3,240,80,80],[0.7,200,30,30],[1,140,0,0]])};`)
+  return ${cb('Math.min(1,val)',[[0,17,16,24],[0.3,240,80,80],[0.7,200,30,30],[1,140,0,0]])};`, { allowSnow: true })
 },
 {
   key:'fgdci', acronym:'FGDCI', domain:'permafrost',

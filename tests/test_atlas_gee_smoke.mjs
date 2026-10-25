@@ -15,6 +15,12 @@ const CHROME_PATHS = [
 
 let atlasGeeTileHits = 0;
 let nonAtlasGeeTileHits = 0;
+let catalogEnabled = false;
+let holdNextCatalogResponse = false;
+let heldCatalogResponse = null;
+let resolveHeldCatalog;
+const catalogCollections = [];
+const renderedDates = [];
 
 function contentType(filePath) {
   const ext = path.extname(filePath).toLowerCase();
@@ -33,13 +39,32 @@ function createStaticServer() {
   return http.createServer((req, res) => {
     const requestUrl = new URL(req.url, 'http://127.0.0.1');
     const urlPath = decodeURIComponent(requestUrl.pathname);
-    if (urlPath === '/config-v1.js') {
+    if (urlPath === '/api/config/public.js') {
       res.writeHead(200, { 'Content-Type': 'text/javascript' });
       res.end('window.CONFIG = Object.assign(window.CONFIG || {}, { IMAGE_PROVIDER: "gee", GEE_TILE_ENDPOINT: "/api/gee/tiles", ATLAS_GEE_TILE_ENDPOINT: "/api/gee/tiles" });');
       return;
     }
 
+    if (urlPath === '/api/catalog/dates') {
+      catalogCollections.push(requestUrl.searchParams.get('collection'));
+      if (holdNextCatalogResponse) {
+        holdNextCatalogResponse = false;
+        heldCatalogResponse = res;
+        resolveHeldCatalog?.();
+        return;
+      }
+      if (!catalogEnabled) {
+        res.writeHead(503, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'test catalog unavailable' }));
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ collection: requestUrl.searchParams.get('collection'), dates: ['2018-10-10'], complete: true }));
+      return;
+    }
+
     if (urlPath.startsWith('/api/gee/tiles/')) {
+      renderedDates.push(requestUrl.searchParams.get('date'));
       if (requestUrl.searchParams.get('app') === 'atlas') atlasGeeTileHits++;
       else nonAtlasGeeTileHits++;
       res.writeHead(200, { 'Content-Type': 'image/png' });
@@ -90,7 +115,78 @@ try {
 
   await page.goto(`http://127.0.0.1:${port}/atlas.html`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => document.querySelector('.atlas-btn.active') && document.getElementById('atlas-map')?._leaflet_id, { timeout: 15000 });
-  await page.waitForFunction(() => window.__atlasGeeTileCheck || true, { timeout: 500 }).catch(() => {});
+  await page.waitForFunction(
+    () => document.getElementById('atlas-date-availability')?.textContent.includes('No catalog scenes confirmed'),
+    { timeout: 10000 },
+  );
+  const dateFallback = await page.evaluate(() => ({
+    marked: Array.from(document.querySelectorAll('#date-input option')).some(option => option.textContent.includes('[S]')),
+    optionCount: document.querySelectorAll('#date-input option').length,
+    label: document.querySelector('label[for="date-input"]')?.textContent.trim(),
+    opacityLabel: document.querySelector('label[for="opacity-slider"]')?.textContent.trim(),
+    cloudLabel: document.querySelector('label[for="maxcc-slider"]')?.textContent.trim(),
+  }));
+  if (dateFallback.marked || dateFallback.optionCount < 1 || dateFallback.label !== 'Date'
+    || dateFallback.opacityLabel !== 'Opacity' || dateFallback.cloudLabel !== 'Cloud') {
+    throw new Error(`Unverified Atlas dates must remain usable without scene markers: ${JSON.stringify(dateFallback)}`);
+  }
+  const sensorNote = await page.$eval('#sensor-note', element => element.textContent);
+  if (!sensorNote.includes('True Color context only')) {
+    throw new Error(`Default GEE mode must identify context imagery: ${sensorNote}`);
+  }
+  const landmarks = await page.evaluate(() => ({
+    mainCount: document.querySelectorAll('main').length,
+    headingCount: document.querySelectorAll('h1').length,
+    skipTarget: document.querySelector('.skip-link')?.getAttribute('href'),
+  }));
+  if (landmarks.mainCount !== 1 || landmarks.headingCount !== 1 || landmarks.skipTarget !== '#atlas-map-area') {
+    throw new Error(`Atlas landmarks or skip link are incomplete: ${JSON.stringify(landmarks)}`);
+  }
+  await page.click('#about-btn');
+  const dialogFocus = await page.evaluate(() => document.activeElement?.id);
+  if (dialogFocus !== 'about-close') throw new Error(`About dialog did not receive focus: ${dialogFocus}`);
+  await page.keyboard.press('Tab');
+  const trappedFocus = await page.evaluate(() => document.activeElement?.id);
+  if (trappedFocus !== 'about-close') throw new Error(`About dialog did not contain focus: ${trappedFocus}`);
+  await page.keyboard.press('Escape');
+  const returnedFocus = await page.evaluate(() => document.activeElement?.id);
+  if (returnedFocus !== 'about-btn') throw new Error(`About dialog did not return focus: ${returnedFocus}`);
+  await page.evaluate(() => { window.location.hash = '#date=2021-07-01'; });
+  await page.waitForFunction(() => document.getElementById('date-input')?.value === '2021-07-01', { timeout: 5000 });
+  catalogEnabled = true;
+  await page.evaluate(() => document.querySelector('.atlas-btn[data-key="fcli"]').click());
+  await page.waitForFunction(
+    () => document.getElementById('date-input')?.value === '2018-10-10'
+      && document.getElementById('atlas-date-availability')?.textContent.includes('S2 catalog dates'),
+    { timeout: 10000 },
+  );
+  await page.waitForFunction(() => Array.from(document.querySelectorAll('#date-input option')).every(option => option.textContent.includes('[S]')), { timeout: 5000 });
+  await new Promise(resolve => setTimeout(resolve, 500));
+  if (!renderedDates.includes('2018-10-10') || !catalogCollections.includes('sentinel-2-l2a')) {
+    throw new Error(`Catalog snap did not update GEE rendering: ${JSON.stringify({ renderedDates, catalogCollections })}`);
+  }
+
+  const catalogHeld = new Promise(resolve => { resolveHeldCatalog = resolve; });
+  holdNextCatalogResponse = true;
+  await page.evaluate(() => {
+    document.querySelector('[data-sidebar-mode="domains"]').click();
+    document.querySelector('[data-key="smpdi"]').click();
+  });
+  await Promise.race([
+    catalogHeld,
+    new Promise((_, reject) => setTimeout(() => reject(new Error('Timed out waiting for held catalog response.')), 5000)),
+  ]);
+  await page.evaluate(() => document.querySelector('[data-key="fcli"]').click());
+  heldCatalogResponse.writeHead(200, { 'Content-Type': 'application/json' });
+  heldCatalogResponse.end(JSON.stringify({ collection: 'sentinel-2-l2a', dates: ['2022-07-02'], complete: true }));
+  await new Promise(resolve => setTimeout(resolve, 150));
+  const staleProbeState = await page.evaluate(() => ({
+    date: document.getElementById('date-input').value,
+    verified: Array.from(document.querySelectorAll('#date-input option')).some(option => option.textContent.includes('[S]')),
+  }));
+  if (staleProbeState.date !== '2018-10-15' || staleProbeState.verified) {
+    throw new Error(`Stale catalog response changed a newly selected bookmark: ${JSON.stringify(staleProbeState)}`);
+  }
   await new Promise(resolve => setTimeout(resolve, 1000));
 
   if (pageErrors.length) {
