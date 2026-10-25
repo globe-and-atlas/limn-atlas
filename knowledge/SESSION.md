@@ -1,5 +1,28 @@
 # Session Log
 
+## 2026-10-25 — Scientific QC of committed Atlas
+
+**Goal:** Audit 91 proposed specifications, 37 live overlays, and separate Sentinel demonstrators after commit `adb07e2`.
+**Agent:** OpenAI Codex
+**Handoff-from:** OpenAI Codex
+**Handoff-type:** continuation
+**Status:** Scientific QC complete as a bounded visual and source audit; independent target validation remains open.
+
+- Commit `adb07e2` contains the prior Atlas remediation. The commit hook appended its record to this session log after committing; retain that line in the QC handoff.
+- Source counts and the v3 supplement reconcile 91/91; the evalscript structural audit is 37/37 with zero flagged.
+- Fresh paired WMS images were fetched for 37/37 live indices at 512 pixels. Visual review found two wholly empty pairs (LRD-VSI, LISI), a thin pre-L2A OWSI strip, and a Sentinel Hub error drawn inside SACI's True Color PNG.
+- The bookmark-signal script graded three blank, four weak, four moderate, and 26 strong; these labels measure colored pixels, not target specificity.
+- The evidence audit found 33/37 live indices with at least three reachable context citations; four fell below that threshold. Non-live M1 specifications remain largely unsourced in the app.
+- Corrected the reusable paired-image QC script to flag the provider's in-image True Color diagnostic. A full rerun returned 36 valid pairs and flagged SACI, as expected. The new regression test passed.
+- The user-facing scientific report, 91-row ledger, ten paired-image sheets, and five-demo sheet are in the task `outputs/` folder. The report gives a specific observation for all 37 live indices and separates 11 context-visible, 21 compromised, and 5 unusable comparisons.
+- Scientific claim checks identified CCTTI's single-scene termination-timing mismatch and PDCSI's unsupported 6–18 month prospective warning. OWSI's old L1C carrier gives 100% coverage at its bookmark versus 6.67% under current L2A; the NOAA source documents the 2010 incident, not oil at that 2016 scene.
+- `npm test`, the evalscript audit, the new diagnostic-image test, `git diff --check`, and the report/CSV/link integrity check passed. A fresh read-only verifier found no blocker in the final artifacts and sampled image classifications.
+- Next scientific gates: scene-matched acquisitions, validated replacements for unusable bookmarks, labeled hard negatives, geographic/time holdouts, calibration, and measured uncertainty. No detector accuracy or target specificity has been established.
+
+S.D.G.: This gives Atlas readers and research collaborators an auditable view of what each live image can and cannot support.
+Feynman gap: No independent target labels or held-out scenes yet explain how often a colored response is the intended phenomenon rather than cloud, land cover, or another confounder.
+
+
 ## 2026-10-25 — Priority-graded QC remediation
 
 **Goal:** Correct the first QC report's v2/v3 mistake and remediate verified Atlas findings in P0/P1/P2 order.
@@ -62,3 +85,4 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 ## Checkpoint Log
 
 - 2026-10-05 21:51 — commit: feat: add visual alignment QC script and knowledge base for Limn Atlas indices | execution/qc_atlas_visual_alignment.py,knowledge/DECISIONS.md,knowledge/ERRORS.md,knowledge/INDEX.md,knowledge/SESSION.md
+- 2026-10-25 08:18 — commit: fix: secure Atlas catalog and clarify imagery provenance | .env.example,README.md,atlas.html,config.example.js,execution/capture_atlas_articles.py

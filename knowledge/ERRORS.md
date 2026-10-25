@@ -2,6 +2,13 @@
 
 Record deterministic errors, root causes, and fixes here.
 
+## 2026-10-25 — WMS diagnostic PNG counted as valid science imagery
+
+- **Error:** The paired-image QC fetcher counted SACI's True Color WMS response as a successful PNG even though its pixels displayed a red provider message about an oversized S2 request.
+- **Cause:** The fetcher checked HTTP status and image content type, but Sentinel Hub returned the diagnostic as HTTP 200 `image/png`.
+- **Fix:** Detect the provider's transparent, pure-red diagnostic signature on the True Color side and flag the pair as an error; retain the PNG for inspection.
+- **Graduated to:** `execution/qc_atlas_visual_alignment.py` and `tests/test_atlas_visual_qc_errors.py`.
+
 ## 2026-10-25 — Catalog credential exposed in browser path
 
 - **Error:** A browser module accepted the CDSE client secret and posted it through `corsproxy.io` to the identity endpoint.

@@ -1,5 +1,38 @@
 # Tasks — Visual Alignment QC
 
+## 2026-10-25 — Full scientific QC after commit `adb07e2`
+
+### Contract
+- Scope: 91 GSIA registry records in `src/atlas-indices.js`.
+- Scope: 37 renderable GSIA index overlays in that registry.
+- Scope: live Sentinel-1 and Sentinel-5P demonstrators are reported separately.
+- Output: a dated scientific QC report in the task outputs folder.
+- Safety: do not treat visual correspondence as independent target validation.
+- Safety: do not silently replace research bookmarks or alter formulas during the audit.
+
+### Evidence collection
+- [x] The live-registry count is confirmed from source.
+- [x] The 91-record registry is reconciled against the current v3 supplement.
+- [x] The 37 renderable index evalscripts pass structural audit.
+- [x] The 37 renderable index bookmarks receive fresh overlay/True Color image pairs.
+- [x] Failed WMS responses are listed by key.
+- [x] The five live Sentinel demonstrators are inventoried separately.
+- [x] Every inspected image pair receives a specific observed-state note.
+- [x] Existing source/evidence references are checked for unsupported validation claims.
+- [x] High-risk sensor/scale/temporal assumptions are checked against primary documentation.
+
+### Report
+- [x] Each of the 37 renderable indices receives an auditable row.
+- [x] Findings use P0/P1/P2 severity identifiers.
+- [x] The report distinguishes visual signal from target-specific evidence.
+- [x] The report identifies cases where cloud, no data, or mosaic timing prevents interpretation.
+- [x] The report names the empirical tests needed for unresolved scientific claims.
+- [x] The report states the exact commit audited.
+
+### Verification
+- [x] Report counts reconcile with the image manifest.
+- [x] A fresh read-only reviewer checks the final report against the saved evidence.
+
 ## 2026-10-25 — Priority-graded Atlas remediation
 
 ### Contract

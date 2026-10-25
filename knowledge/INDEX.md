@@ -7,6 +7,7 @@
 | [DECISIONS.md](DECISIONS.md) | log | Architecture and scope decisions; 2026-10-25 server-side catalog and L2A QA |
 | [ERRORS.md](ERRORS.md) | log | Errors, causes, and fixes; 2026-10-25 credential, cloud, date, and server corrections |
 | [domain/deps.md](domain/deps.md) | domain | 2026-10-25 dependency updates and residual upstream audit findings |
+| [domain/scientific_qc_2026_10_25.md](domain/scientific_qc_2026_10_25.md) | domain | 2026-10-25 full registry and live-overlay scientific QC limits |
 | [REFLECTIONS.jsonl](REFLECTIONS.jsonl) | reflection | 2026-10-25 QC baseline and verification lessons |
 
 Add domain or procedural files as real knowledge emerges.

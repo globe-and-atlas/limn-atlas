@@ -14,6 +14,7 @@ config-v1.js or .env.
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import sys
 import time
@@ -22,6 +23,7 @@ from pathlib import Path
 from typing import Any
 
 import requests
+from PIL import Image
 
 from qc_atlas_bookmarks import DEFAULT_WMS_URL, build_wms_url, load_indices
 
@@ -65,6 +67,25 @@ def fetch_image(session: requests.Session, url: str, params: dict[str, str], tim
     if "image" not in content_type.lower():
         raise ValueError(f"Expected image response, got {content_type}: {response.text[:200]}")
     return response.content
+
+
+def looks_like_true_color_error(data: bytes) -> bool:
+    """Catch the public WMS's transparent PNG with pure-red diagnostic text.
+
+    Sentinel Hub can return HTTP 200 image/png for a processing-limit error.
+    This signature is restricted to the True Color side: legitimate index
+    overlays may intentionally contain red pixels.
+    """
+    pixels = Image.open(io.BytesIO(data)).convert("RGBA").tobytes()
+    total = len(pixels) // 4
+    if not total:
+        return False
+    transparent = sum(pixels[offset + 3] == 0 for offset in range(0, len(pixels), 4))
+    red_text = sum(
+        pixels[offset:offset + 4] == b"\xff\x00\x00\xff"
+        for offset in range(0, len(pixels), 4)
+    )
+    return transparent / total > 0.5 and red_text / total > 0.005
 
 
 def parse_args() -> argparse.Namespace:
@@ -111,7 +132,10 @@ def main() -> int:
             # would otherwise 400 on Sentinel-2 band names.
             true_color_index = dict(idx, evalscript=TRUE_COLOR_EVALSCRIPT, wmsLayer=None)
             tc_url, tc_params = build_wms_url(true_color_index, args.size, args.size, args.window_days, args.maxcc, args.wms_url)
-            true_color_path.write_bytes(fetch_image(session, tc_url, tc_params, args.timeout))
+            true_color_bytes = fetch_image(session, tc_url, tc_params, args.timeout)
+            true_color_path.write_bytes(true_color_bytes)
+            if looks_like_true_color_error(true_color_bytes):
+                raise ValueError("True Color WMS returned an in-image diagnostic PNG; inspect the saved image")
         except Exception as error:  # noqa: BLE001 - report exact fetch failure per record
             status, reason = "error", str(error)
 
