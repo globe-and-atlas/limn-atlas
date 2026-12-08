@@ -108,3 +108,4 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-10-25 08:18 — commit: fix: secure Atlas catalog and clarify imagery provenance | .env.example,README.md,atlas.html,config.example.js,execution/capture_atlas_articles.py
 - 2026-10-25 08:32 — commit: test: document Atlas scientific QC and detect WMS error imagery | execution/qc_atlas_visual_alignment.py,knowledge/ERRORS.md,knowledge/INDEX.md,knowledge/REFLECTIONS.jsonl,knowledge/SESSION.md
 - 2026-12-08 06:29 — commit: docs: record showcase goal and static demo decision | knowledge/DECISIONS.md,knowledge/context.md
+- 2026-12-08 06:38 — commit: feat: prepare scene-pinned static atlas showcase | .env.example,README.md,config.example.js,docs/gallery.css,docs/gallery.js
