@@ -626,12 +626,14 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:28.7, lng:-88.4, zoom:11, date:'2016-05-15', label:'Gulf of Mexico — oil slick weathering context'},
   source: 'NOAA Deepwater Horizon oil spill case study',
   sourceUrl: 'https://response.restoration.noaa.gov/deepwater-horizon-oil-spill-case-study',
-  justification: 'Targets the area near the Deepwater Horizon site in the Gulf of Mexico. The bookmark is a persistent oil-slick weathering context target, now tied to NOAA ORR Deepwater Horizon documentation instead of a generic ORR landing page.',
-  evalscript: genEvalscript(['B02','B03','B11','B12'],`
-  let ndoi=(sample.B02-sample.B12)/(sample.B02+sample.B12+0.001);
-  let weather=sample.B11/(sample.B12+0.001);
-  let val=Math.max(0,ndoi)*Math.max(0,weather-0.8)*2;
-  return ${cb('Math.min(1,val)',P.mine)};`)
+  justification: 'The bookmark views the Gulf near the Deepwater Horizon site. The 2016 search window provides water-surface context years after the documented 2010 release.',
+  evalscript: genEvalscript(['B03','B08','B11','B12'],`
+  if(sample.SCL!==6||sample.B08>=0.035||sample.B11<0.008||sample.B12<0.008)return[0,0,0,0];
+  let mndwi=(sample.B03-sample.B11)/(sample.B03+sample.B11+0.001);
+  if(mndwi<=0.05)return[0,0,0,0];
+  let ratio=sample.B11/(sample.B12+0.001);
+  if(ratio<=1.18)return[0,0,0,0];
+  return ${cb('Math.min(1,(ratio-1.18)/0.22)',P.mine)};`)
 },
 {
   key:'mdspi', acronym:'MDSPI', domain:'marine',
@@ -1831,11 +1833,11 @@ const FORMULA_V2_OVERRIDES = {
     platform: 'Sentinel-2',
     platformShort: 'S2',
     requiredInputs: ['Sentinel-2 L2A'],
-    formula: 'max(0, NDOI) × max(0, B11/B12 − 0.8) × 2',
-    implementedFormula: 'max(0, (B02−B12)/(B02+B12)) × max(0, B11/B12 − 0.8) × 2',
+    formula: 'SWIR1:SWIR2 contrast above a fixed water reference',
+    implementedFormula: 'R = B11/(B12+0.001), MNDWI = (B03−B11)/(B03+B11+0.001). Display min(1, (R−1.18)/0.22) only where dataMask is nonzero, CLM = 0, SCL = 6, MNDWI > 0.05, B08 < 0.035, B11 ≥ 0.008, B12 ≥ 0.008, and R > 1.18. Other pixels are transparent. Band thresholds use Sentinel-2 L2A reflectance and are fixed from control observations. No scene statistics are computed.',
     proposedFormula: 'Weathering-stage classification from imaging spectroscopy (e.g. EMIT) with sampled oil-age references',
-    physics: 'The live layer is a blue/SWIR2 contrast scaled by a SWIR1:SWIR2 ratio. "NDOI" is a legacy broad-band contrast name, not a hydrocarbon retrieval, and the ratio term is not a calibrated weathering clock. The live layer uses no EMIT data.',
-    benefit: 'Surface-contrast context over water for selecting oil-incident scenes for review; it does not establish oil presence, thickness, or age.',
+    physics: 'The live layer highlights elevated SWIR1:SWIR2 contrast over water using fixed reflectance gates. Both SWIR bands must clear a signal floor and high near-infrared reflectance is rejected as a precaution against strong glint. Sediment, residual glint, and processing seams can still change the ratio. The contrast cannot establish oil presence, thickness, or age.',
+    benefit: 'Inspect water-surface contrast alongside true colour and independent incident evidence.',
   },
   npdefi: {
     name: 'Red-Edge and SWIR Crop Contrast Proxy',

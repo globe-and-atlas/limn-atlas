@@ -1,5 +1,20 @@
 # Tasks — Visual Alignment QC
 
+## 2026-12-08 — OWSI v4.2 surface contrast
+
+- [x] WMS clean-water B02, B11 and B12 measurements characterize the background.
+- [x] Each of three inspected open-water controls has less than 1% visible overlay.
+- [x] Six sourced positive attempts have a documented visual disposition.
+- [ ] A sourced positive scene shows visually matched sheen response. None passed.
+- [x] The OWSI bookmark follows the positive-scene result.
+- [x] The current OWSI bookmark has a fresh targeted WMS verdict.
+- [x] The v4.2 supplement changes only the OWSI row.
+- [x] The v4.2 script sidecar changes only the OWSI hash.
+- [x] Strict v4.2 reconciliation reports zero drift.
+- [x] Reconciliation against v4.1 reports OWSI-only drift.
+- [x] The required local verification commands pass.
+- [x] Disposable sampling files were scoped to `.tmp/disposable/owsi-v42/`.
+
 ## 2026-12-08 — v4.1 bookmark follow-up
 
 - [x] Each of MP-PDI, TT-API, PDCSI, and WVTDI has a documented candidate decision.

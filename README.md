@@ -107,7 +107,7 @@ The distinction that makes the registry honest:
 
 `FORMULA_V2_OVERRIDES` in `src/atlas-indices.js` carries the corrections. Where a record's name or description once implied more than the code does, the override supplies honest text and the original stays in `legacyFormula` for traceability.
 
-Every live Sentinel-2 formula runs after the clear-pixel mask (CLM 0 and SCL 4, 5, or 6, with SCL 11 also allowed for SABSI). The v4 correction records previously omitted display gains for `bhdfsi`, `csrc`, `smpdi`, `kcdsi`, `cctti`, `pcei`, `pdcsi`, and `lisi`.
+Every live Sentinel-2 formula runs after the clear-pixel mask (CLM 0 and SCL 4, 5, or 6, with SCL 11 also allowed for SABSI). The v4 correction records previously omitted display gains for `bhdfsi`, `csrc`, `smpdi`, `kcdsi`, `cctti`, `pcei`, `pdcsi`, and `lisi`. In v4.2, `owsi` uses a display ramp from a SWIR ratio of 1.18 to 1.40 in place of its old ×2 gain.
 
 A worked example — a dryland index advertised an `NDTI > −0.2` term that was never implemented, because NDTI needs a band the script never loaded:
 
@@ -218,7 +218,7 @@ The static audit flags Sentinel-2 band references such as `sample.Bxx` when the 
 
 - **Preprint:** *The Global Spectral Index Atlas*, version 3 — [ESS Open Archive](https://doi.org/10.22541/essoar.15004217/v3)
 - **Registry source and supplement:** [globe-and-atlas/remote-sensing-research](https://github.com/globe-and-atlas/remote-sensing-research)
-- **Viewer record corrections:** GSIA v4 status supplement dated 2026-12-08. Renamed records retain their exact preprint v3 names as aliases.
+- **Viewer record corrections:** GSIA v4.2 status supplement dated 2026-12-08. Renamed records retain their exact preprint v3 names as aliases.
 - **Current implementation snapshot:** this repository, at the latest `demo-v*` tag; cite the tag and its commit hash.
 - **Historical audit snapshot:** tag `gsia-v3-audit` (`dd12f3c`, 2026-07-25) predates the 2026-10-25 scientific QC and server-side credential security fix.
 

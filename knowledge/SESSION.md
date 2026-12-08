@@ -1,5 +1,20 @@
 # Session Log
 
+## 2026-12-08 — GSIA v4.2 OWSI surface contrast
+
+**Goal:** Suppress clean-water tint in the OWSI proxy and check whether documented slick scenes produce a meaningful local contrast.
+**Agent:** OpenAI Codex
+**Status:** Local clean-water correction verified. Positive-scene correspondence remains unresolved.
+
+- The March 2016 Gulf sample had median B02/B11/B12 reflectance of 0.03514/0.02158/0.01983 and a median stabilized ratio of 1.03548. The old median score was 0.14379 before colouring. The palette painted modest positive values across the frame even though the calculation did not saturate.
+- OWSI now requires water-class pixels, positive MNDWI above 0.05, both SWIR bands at or above 0.008, B08 below 0.035, and a stabilized SWIR ratio above 1.18. The original palette now maps the interval from 1.18 to 1.40. Clean-water visibility across the three chosen controls was 0.006%, 0%, and 0%.
+- Six sourced positive attempts did not produce a matching slick shape. The existing May 15, 2016 date was retained. Its targeted QC returned blank with 0% visible and high from a sparsely covered frame.
+- The v4.2 CSV changes only OWSI. Strict reconciliation found zero drift against v4.2 and three OWSI fields against v4.1. npm and all ten Python tests passed. The 37-script audit flagged zero.
+- The sampling report and 29 evidence PNGs are in `.tmp/owsi-v42/` (about 5.9 MB). Preserve them through review. The disposable test install, runner and surplus captures were removed.
+
+S.D.G.: Atlas readers can inspect water-surface contrast without treating broad background colour as evidence of a slick.
+Feynman gap: None of the six positive attempts established a scene-matched sheen response. This pass verifies background suppression only.
+
 ## 2026-12-08 — GSIA v4.1 bookmark follow-up
 
 **Goal:** Find visually supported WMS bookmarks and reconcile bookmark metadata with the supplement.
@@ -206,3 +221,5 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-08 06:38 — commit: feat: prepare scene-pinned static atlas showcase | .env.example,README.md,config.example.js,docs/gallery.css,docs/gallery.js
 - 2026-12-08 12:02 — commit: docs: cite the latest demo tag and record claims-audit decisions | README.md,knowledge/DECISIONS.md
 - 2026-12-08 16:29 — commit: data: re-date four context bookmarks and refresh strong-QC set | src/atlas-indices.js
+- 2026-12-08 16:34 — commit: fix: reconcile GSIA bookmark snapshot fields | execution/qc_atlas_bookmarks.py,execution/reconcile_preprint_supplement.py,knowledge/SESSION.md,task.md,tests/test_reconcile_preprint_supplement.py
+- 2026-12-08 16:36 — commit: data: keep KCDSI and OWSI on their v4 bookmark dates | src/atlas-indices.js
