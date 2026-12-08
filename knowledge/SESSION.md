@@ -1,5 +1,20 @@
 # Session Log
 
+## 2026-12-08 — Gallery renderer dependency check
+
+**Goal:** Allow gallery dry-runs and dependency-free tests before Shapely is installed.
+**Agent:** OpenAI Codex
+**Handoff-from:** Claude Code CLI
+**Handoff-type:** continuation
+**Status:** Packaging fix verified for the local `demo-v1` tag.
+**Verdict:** pending
+
+- The README keeps the `Shapely==2.1.2` pin. The renderer imports it inside the footprint calculation. A full run without the dependency exits 2 before opening a network session.
+- In a clean venv without Shapely, dry-run listed 11 candidates, the full CLI returned the install hint, and pytest reported five passed and four skipped. With Shapely 2.1.2 installed, both pytest and unittest passed all nine tests.
+- `npm test`, the registry/hash tests, the 1280px and 390px browser smoke, and `git diff --check` passed. No rerender was performed. The five featured pairs, including RRFI, and their manifest are unchanged.
+- The local tag follows this packaging fix. The published tag on origin remains at `16946d281bc5403f0bbdbd987da72f1aacf5ba3e`.
+
+
 ## 2026-12-08 — Gallery footprint correction
 
 **Goal:** Feature scene-pinned pairs whose Sentinel-2 coverage supports a full-frame comparison.

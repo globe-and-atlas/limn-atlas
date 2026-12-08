@@ -4,6 +4,7 @@ import sys
 import tarfile
 import unittest
 from contextlib import redirect_stdout
+from importlib.util import find_spec
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -17,6 +18,7 @@ with patch.object(sys, "path", [str(EXECUTION_DIR), *sys.path]):
 PRODUCT = "S2A_MSIL2A_20230427T133151_N0509_R081_T22JCQ_20230427T183900"
 SCENE = {"id": PRODUCT, "properties": {"datetime": "2023-04-27T13:31:51Z", "eo:cloud_cover": 3.4}}
 TILE = {"date": SCENE["properties"]["datetime"], "dataPath": f"creo://EODATA/{PRODUCT}.SAFE/GRANULE", "shId": 123}
+requires_shapely = unittest.skipUnless(find_spec("shapely") is not None, "Catalog footprint checks require Shapely")
 
 
 def catalog_item(product: str, cloud: float, right: float) -> dict:
@@ -59,6 +61,18 @@ class GalleryRenderTest(unittest.TestCase):
         self.assertEqual(len(out.getvalue().splitlines()), 11)
         self.assertTrue(out.getvalue().startswith("bhdfsi: ["))
 
+    def test_full_run_without_shapely_exits_before_opening_network_session(self):
+        with (
+            patch("sys.argv", ["render_demo_gallery.py"]),
+            patch.object(gallery, "find_spec", return_value=None),
+            patch.object(gallery.requests, "Session") as session,
+            self.assertLogs(gallery.LOGGER, level="ERROR") as logs,
+        ):
+            self.assertEqual(gallery.main(), 2)
+        session.assert_not_called()
+        self.assertIn("python3 -m pip install Shapely==2.1.2", logs.output[0])
+
+    @requires_shapely
     def test_catalog_ranks_full_coverage_over_a_clear_sliver_across_pages(self):
         record = {**self.record, "bbox": [0, 0, 10, 10]}
         full = catalog_item("full", 15, 10)
@@ -70,6 +84,7 @@ class GalleryRenderTest(unittest.TestCase):
         self.assertEqual(gallery.catalog_scene(session, record), (full, 1.0))
         self.assertEqual(session.post.call_args.kwargs["json"]["next"], 1)
 
+    @requires_shapely
     def test_catalog_breaks_coverage_ties_by_cloud_then_product_id(self):
         record = {**self.record, "bbox": [0, 0, 10, 10]}
         preferred = catalog_item("a-best", 4, 10)
@@ -79,6 +94,7 @@ class GalleryRenderTest(unittest.TestCase):
         }
         self.assertEqual(gallery.catalog_scene(session, record), (preferred, 1.0))
 
+    @requires_shapely
     def test_catalog_rejects_coverage_under_ninety_percent(self):
         record = {**self.record, "bbox": [0, 0, 10, 10]}
         session = Mock()
@@ -87,6 +103,7 @@ class GalleryRenderTest(unittest.TestCase):
             gallery.catalog_scene(session, record)
         self.assertAlmostEqual(rejected.exception.best_coverage, 0.89)
 
+    @requires_shapely
     def test_catalog_refuses_an_unresolved_acquisition(self):
         session = Mock()
         session.post.return_value.json.return_value = {"features": []}

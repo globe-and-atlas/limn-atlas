@@ -12,6 +12,7 @@ import os
 import subprocess
 import tarfile
 from datetime import date, datetime, time, timedelta, timezone
+from importlib.util import find_spec
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import Any
@@ -23,12 +24,6 @@ from PIL import Image
 from qc_atlas_bookmarks import ROOT, bookmark_bbox
 from qc_atlas_visual_alignment import TRUE_COLOR_EVALSCRIPT
 
-try:
-    from shapely.errors import ShapelyError
-    from shapely.geometry import box, shape
-except ImportError:
-    raise SystemExit("Gallery footprint checks require Shapely. Install it with: python3 -m pip install Shapely==2.1.2") from None
-
 DOCS = ROOT / "docs"
 COLLECTION = "sentinel-2-l2a"
 SENTINEL_HUB = "https://sh.dataspace.copernicus.eu"
@@ -36,6 +31,7 @@ TOKEN_URL = "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/
 SIZE = 512
 MAX_CLOUD = 30
 MIN_COVERAGE = 0.90
+SHAPELY_INSTALL = "Gallery footprint checks require Shapely. Install it with: python3 -m pip install Shapely==2.1.2"
 TIMEOUT = 90
 LOGGER = logging.getLogger(__name__)
 
@@ -111,6 +107,9 @@ def iso(moment: datetime) -> str:
 def catalog_scene(
     session: requests.Session, record: dict[str, Any],
 ) -> tuple[dict[str, Any], float]:
+    from shapely.errors import ShapelyError
+    from shapely.geometry import box, shape
+
     end = datetime.combine(date.fromisoformat(record["bookmark"]["date"]), time.max, timezone.utc)
     start = (end - timedelta(days=15)).replace(hour=0, minute=0, second=0, microsecond=0)
     query = {
@@ -289,6 +288,9 @@ def main() -> int:
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     if not args.dry_run:
+        if find_spec("shapely") is None:
+            LOGGER.error(SHAPELY_INSTALL)
+            return 2
         load_dotenv(ROOT / ".env", override=True)
         client_id = os.getenv("CDSE_CLIENT_ID", "").strip()
         secret = os.getenv("CDSE_CLIENT_SECRET", "").strip()
