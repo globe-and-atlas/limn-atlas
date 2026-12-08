@@ -603,7 +603,7 @@ const RAW_ATLAS_INDICES = [
   physics:'Surface kelp canopy elevates NIR while suppressing SWIR; stressed or dying kelp shows declining NDVI at same water depth. Shallow coastal bathymetry gate isolates kelp zone.',
   benefit:'Monitors kelp forest extent and health — foundation of nearshore marine food webs.',
   gradient: G.marine,
-  bookmark:{lat:36.89, lng:-121.87, zoom:10, date:'2021-12-30', label:'Monterey Bay CA — kelp canopy'},
+  bookmark:{lat:36.89, lng:-121.87, zoom:10, date:'2021-10-31', label:'Monterey Bay CA — kelp canopy'},
   legend: ['Sparse', 'Dense kelp'],
   source: 'Monterey Bay National Marine Sanctuary Kelp Studies',
   sourceUrl: 'https://montereybay.noaa.gov/',
@@ -623,7 +623,7 @@ const RAW_ATLAS_INDICES = [
   physics:'Fresh crude: high SWIR absorption. Weathered oil: oxidized surface changes B11/B12 ratio. Combining NDOI with SWIR slope tracks oil age from fresh (days) to emulsified (weeks).',
   benefit:'Real-time spill response prioritization — fresh vs. weathered oil requires different cleanup methods.',
   gradient: G.marine,
-  bookmark:{lat:28.7, lng:-88.4, zoom:11, date:'2016-05-15', label:'Gulf of Mexico — oil slick weathering context'},
+  bookmark:{lat:28.7, lng:-88.4, zoom:11, date:'2016-03-16', label:'Gulf of Mexico — oil slick weathering context'},
   source: 'NOAA Deepwater Horizon oil spill case study',
   sourceUrl: 'https://response.restoration.noaa.gov/deepwater-horizon-oil-spill-case-study',
   justification: 'Targets the area near the Deepwater Horizon site in the Gulf of Mexico. The bookmark is a persistent oil-slick weathering context target, now tied to NOAA ORR Deepwater Horizon documentation instead of a generic ORR landing page.',
@@ -1087,7 +1087,7 @@ const RAW_ATLAS_INDICES = [
   physics:'Leachate migrates downslope creating phytotoxic stress (NDVI decline) combined with anomalous water signal (NDWI) in areas without natural surface water.',
   benefit:'Environmental justice screening — detects leachate impacts on communities downstream of landfills.',
   gradient: G.urban,
-  bookmark:{lat:40.73, lng:-73.94, zoom:13, date:'2021-07-15', label:'Newtown Creek NY — urban waterway'},
+  bookmark:{lat:40.73, lng:-73.94, zoom:13, date:'2021-06-30', label:'Newtown Creek NY — urban waterway'},
   source: 'NOAA Newtown Creek hazardous-waste profile',
   sourceUrl: 'https://darrp.noaa.gov/hazardous-waste/newtown-creek',
   justification: 'Targets Newtown Creek, NY, on July 15, 2021, detecting runoff and degradation indicators in a highly urbanized waterway with EPA Superfund documentation.',
@@ -1244,7 +1244,7 @@ const RAW_ATLAS_INDICES = [
   physics:'Lianas have higher SWIR1 absorption than tree canopies due to different leaf water content and structure. EVI-like combination × SWIR ratio discriminates vine-dominated from tree canopy.',
   benefit:'Maps liana infestation extent — lianas suppress forest carbon storage by 20–30%.',
   gradient: G.forest,
-  bookmark:{lat:1.0, lng:113.0, zoom:11, date:'2021-08-01', label:'Borneo — liana-infested forest'},
+  bookmark:{lat:1.0, lng:113.0, zoom:11, date:'2021-06-02', label:'Borneo — liana-infested forest'},
   source: 'PMC review on remote sensing for liana infestation detection',
   sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12035525/',
   justification: 'Targets degraded secondary tropical forests in Central Kalimantan, Borneo, where lianas have choked the tree canopy following historic commercial selective logging.',
@@ -2183,11 +2183,11 @@ const ARTICLE_LEADS = {
 };
 
 const STRONG_ARTICLE_QC_KEYS = new Set([
-  'bhdfsi', 'lfmpi', 'saci', 'peti', 'csrc', 'epdi', 'fcli', 'smpdi',
-  'cbsdi', 'kcdsi', 'owsi', 'cduai', 'npdefi', 'pdsdi', 'cctti', 'wdacsi',
-  'tdrasi', 'ecaci', 'hsai', 'pcadi', 'lfgvi', 'lrdvsi', 'ttapi', 'tperi',
-  'pcei', 'sabsi', 'mepsi', 'pdcsi', 'lisi', 'dlpehi', 'mhssp', 'tfidi',
-  'wdptzi', 'ipvsi', 'wvtdi',
+  'rrfi',
+  'bhdfsi', 'lfmpi', 'saci', 'peti', 'csrc', 'fcli', 'smpdi', 'cbsdi',
+  'kcdsi', 'owsi', 'npdefi', 'pdsdi', 'cctti', 'wdacsi', 'tdrasi', 'ecaci',
+  'hsai', 'pcadi', 'lfgvi', 'lrdvsi', 'pcei', 'sabsi', 'mepsi', 'lisi',
+  'dlpehi', 'mhssp', 'tfidi', 'wdptzi', 'ipvsi',
 ]);
 
 function maturityFor(index) {
@@ -2458,7 +2458,7 @@ function reconcileAtlasIndex(index) {
   const articleSuitability = articleLead
     ? 'Recommended G&A article lead'
     : (merged.canRender
-      ? (STRONG_ARTICLE_QC_KEYS.has(index.key) ? 'Secondary article candidate' : 'Context candidate; overlay QC is moderate')
+      ? (STRONG_ARTICLE_QC_KEYS.has(index.key) ? 'Secondary article candidate' : 'Context candidate; overlay QC is moderate or weaker')
       : 'Context-only; no implemented Atlas overlay');
 
   return {
@@ -2491,7 +2491,7 @@ function reconcileAtlasIndex(index) {
     acquisitionTimestamp: articleLead?.acquisitionTimestamp || null,
     acquisitionCloudCover: articleLead?.acquisitionCloudCover || null,
     articleQcStatus: merged.canRender
-      ? (STRONG_ARTICLE_QC_KEYS.has(index.key) ? 'Strong overlay at the current bookmark/date in 2026-07-20 WMS QC' : 'Moderate overlay in 2026-07-20 WMS QC')
+      ? (STRONG_ARTICLE_QC_KEYS.has(index.key) ? 'Strong overlay at the current bookmark/date in 2026-12-08 WMS QC' : 'Moderate or weaker overlay in 2026-12-08 WMS QC')
       : 'Not pixel-QC eligible because the proposed workflow is not implemented',
     formulaVersion: '2.0',
   };
