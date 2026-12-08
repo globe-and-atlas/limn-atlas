@@ -1,4 +1,30 @@
+---
+goal: showcase / credibility
+confirmed_by: Daniel (review-app goal question)
+confirmed_on: 2026-12-08
+source: review-app QC, Claude Code
+---
+
 # Project Context
+
+## Goal (confirmed 2026-12-08)
+
+**Showcase / credibility, not revenue.** Limn Atlas exists so that a
+remote-sensing scientist who arrives from the GSIA preprint trusts it
+(formulas, band handling, masking and labels hold up to expert inspection)
+and shares it. Delivery (decided 2026-12-08): a **static demo page** of
+pre-rendered, scene-documented overlays for preprint readers, plus this
+**open-source MIT repo** that experts can clone and run with their own
+credentials. No hosted live app. The repo itself is part of the showcase:
+open-source credibility in remote sensing and GIS is a stated goal.
+Judge changes by three questions: would an expert trust it, can a preprint
+reader see the overlays in one click, and can a stranger clone and run it?
+
+Known gaps against that goal, as of 2026-12-08:
+- No static demo page exists yet; only 11 of 37 live bookmarks were usable in the 2026-10-25 visual QC.
+- `src/atlas-app.js:27` hardcodes Daniel's CDSE WMS instance as the default, so cloners spend his Processing Units.
+- Every bookmark opens below the default Sentinel Z14 credit gate.
+- `localhost:4185` runs the older July build from `~/Git/limn`, not this repo.
 
 ## Identity
 

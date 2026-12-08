@@ -38,3 +38,20 @@
   `.tmp/atlas_bookmark_qc.md` (signal strength) and
   `.tmp/atlas_visual_alignment_qc.md` (visual plausibility). A bookmark is
   only trustworthy as a "proof target" if it passes both.
+
+## 2026-12-08 — Limn Atlas goal is showcase / credibility
+- Decision: Daniel confirmed the goal as showcase/credibility for the GSIA preprint and Globe & Atlas (not revenue, not craft).
+- Consequence: review priority is expert trust (formulas, masking, labels) and reach (a preprint reader can see a live overlay without setup).
+- Source: review-app QC session, Claude Code. Recorded in `knowledge/context.md` frontmatter.
+
+## 2026-12-08 — Static demo page plus open-source repo; no hosted live app
+- Decision: Daniel chose a static demo page for preprint readers, with the MIT repo for anyone who wants to run it. No hosted live Atlas on his credentials.
+- Why: the open-source repo is part of the credibility goal; hosting would add cost, a spend cap and abuse surface for little gain.
+- Alternatives considered: hosting live with a server-side key and spend cap (rejected).
+- Consequence: priority shifts to curated, scene-documented static images and to clone-and-run quality (setup docs, own-credential defaults).
+
+## 2026-12-08 — Bring-your-own Copernicus instance; Codex builds, Claude reviews
+- Decision: remove the hardcoded CDSE WMS instance defaults (`959ea2c5…`, `83a6b821…`); cloners configure their own via `.env`.
+- Why: cloners were spending Daniel's Processing Units, and a stranger's clone would fail silently once the quota ran out.
+- Follow-up for Daniel: the IDs remain in public git history, so retire or regenerate the instance in the Copernicus dashboard after demo renders finish.
+- Workflow: Codex implements the static demo (tag `demo-v1`); Claude Code reviews the commit and screenshots.
