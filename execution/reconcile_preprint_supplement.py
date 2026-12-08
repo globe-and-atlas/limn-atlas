@@ -28,7 +28,7 @@ DEFAULT_SUPPLEMENT = (
     ROOT.parent
     / "remote-sensing-research"
     / "preprint"
-    / "gsia_preprint_v4_status_supplement_2026-12-08.csv"
+    / "gsia_preprint_v4.1_status_supplement_2026-12-08.csv"
 )
 OUT_DIR = ROOT / ".tmp"
 
@@ -45,6 +45,11 @@ FIELD_MAP = {
     "required_inputs": "requiredInputs",
     "physical_rationale": "physics",
     "intended_use_and_inference_limit": "benefit",
+    "bookmark_label": "bookmarkLabel",
+    "bookmark_latitude": "bookmarkLat",
+    "bookmark_longitude": "bookmarkLng",
+    "bookmark_zoom": "bookmarkZoom",
+    "bookmark_window_end_date": "bookmarkWindowEnd",
 }
 
 # Counts the preprint abstract and Tables 2-3 assert.
@@ -70,6 +75,9 @@ def load_registry() -> list[dict]:
         "    implementedFormula: i.implementedFormula,"
         "    proposedFormula: i.proposedFormula, requiredInputs: i.requiredInputs,"
         "    physics: i.physics, benefit: i.benefit, v3Name: i.v3Name,"
+        "    bookmarkLabel: i.bookmark?.label, bookmarkLat: i.bookmark?.lat,"
+        "    bookmarkLng: i.bookmark?.lng, bookmarkZoom: i.bookmark?.zoom,"
+        "    bookmarkWindowEnd: i.bookmark?.date,"
         "  }))));"
         "}).catch(e => { console.error(e); process.exit(1); });"
     )
@@ -107,7 +115,7 @@ def main() -> int:
         supplement = list(reader)
         columns = reader.fieldnames or []
     field_map = {**FIELD_MAP}
-    if "v3_name" in columns or args.supplement.name.startswith("gsia_preprint_v4_"):
+    if "v3_name" in columns or args.supplement.name.startswith(("gsia_preprint_v4_", "gsia_preprint_v4.")):
         field_map["v3_name"] = "v3Name"
     missing_columns = set(field_map) - set(columns)
     if missing_columns:

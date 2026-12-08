@@ -1,5 +1,15 @@
 # Tasks — Visual Alignment QC
 
+## 2026-12-08 — v4.1 bookmark follow-up
+
+- [x] Each of MP-PDI, TT-API, PDCSI, and WVTDI has a documented candidate decision.
+- [x] An OWSI overlay PNG supports the saturation assessment.
+- [x] Baseline reconciliation against v4 reports four date-only differences.
+- [x] Final reconciliation against v4.1 reports zero differences.
+- [x] A regression test checks each of the five bookmark fields.
+- [x] The eligible article keys match the v4.1 strong verdicts.
+- [x] Candidate scratch was scoped to `.tmp/disposable/atlas-v41-bookmarks/`.
+
 ## 2026-10-25 — Full scientific QC after commit `adb07e2`
 
 ### Contract

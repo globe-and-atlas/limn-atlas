@@ -34,9 +34,11 @@ WMS_SETUP_MESSAGE = "Set SH_WMS_URL in .env or pass --wms-url with your Sentinel
 
 
 def configured_wms_url(explicit: str = "") -> str:
+    if explicit.strip():
+        return explicit.strip()
     load_dotenv(ROOT / ".env", override=True)
     return next(
-        (value.strip() for value in (explicit, os.getenv("SH_WMS_URL", ""), os.getenv("ATLAS_WMS_URL", "")) if value.strip()),
+        (value.strip() for value in (os.getenv("SH_WMS_URL", ""), os.getenv("ATLAS_WMS_URL", "")) if value.strip()),
         "",
     )
 

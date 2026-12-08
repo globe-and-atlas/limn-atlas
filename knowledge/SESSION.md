@@ -1,5 +1,19 @@
 # Session Log
 
+## 2026-12-08 — GSIA v4.1 bookmark follow-up
+
+**Goal:** Find visually supported WMS bookmarks and reconcile bookmark metadata with the supplement.
+**Agent:** OpenAI Codex
+**Status:** Local QC and reconciliation complete.
+
+- Tested six alternatives per unresolved record. MP-PDI’s October 26, 2017 Durban candidate scored strong but lit urban land, shore edges, and cloud-adjacent areas. TT-API, PDCSI, and WVTDI had no strong alternative. All four bookmark objects were retained.
+- OWSI scored 99.88% visible and 55.56% high. The open-water overlay has a sharp seam and no distinct slick footprint. It remains an automated strong display result and provides a useful negative control for a future oil-signal study.
+- The candidate matrix and retained PNGs are under `.tmp/atlas-v41-bookmarks/` (about 1.6 MB). Preserve them through review. The disposable runner and surplus captures were removed.
+- Strict reconciliation now compares five bookmark fields. Frozen v4 reports four date-only differences. v4.1 reports zero drift across 91 records. The strong article set agrees with the 30 automated strong verdicts.
+
+S.D.G.: Atlas readers can trace search-window dates and distinguish usable example scenes from bright but misleading overlays.
+Feynman gap: The WMS scores measure display intensity. A matched slick reference and clean-water controls are still needed to explain OWSI’s response.
+
 ## 2026-12-08 — GSIA v4 local sync and scene evidence review
 
 **Goal:** Apply the approved source-first v4 record corrections and check the historical and raster evidence.
@@ -191,3 +205,4 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-08 06:29 — commit: docs: record showcase goal and static demo decision | knowledge/DECISIONS.md,knowledge/context.md
 - 2026-12-08 06:38 — commit: feat: prepare scene-pinned static atlas showcase | .env.example,README.md,config.example.js,docs/gallery.css,docs/gallery.js
 - 2026-12-08 12:02 — commit: docs: cite the latest demo tag and record claims-audit decisions | README.md,knowledge/DECISIONS.md
+- 2026-12-08 16:29 — commit: data: re-date four context bookmarks and refresh strong-QC set | src/atlas-indices.js
