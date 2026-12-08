@@ -23,12 +23,19 @@ from PIL import Image
 from qc_atlas_bookmarks import ROOT, bookmark_bbox
 from qc_atlas_visual_alignment import TRUE_COLOR_EVALSCRIPT
 
+try:
+    from shapely.errors import ShapelyError
+    from shapely.geometry import box, shape
+except ImportError:
+    raise SystemExit("Gallery footprint checks require Shapely. Install it with: python3 -m pip install Shapely==2.1.2") from None
+
 DOCS = ROOT / "docs"
 COLLECTION = "sentinel-2-l2a"
 SENTINEL_HUB = "https://sh.dataspace.copernicus.eu"
 TOKEN_URL = "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token"
 SIZE = 512
 MAX_CLOUD = 30
+MIN_COVERAGE = 0.90
 TIMEOUT = 90
 LOGGER = logging.getLogger(__name__)
 
@@ -50,6 +57,10 @@ FEATURED = {
 
 class SceneUnavailable(ValueError):
     """A request could not establish a unique matching tile."""
+
+    def __init__(self, reason: str, *, best_coverage: float | None = None):
+        super().__init__(reason)
+        self.best_coverage = best_coverage
 
 
 def load_selection() -> list[dict[str, Any]]:
@@ -86,6 +97,8 @@ def base_entry(record: dict[str, Any]) -> dict[str, Any]:
         "acquisitionTimestamp": None,
         "sceneId": None,
         "cloudCover": None,
+        "catalogBboxCoveragePct": None,
+        "trueColorValidPct": None,
         "renderDate": None,
         "images": None,
     }
@@ -96,8 +109,8 @@ def iso(moment: datetime) -> str:
 
 
 def catalog_scene(
-    session: requests.Session, record: dict[str, Any], previous_id: str | None,
-) -> dict[str, Any]:
+    session: requests.Session, record: dict[str, Any],
+) -> tuple[dict[str, Any], float]:
     end = datetime.combine(date.fromisoformat(record["bookmark"]["date"]), time.max, timezone.utc)
     start = (end - timedelta(days=15)).replace(hour=0, minute=0, second=0, microsecond=0)
     query = {
@@ -106,6 +119,8 @@ def catalog_scene(
         "datetime": f"{iso(start)}/{iso(end.replace(microsecond=0))}",
         "limit": 100,
     }
+    # Use the same longitude/latitude rectangle as the CRS84 Process output.
+    extent = box(*record["bbox"])
     candidates = []
     seen_pages = set()
     while True:
@@ -116,10 +131,16 @@ def catalog_scene(
             properties = item["properties"]
             cloud = properties.get("eo:cloud_cover")
             acquired = properties.get("datetime")
-            if item.get("id") and acquired and isinstance(cloud, (int, float)) and 0 <= cloud <= MAX_CLOUD:
-                if item["id"] == previous_id:
-                    return item
-                candidates.append(item)
+            if not (item.get("id") and acquired and isinstance(cloud, (int, float)) and 0 <= cloud <= MAX_CLOUD):
+                continue
+            try:
+                footprint = shape(item["geometry"])
+                if not footprint.is_valid or footprint.geom_type not in ("Polygon", "MultiPolygon"):
+                    continue
+                coverage = footprint.intersection(extent).area / extent.area
+            except (AttributeError, KeyError, TypeError, ValueError, ShapelyError):
+                continue
+            candidates.append((coverage, cloud, item["id"], item))
         cursor = page.get("context", {}).get("next")
         if cursor is None:
             break
@@ -127,11 +148,15 @@ def catalog_scene(
             raise SceneUnavailable("Catalog repeated a pagination cursor")
         seen_pages.add(cursor)
         query["next"] = cursor
-    if previous_id:
-        raise SceneUnavailable(f"Previously pinned product {previous_id} is unavailable in Catalog")
     if not candidates:
-        raise SceneUnavailable("Catalog found no scene below the cloud-cover ceiling in the bookmark window")
-    return min(candidates, key=lambda item: (item["properties"]["eo:cloud_cover"], item["id"]))
+        raise SceneUnavailable("Catalog found no scene with a usable footprint in the bookmark window at or below 30% cloud cover; best bbox coverage unavailable")
+    coverage, _, _, item = min(candidates, key=lambda candidate: (-candidate[0], candidate[1], candidate[2]))
+    if coverage < MIN_COVERAGE:
+        raise SceneUnavailable(
+            f"Best Catalog bbox coverage was {coverage:.2%}, below the {MIN_COVERAGE:.0%} minimum",
+            best_coverage=coverage,
+        )
+    return item, coverage
 
 
 def pin_evalscript(script: str, product_id: str) -> str:
@@ -224,13 +249,28 @@ def write_atomic(path: Path, data: bytes) -> None:
 
 
 def render_entry(
-    session: requests.Session, record: dict[str, Any], entry: dict[str, Any], previous_id: str | None,
+    session: requests.Session, record: dict[str, Any], entry: dict[str, Any],
 ) -> None:
-    scene = catalog_scene(session, record, previous_id)
-    overlay, overlay_tile = process_image(session, record["bbox"], scene, record["evalscript"])
+    scene, coverage = catalog_scene(session, record)
+    entry.update(
+        acquisitionTimestamp=scene["properties"]["datetime"],
+        sceneId=scene["id"],
+        cloudCover=scene["properties"]["eo:cloud_cover"],
+        catalogBboxCoveragePct=coverage * 100,
+    )
     true_color, color_tile = process_image(session, record["bbox"], scene, TRUE_COLOR_EVALSCRIPT)
+    with Image.open(io.BytesIO(true_color)) as frame:
+        alpha = frame.convert("RGBA").getchannel("A").histogram()
+        valid = 1 - alpha[0] / sum(alpha)
+    entry.update(trueColorValidPct=valid * 100, renderDate=datetime.now(timezone.utc).date().isoformat())
+    if valid < MIN_COVERAGE:
+        raise SceneUnavailable(f"True Color coverage was {valid:.2%}, below the {MIN_COVERAGE:.0%} minimum")
+    overlay, overlay_tile = process_image(session, record["bbox"], scene, record["evalscript"])
     if overlay_tile != color_tile:
         raise SceneUnavailable("The overlay and True Color responses came from different tiles")
+    with Image.open(io.BytesIO(overlay)) as frame:
+        if frame.convert("RGBA").getchannel("A").getbbox() is None:
+            raise SceneUnavailable("Overlay has no visible pixels")
 
     # Derive filenames from the image pair so an interrupted run cannot
     # overwrite the images referenced by the existing manifest.
@@ -240,13 +280,7 @@ def render_entry(
     (DOCS / "img").mkdir(exist_ok=True)
     for label, image in (("overlay", overlay), ("trueColor", true_color)):
         write_atomic(DOCS / image_paths[label], image)
-    entry.update(
-        acquisitionTimestamp=scene["properties"]["datetime"],
-        sceneId=scene["id"],
-        cloudCover=scene["properties"]["eo:cloud_cover"],
-        renderDate=datetime.now(timezone.utc).date().isoformat(),
-        images=image_paths,
-    )
+    entry["images"] = image_paths
 
 
 def main() -> int:
@@ -269,10 +303,6 @@ def main() -> int:
         return 0
 
     manifest = DOCS / "gallery.json"
-    previous = {
-        entry["key"]: entry
-        for entry in json.loads(manifest.read_text(encoding="utf-8"))
-    } if manifest.exists() else {}
     with requests.Session() as session:
         try:
             response = session.post(
@@ -290,25 +320,18 @@ def main() -> int:
         rendered = 0
         for record in selection:
             entry = base_entry(record)
-            prior = previous.get(record["key"], {})
-            if (
-                prior.get("status") == "excluded"
-                and prior["evalscriptSha256"] == entry["evalscriptSha256"]
-                and prior["bbox"] == entry["bbox"]
-            ):
-                LOGGER.info("%s excluded by visual review: %s", record["key"], prior["skipReason"])
-                entries.append(prior)
-                continue
             try:
-                render_entry(session, record, entry, prior.get("sceneId"))
-                LOGGER.info("%s rendered from %s", record["key"], entry["sceneId"])
+                render_entry(session, record, entry)
+                LOGGER.info("%s rendered from %s (%.2f%% valid True Color)", record["key"], entry["sceneId"], entry["trueColorValidPct"])
                 rendered += 1
             except (requests.RequestException, ValueError, OSError, KeyError, tarfile.TarError) as error:
-                LOGGER.warning("%s skipped: %s", record["key"], error)
-                if prior.get("images") and prior["evalscriptSha256"] == entry["evalscriptSha256"] and prior["bbox"] == entry["bbox"]:
-                    entry.update({key: prior[key] for key in ("acquisitionTimestamp", "sceneId", "cloudCover", "renderDate", "images")})
-                else:
-                    entry["status"] = "skipped"
+                if isinstance(error, requests.HTTPError) and error.response is not None and error.response.status_code == 401:
+                    LOGGER.error("CDSE authorization failed while rendering %s", record["key"])
+                    return 2
+                LOGGER.warning("%s excluded: %s", record["key"], error)
+                entry.update(status="excluded", skipReason=str(error))
+                if isinstance(error, SceneUnavailable) and error.best_coverage is not None:
+                    entry["catalogBboxCoveragePct"] = error.best_coverage * 100
             entries.append(entry)
 
     write_atomic(manifest, (json.dumps(entries, ensure_ascii=False, indent=2) + "\n").encode())

@@ -35,12 +35,18 @@ test('gallery evalscript hashes match the registry at HEAD', async () => {
     if (record.images) {
       assert.ok(record.sceneId && record.acquisitionTimestamp && record.renderDate, record.key);
       assert.ok(Number.isFinite(record.cloudCover), record.key);
+      assert.ok(record.catalogBboxCoveragePct >= 90 && record.catalogBboxCoveragePct <= 100, record.key);
+      assert.ok(record.trueColorValidPct >= 90 && record.trueColorValidPct <= 100, record.key);
       for (const image of [record.images.overlay, record.images.trueColor]) {
         assert.match(image, /^img\/[\w-]+\.png$/);
         assert.equal(readFileSync(resolve(root, 'docs', image)).subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
       }
     } else if (record.status === 'excluded') {
-      assert.ok(record.skipReason && record.sceneId && record.acquisitionTimestamp, record.key);
+      assert.ok(record.skipReason, record.key);
+      if (record.trueColorValidPct !== null) {
+        assert.ok(record.sceneId && record.acquisitionTimestamp && record.renderDate, record.key);
+        assert.ok(record.trueColorValidPct >= 0 && record.trueColorValidPct <= 100, record.key);
+      }
     } else {
       assert.equal(record.acquisitionTimestamp, null, record.key);
       assert.equal(record.sceneId, null, record.key);

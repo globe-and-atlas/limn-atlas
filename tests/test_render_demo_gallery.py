@@ -19,6 +19,14 @@ SCENE = {"id": PRODUCT, "properties": {"datetime": "2023-04-27T13:31:51Z", "eo:c
 TILE = {"date": SCENE["properties"]["datetime"], "dataPath": f"creo://EODATA/{PRODUCT}.SAFE/GRANULE", "shId": 123}
 
 
+def catalog_item(product: str, cloud: float, right: float) -> dict:
+    return {
+        "id": product,
+        "properties": {**SCENE["properties"], "eo:cloud_cover": cloud},
+        "geometry": {"type": "Polygon", "coordinates": [[[0, 0], [right, 0], [right, 10], [0, 10], [0, 0]]]},
+    }
+
+
 def process_response(tiles):
     png = io.BytesIO()
     Image.new("RGBA", (gallery.SIZE, gallery.SIZE), "black").save(png, format="PNG")
@@ -51,20 +59,54 @@ class GalleryRenderTest(unittest.TestCase):
         self.assertEqual(len(out.getvalue().splitlines()), 11)
         self.assertTrue(out.getvalue().startswith("bhdfsi: ["))
 
-    def test_catalog_follows_pages_for_an_existing_pinned_product(self):
+    def test_catalog_ranks_full_coverage_over_a_clear_sliver_across_pages(self):
+        record = {**self.record, "bbox": [0, 0, 10, 10]}
+        full = catalog_item("full", 15, 10)
         session = Mock()
         session.post.side_effect = [
-            Mock(**{"json.return_value": {"features": [], "context": {"next": 1}}}),
-            Mock(**{"json.return_value": {"features": [SCENE]}}),
+            Mock(**{"json.return_value": {"features": [catalog_item("sliver", 0, 2)], "context": {"next": 1}}}),
+            Mock(**{"json.return_value": {"features": [full]}}),
         ]
-        self.assertEqual(gallery.catalog_scene(session, self.record, PRODUCT), SCENE)
+        self.assertEqual(gallery.catalog_scene(session, record), (full, 1.0))
         self.assertEqual(session.post.call_args.kwargs["json"]["next"], 1)
+
+    def test_catalog_breaks_coverage_ties_by_cloud_then_product_id(self):
+        record = {**self.record, "bbox": [0, 0, 10, 10]}
+        preferred = catalog_item("a-best", 4, 10)
+        session = Mock()
+        session.post.return_value.json.return_value = {
+            "features": [catalog_item("b-best", 4, 10), catalog_item("a-cloudy", 5, 10), preferred],
+        }
+        self.assertEqual(gallery.catalog_scene(session, record), (preferred, 1.0))
+
+    def test_catalog_rejects_coverage_under_ninety_percent(self):
+        record = {**self.record, "bbox": [0, 0, 10, 10]}
+        session = Mock()
+        session.post.return_value.json.return_value = {"features": [catalog_item("partial", 0, 8.9)]}
+        with self.assertRaisesRegex(gallery.SceneUnavailable, "89.00%") as rejected:
+            gallery.catalog_scene(session, record)
+        self.assertAlmostEqual(rejected.exception.best_coverage, 0.89)
 
     def test_catalog_refuses_an_unresolved_acquisition(self):
         session = Mock()
         session.post.return_value.json.return_value = {"features": []}
         with self.assertRaisesRegex(gallery.SceneUnavailable, "Catalog found no scene"):
-            gallery.catalog_scene(session, self.record, None)
+            gallery.catalog_scene(session, self.record)
+
+    def test_render_excludes_low_true_color_pixel_coverage(self):
+        frame = Image.new("RGBA", (gallery.SIZE, gallery.SIZE))
+        frame.paste("black", (0, 0, gallery.SIZE // 2, gallery.SIZE))
+        png = io.BytesIO()
+        frame.save(png, format="PNG")
+        entry = gallery.base_entry(self.record)
+        with (
+            patch.object(gallery, "catalog_scene", return_value=(SCENE, 1.0)),
+            patch.object(gallery, "process_image", return_value=(png.getvalue(), TILE)),
+        ):
+            with self.assertRaisesRegex(gallery.SceneUnavailable, "50.00%"):
+                gallery.render_entry(Mock(), self.record, entry)
+        self.assertEqual(entry["trueColorValidPct"], 50.0)
+        self.assertIsNone(entry["images"])
 
     def test_process_requests_share_extent_and_single_scene_filter(self):
         session = Mock()

@@ -182,3 +182,20 @@ Verification captures: `.tmp/demo_qc/`. Existing October QC evidence is read-onl
 - [x] V7a. A 1280px screenshot is saved in the verification capture directory.
 - [x] V7b. A 390px screenshot is saved in the verification capture directory.
 - [ ] V8. A fresh Claude review checks the final commit and screenshots.
+
+## 2026-12-08 — Gallery footprint correction
+
+Disposable workspace: `.tmp/disposable/scene-coverage/`. Final captures: `.tmp/demo_qc/`.
+
+- [x] Catalog ranks the 11 unchanged candidate windows by bbox footprint coverage first.
+- [x] Equal coverage ranks by ascending cloud cover.
+- [x] Equal cloud cover ranks by ascending product ID.
+- [x] Catalog rejects candidates below 90% coverage.
+- [x] Catalog rejection reports the best coverage found.
+- [x] True Color frames below 90% valid pixels are excluded.
+- [x] The manifest records measured True Color validity where a frame exists.
+- [x] The renderer reselects against Catalog without previous scene IDs.
+- [x] All available output pairs receive visual review.
+- [x] The final screenshots show the gallery at 1280px and 390px.
+- [x] The required verification suite passes.
+- [x] The local demo-v1 tag points to the final correction commit.

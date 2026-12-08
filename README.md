@@ -135,14 +135,14 @@ The default Earth Engine True Color view also uses a service account. See `readS
 ### Regenerate the static gallery
 
 ```bash
-python3 -m pip install python-dotenv requests Pillow
+python3 -m pip install python-dotenv requests Pillow Shapely==2.1.2
 python3 execution/render_demo_gallery.py --dry-run
 python3 execution/render_demo_gallery.py
 ```
 
 Run from the repository root with Node installed and CDSE OAuth values in `.env`. Catalog supplies the product ID and acquisition time. The renderer requires both Process API responses to report the same Sentinel-2 L2A tile before saving the pair. The search uses each bookmark's 15-day window, with a 30% tile cloud-cover ceiling. Per-card limits are part of the gallery selection, and the manifest records the SHA-256 of the unmodified registry evalscript.
 
-The manifest records visual-review exclusions and their reasons. Regeneration preserves those exclusions for an unchanged evalscript and extent. The gallery shows the reviewed pairs with available imagery.
+The renderer reselects within each existing bookmark window. It ranks Catalog footprints by bbox coverage, then by cloud cover and product ID. A scene must cover at least 90% of the bbox in Catalog. At least 90% of the rendered True Color pixels must also be non-transparent. The manifest records exclusions, the best available Catalog coverage, and measured True Color coverage wherever a frame was rendered. Review regenerated image pairs before publishing.
 
 Serve `docs/` with `python3 -m http.server --directory docs 8080` to preview the static page.
 

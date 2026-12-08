@@ -12,13 +12,16 @@
       34.4762424
     ],
     "evalscriptSha256": "0b9dde5554ba082d5f3aebb8dc1ea7a698f1dc715c2ff7ffc5de0725a39629f9",
-    "acquisitionTimestamp": "2018-01-22T18:54:40.957Z",
-    "sceneId": "S2A_MSIL2A_20180122T185421_N0500_R070_T11SKU_20230718T004934.SAFE",
+    "acquisitionTimestamp": "2018-01-22T18:54:47.679Z",
+    "sceneId": "S2A_MSIL2A_20180122T185421_N0500_R070_T11SKU_20230718T005408.SAFE",
     "cloudCover": 0.0,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
     "renderDate": "2026-12-08",
-    "images": null,
-    "status": "excluded",
-    "skipReason": "The overlay is only 13.8% visible, concentrated in a narrow hillside strip."
+    "images": {
+      "overlay": "img/bhdfsi-0bf611a8447e3e4a-overlay.png",
+      "trueColor": "img/bhdfsi-0bf611a8447e3e4a-truecolor.png"
+    }
   },
   {
     "key": "lfmpi",
@@ -33,13 +36,15 @@
       34.4252465
     ],
     "evalscriptSha256": "11cdc137c7a655ba892d0bd2b46081c406b10549320ea506c611c71e8272d925",
-    "acquisitionTimestamp": "2021-07-17T18:45:05.148Z",
-    "sceneId": "S2B_MSIL2A_20210717T182919_N0500_R027_T11SLT_20230225T033154.SAFE",
-    "cloudCover": 0.07,
-    "renderDate": "2026-12-08",
+    "acquisitionTimestamp": null,
+    "sceneId": null,
+    "cloudCover": null,
+    "catalogBboxCoveragePct": 48.01517757538133,
+    "trueColorValidPct": null,
+    "renderDate": null,
     "images": null,
     "status": "excluded",
-    "skipReason": "Tile footprint covers 42.1% of True Color and 31.7% of the overlay."
+    "skipReason": "Best Catalog bbox coverage was 48.02%, below the 90% minimum"
   },
   {
     "key": "peti",
@@ -54,13 +59,15 @@
       41.922652
     ],
     "evalscriptSha256": "91b1a62f7a21526053296030d32b83958c8d5cb0ed871bc6100b8774033a4890",
-    "acquisitionTimestamp": "2019-08-01T16:41:56.455Z",
-    "sceneId": "S2B_MSIL2A_20190801T162839_N0500_R083_T16TGM_20230702T111055.SAFE",
-    "cloudCover": 0.0,
-    "renderDate": "2026-12-08",
+    "acquisitionTimestamp": null,
+    "sceneId": null,
+    "cloudCover": null,
+    "catalogBboxCoveragePct": 73.32601247998117,
+    "trueColorValidPct": null,
+    "renderDate": null,
     "images": null,
     "status": "excluded",
-    "skipReason": "Both frames contain only a tile-edge sliver covering 7.8% of the extent."
+    "skipReason": "Best Catalog bbox coverage was 73.33%, below the 90% minimum"
   },
   {
     "key": "csrc",
@@ -78,6 +85,8 @@
     "acquisitionTimestamp": "2020-08-01T02:49:14.527Z",
     "sceneId": "S2A_MSIL2A_20200801T023551_N0500_R089_T51RTQ_20230421T050327.SAFE",
     "cloudCover": 0.06,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
     "renderDate": "2026-12-08",
     "images": {
       "overlay": "img/csrc-fc645580030c629e-overlay.png",
@@ -97,13 +106,16 @@
       35.8327663
     ],
     "evalscriptSha256": "7fca4d0d876ceed006e5446ed2b2be75ae766062e612d69bf0b3589e00a0ee3f",
-    "acquisitionTimestamp": "2021-05-06T18:04:08.702Z",
-    "sceneId": "S2B_MSIL2A_20210506T174909_N0500_R141_T13SCV_20230401T230110.SAFE",
-    "cloudCover": 0.0,
+    "acquisitionTimestamp": "2021-05-13T17:54:10.209Z",
+    "sceneId": "S2B_MSIL2A_20210513T173859_N0500_R098_T13SDV_20230208T073530.SAFE",
+    "cloudCover": 2.86,
+    "catalogBboxCoveragePct": 94.29393687513289,
+    "trueColorValidPct": 93.77021789550781,
     "renderDate": "2026-12-08",
-    "images": null,
-    "status": "excluded",
-    "skipReason": "Both frames show only a western strip covering 36.1% of the extent."
+    "images": {
+      "overlay": "img/rrfi-e9fa7642e2371bca-overlay.png",
+      "trueColor": "img/rrfi-e9fa7642e2371bca-truecolor.png"
+    }
   },
   {
     "key": "npdefi",
@@ -118,13 +130,16 @@
       41.7214686
     ],
     "evalscriptSha256": "3918612e67706aaf23086ffdf85ca0c7cf23a7a1d43c58b9729d39e7f96782ad",
-    "acquisitionTimestamp": "2021-06-23T17:22:17.997Z",
-    "sceneId": "S2B_MSIL2A_20210623T170849_N0500_R112_T15TVF_20230318T080306.SAFE",
-    "cloudCover": 0.04,
+    "acquisitionTimestamp": "2021-06-20T17:12:08.029Z",
+    "sceneId": "S2B_MSIL2A_20210620T165849_N0500_R069_T15TVG_20230320T063832.SAFE",
+    "cloudCover": 9.47,
+    "catalogBboxCoveragePct": 99.35046123968388,
+    "trueColorValidPct": 98.11668395996094,
     "renderDate": "2026-12-08",
-    "images": null,
-    "status": "excluded",
-    "skipReason": "The tile reaches only the southern edge, with 17.4% True Color coverage."
+    "images": {
+      "overlay": "img/npdefi-27022bdc4ea4eded-overlay.png",
+      "trueColor": "img/npdefi-27022bdc4ea4eded-truecolor.png"
+    }
   },
   {
     "key": "pdsdi",
@@ -139,13 +154,16 @@
       40.8532252
     ],
     "evalscriptSha256": "20783c232fdbaee98e94cc0b75145ff4b3892480a9f819dfa1c1130b4a50ecc1",
-    "acquisitionTimestamp": "2022-07-12T17:02:33.906Z",
-    "sceneId": "S2B_MSIL2A_20220712T164849_N0510_R026_T15TYE_20240714T102056.SAFE",
-    "cloudCover": 0.0,
+    "acquisitionTimestamp": "2022-07-12T17:02:19.443Z",
+    "sceneId": "S2B_MSIL2A_20220712T164849_N0510_R026_T15TYF_20240714T102056.SAFE",
+    "cloudCover": 0.27,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
     "renderDate": "2026-12-08",
-    "images": null,
-    "status": "excluded",
-    "skipReason": "The tile forms a narrow bottom strip with 10.9% True Color coverage."
+    "images": {
+      "overlay": "img/pdsdi-3c7dbf238f8eca1d-overlay.png",
+      "trueColor": "img/pdsdi-3c7dbf238f8eca1d-truecolor.png"
+    }
   },
   {
     "key": "ecaci",
@@ -160,13 +178,15 @@
       33.5966654
     ],
     "evalscriptSha256": "404e2c8f8fbf25c7db7430819be33945f68b7e7c81422aa3d750034233f855d1",
-    "acquisitionTimestamp": "2021-06-26T18:25:07.587Z",
-    "sceneId": "S2A_MSIL2A_20210626T180921_N0500_R084_T12SUB_20230202T171350.SAFE",
-    "cloudCover": 0.0,
-    "renderDate": "2026-12-08",
+    "acquisitionTimestamp": null,
+    "sceneId": null,
+    "cloudCover": null,
+    "catalogBboxCoveragePct": 66.88385873528745,
+    "trueColorValidPct": null,
+    "renderDate": null,
     "images": null,
     "status": "excluded",
-    "skipReason": "Both frames cover a clipped lower rectangle, 34.5% of the extent."
+    "skipReason": "Best Catalog bbox coverage was 66.88%, below the 90% minimum"
   },
   {
     "key": "hsai",
@@ -181,14 +201,15 @@
       29.9125971
     ],
     "evalscriptSha256": "b39cbf21005007b03f92e691fff09257454c3c8f881bcb2fb1df5b82ccc32223",
-    "acquisitionTimestamp": "2021-07-25T17:15:25.627Z",
-    "sceneId": "S2A_MSIL2A_20210725T165901_N0500_R069_T15RTP_20230131T091425.SAFE",
-    "cloudCover": 1.82,
-    "renderDate": "2026-12-08",
-    "images": {
-      "overlay": "img/hsai-2f9e99227d518760-overlay.png",
-      "trueColor": "img/hsai-2f9e99227d518760-truecolor.png"
-    }
+    "acquisitionTimestamp": null,
+    "sceneId": null,
+    "cloudCover": null,
+    "catalogBboxCoveragePct": 63.14694435512883,
+    "trueColorValidPct": null,
+    "renderDate": null,
+    "images": null,
+    "status": "excluded",
+    "skipReason": "Best Catalog bbox coverage was 63.15%, below the 90% minimum"
   },
   {
     "key": "mepsi",
@@ -203,14 +224,15 @@
       62.6623328
     ],
     "evalscriptSha256": "8327311c23f1b6dc5f8207d88daf37fc8710b22a678a69f7db9fa57390f2e3ca",
-    "acquisitionTimestamp": "2021-08-12T06:21:47.424Z",
-    "sceneId": "S2A_MSIL2A_20210812T061631_N0500_R034_T43VEK_20230212T074033.SAFE",
-    "cloudCover": 1.34,
-    "renderDate": "2026-12-08",
-    "images": {
-      "overlay": "img/mepsi-d3b157c8b139964f-overlay.png",
-      "trueColor": "img/mepsi-d3b157c8b139964f-truecolor.png"
-    }
+    "acquisitionTimestamp": null,
+    "sceneId": null,
+    "cloudCover": null,
+    "catalogBboxCoveragePct": 79.84106374768186,
+    "trueColorValidPct": null,
+    "renderDate": null,
+    "images": null,
+    "status": "excluded",
+    "skipReason": "Best Catalog bbox coverage was 79.84%, below the 90% minimum"
   },
   {
     "key": "dlpehi",
@@ -225,12 +247,14 @@
       9.3472326
     ],
     "evalscriptSha256": "474d5fcc1099714c3bb0f6b7dc4cd354fcb24c2f6485296932a0ad33fd351a59",
-    "acquisitionTimestamp": "2020-01-21T07:47:27.287Z",
-    "sceneId": "S2A_MSIL2A_20200121T073221_N0500_R049_T37PGK_20230614T143141.SAFE",
-    "cloudCover": 0.0,
-    "renderDate": "2026-12-08",
+    "acquisitionTimestamp": null,
+    "sceneId": null,
+    "cloudCover": null,
+    "catalogBboxCoveragePct": 51.18236754734884,
+    "trueColorValidPct": null,
+    "renderDate": null,
     "images": null,
     "status": "excluded",
-    "skipReason": "The tile covers only the lower-left corner, 13.0% of each frame, and the overlay is very faint."
+    "skipReason": "Best Catalog bbox coverage was 51.18%, below the 90% minimum"
   }
 ]

@@ -1,5 +1,25 @@
 # Session Log
 
+## 2026-12-08 — Gallery footprint correction
+
+**Goal:** Feature scene-pinned pairs whose Sentinel-2 coverage supports a full-frame comparison.
+**Agent:** OpenAI Codex
+**Handoff-from:** Claude Code CLI
+**Handoff-type:** continuation
+**Status:** Coverage correction verified locally for `demo-v1`.
+**Verdict:** pending
+
+- Reselected all 11 original candidates from Catalog without using the prior manifest’s product IDs. The original bookmark coordinates, extents, search windows, 30% cloud ceiling, formulas, and masks were preserved. Improved products were selected only from those same windows.
+- Ranked footprints by their intersection with the CRS84 output extent, then by cloud cover and product ID. A separate True Color alpha check measured raster coverage. Both checks required at least 90% coverage.
+- Featured after inspecting all five available pairs, with valid True Color coverage: BH-DFSI 100.00%, CSRC 100.00%, RRFI 93.77%, NPDefI 98.12%, PDSDI 100.00%. NPDefI has scattered clouds and 74.1% non-transparent overlay pixels. The overlay remains readable across most of the scene.
+- Six exclusions had no Catalog footprint meeting 90%. Best footprint coverage: LFMPI 48.02%, PETI 73.33%, EC-ACI 66.88%, HSAI 63.15%, MEPSI 79.84%, DLPEHI 51.18%. True Color coverage is unset for those entries because they did not reach Process rendering.
+- Passed `npm test`, GEE smoke, Sentinel toggle smoke, standalone registry/hash verification, gallery browser verification at 1280px and 390px, both Python runners with eight tests each, the 37-script audit, and `git diff --check`. Chrome confirmed visible acquisition times and product IDs for the five featured pairs.
+- Final gallery screenshots are retained in `.tmp/demo_qc/gallery-1280.png` and `.tmp/demo_qc/gallery-390.png`. Claude reviewed the original tag. This correction received focused automated tests and direct visual review.
+
+S.D.G.: Preprint readers can compare five scene pairs with enough raster coverage to inspect the conditions shown.
+Feynman gap: The 90% rules establish scene completeness. They leave target validity, false positives, and transfer across scenes untested.
+
+
 ## 2026-12-08 — Static Limn Atlas showcase
 
 **Goal:** Show scene-documented index comparisons alongside a cloneable MIT repository.

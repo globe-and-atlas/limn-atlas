@@ -2,6 +2,13 @@
 
 Record deterministic errors, root causes, and fixes here.
 
+## 2026-12-08 — Scene selection favored clear tile edges
+
+- **Error:** The first static gallery paired correctly matched scenes with severe no-data gaps inside the bookmark extent.
+- **Cause:** Catalog selection minimized tile-wide cloud cover without intersecting each footprint with the requested bbox. Prior product IDs also pinned the sliver tiles during regeneration.
+- **Fix:** Rank the actual footprint intersection first. Require 90% Catalog coverage and separately require 90% non-transparent True Color pixels. Record which check excluded each scene.
+- **Graduated to:** `execution/render_demo_gallery.py` and `tests/test_render_demo_gallery.py`.
+
 ## 2026-10-25 — WMS diagnostic PNG counted as valid science imagery
 
 - **Error:** The paired-image QC fetcher counted SACI's True Color WMS response as a successful PNG even though its pixels displayed a red provider message about an oversized S2 request.
