@@ -603,7 +603,7 @@ const RAW_ATLAS_INDICES = [
   physics:'Surface kelp canopy elevates NIR while suppressing SWIR; stressed or dying kelp shows declining NDVI at same water depth. Shallow coastal bathymetry gate isolates kelp zone.',
   benefit:'Monitors kelp forest extent and health — foundation of nearshore marine food webs.',
   gradient: G.marine,
-  bookmark:{lat:36.89, lng:-121.87, zoom:10, date:'2021-10-31', label:'Monterey Bay CA — kelp canopy'},
+  bookmark:{lat:36.89, lng:-121.87, zoom:10, date:'2021-12-30', label:'Monterey Bay CA — kelp canopy'},
   legend: ['Sparse', 'Dense kelp'],
   source: 'Monterey Bay National Marine Sanctuary Kelp Studies',
   sourceUrl: 'https://montereybay.noaa.gov/',
@@ -623,7 +623,7 @@ const RAW_ATLAS_INDICES = [
   physics:'Fresh crude: high SWIR absorption. Weathered oil: oxidized surface changes B11/B12 ratio. Combining NDOI with SWIR slope tracks oil age from fresh (days) to emulsified (weeks).',
   benefit:'Real-time spill response prioritization — fresh vs. weathered oil requires different cleanup methods.',
   gradient: G.marine,
-  bookmark:{lat:28.7, lng:-88.4, zoom:11, date:'2016-03-16', label:'Gulf of Mexico — oil slick weathering context'},
+  bookmark:{lat:28.7, lng:-88.4, zoom:11, date:'2016-05-15', label:'Gulf of Mexico — oil slick weathering context'},
   source: 'NOAA Deepwater Horizon oil spill case study',
   sourceUrl: 'https://response.restoration.noaa.gov/deepwater-horizon-oil-spill-case-study',
   justification: 'Targets the area near the Deepwater Horizon site in the Gulf of Mexico. The bookmark is a persistent oil-slick weathering context target, now tied to NOAA ORR Deepwater Horizon documentation instead of a generic ORR landing page.',
@@ -2185,7 +2185,7 @@ const ARTICLE_LEADS = {
 const STRONG_ARTICLE_QC_KEYS = new Set([
   'rrfi',
   'bhdfsi', 'lfmpi', 'saci', 'peti', 'csrc', 'fcli', 'smpdi', 'cbsdi',
-  'kcdsi', 'owsi', 'npdefi', 'pdsdi', 'cctti', 'wdacsi', 'tdrasi', 'ecaci',
+  'npdefi', 'pdsdi', 'cctti', 'wdacsi', 'tdrasi', 'ecaci',
   'hsai', 'pcadi', 'lfgvi', 'lrdvsi', 'pcei', 'sabsi', 'mepsi', 'lisi',
   'dlpehi', 'mhssp', 'tfidi', 'wdptzi', 'ipvsi',
 ]);
