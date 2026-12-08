@@ -148,18 +148,18 @@ Verification captures: `.tmp/demo_qc/`. Existing October QC evidence is read-onl
 - [x] B1. Live rendering reports missing CDSE OAuth settings before any request.
 - [x] B2. The renderer fetches comparison images through the OAuth Process API.
 - [x] B3. The renderer reads overlay scripts directly from the registry.
-- [ ] B4a. The renderer writes a PNG for each successful overlay under `docs/img/`.
-- [ ] B4b. The matching True Color PNG uses the same bbox.
-- [ ] B4c. The matching True Color PNG uses the same acquisition.
-- [ ] B5. An unresolved Catalog acquisition produces a logged skip.
-- [ ] B6. Each rendered manifest entry includes key, acronym, name, implemented formula, inference limit, bbox, acquisition time, product ID, cloud cover, script hash and render date.
+- [x] B4a. The renderer writes a PNG for each successful overlay under `docs/img/`.
+- [x] B4b. The matching True Color PNG uses the same bbox.
+- [x] B4c. The matching True Color PNG uses the same acquisition.
+- [x] B5. An unresolved Catalog acquisition produces a logged skip.
+- [x] B6. Each rendered manifest entry includes key, acronym, name, implemented formula, inference limit, bbox, acquisition time, product ID, cloud cover, script hash and render date.
 - [x] B7. A test compares manifest script hashes with the registry at HEAD.
 - [x] B8. Dry-run lists the 11 selected keys with bboxes without making requests.
 - [x] C1. The browser network log records only requests inside the static page directory.
-- [ ] C2. Overlay and True Color appear beside each other per card.
+- [x] C2. Overlay and True Color appear beside each other per card.
 - [x] C3. The implemented formula appears on each card.
-- [ ] C4a. Each rendered card shows the acquisition timestamp.
-- [ ] C4b. Each rendered card shows the scene ID.
+- [x] C4a. Each rendered card shows the acquisition timestamp.
+- [x] C4b. Each rendered card shows the scene ID.
 - [x] C5. Each card carries one inference-limit sentence.
 - [x] C6. Only the header states the registry, live and validation counts.
 - [x] C7a. The page links the repository.

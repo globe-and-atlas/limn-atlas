@@ -10,17 +10,12 @@ function element(tag, content, className) {
 
 function figure(label, source, acronym) {
   const panel = element('figure');
-  panel.append(element('figcaption', label));
-  if (source) {
-    const image = element('img');
-    image.src = source;
-    image.alt = `${label} image for ${acronym}`;
-    image.width = 512;
-    image.height = 512;
-    panel.append(image);
-  } else {
-    panel.append(element('div', 'Awaiting render', 'pending-image'));
-  }
+  const image = element('img');
+  image.src = source;
+  image.alt = `${label} image for ${acronym}`;
+  image.width = 512;
+  image.height = 512;
+  panel.append(element('figcaption', label), image);
   return panel;
 }
 
@@ -30,17 +25,19 @@ function card(record) {
   heading.append(element('span', record.acronym, 'acronym'), element('h3', record.name));
   const comparison = element('div', undefined, 'comparison');
   comparison.append(
-    figure('Index overlay', record.images?.overlay, record.acronym),
-    figure('True Color', record.images?.trueColor, record.acronym),
+    figure('Index overlay', record.images.overlay, record.acronym),
+    figure('True Color', record.images.trueColor, record.acronym),
   );
   const details = element('div', undefined, 'details');
   const metadata = element('dl');
-  const fields = [['Implemented formula', record.implementedFormula]];
-  if (record.sceneId) {
-    const acquisition = element('time', record.acquisitionTimestamp);
-    acquisition.dateTime = record.acquisitionTimestamp;
-    fields.push(['Acquired (UTC)', acquisition], ['Scene ID', record.sceneId], ['Tile cloud cover', `${record.cloudCover}%`]);
-  }
+  const acquisition = element('time', record.acquisitionTimestamp);
+  acquisition.dateTime = record.acquisitionTimestamp;
+  const fields = [
+    ['Implemented formula', record.implementedFormula],
+    ['Acquired (UTC)', acquisition],
+    ['Scene ID', record.sceneId],
+    ['Tile cloud cover', `${record.cloudCover}%`],
+  ];
   for (const [label, value] of fields) {
     const row = element('div');
     const data = element('dd');
@@ -57,10 +54,12 @@ try {
   const response = await fetch('./gallery.json');
   if (!response.ok) throw new Error(`Gallery HTTP ${response.status}`);
   const records = await response.json();
-  gallery.replaceChildren(...records.map(card));
-  const available = records.filter(record => record.images).length;
-  status.hidden = available === records.length;
-  if (!status.hidden) status.textContent = `${available} of ${records.length} image pairs available.`;
+  const featured = records.filter(record => record.images);
+  const liveCount = Number(document.querySelector('[data-live-records]').dataset.liveRecords);
+  document.querySelector('#unfeatured-count').textContent = `${liveCount - featured.length} live indices are outside this gallery.`;
+  gallery.replaceChildren(...featured.map(card));
+  status.hidden = featured.length > 0;
+  if (!status.hidden) status.textContent = 'No image pairs are available.';
 } catch (error) {
   status.textContent = 'The gallery could not be loaded.';
   console.error(error);

@@ -1,13 +1,17 @@
 import io
 import json
+import sys
 import tarfile
 import unittest
 from contextlib import redirect_stdout
+from pathlib import Path
 from unittest.mock import Mock, patch
 
 from PIL import Image
 
-from execution import render_demo_gallery as gallery
+EXECUTION_DIR = Path(__file__).resolve().parents[1] / "execution"
+with patch.object(sys, "path", [str(EXECUTION_DIR), *sys.path]):
+    import render_demo_gallery as gallery
 
 
 PRODUCT = "S2A_MSIL2A_20230427T133151_N0509_R081_T22JCQ_20230427T183900"
@@ -55,6 +59,12 @@ class GalleryRenderTest(unittest.TestCase):
         ]
         self.assertEqual(gallery.catalog_scene(session, self.record, PRODUCT), SCENE)
         self.assertEqual(session.post.call_args.kwargs["json"]["next"], 1)
+
+    def test_catalog_refuses_an_unresolved_acquisition(self):
+        session = Mock()
+        session.post.return_value.json.return_value = {"features": []}
+        with self.assertRaisesRegex(gallery.SceneUnavailable, "Catalog found no scene"):
+            gallery.catalog_scene(session, self.record, None)
 
     def test_process_requests_share_extent_and_single_scene_filter(self):
         session = Mock()

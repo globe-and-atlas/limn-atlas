@@ -291,6 +291,14 @@ def main() -> int:
         for record in selection:
             entry = base_entry(record)
             prior = previous.get(record["key"], {})
+            if (
+                prior.get("status") == "excluded"
+                and prior["evalscriptSha256"] == entry["evalscriptSha256"]
+                and prior["bbox"] == entry["bbox"]
+            ):
+                LOGGER.info("%s excluded by visual review: %s", record["key"], prior["skipReason"])
+                entries.append(prior)
+                continue
             try:
                 render_entry(session, record, entry, prior.get("sceneId"))
                 LOGGER.info("%s rendered from %s", record["key"], entry["sceneId"])

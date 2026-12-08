@@ -6,19 +6,25 @@
 **Agent:** OpenAI Codex
 **Handoff-from:** Claude Code CLI
 **Handoff-type:** continuation
-**Status:** Static page and credential-free checks complete. CDSE renders and the final `demo-v1` tag are pending.
+**Status:** Final static gallery verified locally for tag `demo-v1`.
 **Verdict:** pending
 
-- The October visual screen is preserved in `.tmp/science_observations.json`. The 11 context-visible keys are the selection.
-- The isolated decision commit is `2d6e558`. Both legacy instance identifiers were removed from tracked content in the implementation. The browser and CLI paths now give setup instructions when no WMS is configured.
-- Selection from the October screen: BH-DFSI, LFMPI, PETI, CSRC, RRFI, NPDefI, PDSDI, EC-ACI, HSAI, MEPSI, DLPEHI. The source registry is unchanged.
-- Tests run: `npm test`, `node tests/test_atlas_gee_smoke.mjs`, `node tests/test_atlas_sentinel_toggle.mjs`, `PYTHONPATH=execution python3 -B -m unittest discover -s tests -p test_render_demo_gallery.py -v`, `node tests/test_demo_gallery_browser.mjs --screenshots`, `python3 -B execution/audit_atlas_evalscripts.py`, and `git diff --check`. The real local public-config endpoint returned the WMS URL from a disposable synthetic .env fixture. Both existing WMS capture CLIs exited 2 with instructions when config was absent.
-- Dry-run listed all 11 bboxes. The gallery captures in `.tmp/demo_qc/gallery-1280.png` and `.tmp/demo_qc/gallery-390.png` total about 576 KiB and show the pre-render state without overflow or external requests. Replace them with captures of the rendered gallery once credentials are available.
-- Renders: all 11 are pending. No remote scenes were requested because `.env` is absent. Add CDSE_CLIENT_ID and CDSE_CLIENT_SECRET to the checkout’s ignored .env, run `python3 execution/render_demo_gallery.py`, review each pair and provider skip reason, rerun the browser capture and hash checks, commit the image assets and final manifest, then tag that commit `demo-v1`. The independent Claude review is pending.
-- Copernicus pins are verified by comparing Catalog product identity and time to both Process tile metadata responses. The unchanged registry formula runs through a TILE adapter that admits one matching product.
+- Decision commit `2d6e558` records the showcase goal. Claude reviewed the credential-free scaffold at `73bc459`. The tracked registry source, formulas, masks, and maturity labels were preserved.
+- The October visual screen identified 11 candidates. The authenticated Process API rendered all 11 using matched single-acquisition Sentinel-2 L2A tiles. Catalog and both Process responses agreed on the scene identity. Regeneration retained the same three featured filenames and preserved eight review exclusions.
+- Featured: CSRC, HSAI, and MEPSI. HSAI and MEPSI have visible partial tile edges, with 62.3% and 80.1% True Color coverage respectively. CSRC has full True Color coverage. Each card displays the matched UTC acquisition and product ID.
+- Excluded BH-DFSI: the overlay is only 13.8% visible, concentrated in a narrow hillside strip.
+- Excluded LFMPI: the tile footprint covers 42.1% of True Color and 31.7% of the overlay.
+- Excluded PETI: both frames contain only a tile-edge sliver covering 7.8% of the extent.
+- Excluded RRFI: both frames show only a western strip covering 36.1% of the extent.
+- Excluded NPDefI: the tile reaches only the southern edge, with 17.4% True Color coverage.
+- Excluded PDSDI: the tile forms a narrow bottom strip with 10.9% True Color coverage.
+- Excluded EC-ACI: both frames show a clipped lower rectangle covering 34.5% of the extent.
+- Excluded DLPEHI: the tile covers only the lower-left corner, 13.0% of each frame, and the overlay is very faint.
+- Passed `npm test`, the standalone registry/hash test, `node tests/test_atlas_gee_smoke.mjs`, `node tests/test_atlas_sentinel_toggle.mjs`, `node tests/test_demo_gallery_browser.mjs --screenshots`, both Python unit runners without PYTHONPATH, `python3 -B execution/audit_atlas_evalscripts.py` (37 checked, zero flagged), and `git diff --check`. Chrome verified all three acquisition timestamps and scene IDs, directory-local loading, and no overflow or console errors at 1280px and 390px.
+- Final captures: `.tmp/demo_qc/gallery-1280.png` (727 KiB) and `.tmp/demo_qc/gallery-390.png` (379 KiB). Removed the rejected candidate PNGs and temporary contact sheets. The final captures have been checked directly and await independent Claude review.
 
-S.D.G.: Preprint readers get a direct comparison, with the registry and acquisition provenance available for expert inspection.
-Feynman gap: Live CDSE product-path matching, the image pairs, and visible per-card acquisition provenance remain unverified until an authenticated render succeeds.
+S.D.G.: Preprint readers can inspect three paired comparisons with acquisition provenance and inference limits.
+Feynman gap: The displayed reflectance patterns still lack independent target validation. Eight candidate extents did not yield a visually usable pair under the pinned acquisitions.
 
 ## 2026-10-25 — Scientific QC of committed Atlas
 

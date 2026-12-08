@@ -39,6 +39,8 @@ test('gallery evalscript hashes match the registry at HEAD', async () => {
         assert.match(image, /^img\/[\w-]+\.png$/);
         assert.equal(readFileSync(resolve(root, 'docs', image)).subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
       }
+    } else if (record.status === 'excluded') {
+      assert.ok(record.skipReason && record.sceneId && record.acquisitionTimestamp, record.key);
     } else {
       assert.equal(record.acquisitionTimestamp, null, record.key);
       assert.equal(record.sceneId, null, record.key);

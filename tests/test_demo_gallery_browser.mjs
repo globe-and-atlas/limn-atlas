@@ -40,6 +40,7 @@ let browser;
 try {
   browser = await puppeteer.launch({ executablePath, headless: true });
   const manifest = JSON.parse(await readFile(resolve(docs, 'gallery.json'), 'utf8'));
+  const featured = manifest.filter(record => record.images);
   const captureDir = process.argv.includes('--screenshots') ? resolve(root, '.tmp/demo_qc') : null;
   if (captureDir) await mkdir(captureDir, { recursive: true });
   for (const width of [1280, 390]) {
@@ -65,18 +66,16 @@ try {
     assert.equal(view.width, width, 'Horizontal overflow');
     assert.doesNotMatch(view.text, /detect|heat island|spill|toxic|confirmed|pollution map/i);
     assert.match(view.text, /91 records, 37 live, 0 independently validated\./);
-    assert.match(view.text, /26 live indices are outside this selection/);
-    assert.equal(view.cards.length, manifest.length);
-    for (const [index, record] of manifest.entries()) {
+    assert.ok(view.text.includes(`${37 - featured.length} live indices are outside this gallery.`));
+    assert.equal(view.cards.length, featured.length);
+    for (const [index, record] of featured.entries()) {
       const card = view.cards[index];
       assert.ok(card.paired, record.key);
       assert.ok(card.text.includes(record.implementedFormula), record.key);
       assert.ok(card.text.includes(record.inferenceLimit), record.key);
-      assert.equal(card.loadedImages, record.images ? 2 : 0, record.key);
-      if (record.images) {
-        assert.ok(card.text.includes(record.acquisitionTimestamp), record.key);
-        assert.ok(card.text.includes(record.sceneId), record.key);
-      }
+      assert.equal(card.loadedImages, 2, record.key);
+      assert.ok(card.text.includes(record.acquisitionTimestamp), record.key);
+      assert.ok(card.text.includes(record.sceneId), record.key);
     }
     assert.ok(requests.includes(`${base}gallery.json`));
     assert.deepEqual(requests.filter(url => !url.startsWith(base)), []);

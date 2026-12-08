@@ -142,6 +142,8 @@ python3 execution/render_demo_gallery.py
 
 Run from the repository root with Node installed and CDSE OAuth values in `.env`. Catalog supplies the product ID and acquisition time. The renderer requires both Process API responses to report the same Sentinel-2 L2A tile before saving the pair. The search uses each bookmark's 15-day window, with a 30% tile cloud-cover ceiling. Per-card limits are part of the gallery selection, and the manifest records the SHA-256 of the unmodified registry evalscript.
 
+The manifest records visual-review exclusions and their reasons. Regeneration preserves those exclusions for an unchanged evalscript and extent. The gallery shows the reviewed pairs with available imagery.
+
 Serve `docs/` with `python3 -m http.server --directory docs 8080` to preview the static page.
 
 ---
