@@ -24,9 +24,8 @@ const ATLAS_INDICES = [...NOVEL_INDICES, ...SAR_DEMO_INDICES, ...S5P_DEMO_INDICE
 const ATLAS_DOMAINS = [...NOVEL_DOMAINS, SAR_DEMO_DOMAIN, S5P_DEMO_DOMAIN];
 
 const DEFAULT_GEE_TILE_ENDPOINT = '/api/gee/tiles';
-const DEFAULT_SH_WMS_URL = 'https://sh.dataspace.copernicus.eu/ogc/wms/959ea2c5-5892-4b36-82b3-76e6bdb93c8a';
-const DEFAULT_SENTINEL_VIEWER_INSTANCE_ID = '83a6b821-c0ad-43b1-848f-06f7b6b528a7';
 const DEFAULT_WMS_LAYER = 'SENTINEL-2-L2A';
+const SENTINEL_SETUP_MESSAGE = 'Set SH_WMS_URL in .env and restart the Atlas server to use Sentinel WMS.';
 const DEFAULT_SENTINEL_MIN_ZOOM = 14;
 const CONTEXT_TRUE_COLOR_EVALSCRIPT = `//VERSION=3
 function setup() {
@@ -48,17 +47,15 @@ function buildSentinelWmsUrl(instanceId) {
 }
 
 function getConfiguredAtlasWmsUrl(cfg) {
-  const configuredUrl = cfg.SH_WMS_URL || cfg.ATLAS_WMS_URL;
-  if (configuredUrl) return String(configuredUrl);
-  return buildSentinelWmsUrl(cfg.SH_INSTANCE_ID || cfg.SENTINEL_HUB_INSTANCE_ID || cfg.WMS_INSTANCE_ID)
-    || DEFAULT_SH_WMS_URL;
+  const configuredUrl = String(cfg.SH_WMS_URL || cfg.ATLAS_WMS_URL || '').trim();
+  return configuredUrl || buildSentinelWmsUrl(cfg.SH_INSTANCE_ID || cfg.SENTINEL_HUB_INSTANCE_ID || cfg.WMS_INSTANCE_ID);
 }
 
 function getAtlasWmsSources(cfg) {
   const configuredUrl = getConfiguredAtlasWmsUrl(cfg);
   const viewerUrl = cfg.ATLAS_VIEWER_WMS_URL
     || cfg.SENTINEL_VIEWER_WMS_URL
-    || buildSentinelWmsUrl(cfg.ATLAS_VIEWER_INSTANCE_ID || cfg.SENTINEL_VIEWER_INSTANCE_ID || DEFAULT_SENTINEL_VIEWER_INSTANCE_ID);
+    || buildSentinelWmsUrl(cfg.ATLAS_VIEWER_INSTANCE_ID || cfg.SENTINEL_VIEWER_INSTANCE_ID);
 
   return [
     {
@@ -84,13 +81,7 @@ function resolveAtlasWmsSource(cfg) {
   return sources.find(source => source.id === requested && source.enabled)
     || sources.find(source => source.id === 'configured' && source.enabled)
     || sources.find(source => source.id === 'viewer' && source.enabled)
-    || {
-      id: 'configured',
-      label: 'Configured Copernicus',
-      shortLabel: 'Configured',
-      url: DEFAULT_SH_WMS_URL,
-      enabled: true,
-    };
+    || sources[0];
 }
 
 function getAtlasConfig() {
@@ -374,6 +365,7 @@ function syncAtlasSentinelState() {
 
 function getAtlasSentinelGuardStatus() {
   if (!isSentinelProvider()) return { blocked: false, reason: 'provider' };
+  if (!atlasConfig.wmsUrl) return { blocked: true, reason: 'configuration' };
   if (atlasConfig.sentinelCreditGuard === false) return { blocked: false, reason: 'disabled' };
   if (!state.sentinelLiveTiles) return { blocked: true, reason: 'disarmed' };
   if (state.sentinelRateLimitedUntil > Date.now()) {
@@ -423,7 +415,9 @@ function updateAtlasSentinelUI() {
   if (zoomVal) zoomVal.textContent = `Z${minZoom}+`;
 
   if (!status) return;
-  if (!guardEnabled) {
+  if (!atlasConfig.wmsUrl) {
+    status.textContent = SENTINEL_SETUP_MESSAGE;
+  } else if (!guardEnabled) {
     status.textContent = 'Guard disabled. Sentinel WMS may request tiles.';
   } else if (!isSentinel) {
     status.textContent = `${getDefaultAtlasProviderLabel()} active. Sentinel source: ${atlasConfig.wmsSourceLabel}.`;
@@ -739,6 +733,7 @@ function captureUnavailableMessage() {
     if (guardStatus.blocked && guardStatus.reason === 'cooldown') {
       return 'Render overlay first: Sentinel is cooling down after a rate limit.';
     }
+    if (guardStatus.reason === 'configuration') return SENTINEL_SETUP_MESSAGE;
     if (guardStatus.blocked) return 'Render overlay first: Sentinel tiles are disarmed.';
   }
   return 'Render overlay first to use Overlay or Split.';
@@ -1788,7 +1783,9 @@ function applyAtlasTiles(idx, date) {
     updateWindowDisplay(date, state.windowDays);
     updateAtlasSentinelUI();
     syncCaptureControls();
-    if (guardStatus.reason === 'zoom') {
+    if (guardStatus.reason === 'configuration') {
+      setTileStatus(SENTINEL_SETUP_MESSAGE, 'info');
+    } else if (guardStatus.reason === 'zoom') {
       setTileStatus(`Sentinel guarded below Z${guardStatus.minZoom}. Zoom in or lower the Sentinel zoom gate.`, 'info');
     } else if (guardStatus.reason === 'cooldown') {
       const seconds = Math.max(1, Math.ceil((guardStatus.until - Date.now()) / 1000));

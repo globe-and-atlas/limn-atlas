@@ -1,0 +1,211 @@
+[
+  {
+    "key": "bhdfsi",
+    "acronym": "BH-DFSI",
+    "name": "Burned Hillside Surface Context Score",
+    "implementedFormula": "max(0, 0.15 − NBR) × max(0, BSI + 0.1) × max(0, 0.35 − NDVI)",
+    "inferenceLimit": "Hillside reflectance cannot establish debris-flow susceptibility.",
+    "bbox": [
+      -119.6739451,
+      34.4037576,
+      -119.5860549,
+      34.4762424
+    ],
+    "evalscriptSha256": "0b9dde5554ba082d5f3aebb8dc1ea7a698f1dc715c2ff7ffc5de0725a39629f9",
+    "acquisitionTimestamp": null,
+    "sceneId": null,
+    "cloudCover": null,
+    "renderDate": null,
+    "images": null
+  },
+  {
+    "key": "lfmpi",
+    "acronym": "LFMPI",
+    "name": "Live Fuel Moisture Deficit Proxy",
+    "implementedFormula": "FuelGate × WaterReject × (1 − NDMI) / 2",
+    "inferenceLimit": "The reflectance contrast does not quantify live-fuel moisture.",
+    "bbox": [
+      -118.1957804,
+      34.1347535,
+      -117.8442196,
+      34.4252465
+    ],
+    "evalscriptSha256": "11cdc137c7a655ba892d0bd2b46081c406b10549320ea506c611c71e8272d925",
+    "acquisitionTimestamp": null,
+    "sceneId": null,
+    "cloudCover": null,
+    "renderDate": null,
+    "images": null
+  },
+  {
+    "key": "peti",
+    "acronym": "PETI",
+    "name": "Phytoplankton Bloom Context Proxy",
+    "implementedFormula": "WaterGate × max[0, NDCI × RedEdgeContrast × 8]",
+    "inferenceLimit": "Water reflectance alone cannot establish bloom identity or whether the bloom produces toxins.",
+    "bbox": [
+      -83.5415609,
+      41.397348,
+      -82.8384391,
+      41.922652
+    ],
+    "evalscriptSha256": "91b1a62f7a21526053296030d32b83958c8d5cb0ed871bc6100b8774033a4890",
+    "acquisitionTimestamp": null,
+    "sceneId": null,
+    "cloudCover": null,
+    "renderDate": null,
+    "images": null
+  },
+  {
+    "key": "csrc",
+    "acronym": "CSRC",
+    "name": "Surface Scum Context Composite",
+    "implementedFormula": "WaterGate × max(0, NDCI + NIRScumBoost) × (1 − TurbidityReject)",
+    "inferenceLimit": "Scum, turbidity, and wind-driven patterns can produce similar water-surface contrast.",
+    "bbox": [
+      119.8684391,
+      30.919351,
+      120.5715609,
+      31.520649
+    ],
+    "evalscriptSha256": "6d62ff15dc2cbdb8cc2affc1e63029cc53cb2d5a82d9c528519701f71cf61a1f",
+    "acquisitionTimestamp": null,
+    "sceneId": null,
+    "cloudCover": null,
+    "renderDate": null,
+    "images": null
+  },
+  {
+    "key": "rrfi",
+    "acronym": "RRFI",
+    "name": "Riparian Dry-Bare Context Composite",
+    "implementedFormula": "max(0, 0.3−NDVI) × max(0, −NDWI) × max(0, BSI) × 40",
+    "inferenceLimit": "Riparian vegetation loss requires a temporal baseline.",
+    "bbox": [
+      -106.1257804,
+      35.5472337,
+      -105.7742196,
+      35.8327663
+    ],
+    "evalscriptSha256": "7fca4d0d876ceed006e5446ed2b2be75ae766062e612d69bf0b3589e00a0ee3f",
+    "acquisitionTimestamp": null,
+    "sceneId": null,
+    "cloudCover": null,
+    "renderDate": null,
+    "images": null
+  },
+  {
+    "key": "npdefi",
+    "acronym": "NPDefI",
+    "name": "Red-Edge and SWIR Crop Contrast Proxy",
+    "implementedFormula": "I[NDVI>0.2] × clip({[(B04−B05)/(B04+B05)] − [(B12−B11)/(B12+B11)]} + 0.5, 0, 1)",
+    "inferenceLimit": "Crop reflectance alone cannot distinguish nitrogen from phosphorus limitation.",
+    "bbox": [
+      -93.7957804,
+      41.4585314,
+      -93.4442196,
+      41.7214686
+    ],
+    "evalscriptSha256": "3918612e67706aaf23086ffdf85ca0c7cf23a7a1d43c58b9729d39e7f96782ad",
+    "acquisitionTimestamp": null,
+    "sceneId": null,
+    "cloudCover": null,
+    "renderDate": null,
+    "images": null
+  },
+  {
+    "key": "pdsdi",
+    "acronym": "PDSDI",
+    "name": "Crop Red-Edge and Dryness Context",
+    "implementedFormula": "max(0, 0.6−NDRE) × max(0, B11/B08−0.5) × 4",
+    "inferenceLimit": "Crop type, growth stage, and moisture can each change the response.",
+    "bbox": [
+      -90.3957804,
+      40.5867748,
+      -90.0442196,
+      40.8532252
+    ],
+    "evalscriptSha256": "20783c232fdbaee98e94cc0b75145ff4b3892480a9f819dfa1c1130b4a50ecc1",
+    "acquisitionTimestamp": null,
+    "sceneId": null,
+    "cloudCover": null,
+    "renderDate": null,
+    "images": null
+  },
+  {
+    "key": "ecaci",
+    "acronym": "EC-ACI",
+    "name": "Urban Canopy-Loss & Dry-Surface Context Index",
+    "implementedFormula": "max(0, 0.4 − NDVI) × max(0, MSI − 0.8) × 3",
+    "inferenceLimit": "Surface reflectance does not measure temperature or canopy loss over time.",
+    "bbox": [
+      -112.2457804,
+      33.3033346,
+      -111.8942196,
+      33.5966654
+    ],
+    "evalscriptSha256": "404e2c8f8fbf25c7db7430819be33945f68b7e7c81422aa3d750034233f855d1",
+    "acquisitionTimestamp": null,
+    "sceneId": null,
+    "cloudCover": null,
+    "renderDate": null,
+    "images": null
+  },
+  {
+    "key": "hsai",
+    "acronym": "HSAI",
+    "name": "Low-Vegetation Bare-Surface Context",
+    "implementedFormula": "max(0, 0.3−NDVI) × max(0, BSI+0.05) × 6",
+    "inferenceLimit": "Low vegetation and bare surfaces do not measure access to shade.",
+    "bbox": [
+      -95.5457804,
+      29.6074029,
+      -95.1942196,
+      29.9125971
+    ],
+    "evalscriptSha256": "b39cbf21005007b03f92e691fff09257454c3c8f881bcb2fb1df5b82ccc32223",
+    "acquisitionTimestamp": null,
+    "sceneId": null,
+    "cloudCover": null,
+    "renderDate": null,
+    "images": null
+  },
+  {
+    "key": "mepsi",
+    "acronym": "MEPSI",
+    "name": "Open Shallow-Water Pond Context",
+    "implementedFormula": "I[NDWI>0.1 and NDVI<0.15 and NDCI<0.05] × max(0, NDWI) × 3",
+    "inferenceLimit": "Open-water reflectance does not measure methane release from ponds.",
+    "bbox": [
+      75.6484391,
+      62.3376672,
+      76.3515609,
+      62.6623328
+    ],
+    "evalscriptSha256": "8327311c23f1b6dc5f8207d88daf37fc8710b22a678a69f7db9fa57390f2e3ca",
+    "acquisitionTimestamp": null,
+    "sceneId": null,
+    "cloudCover": null,
+    "renderDate": null,
+    "images": null
+  },
+  {
+    "key": "dlpehi",
+    "acronym": "DLPEHI",
+    "name": "Sparse-Vegetation and Bare-Soil Dryland Context",
+    "implementedFormula": "I[0.05<NDVI<0.35] × I[−0.3<NDWI<0.1] × max(0, BSI + 0.1) × 5",
+    "inferenceLimit": "Sparse vegetation and bare soil do not establish locust egg-laying habitat.",
+    "bbox": [
+      41.6484391,
+      8.6527674,
+      42.3515609,
+      9.3472326
+    ],
+    "evalscriptSha256": "474d5fcc1099714c3bb0f6b7dc4cd354fcb24c2f6485296932a0ad33fd351a59",
+    "acquisitionTimestamp": null,
+    "sceneId": null,
+    "cloudCover": null,
+    "renderDate": null,
+    "images": null
+  }
+]

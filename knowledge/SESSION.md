@@ -1,5 +1,25 @@
 # Session Log
 
+## 2026-12-08 — Static Limn Atlas showcase
+
+**Goal:** Show scene-documented index comparisons alongside a cloneable MIT repository.
+**Agent:** OpenAI Codex
+**Handoff-from:** Claude Code CLI
+**Handoff-type:** continuation
+**Status:** Static page and credential-free checks complete. CDSE renders and the final `demo-v1` tag are pending.
+**Verdict:** pending
+
+- The October visual screen is preserved in `.tmp/science_observations.json`. The 11 context-visible keys are the selection.
+- The isolated decision commit is `2d6e558`. Both legacy instance identifiers were removed from tracked content in the implementation. The browser and CLI paths now give setup instructions when no WMS is configured.
+- Selection from the October screen: BH-DFSI, LFMPI, PETI, CSRC, RRFI, NPDefI, PDSDI, EC-ACI, HSAI, MEPSI, DLPEHI. The source registry is unchanged.
+- Tests run: `npm test`, `node tests/test_atlas_gee_smoke.mjs`, `node tests/test_atlas_sentinel_toggle.mjs`, `PYTHONPATH=execution python3 -B -m unittest discover -s tests -p test_render_demo_gallery.py -v`, `node tests/test_demo_gallery_browser.mjs --screenshots`, `python3 -B execution/audit_atlas_evalscripts.py`, and `git diff --check`. The real local public-config endpoint returned the WMS URL from a disposable synthetic .env fixture. Both existing WMS capture CLIs exited 2 with instructions when config was absent.
+- Dry-run listed all 11 bboxes. The gallery captures in `.tmp/demo_qc/gallery-1280.png` and `.tmp/demo_qc/gallery-390.png` total about 576 KiB and show the pre-render state without overflow or external requests. Replace them with captures of the rendered gallery once credentials are available.
+- Renders: all 11 are pending. No remote scenes were requested because `.env` is absent. Add CDSE_CLIENT_ID and CDSE_CLIENT_SECRET to the checkout’s ignored .env, run `python3 execution/render_demo_gallery.py`, review each pair and provider skip reason, rerun the browser capture and hash checks, commit the image assets and final manifest, then tag that commit `demo-v1`. The independent Claude review is pending.
+- Copernicus pins are verified by comparing Catalog product identity and time to both Process tile metadata responses. The unchanged registry formula runs through a TILE adapter that admits one matching product.
+
+S.D.G.: Preprint readers get a direct comparison, with the registry and acquisition provenance available for expert inspection.
+Feynman gap: Live CDSE product-path matching, the image pairs, and visible per-card acquisition provenance remain unverified until an authenticated render succeeds.
+
 ## 2026-10-25 — Scientific QC of committed Atlas
 
 **Goal:** Audit 91 proposed specifications, 37 live overlays, and separate Sentinel demonstrators after commit `adb07e2`.
@@ -87,3 +107,4 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-10-05 21:51 — commit: feat: add visual alignment QC script and knowledge base for Limn Atlas indices | execution/qc_atlas_visual_alignment.py,knowledge/DECISIONS.md,knowledge/ERRORS.md,knowledge/INDEX.md,knowledge/SESSION.md
 - 2026-10-25 08:18 — commit: fix: secure Atlas catalog and clarify imagery provenance | .env.example,README.md,atlas.html,config.example.js,execution/capture_atlas_articles.py
 - 2026-10-25 08:32 — commit: test: document Atlas scientific QC and detect WMS error imagery | execution/qc_atlas_visual_alignment.py,knowledge/ERRORS.md,knowledge/INDEX.md,knowledge/REFLECTIONS.jsonl,knowledge/SESSION.md
+- 2026-12-08 06:29 — commit: docs: record showcase goal and static demo decision | knowledge/DECISIONS.md,knowledge/context.md

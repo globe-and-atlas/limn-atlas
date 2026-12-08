@@ -4,7 +4,7 @@ A browser-based registry and rendering surface for **91 proposed environmental r
 
 Atlas is not a detector catalogue. It is a **hypothesis registry**: every record states what it actually computes, what it cannot establish, how mature the implementation is, and what evidence would be required to promote it. Records that fail, get superseded, or are retired stay visible rather than disappearing.
 
-Atlas is published as a preprint — *The Global Spectral Index Atlas (GSIA)*, [current version 3](https://doi.org/10.22541/essoar.15004217/v3). This repository is its live implementation surface. Registry source and the machine-readable supplement live at [globe-and-atlas/remote-sensing-research](https://github.com/globe-and-atlas/remote-sensing-research).
+Atlas is published as a preprint — *The Global Spectral Index Atlas (GSIA)*, [current version 3](https://doi.org/10.22541/essoar.15004217/v3). This repository includes the [static gallery](docs/index.html) and a viewer you can run locally. Registry source and the machine-readable supplement live at [globe-and-atlas/remote-sensing-research](https://github.com/globe-and-atlas/remote-sensing-research).
 
 **Live formula overlays require the Sentinel WMS switch.** The default Earth Engine view shows True Color context for every entry. When Sentinel WMS is armed, 37 of the 91 records can execute a per-index evalscript; the remaining 54 are documented as non-live or specified concepts. Every renderable evalscript is checked by a static band-declaration and output-shape audit before it ships.
 
@@ -124,17 +124,25 @@ dlpehi: {
 
 ## Running it
 
+1. Run `npm install` and copy `.env.example` to `.env`.
+2. Create a [Copernicus Data Space Ecosystem account](https://dataspace.copernicus.eu/).
+3. In the Sentinel Hub Dashboard, open **User Settings → OAuth clients** and create a client. Save the ID and secret as `CDSE_CLIENT_ID` and `CDSE_CLIENT_SECRET` in your local `.env`. These power the acquisition-date lookup and the gallery renderer. [OAuth instructions](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Overview/Authentication.html)
+4. In the Dashboard's **Configuration Utility**, create a configuration from the Simple WMS template. Add a layer with ID `SENTINEL-2-L2A`, choose Sentinel-2 L2A as the data source, and verify that the layer accepts evalscripts requesting SCL and CLM. Set `SH_WMS_URL` to the instance's full WMS endpoint. [WMS configuration instructions](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/OGC.html)
+5. Run `npm start`, open `http://127.0.0.1:4177/atlas.html`, and switch Sentinel on for live formula overlays. The server keeps the OAuth secret and token out of browser responses. Keep service-account JSON, private keys, and tokens out of Git.
+
+The default Earth Engine True Color view also uses a service account. See `readServiceAccount()` in `server/gee_tile_server.mjs` for the accepted environment variables.
+
+### Regenerate the static gallery
+
 ```bash
-npm install
-cp .env.example .env                  # fill server credentials only
-node server/gee_tile_server.mjs      # tile server on :4177
+python3 -m pip install python-dotenv requests Pillow
+python3 execution/render_demo_gallery.py --dry-run
+python3 execution/render_demo_gallery.py
 ```
 
-Open `http://127.0.0.1:4177/atlas.html`.
+Run from the repository root with Node installed and CDSE OAuth values in `.env`. Catalog supplies the product ID and acquisition time. The renderer requires both Process API responses to report the same Sentinel-2 L2A tile before saving the pair. The search uses each bookmark's 15-day window, with a 30% tile cloud-cover ceiling. Per-card limits are part of the gallery selection, and the manifest records the SHA-256 of the unmodified registry evalscript.
 
-The default Earth Engine view renders True Color context and needs a service-account credential. Live Atlas formulas use the guarded Sentinel WMS switch. The built-in WMS instance advertises `SENTINEL-2-L2A`; optical evalscripts now require its SCL and CLM quality bands. An alternate WMS instance must supply the same bands and surface-reflectance product. See `readServiceAccount()` in `server/gee_tile_server.mjs` for accepted Earth Engine environment variables.
-
-The optional scene-date catalog uses `CDSE_CLIENT_ID` and `CDSE_CLIENT_SECRET` from the server's `.env`. The browser receives only dates from `/api/catalog/dates`; it never receives the OAuth secret or token. The server will not serve `.env` or the legacy `config-v1.js`. Never commit service-account JSON, private keys, or tokens.
+Serve `docs/` with `python3 -m http.server --directory docs 8080` to preview the static page.
 
 ---
 

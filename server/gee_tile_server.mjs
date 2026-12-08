@@ -382,7 +382,7 @@ const server = http.createServer(async (req, res) => {
             ATLAS_GEE_TILE_ENDPOINT: '/api/gee/tiles',
             ATLAS_WMS_SOURCE: 'configured',
             ATLAS_WMS_LAYER: process.env.ATLAS_WMS_LAYER || 'SENTINEL-2-L2A',
-            SH_WMS_URL: process.env.ATLAS_WMS_URL || '',
+            SH_WMS_URL: (process.env.SH_WMS_URL || process.env.ATLAS_WMS_URL || '').trim(),
             ATLAS_VIEWER_WMS_URL: process.env.ATLAS_VIEWER_WMS_URL || '',
             ATLAS_SENTINEL_MIN_ZOOM: Number(process.env.ATLAS_SENTINEL_MIN_ZOOM || 14),
         };

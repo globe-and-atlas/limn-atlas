@@ -51,7 +51,7 @@
 - Consequence: priority shifts to curated, scene-documented static images and to clone-and-run quality (setup docs, own-credential defaults).
 
 ## 2026-12-08 — Bring-your-own Copernicus instance; Codex builds, Claude reviews
-- Decision: remove the hardcoded CDSE WMS instance defaults (`959ea2c5…`, `83a6b821…`); cloners configure their own via `.env`.
+- Decision: remove both hardcoded CDSE WMS instance defaults. Cloners configure their own via `.env`.
 - Why: cloners were spending Daniel's Processing Units, and a stranger's clone would fail silently once the quota ran out.
 - Follow-up for Daniel: the IDs remain in public git history, so retire or regenerate the instance in the Copernicus dashboard after demo renders finish.
 - Workflow: Codex implements the static demo (tag `demo-v1`); Claude Code reviews the commit and screenshots.

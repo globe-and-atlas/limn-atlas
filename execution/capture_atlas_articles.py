@@ -34,7 +34,6 @@ except ImportError:  # pragma: no cover - optional local convenience only.
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT_ROOT = ROOT / ".tmp" / "atlas_article_captures"
-DEFAULT_WMS_URL = "https://sh.dataspace.copernicus.eu/ogc/wms/959ea2c5-5892-4b36-82b3-76e6bdb93c8a"
 DEFAULT_WMS_LAYER = "SENTINEL-2-L2A"
 DEFAULT_TARGETS = ["bhdfsi", "lfmpi", "peti", "epdi", "ecaci", "tdrasi"]
 TARGET_ALIASES = {"edpi": "epdi", "bh-dfsi": "bhdfsi", "sf-eii": "sfeii", "tdr-asi": "tdrasi"}
@@ -642,7 +641,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--window-days", type=int, default=15)
     parser.add_argument("--maxcc", type=int, default=30)
     parser.add_argument("--timeout", type=int, default=45)
-    parser.add_argument("--wms-url", default="", help="Explicit Sentinel Hub WMS URL. Omit to use local config-v1.js or the public default.")
+    parser.add_argument("--wms-url", default="", help="Explicit Sentinel Hub WMS URL. Defaults to SH_WMS_URL in .env or local config-v1.js.")
     parser.add_argument("--wms-layer", default="", help="Default WMS layer for indices without an index-specific wmsLayer.")
     parser.add_argument("--skip-catalog", action="store_true", help="Skip optional CDSE STAC and Sentinel Hub Catalog metadata lookups.")
     return parser.parse_args()
@@ -652,15 +651,15 @@ def main() -> int:
     args = parse_args()
     load_local_env()
     local_config = read_local_browser_config()
-    if args.wms_url:
-        wms_url = args.wms_url
-        args.wms_endpoint_label = "explicit"
+    wms_url = (args.wms_url or os.getenv("SH_WMS_URL") or os.getenv("ATLAS_WMS_URL") or "").strip()
+    if wms_url:
+        args.wms_endpoint_label = "explicit" if args.wms_url else "environment"
     elif local_config.get("wms_url"):
         wms_url = str(local_config["wms_url"])
         args.wms_endpoint_label = "local-config"
     else:
-        wms_url = DEFAULT_WMS_URL
-        args.wms_endpoint_label = "default-public"
+        print("Set SH_WMS_URL in .env or pass --wms-url with your Sentinel Hub WMS endpoint.", file=sys.stderr)
+        return 2
     default_layer = args.wms_layer or local_config.get("wms_layer") or DEFAULT_WMS_LAYER
 
     requested = [part.strip() for part in args.targets.split(",") if part.strip()]

@@ -1,10 +1,6 @@
 #!/usr/bin/env python3
 """
-QC Limn Atlas bookmark signal strength via public Sentinel Hub WMS.
-
-This script intentionally does not read config-v1.js, .env, or credentials. It
-uses the same public Atlas fallback WMS endpoint/layer that atlas-app.js uses
-when no runtime config is supplied.
+QC Limn Atlas bookmark signal strength via the operator's Sentinel Hub WMS.
 """
 
 from __future__ import annotations
@@ -14,6 +10,7 @@ import base64
 import io
 import json
 import math
+import os
 import subprocess
 import sys
 import time
@@ -23,6 +20,7 @@ from pathlib import Path
 from typing import Any
 
 import requests
+from dotenv import load_dotenv
 from PIL import Image
 
 
@@ -31,8 +29,16 @@ OUT_DIR = ROOT / ".tmp"
 JSON_OUT = OUT_DIR / "atlas_bookmark_qc.json"
 MD_OUT = OUT_DIR / "atlas_bookmark_qc.md"
 
-DEFAULT_WMS_URL = "https://sh.dataspace.copernicus.eu/ogc/wms/959ea2c5-5892-4b36-82b3-76e6bdb93c8a"
 DEFAULT_WMS_LAYER = "SENTINEL-2-L2A"
+WMS_SETUP_MESSAGE = "Set SH_WMS_URL in .env or pass --wms-url with your Sentinel Hub WMS endpoint."
+
+
+def configured_wms_url(explicit: str = "") -> str:
+    load_dotenv(ROOT / ".env", override=True)
+    return next(
+        (value.strip() for value in (explicit, os.getenv("SH_WMS_URL", ""), os.getenv("ATLAS_WMS_URL", "")) if value.strip()),
+        "",
+    )
 
 
 @dataclass
@@ -433,11 +439,11 @@ def write_markdown(results: list[QcResult], args: argparse.Namespace, md_out: Pa
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="QC renderable Limn Atlas bookmarks via public WMS overlay pixels.")
+    parser = argparse.ArgumentParser(description="QC renderable Limn Atlas bookmarks via WMS overlay pixels.")
     parser.add_argument("--size", type=int, default=512, help="WMS tile width/height in pixels.")
     parser.add_argument("--window-days", type=int, default=15, help="Days before bookmark date included in WMS time range.")
     parser.add_argument("--maxcc", type=int, default=30, help="Sentinel Hub max cloud cover percentage.")
-    parser.add_argument("--wms-url", default=DEFAULT_WMS_URL, help="Sentinel Hub OGC WMS endpoint to use for bookmark QC.")
+    parser.add_argument("--wms-url", default="", help="Sentinel Hub OGC WMS endpoint. Defaults to SH_WMS_URL in .env.")
     parser.add_argument("--timeout", type=int, default=30, help="HTTP timeout per WMS request in seconds.")
     parser.add_argument("--limit", type=int, default=0, help="Optional renderable index limit for debugging.")
     parser.add_argument("--sweep-days", type=int, default=60, help="Days before/after bookmark date to test for stronger signal.")
@@ -464,6 +470,10 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
+    args.wms_url = configured_wms_url(args.wms_url)
+    if not args.wms_url:
+        print(WMS_SETUP_MESSAGE, file=sys.stderr)
+        return 2
     OUT_DIR.mkdir(exist_ok=True)
     indices = load_indices()
 

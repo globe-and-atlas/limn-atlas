@@ -3,8 +3,8 @@
 | File | Type | Summary |
 |------|------|---------|
 | [context.md](context.md) | domain | Project identity, stack, constraints |
-| [SESSION.md](SESSION.md) | log | Active work and checkpoints; 2026-10-25 Atlas QC follow-up |
-| [DECISIONS.md](DECISIONS.md) | log | Architecture and scope decisions; 2026-10-25 server-side catalog and L2A QA |
+| [SESSION.md](SESSION.md) | log | Active work and checkpoints; 2026-12-08 static showcase |
+| [DECISIONS.md](DECISIONS.md) | log | Architecture and scope decisions; 2026-12-08 static showcase and operator WMS configuration |
 | [ERRORS.md](ERRORS.md) | log | Errors, causes, and fixes; 2026-10-25 credential, cloud, date, and server corrections |
 | [domain/deps.md](domain/deps.md) | domain | 2026-10-25 dependency updates and residual upstream audit findings |
 | [domain/scientific_qc_2026_10_25.md](domain/scientific_qc_2026_10_25.md) | domain | 2026-10-25 full registry and live-overlay scientific QC limits |

@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "start": "node server/gee_tile_server.mjs",
-    "test": "npm run test:families && npm run test:formula && npm run test:lfmpi && npm run test:smpdi && npm run test:bookmark-dates && npm run test:catalog && npm run test:cloud-mask",
+    "test": "npm run test:families && npm run test:formula && npm run test:lfmpi && npm run test:smpdi && npm run test:bookmark-dates && npm run test:catalog && npm run test:cloud-mask && node --test tests/test_demo_registry.mjs",
     "test:families": "node tests/test_atlas_capability_families.mjs",
     "test:formula": "node tests/test_atlas_formula_v2.mjs",
     "test:lfmpi": "node tests/test_atlas_lfmpi.mjs",

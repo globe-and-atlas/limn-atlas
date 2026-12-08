@@ -2,9 +2,8 @@
 """
 Test replacement Atlas bookmarks for weak or blank proof targets.
 
-This script intentionally does not read config-v1.js, .env, or credentials. It
-uses the public Atlas WMS path through qc_atlas_bookmarks.py and writes a
-ranked candidate report under .tmp/.
+Uses the operator-configured WMS endpoint through qc_atlas_bookmarks.py and
+writes a ranked candidate report under .tmp/.
 """
 
 from __future__ import annotations
@@ -20,7 +19,7 @@ from typing import Any
 
 import requests
 
-from qc_atlas_bookmarks import classify, fetch_metrics, load_indices, signal_score
+from qc_atlas_bookmarks import WMS_SETUP_MESSAGE, classify, configured_wms_url, fetch_metrics, load_indices, signal_score
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -99,6 +98,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--size", type=int, default=384, help="WMS tile size in pixels.")
     parser.add_argument("--window-days", type=int, default=15, help="Days before candidate date included in WMS time range.")
     parser.add_argument("--maxcc", type=int, default=30, help="Sentinel Hub max cloud cover percentage.")
+    parser.add_argument("--wms-url", default="", help="Sentinel Hub OGC WMS endpoint. Defaults to SH_WMS_URL in .env.")
     parser.add_argument("--timeout", type=int, default=30, help="HTTP timeout per WMS request.")
     parser.add_argument("--keys", default="", help="Optional comma-separated index keys to test.")
     return parser.parse_args()
@@ -106,6 +106,10 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
+    args.wms_url = configured_wms_url(args.wms_url)
+    if not args.wms_url:
+        print(WMS_SETUP_MESSAGE, file=sys.stderr)
+        return 2
     OUT_DIR.mkdir(exist_ok=True)
     keys = {key.strip() for key in args.keys.split(",") if key.strip()}
     by_key = {index["key"]: index for index in load_indices()}

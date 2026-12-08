@@ -131,3 +131,54 @@ criterion below is independently checkable.
 - Replacing or re-scoring the existing signal-strength QC (`.tmp/atlas_bookmark_qc.md`)
 - Fixing any bookmark found to misalign — this pass only classifies; fixes are a follow-up decision
 - The empirical benchmark tracked in `remote-sensing-research/task.md` (independent labels, hard negatives, holdouts) — that is a statistical validation project, not this visual plausibility check
+
+## 2026-12-08 — Static Limn Atlas showcase
+
+Verification captures: `.tmp/demo_qc/`. Existing October QC evidence is read-only.
+
+- [x] A1. The former primary instance prefix is absent from tracked files.
+- [x] A2. The former viewer instance prefix is absent from tracked files.
+- [x] A3. Arming Sentinel without WMS configuration visibly names `SH_WMS_URL`.
+- [x] A4. The public config endpoint serves `SH_WMS_URL` from `.env`.
+- [x] A5. Bookmark QC exits with an actionable error when WMS is missing.
+- [x] A6. Article capture exits with an actionable error when WMS is missing.
+- [x] A7. The example environment documents the required L2A, SCL and CLM layer inputs.
+- [x] A8. README setup numbers the CDSE account, OAuth client and WMS instance steps.
+- [x] A9. A regression test rejects literal default WMS instance URLs.
+- [x] B1. Live rendering reports missing CDSE OAuth settings before any request.
+- [x] B2. The renderer fetches comparison images through the OAuth Process API.
+- [x] B3. The renderer reads overlay scripts directly from the registry.
+- [ ] B4a. The renderer writes a PNG for each successful overlay under `docs/img/`.
+- [ ] B4b. The matching True Color PNG uses the same bbox.
+- [ ] B4c. The matching True Color PNG uses the same acquisition.
+- [ ] B5. An unresolved Catalog acquisition produces a logged skip.
+- [ ] B6. Each rendered manifest entry includes key, acronym, name, implemented formula, inference limit, bbox, acquisition time, product ID, cloud cover, script hash and render date.
+- [x] B7. A test compares manifest script hashes with the registry at HEAD.
+- [x] B8. Dry-run lists the 11 selected keys with bboxes without making requests.
+- [x] C1. The browser network log records only requests inside the static page directory.
+- [ ] C2. Overlay and True Color appear beside each other per card.
+- [x] C3. The implemented formula appears on each card.
+- [ ] C4a. Each rendered card shows the acquisition timestamp.
+- [ ] C4b. Each rendered card shows the scene ID.
+- [x] C5. Each card carries one inference-limit sentence.
+- [x] C6. Only the header states the registry, live and validation counts.
+- [x] C7a. The page links the repository.
+- [x] C7b. The page links preprint DOI 10.22541/essoar.15004217/v3.
+- [x] C7c. The page links the exact regenerate command.
+- [x] C8. The forbidden strings are absent from visible content.
+- [x] C9. The page fits a 390px viewport without horizontal scrolling.
+- [x] C10. The dark palette and technical layout follow atlas.html.
+- [x] D1a. The October 25 context-visible list is recovered from the visual screen output.
+- [x] D1b. The selected keys match that 11-record list.
+- [x] D2. No record marked unusable in the screen is selected.
+- [x] D3a. The page states the number of live records outside the selection.
+- [x] D3b. The unfeatured count links the full registry.
+- [x] V1. The Node suite passes.
+- [x] V2. The GEE browser smoke passes.
+- [x] V3. The Sentinel browser smoke passes.
+- [x] V4. The new demo verification tests pass.
+- [x] V5. The evalscript structural audit passes.
+- [x] V6. Git reports no whitespace errors.
+- [x] V7a. A 1280px screenshot is saved in the verification capture directory.
+- [x] V7b. A 390px screenshot is saved in the verification capture directory.
+- [ ] V8. A fresh Claude review checks the final commit and screenshots.

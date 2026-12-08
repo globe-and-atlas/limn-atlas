@@ -31,7 +31,7 @@ function contentType(filePath) {
   }[ext] || 'application/octet-stream';
 }
 
-function createStaticServer() {
+function createStaticServer({ configured = true } = {}) {
   return http.createServer((req, res) => {
     const requestUrl = new URL(req.url, 'http://127.0.0.1');
     const urlPath = decodeURIComponent(requestUrl.pathname);
@@ -42,8 +42,8 @@ function createStaticServer() {
         IMAGE_PROVIDER: "gee",
         GEE_TILE_ENDPOINT: "/api/gee/tiles",
         ATLAS_GEE_TILE_ENDPOINT: "/api/gee/tiles",
-        SH_WMS_URL: "/atlas-wms",
-        ATLAS_VIEWER_WMS_URL: "/viewer-wms",
+        SH_WMS_URL: ${JSON.stringify(configured ? '/atlas-wms' : '')},
+        ATLAS_VIEWER_WMS_URL: ${JSON.stringify(configured ? '/viewer-wms' : '')},
         SENTINEL_CREDIT_GUARD: true,
         SENTINEL_LIVE_TILES: false,
         SENTINEL_MIN_ZOOM: 14,
@@ -560,6 +560,23 @@ try {
     if (catalogCollections.length !== before) {
       throw new Error(`${key} has no configured catalog and must not claim S1/S2 dates: ${JSON.stringify(catalogCollections)}`);
     }
+  }
+
+  const unconfigured = createStaticServer({ configured: false });
+  try {
+    const unconfiguredPort = await listen(unconfigured);
+    await page.goto(`http://127.0.0.1:${unconfiguredPort}/atlas.html`, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.getAtlasProviderState && document.querySelector('.atlas-btn.active'));
+    await page.evaluate(() => document.getElementById('atlas-toggle-sentinel-live').click());
+    await page.waitForFunction(() => {
+      const status = document.getElementById('atlas-sentinel-status');
+      return status?.checkVisibility()
+        && status.textContent.includes('SH_WMS_URL')
+        && status.textContent.includes('.env')
+        && window.getAtlasProviderState().sentinelLiveTiles;
+    });
+  } finally {
+    await new Promise(resolve => unconfigured.close(resolve));
   }
 
   if (pageErrors.length) {
