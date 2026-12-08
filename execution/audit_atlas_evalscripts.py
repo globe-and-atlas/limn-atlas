@@ -4,9 +4,8 @@
 Read-only. Does NOT modify src/atlas-indices.js. Complements Codex's
 pixel-signal QC (qc_atlas_bookmarks.py) by catching a class of silent
 bug the pixel QC cannot: an evalscript that references a Sentinel-2 band
-via `sample.Bxx` that it never declared in `setup()` input. Such a band
-evaluates to 0 in the Sentinel Hub engine, silently corrupting the math
-and any downstream QC verdict.
+via `sample.Bxx` that it never declared in `setup()` input. An undeclared
+input can silently corrupt the calculation and downstream QC.
 
 Checks per renderable index:
   1. Every `sample.Bxx` referenced is declared in the setup() input list.

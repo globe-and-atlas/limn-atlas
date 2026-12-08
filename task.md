@@ -199,3 +199,19 @@ Disposable workspace: `.tmp/disposable/scene-coverage/`. Final captures: `.tmp/d
 - [x] The final screenshots show the gallery at 1280px and 390px.
 - [x] The required verification suite passes.
 - [x] The local demo-v1 tag points to the final correction commit.
+
+## Public claims correction
+
+- [x] README sensor counts match live registry code.
+- [x] README source counts match the registry.
+- [x] README event-reference counts match the bookmark map.
+- [x] README palette count matches the live records.
+- [x] README states the verified optical mask and its snow/ice exception.
+- [x] README identifies the omitted display scales.
+- [x] CI installs the lockfile on push.
+- [x] CI installs the lockfile on pull requests.
+- [x] CI runs the Node verification suite.
+- [x] CI fails when the evalscript audit flags a script.
+- [x] The new test reconciles README sensor counts with the registry.
+- [x] The ignored draft contains source-first field proposals for B1–B4.
+- [x] The local CI-equivalent commands pass.

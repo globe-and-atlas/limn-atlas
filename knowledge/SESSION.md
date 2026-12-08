@@ -1,5 +1,24 @@
 # Session Log
 
+## 2026-12-08 — Public claims correction
+
+**Goal:** Match the public README to the executable registry and prepare source-first wording for approval.
+**Agent:** OpenAI Codex
+**Handoff-from:** Claude Code CLI
+**Handoff-type:** continuation
+**Status:** README corrections and CI verified locally. Per-record draft awaiting Daniel’s approval.
+**Verdict:** pending
+
+- Counted 36 Sentinel-2 overlays and one Sentinel-5P overlay (SACI). Counted 55 sourced records, split 37 live and 18 non-live. The bookmark map has 90 event references across 18 records. Live overlays use 12 distinct palettes.
+- The common SCL/CLM gate retains SCL 4, 5, and 6. SABSI also retains SCL 11. The live formula audit confirmed the six nominated missing display gains and found two more: KCDSI ×3 and PDCSI ×4.
+- Added the README sensor reconciliation test to `npm test` and an Actions workflow for pushes and pull requests. Local `npm ci`, `npm test`, `python3 execution/audit_atlas_evalscripts.py` (37 audited, zero flagged), the standalone sensor test, and `git diff --check` passed. The hosted workflow is pending a future push. The existing npm dependency tree reported six advisories during install.
+- The ignored approval draft is `.tmp/claims_rewrite_draft.md` (about 90 KiB). Counts by section B1–B4 are 46, 33, 3, and 8. B1 includes a broader set of operational and specificity claims plus the CDUAI mask-description discrepancy. The source fields of all 91 records match the authoritative v3 supplement. The draft maps each proposed change to that supplement’s file and column. Retain it until Daniel accepts, revises, or rejects the draft.
+- Registry files in Limn Atlas and remote-sensing-research are unchanged. No push, tag, or repository settings changed.
+
+S.D.G.: Readers can compare the README with the actual sensor inputs and evidence coverage. Daniel can approve field-specific draft changes against the governed source.
+Feynman gap: The hosted CI run and independent target validation remain open. The proposed record language is awaiting approval.
+
+
 ## 2026-12-08 — Gallery renderer dependency check
 
 **Goal:** Allow gallery dry-runs and dependency-free tests before Shapely is installed.

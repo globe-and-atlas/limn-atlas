@@ -6,7 +6,7 @@ Atlas is not a detector catalogue. It is a **hypothesis registry**: every record
 
 Atlas is published as a preprint — *The Global Spectral Index Atlas (GSIA)*, [current version 3](https://doi.org/10.22541/essoar.15004217/v3). This repository includes the [static gallery](docs/index.html) and a viewer you can run locally. Registry source and the machine-readable supplement live at [globe-and-atlas/remote-sensing-research](https://github.com/globe-and-atlas/remote-sensing-research).
 
-**Live formula overlays require the Sentinel WMS switch.** The default Earth Engine view shows True Color context for every entry. When Sentinel WMS is armed, 37 of the 91 records can execute a per-index evalscript; the remaining 54 are documented as non-live or specified concepts. Every renderable evalscript is checked by a static band-declaration and output-shape audit before it ships.
+**Live formula overlays require the Sentinel WMS switch.** The default Earth Engine view shows True Color context for every entry. When Sentinel WMS is armed, 37 of the 91 records can execute a per-index evalscript; the remaining 54 are documented as non-live or specified concepts. CI runs the static band-declaration and output-shape audit on pushes and pull requests and fails if the audit flags a script.
 
 ---
 
@@ -28,11 +28,11 @@ Every record carries two paired clauses, surfaced in the info panel as **Observa
 
 ## What it does
 
-- **Renders 37 live screening proxies** as Sentinel-2 overlays, each with its own evalscript, gradient, and reviewed example location
+- **Renders 36 Sentinel-2 overlays and 1 Sentinel-5P overlay**, with per-record evalscripts and 12 distinct shared domain palettes across the 37 live records. The Sentinel-5P layer, SACI, uses the TROPOMI UV Absorbing Aerosol Index.
 - **Separates proposed from implemented formulas** — where a record's concept requires terrain, rainfall, time series, or a sensor the live layer does not read, the interface says so instead of implying the full method runs
 - **Organizes by capability family**, so algebraic variants, supporting components, and future workflows are not presented as 91 independent inventions
 - **Publishes authorship and priority per record** — explicit claims where they exist, and the registry-wide "priority not established" default elsewhere
-- **Links each record to reviewed event sources**, with the Sentinel search window distinguished from the event date, and events predating Sentinel-2 marked as unobservable
+- **Provides sources for 55 of 91 records**, including all 37 live records and 18 of 54 non-live records. The bookmark map includes 90 source-reviewed event references across 18 records and distinguishes the imagery search window from the event date.
 - **Demonstrates three Sentinel-1 and two Sentinel-5P products** (S1-OWF, S1-URB, S1-VVS, S5P-NO2, S5P-SO2), deliberately excluded from the 91 because they demonstrate sensor access rather than propose a formulation
 
 ---
@@ -99,13 +99,15 @@ The distinction that makes the registry honest:
 | Field | Meaning |
 |---|---|
 | `proposedFormula` | The full method, including sensors and operators not yet implemented |
-| `implementedFormula` | **Exactly what the evalscript computes**, including gates, coefficients, and thresholds |
+| `implementedFormula` | Documented live calculation, including gates, coefficients, and thresholds, with display-scale discrepancies noted below |
 | `formulaStatus` | Live screening proxy / Executable but non-live / Not implemented / Rebuild required |
 | `requiredInputs` | What the **live** layer needs — not the aspiration |
 | `temporalOperator` / `spatialOperator` | Single-scene and per-pixel unless stated |
 | `units`, `calibrationStatus`, `validationStatus` | Uncalibrated dimensionless screening score, below V1 |
 
 `FORMULA_V2_OVERRIDES` in `src/atlas-indices.js` carries the corrections. Where a record's name or description once implied more than the code does, the override supplies honest text and the original stays in `legacyFormula` for traceability.
+
+Every live Sentinel-2 formula runs after the clear-pixel mask (CLM 0 and SCL 4, 5, or 6, with SCL 11 also allowed for SABSI), and some evalscripts apply a display multiplier before the colour ramp that is absent from `implementedFormula`: `bhdfsi` ×12, `csrc` ×3, `smpdi` ×20, `kcdsi` ×3, `cctti` ×4, `pcei` ×6, `pdcsi` ×4, and `lisi` ×0.5.
 
 A worked example — a dryland index advertised an `NDTI > −0.2` term that was never implemented, because NDTI needs a band the script never loaded:
 
@@ -208,7 +210,7 @@ node tests/test_atlas_cloud_mask.mjs            # Optical cloud rejection and S5
 python3 execution/audit_atlas_evalscripts.py    # Must report 37 audited, 0 flagged
 ```
 
-An evalscript that references `sample.Bxx` without declaring it in `setup()` evaluates to **0** in the Sentinel Hub engine — silently corrupting the math and any downstream verdict. The static audit exists to catch exactly that.
+The static audit flags Sentinel-2 band references such as `sample.Bxx` when the script omits the band from `setup()`. An undeclared input can silently corrupt the calculation.
 
 ---
 
@@ -216,7 +218,8 @@ An evalscript that references `sample.Bxx` without declaring it in `setup()` eva
 
 - **Preprint:** *The Global Spectral Index Atlas*, version 3 — [ESS Open Archive](https://doi.org/10.22541/essoar.15004217/v3)
 - **Registry source and supplement:** [globe-and-atlas/remote-sensing-research](https://github.com/globe-and-atlas/remote-sensing-research)
-- **Audited implementation snapshot:** this repository, tag `gsia-v3-audit`
+- **Current implementation snapshot:** this repository, tag `demo-v1.1`.
+- **Historical audit snapshot:** tag `gsia-v3-audit` (`dd12f3c`, 2026-07-25) predates the 2026-10-25 scientific QC and server-side credential security fix.
 
 Counts are properties of a versioned snapshot, not permanent properties of the project. Check drift with `reconcile_preprint_supplement.py` (needs a sibling checkout of `remote-sensing-research`) before citing a specific figure.
 
