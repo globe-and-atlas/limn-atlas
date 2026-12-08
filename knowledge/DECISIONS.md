@@ -61,3 +61,9 @@
 - Renames (PDCSI, CCTTI, PCEI, APRI, PCSII, SLSDI, AFCDI and any others) ship as a dated v4 supplement correction with the v3 names kept as aliases, not as a silent sync.
 - Why: hypotheses are the registry's scientific value; renaming records cited from preprint v3 is a revision readers must be able to trace.
 - Order: change `remote-sensing-research` supplement first, regenerate its catalog, then sync Limn Atlas and rerun reconciliation (0 drift).
+
+## 2026-12-08 — GSIA v4 record correction approved
+- Approved: all record-text rewrites in `.tmp/claims_rewrite_draft_v2.md` (labelled hypotheses, limits, 8 implementedFormula corrections, CDUAI mask fix), including the 20 mechanism corrections (AFCDI, DTPSI, FGDCI included).
+- Renames limited to 7 records whose names overclaim: PCSII, SLSDI, AFCDI, APRI, PDCSI, CCTTI, PCEI. v3 names kept in a `v3_name` alias column. The other 22 draft renames are dropped; those records keep their v3 names.
+- Viewer label "Intended use & inference limit" becomes "Intended use"; limits live in Observable.
+- Apply order: v4 supplement CSV in remote-sensing-research, regenerate catalog, sync limn-atlas, strict 0-drift reconciliation (extended to physics, intended use and v3_name), tests, audit. Codex applies; Claude reviews; Daniel pushes and submits the v4 supplement to ESS Open Archive.

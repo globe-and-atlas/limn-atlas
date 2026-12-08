@@ -189,6 +189,26 @@ try {
   }
   await new Promise(resolve => setTimeout(resolve, 1000));
 
+  const renamedRecord = await page.evaluate(() => {
+    const search = document.getElementById('idx-search');
+    search.value = 'Cover Crop Termination Timing Index';
+    search.dispatchEvent(new Event('input', { bubbles: true }));
+    const record = document.querySelector('[data-key="cctti"]');
+    const foundByAlias = record?.style.display !== 'none' && Boolean(record);
+    record?.click();
+    const alias = document.getElementById('info-v3-name');
+    return {
+      foundByAlias,
+      title: document.getElementById('info-name').textContent,
+      alias: alias.hidden ? '' : alias.textContent,
+    };
+  });
+  if (!renamedRecord.foundByAlias
+    || renamedRecord.title !== 'Single-Scene Cover Greenness and Bare-Soil Contrast'
+    || !renamedRecord.alias.includes('Cover Crop Termination Timing Index')) {
+    throw new Error(`V3 alias is missing from search or the selected record: ${JSON.stringify(renamedRecord)}`);
+  }
+
   if (pageErrors.length) {
     throw new Error(`Atlas smoke saw page errors: ${pageErrors.join(' | ')}`);
   }

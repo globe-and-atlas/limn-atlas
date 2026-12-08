@@ -9,7 +9,7 @@ import {
   ATLAS_DOMAINS as NOVEL_DOMAINS,
   ATLAS_CAPABILITIES,
   ATLAS_METHOD_ROLES,
-} from './atlas-indices.js?v=7';
+} from './atlas-indices.js?v=8';
 import { SAR_DEMO_INDICES, SAR_DEMO_DOMAIN } from './atlas-sar-demos.js?v=2';
 import { S5P_DEMO_INDICES, S5P_DEMO_DOMAIN } from './atlas-s5p-demos.js?v=2';
 import { countsAsAtlasCitation, getAtlasEvidence, getAtlasTrust } from './atlas-evidence.js?v=4';
@@ -1857,6 +1857,9 @@ function selectIndex(key) {
   // Update info panel
   document.getElementById('info-acronym').textContent = idx.acronym;
   document.getElementById('info-name').textContent = idx.name;
+  const formerName = document.getElementById('info-v3-name');
+  formerName.hidden = !idx.v3Name;
+  formerName.textContent = idx.v3Name ? `Former v3 name: ${idx.v3Name}` : '';
   document.getElementById('info-platform').textContent = idx.platform;
   document.getElementById('info-novelty').textContent = isDemo(idx)
     ? 'DEMO'
@@ -2077,6 +2080,7 @@ function applySidebarSearch() {
         idx.key,
         idx.acronym,
         idx.name,
+        idx.v3Name,
         idx.domain,
         domain?.label,
         idx.capability,

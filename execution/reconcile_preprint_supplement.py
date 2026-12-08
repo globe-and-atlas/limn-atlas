@@ -28,7 +28,7 @@ DEFAULT_SUPPLEMENT = (
     ROOT.parent
     / "remote-sensing-research"
     / "preprint"
-    / "gsia_preprint_v3_status_supplement_2026-07-25.csv"
+    / "gsia_preprint_v4_status_supplement_2026-12-08.csv"
 )
 OUT_DIR = ROOT / ".tmp"
 
@@ -43,6 +43,8 @@ FIELD_MAP = {
     "implemented_formula": "implementedFormula",
     "proposed_formula": "proposedFormula",
     "required_inputs": "requiredInputs",
+    "physical_rationale": "physics",
+    "intended_use_and_inference_limit": "benefit",
 }
 
 # Counts the preprint abstract and Tables 2-3 assert.
@@ -67,6 +69,7 @@ def load_registry() -> list[dict]:
         "    canRender: !!i.canRender, formulaStatus: i.formulaStatus,"
         "    implementedFormula: i.implementedFormula,"
         "    proposedFormula: i.proposedFormula, requiredInputs: i.requiredInputs,"
+        "    physics: i.physics, benefit: i.benefit, v3Name: i.v3Name,"
         "  }))));"
         "}).catch(e => { console.error(e); process.exit(1); });"
     )
@@ -100,7 +103,16 @@ def main() -> int:
 
     registry = load_registry()
     with args.supplement.open(newline="", encoding="utf-8") as handle:
-        supplement = list(csv.DictReader(handle))
+        reader = csv.DictReader(handle)
+        supplement = list(reader)
+        columns = reader.fieldnames or []
+    field_map = {**FIELD_MAP}
+    if "v3_name" in columns or args.supplement.name.startswith("gsia_preprint_v4_"):
+        field_map["v3_name"] = "v3Name"
+    missing_columns = set(field_map) - set(columns)
+    if missing_columns:
+        print(f"Supplement is missing columns: {', '.join(sorted(missing_columns))}", file=sys.stderr)
+        return 2
 
     by_acronym = {row["record_id"]: row for row in supplement}
     lines: list[str] = []
@@ -135,7 +147,7 @@ def main() -> int:
         row = by_acronym.get(index["acronym"])
         if not row:
             continue
-        for column, field in FIELD_MAP.items():
+        for column, field in field_map.items():
             live = normalize(index.get(field))
             published = normalize(row.get(column))
             if live != published:
@@ -159,7 +171,7 @@ def main() -> int:
     if not drift:
         report.append("No field-level drift.")
     else:
-        report.append("| Record | Field | Published (v2 snapshot) | Current registry |")
+        report.append("| Record | Field | Supplement snapshot | Current registry |")
         report.append("|---|---|---|---|")
         for acronym, column, published, live in sorted(drift):
             report.append(

@@ -1555,7 +1555,7 @@
       line-height: 1.1;
     }
 
-    #info-name {
+    #info-name, #info-v3-name {
       font-size: 12px;
       color: #94A3B8;
       margin-top: 3px;
@@ -2184,6 +2184,7 @@
           <div class="info-title-block">
             <div id="info-acronym">—</div>
             <div id="info-name"></div>
+            <div id="info-v3-name" hidden></div>
             <div class="info-badges">
               <span class="info-badge" id="info-platform"></span>
               <span class="info-badge" id="info-novelty"></span>
@@ -2210,7 +2211,7 @@
             <div class="info-field-value" id="info-scene-timing"></div>
             <div class="info-field-label">Observable</div>
             <div class="info-field-value" id="info-physics"></div>
-            <div class="info-field-label">Intended use &amp; inference limit</div>
+            <div class="info-field-label">Intended use</div>
             <div class="info-field-value" id="info-benefit"></div>
             <div class="info-field-label">Authorship &amp; priority</div>
             <div class="info-field-value" id="info-authorship"></div>
@@ -2369,7 +2370,7 @@
   </div><!-- /atlas-layout -->
 
   <script type="module">
-    import { initAtlas } from './src/atlas-app.js?v=85';
+    import { initAtlas } from './src/atlas-app.js?v=86';
     document.addEventListener('DOMContentLoaded', () => initAtlas().catch(err => console.error('[Limn Atlas] init failed:', err)));
   </script>
 </body>

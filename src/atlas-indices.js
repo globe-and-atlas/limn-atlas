@@ -2196,8 +2196,248 @@ function maturityFor(index) {
   return 'M1';
 }
 
+// Registry text synced from the governed GSIA v4 status supplement.
+const V4_RECORD_OVERRIDES = {
+  "bhdfsi": {
+    "implementedFormula": "min(1, 12 × max(0, 0.15 − NBR) × max(0, BSI + 0.1) × max(0, 0.35 − NDVI)); NBR = (B08−B12)/(B08+B12+0.001), NDVI = (B08−B04)/(B08+B04+0.001), BSI = [(B11+B04)−(B08+B02)]/[(B11+B04)+(B08+B02)+0.001]. Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6."
+  },
+  "pshri": {
+    "physics": "Hypothesis: Hydrophobic burned soil resists infiltration, so its optical wetness response after rainfall may be weaker than that of comparably wettable soil. The proposed feature compares NDWI before and after rainfall in an ERA5-confirmed precipitation window. A reflectance change does not measure infiltration or predict runoff or debris flows.",
+    "benefit": "Test whether the wetness response adds information about soil water repellency alongside field observations."
+  },
+  "bsmti": {
+    "physics": "Hypothesis: Fire heating can change iron-oxide phases and visible absorption, including transformation of goethite to hematite under suitable conditions. The proposed feature compares continuum-relative absorption depths near 535 and 486 nanometres. The ratio does not establish mineral transformation sequence, fire temperature, or revegetation outcomes.",
+    "benefit": "Compare the ratio with mineral assays and independent burn-temperature observations."
+  },
+  "pcsii": {
+    "name": "Thermal–Aerosol Pyroconvection Context",
+    "physics": "Hypothesis: Small ice particles in smoke-fed daytime convection can alter shortwave-to-longwave infrared brightness-temperature differences near active fires. The proposed rule combines a positive GOES infrared contrast with a threshold from a separately retrieved aerosol optical-depth product. The coincidence does not uniquely identify pyroconvection or establish warning lead time.",
+    "benefit": "Review candidate pyroconvection scenes with independent cloud-height or radar observations.",
+    "proposedFormula": "I[BT_3.7–3.9µm − BT_11µm > 0] × I[collocated independent AOD > 1.0]",
+    "requiredInputs": [
+      "GOES ABI daytime infrared brightness temperatures",
+      "Independent collocated aerosol optical-depth retrieval"
+    ],
+    "v3Name": "Pyroconvection Detection Index",
+    "platform": "GOES ABI + independent AOD",
+    "platformShort": "GOES + AOD"
+  },
+  "csrc": {
+    "implementedFormula": "min(1, 3 × I[B03>B11] × max(0, NDCI + 3 × max(0, B08−0.15)) × (1−min(1, max(0, 5 × T)))); NDCI = (B05−B04)/(B05+B04+0.001), T = (B04−B03)/(B04+B03+0.001). Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6."
+  },
+  "swri": {
+    "physics": "Hypothesis: Wastewater can increase suspended solids and alter water colour, and nutrient loading can support subsequent pigment changes. The proposed workflow combines a turbidity jump, a bloom-related contrast, and persistence. The optical response cannot identify sewage or establish warning lead time.",
+    "benefit": "Use water sampling and discharge logs to test whether the feature adds information about releases."
+  },
+  "dwci": {
+    "physics": "Hypothesis: Upstream suspended sediment may be transported toward an intake along hydraulically connected reaches. The proposed workflow weights persistent optical turbidity anomalies by an upstream-flow factor. It does not model plume arrival time or determine intake safety or treatment costs.",
+    "benefit": "Compare flagged areas with flow observations and intake sampling."
+  },
+  "dtpsi": {
+    "physics": "Hypothesis: Reservoir releases can change downstream surface temperature relative to upstream conditions because reservoir layers can differ thermally. The proposed feature divides the downstream-minus-reservoir surface-temperature contrast by the upstream-minus-reservoir contrast. It cannot identify release depth, dissolved oxygen, or fish habitat from surface temperature.",
+    "benefit": "Compare the relative surface-temperature contrast with release records and water-column profiles."
+  },
+  "gmcpi": {
+    "physics": "Hypothesis: Glacier outflows can carry light-scattering mineral flour and differ in dissolved organic matter relative to downstream water. The proposed feature multiplies a turbidity proxy and an optical CDOM ratio in glacier-outflow plumes. These signals can overlap and cannot establish dissolved chemistry or meltwater fraction without independent tracers.",
+    "benefit": "Test the contrast with water samples and independent meltwater tracers."
+  },
+  "habsdi": {
+    "physics": "Hypothesis: Phycocyanin-bearing cyanobacteria and fucoxanthin-bearing phytoplankton can contribute different absorption features to a mixed water spectrum. The proposed feature compares phycocyanin and fucoxanthin optical contrasts. Overlapping pigment signatures do not identify species or establish toxicity.",
+    "benefit": "Test the contrasts with field taxonomy, pigment observations, and toxin assays."
+  },
+  "smpdi": {
+    "implementedFormula": "D = clip(20 × (FAI_B12baseline − (B8A−B11)/(B8A+B11+0.001)) + 0.3, 0, 1) × I[MNDWI>0.05 or B11<0.06] × I[B11≤0.12 or MNDWI≥0]; FAI_B12baseline = B08−[B04+(B12−B04)×(833−665)/(2190−665)], MNDWI = (B03−B11)/(B03+B11+0.001). D≤0 is transparent. Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6."
+  },
+  "kcdsi": {
+    "implementedFormula": "V = max(0, (B08−B04)/(B08+B04+0.001)) × I[B11<0.04 and B03<0.16]. V<0.04 is transparent. Otherwise the ramp receives min(1, 3 × V). Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6."
+  },
+  "mdspi": {
+    "physics": "Hypothesis: Mangrove canopy damage can reduce vegetation reflectance and expose substrate, changing the spatial pattern of greenness and bare-soil contrast. The proposed feature pairs NDVI loss with increased BSI inside a mangrove mask. It cannot separate dieback from seasonal leaf changes, tides, or storm disturbance.",
+    "benefit": "Review repeat scenes for possible canopy disturbance, then check seasonal and field observations."
+  },
+  "sgdci": {
+    "physics": "Hypothesis: Groundwater discharge can change local temperature and dissolved-colour absorption where groundwater differs from receiving water. The proposed feature compares a 412-to-550-nanometre violet-to-green reflectance ratio against regional dissolved-colour context inside a thermal anomaly mask. The surface signal cannot uniquely establish a seep, freshwater origin, or nutrient flux.",
+    "benefit": "Compare the spectral and thermal anomalies with seep tracers and field chemistry."
+  },
+  "spei": {
+    "physics": "Hypothesis: Seagrass and other bottom cover can influence visible reflectance in clear shallow water, with the water column changing the observed contrast as depth increases. The revised proposed workflow uses a visible-band depth-invariant contrast in a clear-water bathymetry window. A visible-band benthic contrast is a better research starting point and cannot establish photosynthetic efficiency or carbon sequestration.",
+    "benefit": "Test where the adjusted signal corresponds to mapped seagrass cover.",
+    "proposedFormula": "Adapt a visible-band depth-invariant contrast within a clear-water bathymetry window, then calibrate benthic vegetation cover against reference mapping",
+    "requiredInputs": [
+      "Atmospherically corrected visible-band reflectance",
+      "Shallow-water bathymetry or a validated depth proxy",
+      "Reference benthic cover"
+    ]
+  },
+  "cduai": {
+    "physics": "Hypothesis: Suspended particles can change the visible spectral slope and increase the red-to-green contrast of some coastal waters. The live layer displays a red/green contrast behind a water heuristic and the common SCL/CLM clear-pixel mask. The optical signal does not identify sediment type or establish dredging as its source.",
+    "benefit": "Review coastal water-colour context with independent sediment observations and temporal evidence."
+  },
+  "scspi": {
+    "physics": "Hypothesis: Compaction can alter near-surface porosity, crust texture, and moisture, which may change bare-soil reflectance. The proposed feature combines a SWIR contrast with a green-to-blue reflectance ratio during bare-field conditions. The ratios do not isolate compaction from mineralogy or moisture or establish a subsoiling benefit.",
+    "benefit": "Compare the feature with controlled moisture conditions and measured bulk density or penetration resistance."
+  },
+  "apri": {
+    "name": "Crop Heat and Wetness Stress Specification",
+    "physics": "Hypothesis: Heat and moisture stress during flowering and grain fill may create conditions favourable to Aspergillus infection and aflatoxin accumulation in susceptible crops. The proposed feature multiplies a standardised surface-temperature anomaly, an optical wetness deficit, and accumulated heat days. This non-live method cannot establish contamination, health outcomes, or cases prevented.",
+    "benefit": "Evaluate the feature against crop-stage records and measured aflatoxin concentrations.",
+    "v3Name": "Aflatoxin Pre-Harvest Risk Index"
+  },
+  "cctti": {
+    "name": "Single-Scene Cover Greenness and Bare-Soil Contrast",
+    "physics": "Hypothesis: Cover crops can lose green biomass after termination, and some termination treatments expose soil that changes bare-soil contrast. The live single-scene score multiplies NDVI above a threshold by a bare-soil penalty before applying a display gain. One scene cannot identify termination timing or estimate nitrogen credit.",
+    "benefit": "Review single-scene cover greenness alongside separately collected crop and field history.",
+    "implementedFormula": "min(1, 4 × max(0, NDVI−0.25) × [1−max(0, BSI)]); NDVI = (B08−B04)/(B08+B04+0.001), BSI = [(B11+B04)−(B08+B02)]/[(B11+B04)+(B08+B02)+0.001]. Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6.",
+    "v3Name": "Cover Crop Termination Timing Index"
+  },
+  "iwuei": {
+    "physics": "Hypothesis: Irrigation can sustain evapotranspiration above local rainfall, and a radar backscatter change can indicate recent wetting under suitable field conditions. The proposed feature divides evapotranspiration by precipitation plus a radar-derived irrigation proxy. Radar wetting and precipitation do not establish applied irrigation volume or field water-use efficiency.",
+    "benefit": "Test the ratio with metered deliveries and field water balances."
+  },
+  "trsi": {
+    "physics": "Hypothesis: An iron-bearing tailings release can produce a reddish suspended-sediment plume, although naturally mobilised sediment may look similar. The proposed workflow combines a turbidity change, ferric-colour contrast, mine proximity, and persistence. It does not identify a mine release or establish an operational response time.",
+    "benefit": "Use the feature to select river scenes for comparison with samples and release logs."
+  },
+  "reesai": {
+    "physics": "Hypothesis: Neodymium in suitable mineral assemblages can produce an absorption feature near 803 nanometres through electronic transitions. The proposed reflectance expression uses an additive shoulder-plus-continuum denominator and is a heuristic rather than standard continuum-removed band depth. The contrast does not establish rare-earth grade or uniquely identify a deposit in mineral mixtures.",
+    "benefit": "Test sensitivity with spectral libraries and field samples."
+  },
+  "ccrbi": {
+    "physics": "Hypothesis: Bioavailable arsenic or selenium from coal residues can stress plants and may alter visible pigments and canopy reflectance, as investigated in pot and UAV experiments by Goldstein-Plesser et al. (published online 2025, doi:10.1007/s10661-025-14719-7). The proposed feature multiplies a red-to-NIR contrast by a green-to-SWIR ratio. The spectral response cannot establish element uptake, a buried deposit, or a leachate pathway.",
+    "benefit": "Compare the feature with mapped sites and paired plant, soil, and water samples."
+  },
+  "hlpii": {
+    "physics": "Hypothesis: Leachate can alter minerals along exposed flow paths and thereby change shortwave-infrared reflectance. The proposed method pairs a SWIR2 anomaly with imaging-spectroscopy features of altered minerals downslope. The surface signal cannot establish a liner failure or identify cyanide or acid without field evidence.",
+    "benefit": "Compare candidate anomalies with independent liner inspection and water chemistry."
+  },
+  "ierpi": {
+    "physics": "Hypothesis: A discharge may change suspended material and visible colour within a river channel. The proposed feature combines turbidity and an iron-related colour contrast inside a channel mask. The feature cannot identify an industrial discharge, its chemical composition, or legal status.",
+    "benefit": "Review optical anomalies against upstream controls and discharge sampling."
+  },
+  "spsri": {
+    "physics": "Hypothesis: Dust can brighten otherwise dark photovoltaic surfaces, and some dust minerals may alter shortwave-infrared reflectance. The proposed score weights visible brightening relative to a clean-panel baseline by a SWIR ratio. Mixed pixels and varying panel geometry limit the feature, which cannot determine deposit composition or power losses.",
+    "benefit": "Test the score against panel inspections and measured generation before evaluating cleaning decisions."
+  },
+  "uciei": {
+    "physics": "Hypothesis: Higher albedo can reduce absorbed solar energy and vegetation can divert energy to evapotranspiration, so surfaces with similar albedo can differ thermally. The proposed score multiplies one minus satellite albedo by a land-surface-temperature anomaly. It cannot isolate cooling caused by an intervention or estimate evapotranspiration or pedestrian heat exposure.",
+    "benefit": "Compare candidate surfaces under matched weather and land-cover conditions."
+  },
+  "csdei": {
+    "physics": "Hypothesis: Under suitable winds, dust emissions can contribute to downwind aerosol enhancements near construction activity. The proposed workflow combines an independently retrieved column aerosol optical-depth anomaly with a construction-site proximity term and a wind vector. The column signal cannot establish silica composition, individual exposure, or regulatory exceedance.",
+    "benefit": "Compare candidate aerosol patterns with site activity logs and ground sampling.",
+    "requiredInputs": [
+      "Independent aerosol optical-depth retrieval",
+      "Construction-site footprints",
+      "Wind fields"
+    ],
+    "platform": "Independent AOD + GIS + wind",
+    "platformShort": "AOD + GIS"
+  },
+  "pcei": {
+    "name": "Low-Greenness Dry-Surface Contrast",
+    "physics": "Hypothesis: Sparse vegetation and differences in moisture and organic composition can change the optical contrast of exposed peat and other surfaces. The live layer multiplies low NDVI by a green-versus-NIR non-water contrast for pixels above a fixed SWIR2 threshold, then applies a display gain. The score does not identify peat exposure or estimate carbon stocks, oxidation, or emissions.",
+    "benefit": "Review dry, low-vegetation surface contrast near mapped peatlands alongside field observations.",
+    "implementedFormula": "min(1, 6 × max(0, 0.5−NDVI) × max(0, −NDWI) × I[B12>0.08]); NDVI = (B08−B04)/(B08+B04+0.001), NDWI = (B03−B08)/(B03+B08+0.001). Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6.",
+    "v3Name": "Peat Carbon Exposure Index"
+  },
+  "fgdci": {
+    "physics": "Hypothesis: Freezing can lower the effective soil dielectric response relative to thawed wet soil, changing C-band backscatter under comparable surface conditions. The proposed feature subtracts a seasonal baseline from the VV-minus-VH backscatter contrast. Snow, moisture, roughness, and vegetation can also change the signal, which does not measure active-layer depth.",
+    "benefit": "Evaluate seasonal anomalies against ground freeze/thaw measurements."
+  },
+  "alsi": {
+    "physics": "Hypothesis: Surface thermal conditions and frost-related mineral exposure may covary with thaw depth at some sites. The proposed composite adds a surface-temperature anomaly and a SWIR mineral contrast using fixed weights. It cannot establish active-layer thickness without calibration against measured depths.",
+    "benefit": "Test the composite with measured active-layer depths and surface conditions."
+  },
+  "pdcsi": {
+    "name": "Canopy Red-Edge Ratio Contrast",
+    "physics": "Hypothesis: Canopy thinning and pigment change can alter red-edge reflectance ratios, although similar shifts can arise without future forest loss. The live layer differences two red-edge ratios and then inverts, offsets, and scales the result for display. It does not use a time series and has no validated 6–18 month warning window.",
+    "benefit": "Review spectral differences as candidate baseline features for a labelled forest-change study.",
+    "implementedFormula": "R = (B06−B05)/(B06+B05+0.001) − (B8A−B08)/(B8A+B08+0.001). The ramp receives min(1, 4 × max(0, 0.1−R)). Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6.",
+    "v3Name": "Pre-Deforestation Canopy Stress Index"
+  },
+  "lisi": {
+    "implementedFormula": "clip(0.5 × 2.5 × (B08−B11)/(B08+B11+6B04−7.5B02+1+0.001) × B08/(B11+0.001), 0, 1). Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6."
+  },
+  "ubcdi": {
+    "physics": "Hypothesis: Canopy damage can reduce NIR reflectance and change SWIR2, while intact foliage can obscure understory burning from an optical sensor. The proposed single-date feature combines NBR, which already includes SWIR2, with a further SWIR2 elevation term. It cannot establish the burned layer, carbon loss, or recovery trajectory.",
+    "benefit": "Compare candidate burn patterns with field observations of canopy and understory effects."
+  },
+  "fedgi": {
+    "physics": "Hypothesis: Edge-associated microclimate and vegetation changes can produce a greenness gradient from forest interior toward a clearing. The proposed workflow measures NDVI gradient magnitude relative to a mapped forest edge. The gradient does not establish ecological degradation, its penetration depth, or effective habitat area.",
+    "benefit": "Compare edge-associated gradients with independent habitat or structure measurements."
+  },
+  "slsdi": {
+    "name": "Forest Canopy-Gap Context Specification",
+    "physics": "Hypothesis: Removal of trees can form small canopy gaps with less vegetation and more exposed soil than nearby intact forest. The proposed feature combines a gap bare-soil contrast, a gap vegetation contrast, and surrounding canopy context. The feature cannot establish logging as the cause of a gap or determine whether it was illegal.",
+    "benefit": "Review candidate canopy gaps alongside disturbance history and independent surveys.",
+    "v3Name": "Selective Logging Scar Detection Index"
+  },
+  "etcsi": {
+    "physics": "Hypothesis: Changes in canopy pigment and structure may alter red-edge reflectance over emergent crowns. The proposed workflow assigns Sentinel-2 red-edge features to crowns delineated from higher-resolution imagery. Mixed pixels and coarse spectral support can include neighbouring crowns and cannot establish individual tree health.",
+    "benefit": "Compare the features with repeated crown-level field observations."
+  },
+  "bscmci": {
+    "physics": "Hypothesis: Differences in cyanobacterial, algal, or lichen pigments may change the surface spectrum of biological soil crusts. The proposed feature multiplies a 680-to-720-nanometre contrast by a 550-to-670-nanometre ratio term. A mixed surface spectrum cannot establish crust stage, soil stability, or dust emission.",
+    "benefit": "Test the feature with field labels for soil-crust cover and condition."
+  },
+  "sbci": {
+    "physics": "Hypothesis: Evaporative concentration and local depositional conditions can change sulfate mineral assemblages, shifting the balance of gypsum and anhydrite features. The proposed feature compares absorption depths near 2217 and 2175 nanometres. The ratio cannot retrieve brine concentration or its history independently of mineralogy and depositional context.",
+    "benefit": "Compare the ratio with mineral assays and site stratigraphy."
+  },
+  "cscai": {
+    "physics": "Hypothesis: Calcite-bearing surfaces may show carbonate absorption near 2335 nanometres relative to a shorter-wavelength feature. The proposed feature compares the continuum-relative band depths near 2335 and 2160 nanometres. The ratio cannot assign a caliche development stage or establish hydraulic properties.",
+    "benefit": "Test how the ratio changes with laboratory carbonate measurements and field caliche descriptions."
+  },
+  "defpi": {
+    "physics": "Hypothesis: Mineral erodibility can increase available dust while bare surfaces and low moisture leave material more susceptible to wind entrainment. The proposed feature multiplies mineral erodibility, bare-soil contrast, and an inverse soil-moisture term. Without wind and independent emission measurements it does not estimate a dust flux.",
+    "benefit": "Compare candidate dust-source conditions with emission observations before inventory modeling."
+  },
+  "aibeai": {
+    "physics": "Hypothesis: Incision can expose bright mineral soil, while stable banks may support vegetation that changes the margin spectrum. The proposed feature divides channel-bottom BSI by bank-margin NDVI, making the ratio unstable when margin NDVI approaches zero. One date does not establish incision, erosion rate, or sediment delivery.",
+    "benefit": "Use repeat surveys to test whether the ratio corresponds to channel change."
+  },
+  "afcdi": {
+    "name": "Chrysotile Absorption-Contrast Specification",
+    "physics": "Hypothesis: Mg–OH absorption from serpentine minerals can alter reflectance across the 2.3-to-2.4-micrometre region, with partly overlapping mineral signatures. The proposed feature compares spectral absorption depths near 2317 and 2387 nanometres. It does not establish chrysotile identity or airborne fibre exposure.",
+    "benefit": "Evaluate spectral-library separability and compare candidate surfaces with mineralogical sampling.",
+    "v3Name": "Asbestos Fiber Chrysotile Detection Index"
+  },
+  "scfgosi": {
+    "physics": "Hypothesis: Aliphatic C–H groups can contribute near-infrared absorption while aromatic-rich and charred material can darken a surface spectrum. The proposed feature divides the 1730-nanometre band depth by one minus mean reflectance from 400 to 2500 nanometres. Other constituents contribute to the same spectrum, so this feature cannot retrieve carbon-pool proportions or turnover.",
+    "benefit": "Compare the feature with laboratory carbon fractions across soil types."
+  },
+  "epcase": {
+    "physics": "Hypothesis: Porphyry hydrothermal systems can develop alteration assemblages with different SWIR spectra, and the zonation varies between deposits. The proposed method compares imaging-spectroscopy pixels with alteration endmembers using spectral angle. A spectral match cannot establish a fixed zoning sequence, resolve all potassic assemblages, or establish copper grade.",
+    "benefit": "Use candidate alteration spectra to select areas for geological field review."
+  },
+  "dpcci": {
+    "physics": "Hypothesis: Phycocyanin can contribute an absorption feature near 621 nanometres in water spectra. The proposed DESIS feature computes a continuum-relative absorption depth near that wavelength. Other water constituents and retrieval errors can affect the band depth, which does not directly establish pigment concentration or water safety.",
+    "benefit": "Test its relationship to field-measured phycocyanin across water types."
+  },
+  "pftib": {
+    "physics": "Hypothesis: Pigment mixtures can alter ocean-colour absorption, including associations of fucoxanthin with diatoms, 19′-hexanoyloxyfucoxanthin with some haptophytes, and divinyl chlorophyll with Prochlorococcus. The proposed PACE OCI feature set compares absorption ratios at selected wavelengths. Pigment overlap and mixtures limit taxonomic inference and do not establish community composition, carbon export, or harmful-bloom species.",
+    "benefit": "Evaluate candidate features against taxonomy and calibrated pigment measurements."
+  },
+  "issai": {
+    "physics": "Hypothesis: Lidar elevation change and radar line-of-sight deformation may diverge where their sampled surfaces, geometry, or time windows differ. The proposed ratio normalises the difference between ICESat-2 elevation change and a vertically interpreted InSAR estimate by the lidar rate. A discrepancy cannot identify the cause of subsidence, and a small lidar rate makes the ratio unstable.",
+    "benefit": "Inspect mismatches after reconciling time windows, spatial support, and viewing geometry."
+  },
+  "geawsi": {
+    "physics": "Hypothesis: Crop evapotranspiration can fall below potential under water limitation while regional water storage may decline during a broader deficit. The proposed feature combines the ECOSTRESS evapotranspiration-to-potential ratio with the sign of the GRACE-FO total-water-storage anomaly. Total water storage includes several compartments, so a negative anomaly does not establish groundwater depletion at a field or an aquifer.",
+    "benefit": "Review where crop water-stress context coincides with regional storage change."
+  },
+  "emsmmi": {
+    "physics": "Hypothesis: Clay mineralogy can affect the dielectric relation between soil water and C-band backscatter, so a clay-fraction feature may help condition a retrieval. The proposed workflow adjusts a radar soil-water estimate using a clay-fraction correction term. The sign and size of any correction require calibration and do not establish a global accuracy gain.",
+    "benefit": "Compare the correction with local soil-moisture and mineral measurements."
+  },
+  "snuvqi": {
+    "physics": "Hypothesis: Urban vegetation can influence deposition and airflow, and wind can redistribute nitrogen dioxide across the observed column. The proposed workflow subtracts a vegetation-and-wind model from downscaled TROPOMI column nitrogen dioxide. The residual does not resolve neighbourhood exposure or isolate a causal benefit from trees.",
+    "benefit": "Test residuals against ground monitors and independent emissions information."
+  }
+};
+
 function reconcileAtlasIndex(index) {
-  const override = FORMULA_V2_OVERRIDES[index.key] || {};
+  const override = { ...FORMULA_V2_OVERRIDES[index.key], ...V4_RECORD_OVERRIDES[index.key] };
   const [capability, methodRole] = CAPABILITY_CLASSIFICATION[index.key] || [];
   const merged = {
     ...index,

@@ -20,7 +20,7 @@ Three statements must be kept distinct, and the interface is built around that s
 
 Most records connect 1 and 2 through physical reasoning. **The step from 2 to 3 is generally uncalibrated and untested.** A colored overlay is not a concentration map, a causal diagnosis, or a regulatory finding.
 
-Every record carries two paired clauses, surfaced in the info panel as **Observable** and **Intended use & inference limit**.
+The info panel pairs **Observable**, which includes the limits of inference, with **Intended use**.
 
 **No record has completed independent validation.** All 91 read `Not independently evaluated (below V1)`.
 
@@ -99,7 +99,7 @@ The distinction that makes the registry honest:
 | Field | Meaning |
 |---|---|
 | `proposedFormula` | The full method, including sensors and operators not yet implemented |
-| `implementedFormula` | Documented live calculation, including gates, coefficients, and thresholds, with display-scale discrepancies noted below |
+| `implementedFormula` | Documented live calculation, including gates, coefficients, thresholds, and documented display gains |
 | `formulaStatus` | Live screening proxy / Executable but non-live / Not implemented / Rebuild required |
 | `requiredInputs` | What the **live** layer needs — not the aspiration |
 | `temporalOperator` / `spatialOperator` | Single-scene and per-pixel unless stated |
@@ -107,7 +107,7 @@ The distinction that makes the registry honest:
 
 `FORMULA_V2_OVERRIDES` in `src/atlas-indices.js` carries the corrections. Where a record's name or description once implied more than the code does, the override supplies honest text and the original stays in `legacyFormula` for traceability.
 
-Every live Sentinel-2 formula runs after the clear-pixel mask (CLM 0 and SCL 4, 5, or 6, with SCL 11 also allowed for SABSI), and some evalscripts apply a display multiplier before the colour ramp that is absent from `implementedFormula`: `bhdfsi` ×12, `csrc` ×3, `smpdi` ×20, `kcdsi` ×3, `cctti` ×4, `pcei` ×6, `pdcsi` ×4, and `lisi` ×0.5.
+Every live Sentinel-2 formula runs after the clear-pixel mask (CLM 0 and SCL 4, 5, or 6, with SCL 11 also allowed for SABSI). The v4 correction records previously omitted display gains for `bhdfsi`, `csrc`, `smpdi`, `kcdsi`, `cctti`, `pcei`, `pdcsi`, and `lisi`.
 
 A worked example — a dryland index advertised an `NDTI > −0.2` term that was never implemented, because NDTI needs a band the script never loaded:
 
@@ -218,6 +218,7 @@ The static audit flags Sentinel-2 band references such as `sample.Bxx` when the 
 
 - **Preprint:** *The Global Spectral Index Atlas*, version 3 — [ESS Open Archive](https://doi.org/10.22541/essoar.15004217/v3)
 - **Registry source and supplement:** [globe-and-atlas/remote-sensing-research](https://github.com/globe-and-atlas/remote-sensing-research)
+- **Viewer record corrections:** GSIA v4 status supplement dated 2026-12-08. Renamed records retain their exact preprint v3 names as aliases.
 - **Current implementation snapshot:** this repository, at the latest `demo-v*` tag; cite the tag and its commit hash.
 - **Historical audit snapshot:** tag `gsia-v3-audit` (`dd12f3c`, 2026-07-25) predates the 2026-10-25 scientific QC and server-side credential security fix.
 

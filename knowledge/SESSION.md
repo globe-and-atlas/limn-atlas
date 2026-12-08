@@ -1,5 +1,24 @@
 # Session Log
 
+## 2026-12-08 — GSIA v4 local sync and scene evidence review
+
+**Goal:** Apply the approved source-first v4 record corrections and check the historical and raster evidence.
+**Agent:** OpenAI Codex
+**Handoff-from:** Claude Code CLI
+**Handoff-type:** continuation
+**Status:** Local v4 sync, tests, and evidence audit passed. Independent final review pending.
+**Verdict:** pending
+
+- Applied 46 labelled mechanisms and intended uses, eight display formula clarifications, and the seven approved renamed records with their v3 aliases. PCSII and CSDEI now specify independent AOD, SPEI uses a visible-band proposal, and the PCEI and SGDCI wording follows the actual spectral terms. The interactive viewer exposes former names in search and in the selected record.
+- The research-first CSV is `remote-sensing-research/preprint/gsia_preprint_v4_status_supplement_2026-12-08.csv`. Viewer reconciliation checks Observable, intended use, and v3 aliases. The viewer generator emits aliases and a script sidecar for reproducibility.
+- Strict v4 reconciliation reported 91/91 and zero drift. The 37-script audit flagged zero. Verified all 91 original bookmark objects and evalscripts, all 90 historical date rows, and all ten unchanged gallery PNGs. Copernicus returned all five pinned products with matching times and tile cloud cover. Independent synthetic checks matched 2,048 display formula inputs and 6,144 clear-pixel mask outcomes.
+- The evidence review and repair list are in `.tmp/gsia_v4_evidence_review.md` (about 12 KiB). Fifty-one of 81 unique historical source URLs were reachable. One gallery location needs a clearer label: Natural Earth places the Rio Grande main stem outside the RRFI frame, which remains useful as Santa Fe-area dry-surface context. Regional sources do not identify nutrient stress, pesticide damage, or an exact bloom peak in the other examples.
+- The gallery PNGs, coordinates, search dates, and scripts were preserved. Legacy v3 display QC values were withheld where script hashes changed. Neither repository was pushed.
+
+S.D.G.: Readers can trace current viewer labels to the governed local supplement and inspect scene provenance without inferring target validity.
+Feynman gap: Named event and place context does not establish independent accuracy. Remaining source repairs and field validation are listed in the evidence review.
+
+
 ## 2026-12-08 — Public claims correction
 
 **Goal:** Match the public README to the executable registry and prepare source-first wording for approval.
@@ -13,6 +32,8 @@
 - The common SCL/CLM gate retains SCL 4, 5, and 6. SABSI also retains SCL 11. The live formula audit confirmed the six nominated missing display gains and found two more: KCDSI ×3 and PDCSI ×4.
 - Added the README sensor reconciliation test to `npm test` and an Actions workflow for pushes and pull requests. Local `npm ci`, `npm test`, `python3 execution/audit_atlas_evalscripts.py` (37 audited, zero flagged), the standalone sensor test, and `git diff --check` passed. The hosted workflow is pending a future push. The existing npm dependency tree reported six advisories during install.
 - The ignored approval draft is `.tmp/claims_rewrite_draft.md` (about 90 KiB). Counts by section B1–B4 are 46, 33, 3, and 8. B1 includes a broader set of operational and specificity claims plus the CDUAI mask-description discrepancy. The source fields of all 91 records match the authoritative v3 supplement. The draft maps each proposed change to that supplement’s file and column. Retain it until Daniel accepts, revises, or rejects the draft.
+- The approval draft revised per Daniel’s decision is `.tmp/claims_rewrite_draft_v2.md` (about 70 KiB). It consolidates 51 records (9 live, 42 non-live) into 46 Observable rewrites, 46 intended-use rewrites, eight unchanged implemented-formula proposals, and 29 renames with exact v3 aliases. The original draft and its revision are retained for review.
+- The v4 plan proposes `remote-sensing-research/preprint/gsia_preprint_v4_status_supplement_2026-12-08.csv`. Existing reconciliation covers name and formula but must be extended to compare rationale, benefit, and the v3 alias during the approved v4 work. Read-only `gh repo view` confirmed the research repository is public and active. The local research checkout already has a remote named `public` pointing there.
 - Registry files in Limn Atlas and remote-sensing-research are unchanged. No push, tag, or repository settings changed.
 
 S.D.G.: Readers can compare the README with the actual sensor inputs and evidence coverage. Daniel can approve field-specific draft changes against the governed source.
@@ -169,3 +190,4 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-10-25 08:32 — commit: test: document Atlas scientific QC and detect WMS error imagery | execution/qc_atlas_visual_alignment.py,knowledge/ERRORS.md,knowledge/INDEX.md,knowledge/REFLECTIONS.jsonl,knowledge/SESSION.md
 - 2026-12-08 06:29 — commit: docs: record showcase goal and static demo decision | knowledge/DECISIONS.md,knowledge/context.md
 - 2026-12-08 06:38 — commit: feat: prepare scene-pinned static atlas showcase | .env.example,README.md,config.example.js,docs/gallery.css,docs/gallery.js
+- 2026-12-08 12:02 — commit: docs: cite the latest demo tag and record claims-audit decisions | README.md,knowledge/DECISIONS.md

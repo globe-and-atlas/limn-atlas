@@ -41,7 +41,7 @@ COLUMNS = [
     "bookmark_window_end_date", "bookmark_date_role", "acquisition_timestamp",
     "acquisition_cloud_cover", "display_qc_verdict", "display_visible_percent",
     "display_high_signal_percent", "display_p99_luma", "display_qc_generated",
-    "display_qc_interpretation_limit", "audit_date", "source_commit",
+    "display_qc_interpretation_limit", "audit_date", "source_commit", "v3_name",
 ]
 
 # Carried forward from the previous supplement; not derivable from the registry.
@@ -67,6 +67,7 @@ def dump_registry() -> list[dict]:
       console.log(JSON.stringify(m.ATLAS_INDICES.map(i => ({
         record_id: i.acronym,
         record_name: i.name,
+        v3_name: i.v3Name || '',
         domain_id: i.domain,
         domain_label: domains[i.domain] || '',
         capability_id: i.capability || '',

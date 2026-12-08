@@ -215,3 +215,18 @@ Disposable workspace: `.tmp/disposable/scene-coverage/`. Final captures: `.tmp/d
 - [x] The new test reconciles README sensor counts with the registry.
 - [x] The ignored draft contains source-first field proposals for B1–B4.
 - [x] The local CI-equivalent commands pass.
+
+## GSIA v4 application and evidence review
+
+Workspace: `.tmp/disposable/gsia-v4-application/`. Evidence review: `.tmp/gsia_v4_evidence_review.md`.
+
+- [x] The v4 supplement precedes the viewer sync.
+- [x] The v4 supplement retains the v3 name for each renamed record.
+- [x] The viewer reports zero drift against v4.
+- [ ] The script sidecar matches the synced renderer.
+- [x] The gallery’s descriptive metadata agrees with the synced registry.
+- [x] The five pinned image pairs remain byte-identical.
+- [x] The 91 default bookmark extents are reviewed against the published baseline.
+- [x] The 90 event-reference date rules are checked.
+- [x] The audit distinguishes visual plausibility from independent validation.
+- [x] The local verification commands pass.

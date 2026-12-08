@@ -3,7 +3,7 @@
     "key": "bhdfsi",
     "acronym": "BH-DFSI",
     "name": "Burned Hillside Surface Context Score",
-    "implementedFormula": "max(0, 0.15 − NBR) × max(0, BSI + 0.1) × max(0, 0.35 − NDVI)",
+    "implementedFormula": "min(1, 12 × max(0, 0.15 − NBR) × max(0, BSI + 0.1) × max(0, 0.35 − NDVI)); NBR = (B08−B12)/(B08+B12+0.001), NDVI = (B08−B04)/(B08+B04+0.001), BSI = [(B11+B04)−(B08+B02)]/[(B11+B04)+(B08+B02)+0.001]. Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6.",
     "inferenceLimit": "Hillside reflectance cannot establish debris-flow susceptibility.",
     "bbox": [
       -119.6739451,
@@ -73,7 +73,7 @@
     "key": "csrc",
     "acronym": "CSRC",
     "name": "Surface Scum Context Composite",
-    "implementedFormula": "WaterGate × max(0, NDCI + NIRScumBoost) × (1 − TurbidityReject)",
+    "implementedFormula": "min(1, 3 × I[B03>B11] × max(0, NDCI + 3 × max(0, B08−0.15)) × (1−min(1, max(0, 5 × T)))); NDCI = (B05−B04)/(B05+B04+0.001), T = (B04−B03)/(B04+B03+0.001). Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6.",
     "inferenceLimit": "Scum, turbidity, and wind-driven patterns can produce similar water-surface contrast.",
     "bbox": [
       119.8684391,
