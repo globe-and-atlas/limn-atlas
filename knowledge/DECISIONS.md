@@ -55,3 +55,9 @@
 - Why: cloners were spending Daniel's Processing Units, and a stranger's clone would fail silently once the quota ran out.
 - Follow-up for Daniel: the IDs remain in public git history, so retire or regenerate the instance in the Copernicus dashboard after demo renders finish.
 - Workflow: Codex implements the static demo (tag `demo-v1`); Claude Code reviews the commit and screenshots.
+
+## 2026-12-08 — Public-claims audit: ship README/CI fixes; record-text rewrites go to a v4 correction
+- Decision: ship the README/CI corrections (commit e26b549 plus citing-line fix, tag demo-v1.2). For the 46 overclaim and 33 missing-limit record rewrites drafted in `.tmp/claims_rewrite_draft.md`: keep each hypothesized mechanism, labelled "Hypothesis:", followed by the limit sentence; do not strip mechanisms.
+- Renames (PDCSI, CCTTI, PCEI, APRI, PCSII, SLSDI, AFCDI and any others) ship as a dated v4 supplement correction with the v3 names kept as aliases, not as a silent sync.
+- Why: hypotheses are the registry's scientific value; renaming records cited from preprint v3 is a revision readers must be able to trace.
+- Order: change `remote-sensing-research` supplement first, regenerate its catalog, then sync Limn Atlas and rerun reconciliation (0 drift).
