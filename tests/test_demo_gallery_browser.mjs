@@ -41,6 +41,7 @@ try {
   browser = await puppeteer.launch({ executablePath, headless: true });
   const manifest = JSON.parse(await readFile(resolve(docs, 'gallery.json'), 'utf8'));
   const featured = manifest.filter(record => record.images);
+  const acquisitionYears = [...new Set(featured.map(record => new Date(record.acquisitionTimestamp).getUTCFullYear()))].sort();
   const captureDir = process.argv.includes('--screenshots') ? resolve(root, '.tmp/demo_qc') : null;
   if (captureDir) await mkdir(captureDir, { recursive: true });
   for (const width of [1280, 390]) {
@@ -68,6 +69,9 @@ try {
     assert.match(view.text, /91 records, 37 live, 0 independently validated\./);
     assert.ok(view.text.includes(`${37 - featured.length} live indices are outside this gallery.`));
     assert.equal(view.cards.length, featured.length);
+    if (featured.length) {
+      assert.ok(view.text.includes(`Contains modified Copernicus Sentinel data ${acquisitionYears.join(', ')}, processed by Sentinel Hub.`));
+    }
     for (const [index, record] of featured.entries()) {
       const card = view.cards[index];
       assert.ok(card.paired, record.key);

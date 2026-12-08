@@ -58,6 +58,11 @@ try {
   const liveCount = Number(document.querySelector('[data-live-records]').dataset.liveRecords);
   document.querySelector('#unfeatured-count').textContent = `${liveCount - featured.length} live indices are outside this gallery.`;
   gallery.replaceChildren(...featured.map(card));
+  if (featured.length) {
+    const years = new Set(featured.map(record => record.acquisitionTimestamp.slice(0, 4)));
+    document.querySelector('#imagery-years').textContent = [...years].sort().join(', ');
+    document.querySelector('#imagery-credit').hidden = false;
+  }
   status.hidden = featured.length > 0;
   if (!status.hidden) status.textContent = 'No image pairs are available.';
 } catch (error) {
