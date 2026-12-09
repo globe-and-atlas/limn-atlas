@@ -1,5 +1,17 @@
 # Tasks — Visual Alignment QC
 
+## 2026-12-08 — GSIA v4.3 widened bookmark search
+
+- [x] Candidate sources identify each tested site or event.
+- [x] The accepted TT-API overlay matches the slump in same-extent True Color.
+- [ ] The OWSI trial matches the held-out slick. It failed and was discarded.
+- [x] The OWSI trial stays below 1% on the three clean controls.
+- [ ] The OWSI trial stays below 1% on the cloudy Atlantic control. It failed and was discarded.
+- [x] v4.3 reconciliation reports zero drift.
+- [x] v4.2 reconciliation reports drift only for TT-API.
+- [x] Required test suites pass.
+- [x] Task scratch was scoped to `.tmp/disposable/gsia-v43/`.
+
 ## 2026-12-08 — OWSI v4.2 surface contrast
 
 - [x] WMS clean-water B02, B11 and B12 measurements characterize the background.

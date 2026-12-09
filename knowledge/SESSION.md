@@ -1,5 +1,20 @@
 # Session Log
 
+## 2026-12-08 — GSIA v4.3 wider bookmark search
+
+**Goal:** Find sourced, visually defensible bookmarks for five unresolved overlays.
+**Agent:** OpenAI Codex
+**Status:** TT-API bookmark synced locally. Four other records remain unresolved.
+
+- Across 58 candidate frames, only TT-API at the documented FM2 Peel Plateau slump qualified. The zoom 14 August 5, 2021 search window scored 5.387% visible and 2.361% high. Bright response followed the exposed scar and part of the debris tongue. The script was unchanged.
+- Both strong Durban MP-PDI cases were dominated by background and shoreline artefacts. Six strong PDCSI cases missed the INPE degradation polygons. WVTDI did not reach strong on the tested wetland scenes.
+- No OWSI candidate visually matched a slick. A temporary glint-aware trial failed held-out Baniyas and reached 1.467% visibility on the cloudy Atlantic, so the v4.2 evalscript was retained.
+- v4.3 reconciliation reports zero field differences across 91 records. v4.2 shows five TT-API bookmark field differences. The 37-script audit flagged zero. npm and all ten Python tests passed.
+- The source and score ledger and retained scene pairs are in `.tmp/gsia-v43/` (about 10.9 MB). Preserve them for review. The disposable runner, downloaded test install and excess captures were removed.
+
+S.D.G.: Readers can inspect a documented thaw slump without equating automatic brightness with a successful spatial example.
+Feynman gap: TT-API shows visual correspondence with exposed terrain. It still lacks independent performance or peat-condition measurements.
+
 ## 2026-12-08 — GSIA v4.2 OWSI surface contrast
 
 **Goal:** Suppress clean-water tint in the OWSI proxy and check whether documented slick scenes produce a meaningful local contrast.
@@ -223,3 +238,4 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-08 16:29 — commit: data: re-date four context bookmarks and refresh strong-QC set | src/atlas-indices.js
 - 2026-12-08 16:34 — commit: fix: reconcile GSIA bookmark snapshot fields | execution/qc_atlas_bookmarks.py,execution/reconcile_preprint_supplement.py,knowledge/SESSION.md,task.md,tests/test_reconcile_preprint_supplement.py
 - 2026-12-08 16:36 — commit: data: keep KCDSI and OWSI on their v4 bookmark dates | src/atlas-indices.js
+- 2026-12-08 16:51 — commit: fix: gate OWSI surface contrast over clear water | README.md,execution/reconcile_preprint_supplement.py,knowledge/SESSION.md,src/atlas-indices.js,task.md

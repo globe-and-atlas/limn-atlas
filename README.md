@@ -218,7 +218,7 @@ The static audit flags Sentinel-2 band references such as `sample.Bxx` when the 
 
 - **Preprint:** *The Global Spectral Index Atlas*, version 3 — [ESS Open Archive](https://doi.org/10.22541/essoar.15004217/v3)
 - **Registry source and supplement:** [globe-and-atlas/remote-sensing-research](https://github.com/globe-and-atlas/remote-sensing-research)
-- **Viewer record corrections:** GSIA v4.2 status supplement dated 2026-12-08. Renamed records retain their exact preprint v3 names as aliases.
+- **Current viewer supplement:** GSIA v4.3 dated 2026-12-08, including the Peel Plateau TT-API bookmark. Renamed records retain their exact preprint v3 names as aliases.
 - **Current implementation snapshot:** this repository, at the latest `demo-v*` tag; cite the tag and its commit hash.
 - **Historical audit snapshot:** tag `gsia-v3-audit` (`dd12f3c`, 2026-07-25) predates the 2026-10-25 scientific QC and server-side credential security fix.
 

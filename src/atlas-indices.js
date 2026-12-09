@@ -1109,10 +1109,10 @@ const RAW_ATLAS_INDICES = [
   physics:'Dark anoxic peat (high SWIR2, depressed NIR), saturated zone (mid-NDWI), edge collapse (abrupt NDVI step at slump margins). All three gates isolate active thermokarst expansion.',
   benefit:'Maps thermokarst across circumpolar permafrost where >1,000 Gt carbon is at risk.',
   gradient: G.perm,
-  bookmark:{lat:62.0, lng:68.0, zoom:13, date:'2021-09-30', label:'West Siberia — thermokarst lakes'},
-  source: 'High carbon emissions from thermokarst lakes of Western Siberia',
-  sourceUrl: 'https://www.nature.com/articles/s41467-019-09592-1',
-  justification: 'Targets West Siberia thermokarst terrain. WMS QC zoom-framing selected zoom 13 as a strong proof target with 2.325% high-signal coverage, now anchored to a Western Siberia thermokarst-lake carbon study.',
+  bookmark:{lat:67.25512832366897, lng:-135.22990198863835, zoom:14, date:'2021-08-05', label:'Peel Plateau, Northwest Territories — FM2 thaw slump'},
+  source: 'Keskitalo et al. (2021): field-mapped Peel Plateau thaw slumps',
+  sourceUrl: 'https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2021.642675/full',
+  justification: 'The overlay follows the exposed FM2 slump and part of its debris tongue in the matched True Color frame. This summer search window illustrates exposed terrain and cannot establish thaw rate, peat chemistry, or emissions.',
   evalscript: genEvalscript(['B03','B04','B08','B11','B12'],`
   let ndvi=(sample.B08-sample.B04)/(sample.B08+sample.B04+0.001);
   let ndwi=(sample.B03-sample.B08)/(sample.B03+sample.B08+0.001);
@@ -2185,7 +2185,7 @@ const ARTICLE_LEADS = {
 };
 
 const STRONG_ARTICLE_QC_KEYS = new Set([
-  'rrfi',
+  'rrfi', 'ttapi',
   'bhdfsi', 'lfmpi', 'saci', 'peti', 'csrc', 'fcli', 'smpdi', 'cbsdi',
   'npdefi', 'pdsdi', 'cctti', 'wdacsi', 'tdrasi', 'ecaci',
   'hsai', 'pcadi', 'lfgvi', 'lrdvsi', 'pcei', 'sabsi', 'mepsi', 'lisi',
