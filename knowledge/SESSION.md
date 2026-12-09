@@ -1,5 +1,19 @@
 # Session Log
 
+## 2026-12-08 — GSIA v4.3 context-only demotions
+
+**Goal:** Keep OWSI, MP-PDI, PDCSI, and WVTDI as documented candidates pending credible visual proof targets.
+**Agent:** OpenAI Codex
+**Status:** Registry, supplement, and current display counts verified locally.
+
+- The four records follow SWRI as M2 executable non-live specifications. Their bookmarks, sources, aliases and evalscripts survive. The measured rejection reasons are stored in their justifications and the v4.3 preprint note. The accepted TT-API record is byte-identical to the preceding GSIA v4.3 implementation.
+- The inventory is 33 M3, 20 M2 and 38 M1. All 29 strong article keys and the five existing gallery image pairs remain in place.
+- Strict v4.3 reconciles at zero drift. Historical v4.2 reports five TT-API bookmark differences and six fields per demoted record, with two aggregate maturity differences. Only the four target rows changed in the editing of the existing v4.3 supplement.
+- npm, the 33-script audit with zero flags, and all ten Python tests passed. The 1280px and 390px gallery checks showed five image pairs, zero page errors, and no horizontal overflow.
+
+S.D.G.: Readers can distinguish current display examples from unresolved environmental screening candidates.
+Feynman gap: A future promotion requires a sourced match in True Color and comparison with relevant negative controls.
+
 ## 2026-12-08 — GSIA v4.3 wider bookmark search
 
 **Goal:** Find sourced, visually defensible bookmarks for five unresolved overlays.
@@ -239,3 +253,4 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-08 16:34 — commit: fix: reconcile GSIA bookmark snapshot fields | execution/qc_atlas_bookmarks.py,execution/reconcile_preprint_supplement.py,knowledge/SESSION.md,task.md,tests/test_reconcile_preprint_supplement.py
 - 2026-12-08 16:36 — commit: data: keep KCDSI and OWSI on their v4 bookmark dates | src/atlas-indices.js
 - 2026-12-08 16:51 — commit: fix: gate OWSI surface contrast over clear water | README.md,execution/reconcile_preprint_supplement.py,knowledge/SESSION.md,src/atlas-indices.js,task.md
+- 2026-12-08 19:46 — commit: data: select the FM2 thaw-slump bookmark for GSIA v4.3 | README.md,execution/reconcile_preprint_supplement.py,knowledge/SESSION.md,src/atlas-indices.js,task.md

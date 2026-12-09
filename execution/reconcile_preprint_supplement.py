@@ -52,8 +52,7 @@ FIELD_MAP = {
     "bookmark_window_end_date": "bookmarkWindowEnd",
 }
 
-# Counts the preprint abstract and Tables 2-3 assert.
-EXPECTED_MATURITY = {"M3": 37, "M2": 16, "M1": 38}
+# The structural method-role counts are fixed across these snapshots.
 EXPECTED_ROLES = {
     "primary": 15,
     "variant": 10,
@@ -135,14 +134,16 @@ def main() -> int:
     if added:
         lines.append(f"- **In registry, absent from supplement:** {', '.join(added)}")
 
-    # Counts the preprint asserts must still hold.
+    # Maturity depends on the selected supplement. Roles are fixed.
     maturity = Counter(i["maturity"] for i in registry)
+    expected_maturity = Counter(row["maturity"] for row in supplement)
     roles = Counter(i["methodRole"] for i in registry)
     count_problems: list[str] = []
-    for code, expected in EXPECTED_MATURITY.items():
+    for code in sorted(maturity.keys() | expected_maturity.keys()):
+        expected = expected_maturity[code]
         if maturity.get(code, 0) != expected:
             count_problems.append(
-                f"maturity {code}: registry {maturity.get(code, 0)} vs preprint {expected}"
+                f"maturity {code}: registry {maturity.get(code, 0)} vs supplement {expected}"
             )
     for role, expected in EXPECTED_ROLES.items():
         if roles.get(role, 0) != expected:

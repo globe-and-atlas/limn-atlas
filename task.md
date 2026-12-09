@@ -1,5 +1,19 @@
 # Tasks — Visual Alignment QC
 
+## 2026-12-08 — v4.3 non-live proof targets
+
+- [x] OWSI uses the SWRI non-live status.
+- [x] MP-PDI uses the SWRI non-live status.
+- [x] PDCSI uses the SWRI non-live status.
+- [x] WVTDI uses the SWRI non-live status.
+- [x] The four retained evalscripts match the previous committed bytes.
+- [x] The accepted TT-API record matches the previous committed data.
+- [x] The registry advertises 33 live records.
+- [x] The static gallery advertises 33 live records.
+- [x] The live audit reports 33 scripts with zero flags.
+- [x] The v4.3 supplement reconciles with zero field differences.
+- [x] The v4.2 comparison reports only the five changed record IDs.
+
 ## 2026-12-08 — GSIA v4.3 widened bookmark search
 
 - [x] Candidate sources identify each tested site or event.

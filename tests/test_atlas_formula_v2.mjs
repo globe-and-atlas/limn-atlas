@@ -43,9 +43,9 @@ for (const index of ATLAS_INDICES) {
   }
 }
 
-assert.equal(ATLAS_INDICES.filter(index => index.canRender).length, 37, 'Two misleading live formulas are retired pending calibration');
-assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M3').length, 37, 'M3 count matches live proxies');
-assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M2').length, 16, 'M2 count matches executable non-live formulas');
+assert.equal(ATLAS_INDICES.filter(index => index.canRender).length, 33, 'Only source-reviewed live candidates are enabled');
+assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M3').length, 33, 'M3 count matches live proxies');
+assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M2').length, 20, 'M2 count matches executable non-live formulas');
 assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M1').length, 38, 'M1 count includes concepts and two retired formulas');
 
 const byKey = key => {
@@ -53,6 +53,16 @@ const byKey = key => {
   assert.ok(index, `${key} exists`);
   return index;
 };
+
+const nonLiveReference = byKey('swri');
+for (const key of ['owsi', 'mppdi', 'pdcsi', 'wvtdi']) {
+  const index = byKey(key);
+  for (const field of ['canRender', 'platform', 'platformShort', 'maturity', 'formulaStatus', 'implementedFormula']) {
+    assert.equal(index[field], nonLiveReference[field], `${key} shares SWRI's ${field}`);
+  }
+  assert.match(index.justification, /^Context target only\./);
+  assert.match(index.evalscript, /function evaluatePixel/);
+}
 
 const lfmpi = byKey('lfmpi');
 assert.equal(lfmpi.formula, 'FuelGate × WaterReject × (1 − NDMI) / 2');
@@ -81,7 +91,7 @@ assert.doesNotMatch(byKey('sfeii').articleSuitability, /Recommended/, 'Retired S
 
 const reconciledLiveKeys = [
   'bhdfsi', 'saci', 'peti', 'csrc', 'rrfi', 'epdi', 'fcli', 'cbsdi',
-  'kcdsi', 'cduai', 'mppdi', 'pdsdi', 'wdacsi', 'tdrasi', 'hsai',
+  'kcdsi', 'cduai', 'pdsdi', 'wdacsi', 'tdrasi', 'hsai',
   'pcadi', 'lfgvi', 'lrdvsi', 'ttapi', 'tperi', 'sabsi', 'tfidi', 'wdptzi',
 ];
 

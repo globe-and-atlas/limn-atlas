@@ -66,8 +66,8 @@ try {
     }));
     assert.equal(view.width, width, 'Horizontal overflow');
     assert.doesNotMatch(view.text, /detect|heat island|spill|toxic|confirmed|pollution map/i);
-    assert.match(view.text, /91 records, 37 live, 0 independently validated\./);
-    assert.ok(view.text.includes(`${37 - featured.length} live indices are outside this gallery.`));
+    assert.match(view.text, /91 records, 33 live, 0 independently validated\./);
+    assert.ok(view.text.includes(`${33 - featured.length} live indices are outside this gallery.`));
     assert.equal(view.cards.length, featured.length);
     if (featured.length) {
       assert.ok(view.text.includes(`Contains modified Copernicus Sentinel data ${acquisitionYears.join(', ')}, processed by Sentinel Hub.`));

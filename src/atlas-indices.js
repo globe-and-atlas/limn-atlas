@@ -618,7 +618,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'owsi', acronym:'OWSI', domain:'marine',
   name:'Oil Spill Weathering Stage Index',
-  platform:'EMIT + Sentinel-2', platformShort:'S2', novelty:'T2', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T2', canRender:false,
   formula:'NDOI × (B11/B12) weathering ratio',
   physics:'Fresh crude: high SWIR absorption. Weathered oil: oxidized surface changes B11/B12 ratio. Combining NDOI with SWIR slope tracks oil age from fresh (days) to emulsified (weeks).',
   benefit:'Real-time spill response prioritization — fresh vs. weathered oil requires different cleanup methods.',
@@ -626,7 +626,7 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:28.7, lng:-88.4, zoom:11, date:'2016-05-15', label:'Gulf of Mexico — oil slick weathering context'},
   source: 'NOAA Deepwater Horizon oil spill case study',
   sourceUrl: 'https://response.restoration.noaa.gov/deepwater-horizon-oil-spill-case-study',
-  justification: 'The bookmark views the Gulf near the Deepwater Horizon site. The 2016 search window provides water-surface context years after the documented 2010 release.',
+  justification: 'Context target only. The Gulf bookmark was blank at 0% visible and high. None of 12 sourced v4.3 trials matched a slick, and the glint-aware trial reached 1.467% visibility on the cloudy Atlantic control.',
   evalscript: genEvalscript(['B03','B08','B11','B12'],`
   if(sample.SCL!==6||sample.B08>=0.035||sample.B11<0.008||sample.B12<0.008)return[0,0,0,0];
   let mndwi=(sample.B03-sample.B11)/(sample.B03+sample.B11+0.001);
@@ -703,7 +703,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'mppdi', acronym:'MP-PDI', domain:'marine',
   name:'Marine Plastisphere & Polymer Differentiation Index',
-  platform:'Sentinel-2', platformShort:'S2', novelty:'T1', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T1', canRender:false,
   formula:'FDI_base × (1−Sargassum) × (1−vegetation) × (1−foam) × (1−turbidity)',
   physics:'Microplastics (PE/PP) show C-H stretch overtones at 1730 nm, suppressed NIR, and no chlorophyll. FAI/SWIR1 combination removes Sargassum and foam false positives.',
   benefit:'Maps marine plastic accumulation zones — guides ocean cleanup operations.',
@@ -711,7 +711,7 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:7.0, lng:79.55, zoom:10, date:'2021-06-02', label:'Sri Lanka west coast — X-Press Pearl plastic pellet spill'},
   source: 'UNEP X-Press Pearl maritime disaster report',
   sourceUrl: 'https://www.unep.org/resources/report/x-press-pearl-maritime-disaster-sri-lanka-report-un-environmental-advisory-mission',
-  justification: 'Targets the Sri Lanka west coast immediately after the 2021 X-Press Pearl disaster, aligning the floating-plastic bookmark with UNEP and marine-debris documentation for the pellet spill.',
+  justification: 'Context target only. The X-Press Pearl bookmark scored 8.734% visible and 0.008% high. The Durban frame scored 82.717% visible and 8.327% high, with signal on built-up land, shoreline edges, and broad water texture.',
   evalscript: genEvalscript(['B03','B04','B08','B8A','B11','B12'],`
   let fai=sample.B08-(sample.B04+(sample.B12-sample.B04)*0.13);
   let notVeg=(sample.B08-sample.B04)/(sample.B08+sample.B04+0.001)<0.2?1:0;
@@ -1224,7 +1224,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'pdcsi', acronym:'PDCSI', domain:'tropicalforest',
   name:'Pre-Deforestation Canopy Stress Index',
-  platform:'Sentinel-2', platformShort:'S2', novelty:'T2', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T2', canRender:false,
   formula:'[(B06−B05)/(B06+B05)] − [(B8A−B08)/(B8A+B08)]',
   physics:'Early-stage canopy thinning shifts the red-edge toward 705 nm (B05 dominance over B06) — detectable 6–18 months before clear-cutting by selective logging or burning.',
   benefit:'Provides a 6–18 month warning before deforestation becomes visible — enables preventive enforcement.',
@@ -1232,7 +1232,7 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:-4.0, lng:-55.0, zoom:11, date:'2021-05-18', label:'Amazon deforestation front — Pará Brazil'},
   source: 'INPE TerraBrasilis PRODES and DETER data platform',
   sourceUrl: 'https://terrabrasilis.dpi.inpe.br/en/home-page/',
-  justification: 'Targets the active agricultural deforestation frontier in Pará State, Brazil. WMS QC date sweep selected May 18, 2021, as a strong proof target with 14.309% high-signal coverage.',
+  justification: 'Context target only. The Pará bookmark scored 0.567% visible and 0.230% high. In the strongest DETER candidate, 0.40% of high-signal pixels fell inside the alert polygon while bright areas followed cleared fields or cloud edges.',
   evalscript: genEvalscript(['B05','B06','B08','B8A'],`
   let pdcsi=((sample.B06-sample.B05)/(sample.B06+sample.B05+0.001))-((sample.B8A-sample.B08)/(sample.B8A+sample.B08+0.001));
   let val=Math.max(0,-pdcsi+0.1)*4;
@@ -1506,7 +1506,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'wvtdi', acronym:'WVTDI', domain:'wetland',
   name:'Wetland Vegetation Type Discrimination Index',
-  platform:'Sentinel-2 time series', platformShort:'S2', novelty:'T2', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T2', canRender:false,
   formula:'NDWI + NDVI composite for vegetation-water ratio classification',
   physics:'Different wetland vegetation types (sedge, rush, forb, reed) have distinct NDWI/NDVI combinations reflecting moisture holding and canopy structure. Single-date approximation shows dominant type.',
   benefit:'Baseline wetland vegetation mapping — essential for carbon stock estimation and restoration planning.',
@@ -1514,7 +1514,7 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:43.47, lng:4.58, zoom:11, date:'2021-05-02', label:'Camargue France — wetland diversity'},
   source: 'Tour du Valat Research Institute / Camargue',
   sourceUrl: 'https://tourduvalat.org/en/',
-  justification: 'Targets the Camargue delta in southern France. WMS QC selected May 2, 2021, as the stronger same-location wetland vegetation discrimination scene.',
+  justification: 'Context target only. The Camargue bookmark scored 0.163% visible and 0.147% high. The best Everglades candidate remained moderate at 0.439% visible and 0.406% high.',
   evalscript: genEvalscript(['B03','B04','B08','B11'],`
   let ndvi=(sample.B08-sample.B04)/(sample.B08+sample.B04+0.001);
   let ndwi=(sample.B03-sample.B08)/(sample.B03+sample.B08+0.001);
@@ -1705,6 +1705,7 @@ const RAW_ATLAS_INDICES = [
 const EXECUTABLE_NONLIVE_KEYS = new Set([
   'swri', 'dwci', 'gmcpi', 'mdspi', 'spei', 'scspi', 'trsi', 'ccrbi',
   'ierpi', 'spsri', 'fgdci', 'ubcdi', 'fedgi', 'slsdi', 'aibeai', 'pwtdi',
+  'owsi', 'mppdi', 'pdcsi', 'wvtdi',
 ]);
 
 const CONTRIBUTION_FROM_LEGACY_TIER = {
@@ -1830,14 +1831,12 @@ const FORMULA_V2_OVERRIDES = {
   },
   owsi: {
     name: 'Oil-Related Surface Contrast Proxy',
-    platform: 'Sentinel-2',
-    platformShort: 'S2',
     requiredInputs: ['Sentinel-2 L2A'],
     formula: 'SWIR1:SWIR2 contrast above a fixed water reference',
-    implementedFormula: 'R = B11/(B12+0.001), MNDWI = (B03−B11)/(B03+B11+0.001). Display min(1, (R−1.18)/0.22) only where dataMask is nonzero, CLM = 0, SCL = 6, MNDWI > 0.05, B08 < 0.035, B11 ≥ 0.008, B12 ≥ 0.008, and R > 1.18. Other pixels are transparent. Band thresholds use Sentinel-2 L2A reflectance and are fixed from control observations. No scene statistics are computed.',
+    implementedFormula: null,
     proposedFormula: 'Weathering-stage classification from imaging spectroscopy (e.g. EMIT) with sampled oil-age references',
-    physics: 'The live layer highlights elevated SWIR1:SWIR2 contrast over water using fixed reflectance gates. Both SWIR bands must clear a signal floor and high near-infrared reflectance is rejected as a precaution against strong glint. Sediment, residual glint, and processing seams can still change the ratio. The contrast cannot establish oil presence, thickness, or age.',
-    benefit: 'Inspect water-surface contrast alongside true colour and independent incident evidence.',
+    physics: 'The retained script highlights elevated SWIR1:SWIR2 contrast over water using fixed reflectance gates. Both SWIR bands must clear a signal floor and high near-infrared reflectance is rejected as a precaution against strong glint. Sediment, residual glint, and processing seams can still change the ratio. The contrast cannot establish oil presence, thickness, or age.',
+    benefit: 'Inspect the retained surface-contrast feature alongside true colour and independent incident evidence before proposing a live proof target.',
   },
   npdefi: {
     name: 'Red-Edge and SWIR Crop Contrast Proxy',
@@ -1877,10 +1876,11 @@ const FORMULA_V2_OVERRIDES = {
   mppdi: {
     name: 'Floating-Debris Candidate Feature',
     formula: 'max(0, FAI) × NonVegetationGate × LowTurbidityGate × 10',
-    implementedFormula: 'max(0, FAI) × NonVegetationGate × LowTurbidityGate × 10',
+    implementedFormula: null,
     proposedFormula: 'Labeled floating-material classifier with explicit natural-debris, foam, Sargassum, cloud, glint, and turbidity controls',
-    physics: 'The live formula does not implement explicit foam or Sargassum terms and cannot identify polymer composition from Sentinel-2 alone.',
-    benefit: 'Candidate floating-debris feature for comparison with FDI-based classification.',
+    physics: 'The retained script does not implement explicit foam or Sargassum terms and cannot identify polymer composition from Sentinel-2 alone.',
+    benefit: 'Compare the retained floating-debris feature against labelled floating material and clean-water controls before proposing a live proof target.',
+    requiredInputs: ['Sentinel-2'],
   },
   pdsdi: {
     name: 'Crop Red-Edge and Dryness Context',
@@ -2077,11 +2077,11 @@ const FORMULA_V2_OVERRIDES = {
   wvtdi: {
     name: 'Wetland Vegetation-Water Balance Context',
     formula: 'WetVegGate × [0.6 × NDVI + 0.4 × max(0, NDWI + 0.2)]',
-    implementedFormula: 'I[NDWI>−0.2 and NDVI>0.2] × [0.6 × NDVI + 0.4 × max(0, NDWI + 0.2)]',
+    implementedFormula: null,
     proposedFormula: 'Multi-date wetland vegetation-type classification calibrated to surveyed sedge, rush, forb, and reed communities',
-    physics: 'The live layer is a single-date weighted sum of greenness and wetness inside a wet-vegetation gate. It produces a continuous vegetation-water balance score, not a vegetation-type class, and the weights are unfitted design choices rather than calibrated coefficients.',
-    benefit: 'Continuous wetland vegetation-water context for stratifying field survey effort.',
-    temporalOperator: 'Single-scene; proposed workflow requires a multi-date series',
+    physics: 'The retained script is a single-date weighted sum of greenness and wetness inside a wet-vegetation gate. It produces a continuous vegetation-water balance score, not a vegetation-type class, and the weights are unfitted design choices rather than calibrated coefficients.',
+    benefit: 'Compare the retained vegetation-water balance with surveyed wetland vegetation before proposing a live proof target.',
+    requiredInputs: ['Sentinel-2 time series'],
   },
   wdptzi: {
     name: 'Peat Moisture Transition Proxy',
@@ -2352,10 +2352,11 @@ const V4_RECORD_OVERRIDES = {
   },
   "pdcsi": {
     "name": "Canopy Red-Edge Ratio Contrast",
-    "physics": "Hypothesis: Canopy thinning and pigment change can alter red-edge reflectance ratios, although similar shifts can arise without future forest loss. The live layer differences two red-edge ratios and then inverts, offsets, and scales the result for display. It does not use a time series and has no validated 6–18 month warning window.",
-    "benefit": "Review spectral differences as candidate baseline features for a labelled forest-change study.",
-    "implementedFormula": "R = (B06−B05)/(B06+B05+0.001) − (B8A−B08)/(B8A+B08+0.001). The ramp receives min(1, 4 × max(0, 0.1−R)). Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6.",
-    "v3Name": "Pre-Deforestation Canopy Stress Index"
+    "physics": "Hypothesis: Canopy thinning and pigment change can alter red-edge reflectance ratios, although similar shifts can arise without future forest loss. The retained script differences two red-edge ratios and then inverts, offsets, and scales the result for display. It does not use a time series and has no validated 6–18 month warning window.",
+    "benefit": "Compare the retained canopy contrast with dated degradation polygons and labelled canopy controls before proposing a live proof target.",
+    "implementedFormula": null,
+    "v3Name": "Pre-Deforestation Canopy Stress Index",
+    "requiredInputs": ["Sentinel-2"]
   },
   "lisi": {
     "implementedFormula": "clip(0.5 × 2.5 × (B08−B11)/(B08+B11+6B04−7.5B02+1+0.001) × B08/(B11+0.001), 0, 1). Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6."
