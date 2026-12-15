@@ -333,8 +333,8 @@ const RAW_ATLAS_INDICES = [
   physics:'High ratio (>1.5) = smoldering/OC-dominated smoke. Low ratio (~1.0) = flaming/BC-dominated.',
   benefit:'Distinguishes fire type for public health smoke advisories.',
   gradient: 'linear-gradient(to right,#1e120a,#7a3d12,#c8731f,#e8a02a,#f2d24a)',
-  bookmark:{lat:42.38, lng:-121.12, zoom:6, date:'2021-08-11', label:'Bootleg Fire OR — dense smoke aerosol plume'},
-  legend:['Clear air', 'Dense smoke'],
+  bookmark:{lat:42.38, lng:-121.12, zoom:6, date:'2021-08-11', label:'Bootleg Fire OR — UV-absorbing aerosol, August 2021'},
+  legend:['Low aerosol index', 'High aerosol index'],
   source:'NOAA GML long-range smoke from Bootleg and Dixie fires',
   sourceUrl:'https://gml.noaa.gov/aero/net/bld/2021_fires.html',
   justification:'Live tile renders the TROPOMI UV Absorbing Aerosol Index (340/380 nm) — the available proxy for the full AOD-ratio composition index, which needs AOD products TROPOMI does not carry at 550 nm. Karpathy-loop WMS QC selected the August 11, 2021 Bootleg Fire smoke scene with 79.114% visible/high-signal coverage after transparent background gating.',
@@ -434,7 +434,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'rrfi', acronym:'RRFI', domain:'waterquality',
   name:'Riparian Refuge Failure Index',
-  platform:'Sentinel-2', platformShort:'S2', novelty:'T1', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T1', canRender:false,
   formula:'NDVI_riparian_loss × NDWI_channel_decline × BSI_bank_exposure',
   physics:'Riparian buffer loss (NDVI decline along streambanks) combined with reduced channel moisture and bank soil exposure signals ecosystem collapse under drought or land clearance.',
   benefit:'Maps stream reaches losing their ecological buffer — prioritizes restoration funding.',
@@ -442,7 +442,7 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:35.69, lng:-105.95, zoom:11, date:'2021-05-18', label:'Rio Grande riparian corridor NM'},
   source: 'USGS Upper Rio Grande streamflow and climate response study',
   sourceUrl: 'https://pubs.usgs.gov/publication/sir20215138',
-  justification: 'Targets the Rio Grande riparian corridor in New Mexico during a severe drought. WMS QC date sweep selected May 18, 2021, as a strong proof target with 2.183% high-signal coverage.',
+  justification: 'Context target only. In the 2026-12-15 review the overlay lit dry open ground across the Santa Fe frame and did not single out the river corridor. The formula has no riparian mask and no vegetation baseline.',
   evalscript: genEvalscript(['B02','B03','B04','B08','B11'],`
   let ndvi=(sample.B08-sample.B04)/(sample.B08+sample.B04+0.001);
   let ndwi=(sample.B03-sample.B08)/(sample.B03+sample.B08+0.001);
@@ -604,10 +604,10 @@ const RAW_ATLAS_INDICES = [
   benefit:'Monitors kelp forest extent and health — foundation of nearshore marine food webs.',
   gradient: G.marine,
   bookmark:{lat:36.565, lng:-121.965, zoom:13, date:'2021-10-20', label:'Carmel Bay and Pebble Beach CA — kelp canopy off rocky headlands'},
-  legend: ['Sparse', 'Dense kelp'],
+  legend: ['Low greenness', 'High greenness'],
   source: 'Monterey Bay National Marine Sanctuary Kelp Studies',
   sourceUrl: 'https://montereybay.noaa.gov/',
-  justification: 'The Pebble Beach and Carmel Bay coast of the Monterey Peninsula on a calm October 2021 pass. The earlier bay-wide frame at zoom 10 held almost no kelp, and its response followed the sandy shoreline. In this closer frame the overlay marks patches just off the rocky headlands and coves where kelp canopy grows, and the same patches appear in an October 2020 scene. A March 2021 scene with heavy swell lit open water across the frame, so rough water also responds. It shows floating or shallow vegetation, not kelp density or stress.',
+  justification: 'The Pebble Beach and Carmel Bay coast of the Monterey Peninsula on a calm October 2021 pass. The earlier bay-wide frame at zoom 10 held almost no kelp, and its response followed the sandy shoreline. In this closer frame the overlay marks patches just off the rocky headlands and coves where kelp canopy grows, and the same patches appear in an October 2020 scene. A March 2021 scene with heavy swell lit open water across the frame, so rough water also responds. In a later check 53% of the lit pixels fell inside historical mapped kelp beds, which cover 6% of the frame. It shows floating or shallow vegetation, not kelp density or stress.',
   evalscript: genEvalscript(['B03','B04','B08','B11'],`
   let ndvi=(sample.B08-sample.B04)/(sample.B08+sample.B04+0.001);
   let waterVeg=(sample.B11<0.04&&sample.B03<0.16)?1:0;
@@ -1065,7 +1065,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'lfgvi', acronym:'LFGVI', domain:'urban',
   name:'Landfill Gas Vegetation Intrusion Index',
-  platform:'Sentinel-2', platformShort:'S2', novelty:'T1', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T1', canRender:false,
   formula:'red_edge_stress × moisture_loss × chlorosis × ring_pattern_score',
   physics:'LFG creates a characteristic annular NDVI depression around landfill boundaries — geometrically distinctive and not mimicked by natural stress. Red-edge chlorosis confirms gas toxicity.',
   benefit:'Maps LFG migration extent — identifies properties with buried methane fire/explosion hazard.',
@@ -1073,7 +1073,7 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:42.925, lng:-76.845, zoom:13, date:'2021-08-06', label:'Seneca Meadows Landfill NY — landfill in farmland'},
   source: 'NYSDEC notice: Seneca Meadows Valley Infill project',
   sourceUrl: 'https://dec.ny.gov/news/environmental-notice-bulletin/2024-04-10/seqr/towns-of-seneca-falls-and-waterloo-seneca-meadows-inc-valley-infill-project',
-  justification: 'The landfill is the largest lit shape in the matched True Color frame; bare lots in the nearby town also respond. The earlier Fresh Kills frame lit tidal water and housing. Dry low-vegetation surfaces cannot establish landfill-gas stress.',
+  justification: 'Context target only. In the 2026-12-15 review the overlay lit the bare surfaces of the Seneca Meadows landfill and also bare lots in the nearby town. Bare ground is not stressed vegetation, so the frame shows nothing about landfill gas.',
   evalscript: genEvalscript(['B04','B05','B08','B8A','B11'],`
   let ndvi=(sample.B08-sample.B04)/(sample.B08+sample.B04+0.001);
   let redEdge=(sample.B05-sample.B04)/(sample.B05+sample.B04+0.001);
@@ -1084,7 +1084,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'lrdvsi', acronym:'LRD-VSI', domain:'urban',
   name:'Landfill Leachate & Runoff Degradation Index',
-  platform:'Sentinel-2', platformShort:'S2', novelty:'T1', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T1', canRender:false,
   formula:'NDVI_stress × NDWI_anomaly × downslope_channel_context',
   physics:'Leachate migrates downslope creating phytotoxic stress (NDVI decline) combined with anomalous water signal (NDWI) in areas without natural surface water.',
   benefit:'Environmental justice screening — detects leachate impacts on communities downstream of landfills.',
@@ -1092,7 +1092,7 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:42.925, lng:-76.845, zoom:13, date:'2021-06-27', label:'Seneca Meadows Landfill NY — ponds beside the landfill'},
   source: 'NYSDEC notice: Seneca Meadows Valley Infill project',
   sourceUrl: 'https://dec.ny.gov/news/environmental-notice-bulletin/2024-04-10/seqr/towns-of-seneca-falls-and-waterloo-seneca-meadows-inc-valley-infill-project',
-  justification: 'The overlay lights the ponds beside the landfill and also the nearby river, because the formula responds to any open water. The earlier Newtown Creek frame lit the whole East River. It cannot identify leachate or attribute a source.',
+  justification: 'Context target only. In the 2026-12-15 review the overlay lit ordinary ponds and the nearby river at Seneca Meadows. The formula responds to any open water, so it shows nothing about leachate.',
   evalscript: genEvalscript(['B03','B04','B08','B11'],`
   let ndvi=(sample.B08-sample.B04)/(sample.B08+sample.B04+0.001);
   let ndwi=(sample.B03-sample.B08)/(sample.B03+sample.B08+0.001);
@@ -1430,7 +1430,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'mhssp', acronym:'MHSSP', domain:'wetland',
   name:'Methane Hotspot Surface Spectral Predictor',
-  platform:'Sentinel-2 + TROPOMI', platformShort:'S2', novelty:'T1', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T1', canRender:false,
   formula:'NDWI × (1−NDVI) × (1−CI_rededge/local_max)',
   physics:'Methane-emitting wetland surfaces are open water (positive NDWI), vegetation-free (low NDVI), and show reduced red-edge chlorophyll index from anoxic peat surface rather than vegetated mat.',
   benefit:'Prioritizes methane hotspot monitoring sites for drone or aircraft campaigns.',
@@ -1438,7 +1438,7 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:29.0, lng:-89.5, zoom:10, date:'2021-07-01', label:'Mississippi River Delta — methane hotspot'},
   source: 'NASA DeltaX Project / USGS Wetlands Center',
   sourceUrl: 'https://deltax.jpl.nasa.gov/',
-  justification: 'Targets coastal marshes in the Mississippi River Delta. July 2021 captures warm, saturated soil conditions associated with high organic decomposition and biogenic methane emissions.',
+  justification: 'Context target only. In the 2026-12-15 review the overlay followed the turbid Mississippi River plume. Turbid river water is not an anoxic wetland surface, and the formula cannot measure oxygen or methane.',
   evalscript: genEvalscript(['B03','B04','B05','B08','B11'],`
   let ndwi=(sample.B03-sample.B08)/(sample.B03+sample.B08+0.001);
   let ndvi=(sample.B08-sample.B04)/(sample.B08+sample.B04+0.001);
@@ -1708,6 +1708,7 @@ const EXECUTABLE_NONLIVE_KEYS = new Set([
   'owsi', 'mppdi', 'pdcsi', 'wvtdi',
   'tdrasi', 'cbsdi', 'fcli', 'ipvsi', 'wdptzi', 'epdi',
   'tperi', 'smpdi', 'sabsi', 'lisi', 'dlpehi',
+  'mhssp', 'lrdvsi', 'lfgvi', 'rrfi',
 ]);
 
 const CONTRIBUTION_FROM_LEGACY_TIER = {
@@ -1756,7 +1757,7 @@ const FORMULA_V2_OVERRIDES = {
     formula: 'clip(AER_AI_340_380 / 3.5, 0, 1)',
     implementedFormula: 'clip(AER_AI_340_380 / 3.5, 0, 1)',
     proposedFormula: 'Aerosol-composition classifier f(UVAI, AOD, absorption AOD, Ångström exponent, plume height, meteorology)',
-    physics: 'The live layer displays the TROPOMI 340/380 nm UV Absorbing Aerosol Index. It does not calculate AOD340/AOD550 or distinguish smoldering from flaming combustion.',
+    physics: 'The live layer displays the TROPOMI 340/380 nm UV Absorbing Aerosol Index. Smoke and desert dust both raise it. It does not calculate AOD340/AOD550 or distinguish smoldering from flaming combustion.',
     benefit: 'Documents absorbing-aerosol plume context; composition and fire-type inference require additional aerosol products and labels.',
     units: 'Scaled native UV aerosol-index value',
   },
@@ -1779,10 +1780,11 @@ const FORMULA_V2_OVERRIDES = {
   rrfi: {
     name: 'Riparian Dry-Bare Context Composite',
     formula: 'max(0, 0.3−NDVI) × max(0, −NDWI) × max(0, BSI) × 40',
-    implementedFormula: 'max(0, 0.3−NDVI) × max(0, −NDWI) × max(0, BSI) × 40',
+    implementedFormula: null,
     proposedFormula: 'ΔNDVI_riparian × ΔNDWI_channel × ΔBSI_bank with mapped riparian and channel zones',
-    physics: 'The live layer is a single-scene dry, sparsely vegetated, bare-surface feature. It does not measure riparian loss or channel decline without a baseline and spatial masks.',
-    benefit: 'Surfaces candidate dry/bare riparian context for time-series analysis.',
+    physics: 'The retained script is a single-scene dry, sparsely vegetated, bare-surface feature. It does not measure riparian loss or channel decline without a baseline and spatial masks.',
+    benefit: 'Compare the retained dry, bare-surface feature inside a mapped river corridor with upland controls before proposing a live proof target.',
+    requiredInputs: ['Sentinel-2'],
   },
   epdi: {
     name: 'Bare-Surface and Water-Turbidity Context',
@@ -1967,18 +1969,20 @@ const FORMULA_V2_OVERRIDES = {
   lfgvi: {
     name: 'Landfill Vegetation-Stress Context',
     formula: 'max(0,0.5−NDVI) × max(0,0.2−RedEdgeContrast) × max(0,0.3−NDMI) × 20',
-    implementedFormula: 'max(0,0.5−NDVI) × max(0,0.2−RedEdgeContrast) × max(0,0.3−NDMI) × 20',
+    implementedFormula: null,
     proposedFormula: 'LandfillMask × temporal vegetation anomaly × spatial-pattern features × field gas measurements',
-    physics: 'The live code contains no annular/ring-pattern operator and vegetation stress is not specific to landfill gas.',
-    benefit: 'Vegetation-stress context for landfill inspection when combined with geology and field gas measurements.',
+    physics: 'The retained script contains no annular/ring-pattern operator and vegetation stress is not specific to landfill gas.',
+    benefit: 'Compare the retained vegetation feature over several seasons with similar nearby fields and field gas measurements before proposing a live proof target.',
+    requiredInputs: ['Sentinel-2'],
   },
   lrdvsi: {
     name: 'Vegetation-Moisture Anomaly Context',
     formula: 'max(0,0.4−NDVI) × max(0,NDWI+0.2) × 5',
-    implementedFormula: 'max(0,0.4−NDVI) × max(0,NDWI+0.2) × 5',
+    implementedFormula: null,
     proposedFormula: 'LandfillMask × downslope flow path × temporal vegetation and water anomaly',
-    physics: 'The live formula contains no landfill boundary, downslope channel, baseline, or source attribution.',
-    benefit: 'Wet, low-vegetation context for designing a field-verified leachate study.',
+    physics: 'The retained script contains no landfill boundary, downslope channel, baseline, or source attribution.',
+    benefit: 'Compare the retained wet, low-vegetation feature with mapped ponds and field-sampled leachate sites before proposing a live proof target.',
+    requiredInputs: ['Sentinel-2'],
   },
   ttapi: {
     name: 'Wet Exposed-Peat Context',
@@ -2019,14 +2023,12 @@ const FORMULA_V2_OVERRIDES = {
   },
   mhssp: {
     name: 'Open Anoxic-Surface Context Proxy',
-    platform: 'Sentinel-2',
-    platformShort: 'S2',
     requiredInputs: ['Sentinel-2 L2A'],
     formula: 'max(0,NDWI) × max(0, 0.3−NDVI) × max(0, 0.1−CI_rededge) × 20',
-    implementedFormula: 'max(0,NDWI) × max(0, 0.3−NDVI) × max(0, 0.1−(B05−B04)/(B05+B04)) × 20',
+    implementedFormula: null,
     proposedFormula: 'Surface-context features combined with an atmospheric methane retrieval (e.g. TROPOMI) and plume-transport modelling',
-    physics: 'The live formula identifies wet, low-vegetation, low-red-edge surfaces. The red-edge term is a fixed threshold, not the advertised normalization against a local maximum. It does not measure methane flux or identify emission hotspots, and the live layer uses no TROPOMI data.',
-    benefit: 'Candidate surface-context feature for studies with chamber, tower, or atmospheric methane measurements.',
+    physics: 'The retained script identifies wet, low-vegetation, low-red-edge surfaces. The red-edge term is a fixed threshold, not the advertised normalization against a local maximum. It does not measure methane flux or identify emission hotspots, and the retained script uses no TROPOMI data.',
+    benefit: 'Compare the retained surface feature with turbid-water controls and chamber or tower methane measurements before proposing a live proof target.',
   },
   mepsi: {
     name: 'Open Shallow-Water Pond Context',
@@ -2178,19 +2180,48 @@ const ARTICLE_LEADS = {
 };
 
 // Bookmarks moved on 2026-12-14. Their display QC comes from the scene-pinned
-// gallery render, not the 2026-12-08 WMS window. pcadi and lrdvsi scored moderate.
+// gallery render, not the 2026-12-08 WMS window. pcadi scored moderate.
 const SCENE_PINNED_QC_KEYS = new Set([
-  'mepsi', 'tfidi', 'cctti', 'lfgvi', 'pcadi', 'wdacsi', 'lrdvsi',
+  'mepsi', 'tfidi', 'cctti', 'pcadi', 'wdacsi',
   'hsai', 'pcei', 'cduai', 'kcdsi',
 ]);
 
 const STRONG_ARTICLE_QC_KEYS = new Set([
-  'rrfi', 'ttapi',
+  'ttapi',
   'bhdfsi', 'lfmpi', 'saci', 'peti', 'csrc', 'cduai', 'kcdsi',
   'npdefi', 'pdsdi', 'cctti', 'wdacsi', 'ecaci',
-  'hsai', 'lfgvi', 'pcei', 'mepsi',
-  'mhssp', 'tfidi',
+  'hsai', 'pcei', 'mepsi', 'tfidi',
 ]);
+
+// Evidence level of each live record, from the 2026-12-15 review. This is separate
+// from display QC, which only says whether the overlay is easy to see. No level
+// here reaches V1. Source tables: docs/evidence/.
+export const EVIDENCE_LEVELS = {
+  'cross-site': 'Cross-site tested',
+  demonstrated: 'Demonstrated',
+  experimental: 'Experimental',
+};
+
+const LIVE_EVIDENCE = {
+  bhdfsi: ['cross-site', 'At six California fires it separated burned from unburned ground within 250 m of the mapped perimeter (mean AUC 0.90). The standard burn ratio scored slightly higher (0.93). Debris flow was not tested.'],
+  cduai: ['cross-site', 'It ranked measured turbidity well at three Louisiana river gauges (correlation 0.83 to 0.93) and poorly at four gauges in California, Missouri, and Virginia (0.19 to 0.41). A plain red-green ratio did better at five of the seven.'],
+  csrc: ['demonstrated', 'The overlay follows fine surface streaks on Lake Taihu. No field sample has been compared.'],
+  hsai: ['demonstrated', 'Roads, downtown, and bare ground in Houston stand out from tree cover.'],
+  mepsi: ['demonstrated', 'Ponds and lakes stand out from the surrounding Siberian tundra.'],
+  pcei: ['demonstrated', 'Milled peat fields stand out from pasture. Ploughed fields respond too.'],
+  cctti: ['demonstrated', 'Green fields stand out from bare ones on one spring date.'],
+  tfidi: ['demonstrated', 'The wet coastal margin of the Yellow River Delta stands out.'],
+  pcadi: ['demonstrated', 'Phoenix airport runways and some roads stand out, although faintly.'],
+  ecaci: ['demonstrated', 'Built-up and dry exposed ground stands out across Phoenix.'],
+  ttapi: ['experimental', 'All six published survey points at the FM2 thaw slump lie within 100 m of lit pixels, but none do at a stricter cutoff. Other wet bare ground has not been ruled out.'],
+  kcdsi: ['experimental', '53% of lit pixels fall inside historical mapped kelp beds, which cover 6% of the frame. Those maps predate the scene, and rough open water also responds.'],
+  peti: ['experimental', 'It did not agree with four satellite chlorophyll products on the same day (correlation -0.16 to 0.05). Those products covered less than a third of the lit area.'],
+  lfmpi: ['experimental', 'The response covers most of the landscape. It has not been compared with field fuel-moisture samples.'],
+  pdsdi: ['experimental', 'Some fields respond, but their actual condition is unknown.'],
+  npdefi: ['experimental', 'Most cropland responds. No nutrient measurement has been compared.'],
+  wdacsi: ['experimental', 'Fields near the Everglades respond. No drainage or water-table record has been compared.'],
+  saci: ['experimental', 'It shows an established aerosol product, but smoke and dust both raise it. No valid True Color comparison exists for this scene yet.'],
+};
 
 function maturityFor(index) {
   if (index.canRender) return 'M3';
@@ -2458,7 +2489,10 @@ function reconcileAtlasIndex(index) {
     ? override.implementedFormula
     : (merged.canRender ? merged.formula : null);
   const articleLead = ARTICLE_LEADS[index.key] || null;
-  const articleSuitability = articleLead
+  const [evidenceLevel, evidenceNote] = merged.canRender ? LIVE_EVIDENCE[index.key] : [null, null];
+  const articleSuitability = evidenceLevel === 'experimental'
+    ? 'Hold; the evidence is experimental'
+    : articleLead
     ? 'Recommended G&A article lead'
     : (merged.canRender
       ? (STRONG_ARTICLE_QC_KEYS.has(index.key) ? 'Secondary article candidate' : 'Context candidate; overlay QC is moderate or weaker')
@@ -2487,6 +2521,8 @@ function reconcileAtlasIndex(index) {
     units: override.units || 'Uncalibrated dimensionless screening score',
     calibrationStatus: override.calibrationStatus || 'Uncalibrated',
     validationStatus: 'Not independently evaluated (below V1)',
+    evidenceLevel,
+    evidenceNote,
     eventEvidenceStatus: merged.canRender ? 'Reviewed event context; not performance evidence' : 'Context location only',
     articleSuitability,
     articleAngle: articleLead?.articleAngle || 'Use only with the formula, maturity, and validation caveats shown in Atlas.',

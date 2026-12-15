@@ -302,5 +302,115 @@
       "S2A_MSIL2A_20200301T072821_N0500_R049_T38PKQ_20230611T143544.SAFE",
       "S2A_MSIL2A_20200301T072821_N0500_R049_T38PKR_20230611T143544.SAFE"
     ]
+  },
+  {
+    "key": "mhssp",
+    "acronym": "MHSSP",
+    "name": "Open Anoxic-Surface Context Proxy",
+    "implementedFormula": null,
+    "inferenceLimit": "The overlay follows muddy river water. It was meant to mark oxygen-poor wetland surfaces, and it cannot measure oxygen or methane.",
+    "bbox": [
+      -89.8515609,
+      28.6925179,
+      -89.1484391,
+      29.3074821
+    ],
+    "frameLabel": "Mississippi River Delta, Louisiana",
+    "retainedFormula": "max(0,NDWI) × max(0, 0.3−NDVI) × max(0, 0.1−CI_rededge) × 20",
+    "evalscriptSha256": "94bd13ca5ff60b7f72f191973aa1a6d83abc1ed4313bcc314dad5cce6ad4d7d2",
+    "acquisitionTimestamp": "2021-06-26T16:45:30.758Z",
+    "sceneId": "S2A_MSIL2A_20210626T162901_N0500_R083_T15RYM_20230202T090401.SAFE",
+    "cloudCover": 13.4,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/mhssp-b945378370976797-overlay.png",
+      "trueColor": "img/mhssp-b945378370976797-truecolor.png"
+    },
+    "sceneIds": [
+      "S2A_MSIL2A_20210626T162901_N0500_R083_T15RYM_20230202T090401.SAFE",
+      "S2A_MSIL2A_20210626T162901_N0500_R083_T15RYN_20230202T090401.SAFE",
+      "S2A_MSIL2A_20210626T162901_N0500_R083_T16RBS_20230202T090401.SAFE",
+      "S2A_MSIL2A_20210626T162901_N0500_R083_T16RBT_20230202T090401.SAFE"
+    ]
+  },
+  {
+    "key": "lrdvsi",
+    "acronym": "LRD-VSI",
+    "name": "Vegetation-Moisture Anomaly Context",
+    "implementedFormula": null,
+    "inferenceLimit": "The overlay lights ordinary ponds and the nearby river. The formula responds to any open water, so it shows nothing about leachate.",
+    "bbox": [
+      -76.8889451,
+      42.8928214,
+      -76.8010549,
+      42.9571786
+    ],
+    "frameLabel": "Seneca Meadows Landfill, New York",
+    "retainedFormula": "max(0,0.4−NDVI) × max(0,NDWI+0.2) × 5",
+    "evalscriptSha256": "211d22a29e26b63d758e5e9f78ea84acf80a05fc08225ad6396371845d75f04f",
+    "acquisitionTimestamp": "2021-06-17T16:11:22.982Z",
+    "sceneId": "S2A_MSIL2A_20210617T155901_N0500_R097_T18TUN_20230214T073105.SAFE",
+    "cloudCover": 17.34,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/lrdvsi-225735b83cfc0397-overlay.png",
+      "trueColor": "img/lrdvsi-225735b83cfc0397-truecolor.png"
+    }
+  },
+  {
+    "key": "lfgvi",
+    "acronym": "LFGVI",
+    "name": "Landfill Vegetation-Stress Context",
+    "implementedFormula": null,
+    "inferenceLimit": "The overlay lights the bare surface of the landfill and bare lots in town. It was meant to mark vegetation stressed by landfill gas.",
+    "bbox": [
+      -76.8889451,
+      42.8928214,
+      -76.8010549,
+      42.9571786
+    ],
+    "frameLabel": "Seneca Meadows Landfill, New York",
+    "retainedFormula": "max(0,0.5−NDVI) × max(0,0.2−RedEdgeContrast) × max(0,0.3−NDMI) × 20",
+    "evalscriptSha256": "cb0f098f1d3ce827b6e3fda2b8551abae3a55d58d2fb2366257f363a272eb6eb",
+    "acquisitionTimestamp": "2021-08-06T16:11:25.681Z",
+    "sceneId": "S2A_MSIL2A_20210806T155911_N0500_R097_T18TUN_20230117T150904.SAFE",
+    "cloudCover": 0.08,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/lfgvi-b8cdddcd4752516e-overlay.png",
+      "trueColor": "img/lfgvi-b8cdddcd4752516e-truecolor.png"
+    }
+  },
+  {
+    "key": "rrfi",
+    "acronym": "RRFI",
+    "name": "Riparian Dry-Bare Context Composite",
+    "implementedFormula": null,
+    "inferenceLimit": "The overlay lights dry open ground across the frame and does not single out the river corridor.",
+    "bbox": [
+      -106.1257804,
+      35.5472337,
+      -105.7742196,
+      35.8327663
+    ],
+    "frameLabel": "Santa Fe, New Mexico",
+    "retainedFormula": "max(0, 0.3−NDVI) × max(0, −NDWI) × max(0, BSI) × 40",
+    "evalscriptSha256": "7fca4d0d876ceed006e5446ed2b2be75ae766062e612d69bf0b3589e00a0ee3f",
+    "acquisitionTimestamp": "2021-05-06T18:04:04.413Z",
+    "sceneId": "S2B_MSIL2A_20210506T174909_N0500_R141_T13SDV_20230401T230110.SAFE",
+    "cloudCover": 0.0,
+    "catalogBboxCoveragePct": 94.29389793852448,
+    "trueColorValidPct": 93.77021789550781,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/rrfi-b80653badecb5fee-overlay.png",
+      "trueColor": "img/rrfi-b80653badecb5fee-truecolor.png"
+    }
   }
 ]

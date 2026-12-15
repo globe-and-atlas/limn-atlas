@@ -7,7 +7,7 @@ import test from 'node:test';
 
 const root = resolve(import.meta.dirname, '..');
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' });
-const featured = ['bhdfsi', 'lfmpi', 'peti', 'csrc', 'rrfi', 'npdefi', 'pdsdi', 'ecaci', 'hsai', 'mepsi', 'ttapi', 'mhssp', 'tfidi', 'lfgvi', 'pcadi', 'wdacsi', 'lrdvsi', 'cctti', 'pcei', 'cduai', 'kcdsi'];
+const featured = ['bhdfsi', 'cduai', 'csrc', 'hsai', 'mepsi', 'pcei', 'cctti', 'tfidi', 'pcadi', 'ecaci', 'ttapi', 'kcdsi', 'peti', 'lfmpi', 'pdsdi', 'npdefi', 'wdacsi'];
 
 test('source files contain no default WMS configuration instance URL', () => {
   const literalWmsInstance = /https?:\/\/[^\s'"`]+\/ogc\/wms\/[\w-]+(?=[\s'"`?\/]|$)/i;
@@ -29,6 +29,8 @@ test('gallery evalscript hashes match the registry at HEAD', async () => {
     const source = ATLAS_INDICES.find(index => index.key === record.key);
     assert.ok(source.canRender, record.key);
     assert.equal(record.implementedFormula, source.implementedFormula, record.key);
+    assert.equal(record.evidenceLevel, source.evidenceLevel, record.key);
+    assert.equal(record.evidenceNote, source.evidenceNote, record.key);
     assert.equal(record.evalscriptSha256, createHash('sha256').update(source.evalscript).digest('hex'), record.key);
     assert.ok(record.inferenceLimit);
     assert.equal(record.bbox.length, 4);

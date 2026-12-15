@@ -19,10 +19,19 @@ function figure(label, source, acronym) {
   return panel;
 }
 
+const EVIDENCE_LEVELS = {
+  'cross-site': 'Cross-site tested',
+  demonstrated: 'Demonstrated',
+  experimental: 'Experimental',
+};
+
 function card(record) {
   const section = element('article', undefined, 'card');
   const heading = element('header', undefined, 'card-header');
   heading.append(element('span', record.acronym, 'acronym'), element('h3', record.name));
+  if (record.evidenceLevel) {
+    heading.append(element('span', EVIDENCE_LEVELS[record.evidenceLevel], `evidence evidence-${record.evidenceLevel}`));
+  }
   const comparison = element('div', undefined, 'comparison');
   comparison.append(
     figure('Index overlay', record.images.overlay, record.acronym),
@@ -50,7 +59,9 @@ function card(record) {
     row.append(element('dt', label), data);
     metadata.append(row);
   }
-  details.append(metadata, element('p', record.inferenceLimit, 'limit'));
+  details.append(metadata);
+  if (record.evidenceNote) details.append(element('p', record.evidenceNote, 'finding'));
+  details.append(element('p', record.inferenceLimit, 'limit'));
   section.append(heading, comparison, details);
   return section;
 }
@@ -63,7 +74,10 @@ try {
   const unfeatured = document.querySelector('#unfeatured-count');
   if (unfeatured) {
     const liveCount = Number(document.querySelector('[data-live-records]').dataset.liveRecords);
-    unfeatured.textContent = `${liveCount - featured.length} live indices are outside this gallery.`;
+    const outside = liveCount - featured.length;
+    unfeatured.textContent = outside === 1
+      ? '1 live index is outside this gallery.'
+      : `${outside} live indices are outside this gallery.`;
   }
   gallery.replaceChildren(...featured.map(card));
   if (featured.length) {

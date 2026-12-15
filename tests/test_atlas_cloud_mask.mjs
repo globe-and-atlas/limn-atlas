@@ -3,7 +3,7 @@ import vm from 'node:vm';
 import { ATLAS_INDICES } from '../src/atlas-indices.js';
 
 const optical = ATLAS_INDICES.filter(index => index.canRender && index.wmsLayer !== 'S5P-AER');
-assert.equal(optical.length, 21);
+assert.equal(optical.length, 17);
 
 for (const index of optical) {
   assert.match(index.evalscript, /['"]SCL['"]/);

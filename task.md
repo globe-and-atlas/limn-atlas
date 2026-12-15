@@ -1,5 +1,21 @@
 # Tasks — Visual Alignment QC
 
+## 2026-12-15 — Apply the Codex review of the live records
+
+- [x] MHSSP is non-live with its evalscript unchanged.
+- [x] LRD-VSI is non-live with its evalscript unchanged.
+- [x] LFGVI is non-live with its evalscript unchanged.
+- [x] RRFI is non-live with its evalscript unchanged.
+- [x] Each of the 18 live records has one evidence level.
+- [x] Each gallery card shows its evidence level.
+- [x] The failed page lists fifteen records.
+- [x] The KCDSI legend makes no kelp-density claim.
+- [x] The SACI wording names dust as well as smoke.
+- [x] The station correlations recompute from the published tables.
+- [x] The fire averages recompute from the published tables.
+- [x] The registry reconciles with the v4.7 supplement with zero field differences.
+- [x] npm test passes after the commit (one test compares the gallery with git HEAD).
+
 ## 2026-12-14 — "What failed" page
 
 Scratch: `.tmp/disposable/failed-page/`

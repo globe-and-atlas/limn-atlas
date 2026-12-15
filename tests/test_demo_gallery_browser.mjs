@@ -66,8 +66,8 @@ try {
     }));
     assert.equal(view.width, width, 'Horizontal overflow');
     assert.doesNotMatch(view.text, /detect|heat island|spill|toxic|confirmed|pollution map/i);
-    assert.match(view.text, /91 records, 22 live, 0 independently validated\./);
-    assert.ok(view.text.includes(`${22 - featured.length} live indices are outside this gallery.`));
+    assert.match(view.text, /91 records, 18 live, 0 independently validated\./);
+    assert.ok(view.text.includes('1 live index is outside this gallery.'));
     assert.equal(view.cards.length, featured.length);
     if (featured.length) {
       assert.ok(view.text.includes(`Contains modified Copernicus Sentinel data ${acquisitionYears.join(', ')}, processed by Sentinel Hub.`));
@@ -77,6 +77,7 @@ try {
       assert.ok(card.paired, record.key);
       assert.ok(card.text.includes(record.implementedFormula), record.key);
       assert.ok(card.text.includes(record.inferenceLimit), record.key);
+      assert.ok(card.text.includes(record.evidenceNote), record.key);
       assert.equal(card.loadedImages, 2, record.key);
       assert.ok(card.text.includes(record.acquisitionTimestamp), record.key);
       assert.ok(card.text.includes(record.sceneId), record.key);
@@ -89,7 +90,7 @@ try {
     await page.close();
   }
   const failed = JSON.parse(await readFile(resolve(docs, 'failed.json'), 'utf8')).filter(record => record.images);
-  assert.equal(failed.length, 11, 'One frame for each withdrawn overlay');
+  assert.equal(failed.length, 15, 'One frame for each withdrawn overlay');
   for (const width of [1280, 390]) {
     const page = await browser.newPage();
     const requests = [];

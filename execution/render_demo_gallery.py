@@ -42,33 +42,30 @@ LOGGER = logging.getLogger(__name__)
 # Records whose overlay follows something a reader can see in the paired True Color frame.
 # Ten come from the 2026-10-25 visual screen. The 2026-12-14 review of every live
 # Sentinel-2 record added ttapi and mhssp, then six more after their bookmarks moved
-# to a better date or site. dlpehi was dropped because its overlay is nearly empty.
+# to a better date or site. The 2026-12-15 review withdrew mhssp, lrdvsi, lfgvi, and rrfi.
+# Order is by evidence level: cross-site tested, demonstrated, experimental.
 FEATURED = {
     "bhdfsi": "Hillside reflectance cannot establish debris-flow susceptibility.",
-    "lfmpi": "The reflectance contrast does not quantify live-fuel moisture.",
-    "peti": "Water reflectance alone cannot establish bloom identity or whether the bloom produces toxins.",
+    "cduai": "Red-brown water colour does not measure sediment concentration or its source.",
     "csrc": "Scum, turbidity, and wind-driven patterns can produce similar water-surface contrast.",
-    "rrfi": "Riparian vegetation loss requires a temporal baseline.",
-    "npdefi": "Crop reflectance alone cannot distinguish nitrogen from phosphorus limitation.",
-    "pdsdi": "Crop type, growth stage, and moisture can each change the response.",
-    "ecaci": "Surface reflectance does not measure temperature or canopy loss over time.",
     "hsai": "Low vegetation and bare surfaces do not measure access to shade.",
     "mepsi": "Shallow open water does not measure methane release from ponds.",
-    "ttapi": "Exposed wet ground at a thaw slump does not establish thaw rate, peat chemistry, or emissions.",
-    "mhssp": "The overlay follows turbid river water and does not measure oxygen or methane.",
-    "tfidi": "One date cannot establish tidal stage, flat extent, or change.",
-    "lfgvi": "Dry, low-vegetation surfaces do not establish landfill-gas stress.",
-    "pcadi": "Dark paved surfaces do not reveal pavement age or condition.",
-    "wdacsi": "Fallow fields at a wetland edge do not measure drainage or subsidence.",
-    "lrdvsi": "The overlay responds to any open water and cannot identify leachate.",
-    "cctti": "Greenness on one date cannot identify cover crops; lawns respond too.",
     "pcei": "Bare milled peat and ploughed fields both respond; the overlay does not measure peat carbon.",
-    "cduai": "Red-brown water colour does not measure sediment concentration or its source.",
+    "cctti": "Greenness on one date cannot identify cover crops; lawns respond too.",
+    "tfidi": "One date cannot establish tidal stage, flat extent, or change.",
+    "pcadi": "Dark paved surfaces do not reveal pavement age or condition.",
+    "ecaci": "Surface reflectance does not measure temperature or canopy loss over time.",
+    "ttapi": "Exposed wet ground at a thaw slump does not establish thaw rate, peat chemistry, or emissions.",
     "kcdsi": "Rough water and sun glint also respond; one date cannot measure kelp density or stress.",
+    "peti": "Water reflectance alone cannot establish bloom identity or whether the bloom produces toxins.",
+    "lfmpi": "The reflectance contrast does not quantify live-fuel moisture.",
+    "pdsdi": "Crop type, growth stage, and moisture can each change the response.",
+    "npdefi": "Crop reflectance alone cannot distinguish nitrogen from phosphorus limitation.",
+    "wdacsi": "Fallow fields at a wetland edge do not measure drainage or subsidence.",
 }
 
 
-# Records demoted to context-only on 2026-12-14. Each frame shows what the
+# Records demoted to context-only on 2026-12-14, then four more on 2026-12-15. Each frame shows what the
 # retained script lit in place of its target. The frame is not the registry bookmark.
 FAILED = {
     "tdrasi": {
@@ -126,6 +123,26 @@ FAILED = {
         "frame": "Eastern Ethiopia, 2020 locust outbreak region",
         "reason": "The overlay is almost blank across the rangeland it was meant to describe.",
     },
+    "mhssp": {
+        "lat": 29.0, "lng": -89.5, "zoom": 10, "date": "2021-07-01",
+        "frame": "Mississippi River Delta, Louisiana",
+        "reason": "The overlay follows muddy river water. It was meant to mark oxygen-poor wetland surfaces, and it cannot measure oxygen or methane.",
+    },
+    "lrdvsi": {
+        "lat": 42.925, "lng": -76.845, "zoom": 13, "date": "2021-06-27",
+        "frame": "Seneca Meadows Landfill, New York",
+        "reason": "The overlay lights ordinary ponds and the nearby river. The formula responds to any open water, so it shows nothing about leachate.",
+    },
+    "lfgvi": {
+        "lat": 42.925, "lng": -76.845, "zoom": 13, "date": "2021-08-06",
+        "frame": "Seneca Meadows Landfill, New York",
+        "reason": "The overlay lights the bare surface of the landfill and bare lots in town. It was meant to mark vegetation stressed by landfill gas.",
+    },
+    "rrfi": {
+        "lat": 35.69, "lng": -105.95, "zoom": 11, "date": "2021-05-18",
+        "frame": "Santa Fe, New Mexico",
+        "reason": "The overlay lights dry open ground across the frame and does not single out the river corridor.",
+    },
 }
 
 
@@ -143,8 +160,8 @@ def load_selection(candidates: bool = False, failed: bool = False) -> list[dict[
     export = """
 import { ATLAS_INDICES } from './src/atlas-indices.js';
 console.log(JSON.stringify(ATLAS_INDICES.map(({
-  key, acronym, name, formula, implementedFormula, bookmark, evalscript, canRender, platformShort
-}) => ({ key, acronym, name, formula, implementedFormula, bookmark, evalscript, canRender, platformShort }))));
+  key, acronym, name, formula, implementedFormula, bookmark, evalscript, canRender, platformShort, evidenceLevel, evidenceNote
+}) => ({ key, acronym, name, formula, implementedFormula, bookmark, evalscript, canRender, platformShort, evidenceLevel, evidenceNote }))));
 """
     result = subprocess.run(
         ["node", "--input-type=module", "-e", export],
@@ -195,6 +212,7 @@ def base_entry(record: dict[str, Any]) -> dict[str, Any]:
     return {
         **{key: record[key] for key in ("key", "acronym", "name", "implementedFormula", "inferenceLimit", "bbox")},
         **{key: record[key] for key in ("frameLabel", "retainedFormula") if key in record},
+        **{key: record[key] for key in ("evidenceLevel", "evidenceNote") if record.get(key)},
         "evalscriptSha256": hashlib.sha256(record["evalscript"].encode()).hexdigest(),
         "acquisitionTimestamp": None,
         "sceneId": None,

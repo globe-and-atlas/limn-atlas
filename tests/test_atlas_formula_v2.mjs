@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-import { ATLAS_INDICES } from '../src/atlas-indices.js';
+import { ATLAS_INDICES, EVIDENCE_LEVELS } from '../src/atlas-indices.js';
 
 assert.equal(ATLAS_INDICES.length, 91, 'Atlas retains exactly 91 proposed specifications');
 assert.equal(new Set(ATLAS_INDICES.map(index => index.key)).size, 91, 'Atlas keys remain unique');
@@ -43,9 +43,21 @@ for (const index of ATLAS_INDICES) {
   }
 }
 
-assert.equal(ATLAS_INDICES.filter(index => index.canRender).length, 22, 'Only source-reviewed live candidates are enabled');
-assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M3').length, 22, 'M3 count matches live proxies');
-assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M2').length, 31, 'M2 count matches executable non-live formulas');
+const evidenceCounts = { 'cross-site': 0, demonstrated: 0, experimental: 0 };
+for (const index of ATLAS_INDICES) {
+  if (!index.canRender) {
+    assert.equal(index.evidenceLevel, null, `${index.acronym} is not live and has no evidence level`);
+    continue;
+  }
+  assert.ok(EVIDENCE_LEVELS[index.evidenceLevel], `${index.acronym} has an evidence level`);
+  assert.ok(index.evidenceNote, `${index.acronym} states its evidence`);
+  evidenceCounts[index.evidenceLevel]++;
+}
+assert.deepEqual(evidenceCounts, { 'cross-site': 2, demonstrated: 8, experimental: 8 });
+
+assert.equal(ATLAS_INDICES.filter(index => index.canRender).length, 18, 'Only source-reviewed live candidates are enabled');
+assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M3').length, 18, 'M3 count matches live proxies');
+assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M2').length, 35, 'M2 count matches executable non-live formulas');
 assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M1').length, 38, 'M1 count includes concepts and two retired formulas');
 
 const byKey = key => {
@@ -59,6 +71,7 @@ for (const key of [
   'owsi', 'mppdi', 'pdcsi', 'wvtdi',
   'tdrasi', 'cbsdi', 'fcli', 'ipvsi', 'wdptzi', 'epdi',
   'tperi', 'smpdi', 'sabsi', 'lisi', 'dlpehi',
+  'mhssp', 'lrdvsi', 'lfgvi', 'rrfi',
 ]) {
   const index = byKey(key);
   for (const field of ['canRender', 'platform', 'platformShort', 'maturity', 'formulaStatus', 'implementedFormula']) {
@@ -89,14 +102,15 @@ assert.doesNotMatch(byKey('puenpi').formula, /− NPP_PACE/, 'PUENPI no longer s
 
 assert.equal(byKey('tfidi').bookmark.date, '2021-09-08', 'TFIDI uses the cloud-free tidal-zone date from the 2026-12-14 review');
 assert.equal(byKey('ipvsi').bookmark.date, '2021-09-01', 'IPVSI uses the stronger tested invasion-context date');
-assert.match(byKey('lfmpi').articleSuitability, /Recommended/, 'LFMPI replaces retired SF-EII in the article lead set');
+assert.match(byKey('bhdfsi').articleSuitability, /Recommended/, 'BH-DFSI is an article lead');
+assert.match(byKey('lfmpi').articleSuitability, /Hold/, 'Experimental records are not article leads');
 assert.ok(byKey('lfmpi').acquisitionTimestamp, 'Recommended article leads expose a representative acquisition timestamp');
 assert.doesNotMatch(byKey('sfeii').articleSuitability, /Recommended/, 'Retired SF-EII is not an article lead');
 
 const reconciledLiveKeys = [
-  'bhdfsi', 'saci', 'peti', 'csrc', 'rrfi',
+  'bhdfsi', 'saci', 'peti', 'csrc',
   'cduai', 'pdsdi', 'wdacsi', 'hsai',
-  'pcadi', 'lfgvi', 'lrdvsi', 'ttapi', 'tfidi',
+  'pcadi', 'ttapi', 'tfidi',
 ];
 
 for (const key of reconciledLiveKeys) {

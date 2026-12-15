@@ -1,5 +1,21 @@
 # Session Log
 
+## 2026-12-15 — Codex review applied; evidence levels; GSIA v4.7
+
+**Goal:** Apply Codex's 2026-12-14 review of the 22 live records.
+**Agent:** Claude Code
+**Status:** Verified; Daniel approved commit and push to both repos on 2026-12-15. v4.6 and the failed page were pushed on 2026-12-14 (3930dbd).
+
+- Daniel asked for the review to be applied. Withdrawn: mhssp, lrdvsi, lfgvi, rrfi. Claude looked at all four image pairs and agreed. Live count is 18 (17 Sentinel-2 plus SACI), M2 is 35, gallery 17 pairs, failed page 15. Existing images were reused; nothing was re-rendered.
+- New `evidenceLevel` and `evidenceNote` on live records: cross-site tested (bhdfsi, cduai), demonstrated (8), experimental (8). Separate from display QC. No record reaches V1.
+- Codex's later tests override its first scorecard: peti (first rated standout) failed its chlorophyll comparison and ttapi was sensitive to the cutoff, so both are experimental. Experimental records are no longer article leads (lfmpi, peti).
+- `docs/evidence/` holds the tables. Claude recomputed the seven station correlations and the fire averages from them. The KCDSI, TT-API and PETI figures come from Codex's saved output and were not recomputed.
+- Not done from the review: a separate "environmental relevance" rating (the evidence level covers it), a valid SACI True Color comparison, and closer-zoom re-tests of the eleven earlier demotions.
+- Full Codex evidence: `evidence/codex-2026-12-15/` (local only, excluded through `.git/info/exclude`).
+
+S.D.G.: Serves Atlas readers, who can now tell the two records checked against outside measurements from the eight that only look right and the eight still unresolved.
+Feynman gap: Neither cross-site record beats a simpler standard method overall, so what its extra terms add is unexplained.
+
 ## 2026-12-14 — "What failed" page; KCDSI restored; GSIA v4.6
 
 **Goal:** Show, for each record withdrawn from the live set, the frame that explains why.
@@ -315,3 +331,4 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-08 23:09 — commit: data: demote four unresolved Atlas overlays to context | README.md,atlas.html,docs/index.html,execution/reconcile_preprint_supplement.py,knowledge/SESSION.md
 - 2026-12-14 20:44 — commit: feat: grow the gallery to 17 scene pairs and move seven bookmarks | README.md,docs/gallery.js,docs/gallery.json,docs/img/cctti-d053ad52a528e2d5-overlay.png,docs/img/cctti-d053ad52a528e2d5-truecolor.png
 - 2026-12-14 22:11 — commit: data: demote twelve unproven overlays and move three bookmarks for GSIA v4.5 | README.md,atlas.html,docs/gallery.json,docs/img/cduai-e14ecc4b6431bd56-overlay.png,docs/img/cduai-e14ecc4b6431bd56-truecolor.png
+- 2026-12-14 22:58 — commit: feat: add the What failed page and restore KCDSI for GSIA v4.6 | README.md,atlas.html,docs/failed.html,docs/failed.json,docs/gallery.js

@@ -28,7 +28,7 @@ DEFAULT_SUPPLEMENT = (
     ROOT.parent
     / "remote-sensing-research"
     / "preprint"
-    / "gsia_preprint_v4.6_status_supplement_2026-12-14.csv"
+    / "gsia_preprint_v4.7_status_supplement_2026-12-15.csv"
 )
 OUT_DIR = ROOT / ".tmp"
 

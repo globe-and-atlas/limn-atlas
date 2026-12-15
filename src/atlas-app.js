@@ -9,7 +9,8 @@ import {
   ATLAS_DOMAINS as NOVEL_DOMAINS,
   ATLAS_CAPABILITIES,
   ATLAS_METHOD_ROLES,
-} from './atlas-indices.js?v=12';
+  EVIDENCE_LEVELS,
+} from './atlas-indices.js?v=13';
 import { SAR_DEMO_INDICES, SAR_DEMO_DOMAIN } from './atlas-sar-demos.js?v=2';
 import { S5P_DEMO_INDICES, S5P_DEMO_DOMAIN } from './atlas-s5p-demos.js?v=2';
 import { countsAsAtlasCitation, getAtlasEvidence, getAtlasTrust } from './atlas-evidence.js?v=4';
@@ -1875,6 +1876,9 @@ function selectIndex(key) {
   document.getElementById('info-formula').textContent = idx.formula;
   document.getElementById('info-formula-status').textContent = idx.formulaStatus || 'Established sensor demonstration';
   document.getElementById('info-validation-status').textContent = idx.validationStatus || 'Pipeline demonstration; no performance claim';
+  document.getElementById('info-evidence-level').textContent = idx.evidenceLevel
+    ? `${EVIDENCE_LEVELS[idx.evidenceLevel]}. ${idx.evidenceNote}`
+    : (isDemo(idx) ? 'Established sensor demonstration' : 'Not live; no evidence level');
   document.getElementById('info-article-status').textContent = idx.articleSuitability || 'Sensor demonstrator';
   document.getElementById('info-scene-timing').textContent = idx.acquisitionTimestamp
     ? `Bookmark window ends ${bm.date}; representative acquisition ${idx.acquisitionTimestamp} (${idx.acquisitionCloudCover} cloud).`
