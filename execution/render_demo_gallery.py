@@ -64,6 +64,68 @@ FEATURED = {
     "cctti": "Greenness on one date cannot identify cover crops; lawns respond too.",
     "pcei": "Bare milled peat and ploughed fields both respond; the overlay does not measure peat carbon.",
     "cduai": "Red-brown water colour does not measure sediment concentration or its source.",
+    "kcdsi": "Rough water and sun glint also respond; one date cannot measure kelp density or stress.",
+}
+
+
+# Records demoted to context-only on 2026-12-14. Each frame shows what the
+# retained script lit in place of its target. The frame is not the registry bookmark.
+FAILED = {
+    "tdrasi": {
+        "lat": -10.69, "lng": -76.26, "zoom": 11, "date": "2021-08-01",
+        "frame": "Cerro de Pasco, Peru",
+        "reason": "The overlay lights nearly the whole dry landscape and leaves the mine pits and tailings dark.",
+    },
+    "cbsdi": {
+        "lat": -23.45, "lng": 151.95, "zoom": 12, "date": "2021-08-20",
+        "frame": "Heron Reef, Great Barrier Reef",
+        "reason": "The overlay stays blank over a plainly visible reef. The formula needs green and red to be nearly equal, and shallow reef is much greener than red.",
+    },
+    "fcli": {
+        "lat": 29.77, "lng": -95.64, "zoom": 12, "date": "2018-12-15",
+        "frame": "Addicks Reservoir, Houston TX",
+        "reason": "The overlay follows freeways and commercial strips. The reservoir floodplain stays dark.",
+    },
+    "ipvsi": {
+        "lat": 41.9, "lng": -83.2, "zoom": 11, "date": "2021-09-01",
+        "frame": "Detroit River mouth, Lake Erie",
+        "reason": "The overlay lights dense crops inland as well as shoreline vegetation, so it does not single out marsh. Nothing in it is specific to Phragmites.",
+    },
+    "wdptzi": {
+        "lat": 61.5, "lng": 69.0, "zoom": 11, "date": "2021-08-15",
+        "frame": "West Siberian peatland",
+        "reason": "The overlay lights most of the landscape, not the margins between wet and dry peat. The lit area also changed sharply between nearby dates.",
+    },
+    "epdi": {
+        "lat": 36.90, "lng": -121.75, "zoom": 11, "date": "2023-04-01",
+        "frame": "Pajaro River mouth CA, after the March 2023 levee breach",
+        "reason": "The sediment plume is plain in True Color. The overlay lights the river channel, a few ponds, and a sliver of the plume.",
+    },
+    "tperi": {
+        "lat": 72.35, "lng": 126.3, "zoom": 11, "date": "2021-08-10",
+        "frame": "Lena Delta, Siberia",
+        "reason": "The overlay lights river sandbars. The ponds in this frame stay dark, as they did at four other Arctic sites.",
+    },
+    "smpdi": {
+        "lat": 35.7, "lng": 120.6, "zoom": 10, "date": "2021-06-25",
+        "frame": "Yellow Sea off Qingdao, China, during the 2021 green tide",
+        "reason": "The overlay lights open water and leaves the floating seaweed mats dark, the reverse of its purpose.",
+    },
+    "sabsi": {
+        "lat": 67.05, "lng": -49.0, "zoom": 11, "date": "2021-08-15",
+        "frame": "Greenland ice sheet dark zone",
+        "reason": "The overlay lights the whitest snow. Its brightness gate excludes the darker ice where algae grow.",
+    },
+    "lisi": {
+        "lat": 9.15, "lng": -79.85, "zoom": 12, "date": "2021-03-15",
+        "frame": "Barro Colorado Island, Panama",
+        "reason": "The overlay separates forest from water and clearings, as a greenness index would. Nothing in it is specific to lianas.",
+    },
+    "dlpehi": {
+        "lat": 9.0, "lng": 42.0, "zoom": 10, "date": "2020-03-05",
+        "frame": "Eastern Ethiopia, 2020 locust outbreak region",
+        "reason": "The overlay is almost blank across the rangeland it was meant to describe.",
+    },
 }
 
 
@@ -76,19 +138,36 @@ class SceneUnavailable(ValueError):
         self.transient = transient
 
 
-def load_selection(candidates: bool = False) -> list[dict[str, Any]]:
-    """Return the featured records, or every live Sentinel-2 record for review."""
+def load_selection(candidates: bool = False, failed: bool = False) -> list[dict[str, Any]]:
+    """Return the featured records, every live Sentinel-2 record, or the demoted records."""
     export = """
 import { ATLAS_INDICES } from './src/atlas-indices.js';
 console.log(JSON.stringify(ATLAS_INDICES.map(({
-  key, acronym, name, implementedFormula, bookmark, evalscript, canRender, platformShort
-}) => ({ key, acronym, name, implementedFormula, bookmark, evalscript, canRender, platformShort }))));
+  key, acronym, name, formula, implementedFormula, bookmark, evalscript, canRender, platformShort
+}) => ({ key, acronym, name, formula, implementedFormula, bookmark, evalscript, canRender, platformShort }))));
 """
     result = subprocess.run(
         ["node", "--input-type=module", "-e", export],
         check=True, cwd=ROOT, capture_output=True, text=True,
     )
     records = {record["key"]: record for record in json.loads(result.stdout)}
+    if failed:
+        selection = []
+        for key, frame in FAILED.items():
+            record = records[key]
+            if record["canRender"] or not record["evalscript"]:
+                raise ValueError(f"The failed-page index {key} must be non-live with a retained evalscript")
+            bbox = bookmark_bbox(frame["lat"], frame["lng"], frame["zoom"], SIZE)
+            selection.append({
+                **record,
+                # The retained script runs on the review frame, not the registry bookmark.
+                "bookmark": {**record["bookmark"], **{name: frame[name] for name in ("lat", "lng", "zoom", "date")}},
+                "bbox": [round(value, 7) for value in bbox],
+                "inferenceLimit": frame["reason"],
+                "frameLabel": frame["frame"],
+                "retainedFormula": record["formula"],
+            })
+        return selection
     chosen = FEATURED
     if candidates:
         # Candidate frames are for visual review only, so they carry no limit text yet.
@@ -115,6 +194,7 @@ console.log(JSON.stringify(ATLAS_INDICES.map(({
 def base_entry(record: dict[str, Any]) -> dict[str, Any]:
     return {
         **{key: record[key] for key in ("key", "acronym", "name", "implementedFormula", "inferenceLimit", "bbox")},
+        **{key: record[key] for key in ("frameLabel", "retainedFormula") if key in record},
         "evalscriptSha256": hashlib.sha256(record["evalscript"].encode()).hexdigest(),
         "acquisitionTimestamp": None,
         "sceneId": None,
@@ -389,7 +469,10 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="List selected indices and bboxes without network or file writes.")
     parser.add_argument("--only", help="Comma-separated keys to render. Other entries keep their manifest record.")
     parser.add_argument("--candidates", type=Path, help="Render every live Sentinel-2 record into this directory for visual review. docs/ is left alone.")
+    parser.add_argument("--failed", action="store_true", help="Render the demoted records into docs/failed.json for the failed-overlay page.")
     args = parser.parse_args()
+    if args.failed and args.candidates:
+        parser.error("--failed and --candidates cannot be combined")
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     if not args.dry_run:
         if find_spec("shapely") is None:
@@ -402,7 +485,7 @@ def main() -> int:
             LOGGER.error("Set CDSE_CLIENT_ID and CDSE_CLIENT_SECRET in .env before rendering.")
             return 2
 
-    selection = load_selection(candidates=bool(args.candidates))
+    selection = load_selection(candidates=bool(args.candidates), failed=args.failed)
     out = args.candidates.resolve() if args.candidates else DOCS
     only = {key.strip() for key in args.only.split(",") if key.strip()} if args.only else None
     if only and only - {record["key"] for record in selection}:
@@ -413,7 +496,7 @@ def main() -> int:
             print(f"{record['key']}: {record['bbox']}")
         return 0
 
-    manifest = out / "gallery.json"
+    manifest = out / ("failed.json" if args.failed else "gallery.json")
     kept = {}
     if only:
         kept = {entry["key"]: entry for entry in json.loads(manifest.read_text())}

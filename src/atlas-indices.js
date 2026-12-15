@@ -598,16 +598,16 @@ const RAW_ATLAS_INDICES = [
 {
   key:'kcdsi', acronym:'KCDSI', domain:'marine',
   name:'Kelp Canopy Density and Stress Index',
-  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T2', canRender:false,
+  platform:'Sentinel-2 + S3', platformShort:'S2', novelty:'T2', canRender:true,
   formula:'NDVI_kelp × (1−NDWI) in kelp-depth water',
   physics:'Surface kelp canopy elevates NIR while suppressing SWIR; stressed or dying kelp shows declining NDVI at same water depth. Shallow coastal bathymetry gate isolates kelp zone.',
   benefit:'Monitors kelp forest extent and health — foundation of nearshore marine food webs.',
   gradient: G.marine,
-  bookmark:{lat:36.89, lng:-121.87, zoom:10, date:'2021-12-30', label:'Monterey Bay CA — kelp canopy'},
+  bookmark:{lat:36.565, lng:-121.965, zoom:13, date:'2021-10-20', label:'Carmel Bay and Pebble Beach CA — kelp canopy off rocky headlands'},
   legend: ['Sparse', 'Dense kelp'],
   source: 'Monterey Bay National Marine Sanctuary Kelp Studies',
   sourceUrl: 'https://montereybay.noaa.gov/',
-  justification: 'Context target only. In the 2026-12-14 scene-pinned review the overlay followed the surf line along Monterey Bay on every tested date, not the kelp canopy.',
+  justification: 'The Pebble Beach and Carmel Bay coast of the Monterey Peninsula on a calm October 2021 pass. The earlier bay-wide frame at zoom 10 held almost no kelp, and its response followed the sandy shoreline. In this closer frame the overlay marks patches just off the rocky headlands and coves where kelp canopy grows, and the same patches appear in an October 2020 scene. A March 2021 scene with heavy swell lit open water across the frame, so rough water also responds. It shows floating or shallow vegetation, not kelp density or stress.',
   evalscript: genEvalscript(['B03','B04','B08','B11'],`
   let ndvi=(sample.B08-sample.B04)/(sample.B08+sample.B04+0.001);
   let waterVeg=(sample.B11<0.04&&sample.B03<0.16)?1:0;
@@ -1706,7 +1706,7 @@ const EXECUTABLE_NONLIVE_KEYS = new Set([
   'swri', 'dwci', 'gmcpi', 'mdspi', 'spei', 'scspi', 'trsi', 'ccrbi',
   'ierpi', 'spsri', 'fgdci', 'ubcdi', 'fedgi', 'slsdi', 'aibeai', 'pwtdi',
   'owsi', 'mppdi', 'pdcsi', 'wvtdi',
-  'tdrasi', 'cbsdi', 'fcli', 'ipvsi', 'kcdsi', 'wdptzi', 'epdi',
+  'tdrasi', 'cbsdi', 'fcli', 'ipvsi', 'wdptzi', 'epdi',
   'tperi', 'smpdi', 'sabsi', 'lisi', 'dlpehi',
 ]);
 
@@ -1863,11 +1863,10 @@ const FORMULA_V2_OVERRIDES = {
   kcdsi: {
     name: 'Floating or Shallow-Water Vegetation Context',
     formula: 'max(0, NDVI) × WaterVegetationGate',
-    implementedFormula: null,
+    implementedFormula: 'max(0, NDVI) × I[B11<0.04 and B03<0.16]',
     proposedFormula: 'Depth-corrected multi-date kelp-canopy condition model',
-    physics: 'The retained script displays positive NDVI under a simple low-SWIR water-context gate. It does not correct bathymetry or measure kelp stress.',
-    benefit: 'Compare the retained water-gated NDVI feature with mapped kelp canopy and surf-zone controls before proposing a live proof target.',
-    requiredInputs: ['Sentinel-2 + S3'],
+    physics: 'The live layer displays positive NDVI under a simple low-SWIR water-context gate. It does not correct bathymetry or measure kelp stress.',
+    benefit: 'Candidate floating/shallow vegetation context for labeled kelp mapping.',
   },
   cduai: {
     name: 'Coastal Water Turbidity Context',
@@ -2182,12 +2181,12 @@ const ARTICLE_LEADS = {
 // gallery render, not the 2026-12-08 WMS window. pcadi and lrdvsi scored moderate.
 const SCENE_PINNED_QC_KEYS = new Set([
   'mepsi', 'tfidi', 'cctti', 'lfgvi', 'pcadi', 'wdacsi', 'lrdvsi',
-  'hsai', 'pcei', 'cduai',
+  'hsai', 'pcei', 'cduai', 'kcdsi',
 ]);
 
 const STRONG_ARTICLE_QC_KEYS = new Set([
   'rrfi', 'ttapi',
-  'bhdfsi', 'lfmpi', 'saci', 'peti', 'csrc', 'cduai',
+  'bhdfsi', 'lfmpi', 'saci', 'peti', 'csrc', 'cduai', 'kcdsi',
   'npdefi', 'pdsdi', 'cctti', 'wdacsi', 'ecaci',
   'hsai', 'lfgvi', 'pcei', 'mepsi',
   'mhssp', 'tfidi',
@@ -2252,7 +2251,7 @@ const V4_RECORD_OVERRIDES = {
     "implementedFormula": null
   },
   "kcdsi": {
-    "implementedFormula": null
+    "implementedFormula": "V = max(0, (B08−B04)/(B08+B04+0.001)) × I[B11<0.04 and B03<0.16]. V<0.04 is transparent. Otherwise the ramp receives min(1, 3 × V). Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6."
   },
   "mdspi": {
     "physics": "Hypothesis: Mangrove canopy damage can reduce vegetation reflectance and expose substrate, changing the spatial pattern of greenness and bare-soil contrast. The proposed feature pairs NDVI loss with increased BSI inside a mangrove mask. It cannot separate dieback from seasonal leaf changes, tides, or storm disturbance.",

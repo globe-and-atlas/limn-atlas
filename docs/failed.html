@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sentinel-2 scenes showing why eleven Global Spectral Index Atlas formulas were withdrawn from the live set.">
+  <title>Limn Atlas · What Failed</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./gallery.css">
+  <script type="module" src="./gallery.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame masthead-content">
+      <div class="brand"><img src="./mark.svg" width="22" height="22" alt=""> Globe &amp; Atlas</div>
+      <nav aria-label="Resources">
+        <a href="https://github.com/globe-and-atlas/limn-atlas">Repository</a>
+        <a href="https://doi.org/10.22541/essoar.15004217/v3">Preprint</a>
+        <a href="./">Scene gallery</a>
+        <a href="#regenerate">Regenerate</a>
+      </nav>
+    </div>
+  </header>
+  <main class="frame">
+    <header class="intro">
+      <h1>Limn Atlas</h1>
+      <p class="subtitle">What failed</p>
+      <p class="registry-summary">Eleven formulas were withdrawn from the live set on 14 December 2026. Each was run on real Sentinel-2 scenes of its target, and none marked that target.</p>
+      <p class="registry-summary">The scripts stay in the registry unchanged, labelled as unproven. Each frame below shows what the script lit instead. One reviewer judged the frames by eye.</p>
+    </header>
+    <section aria-labelledby="selection-heading">
+      <div class="section-heading">
+        <h2 id="selection-heading">Withdrawn overlays</h2>
+        <p><a href="./">See the overlays that hold up</a></p>
+      </div>
+      <p id="gallery-status" role="status">Loading gallery…</p>
+      <div id="gallery" class="gallery" data-manifest="./failed.json"></div>
+      <noscript>Enable JavaScript to open the withdrawn overlays.</noscript>
+    </section>
+    <section id="regenerate" class="reproduce" aria-labelledby="regenerate-heading">
+      <h2 id="regenerate-heading">Regenerate this page</h2>
+      <p>From your local checkout with <a href="https://github.com/globe-and-atlas/limn-atlas#regenerate-the-static-gallery">CDSE OAuth configured</a>, run</p>
+      <pre><code>python3 execution/render_demo_gallery.py --failed</code></pre>
+    </section>
+  </main>
+  <footer class="frame" id="imagery-credit" hidden>Contains modified Copernicus Sentinel data <span id="imagery-years"></span>, processed by Sentinel Hub.</footer>
+</body>
+</html>

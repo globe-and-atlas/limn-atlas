@@ -33,7 +33,10 @@ function card(record) {
   const acquisition = element('time', record.acquisitionTimestamp);
   acquisition.dateTime = record.acquisitionTimestamp;
   const fields = [
-    ['Implemented formula', record.implementedFormula],
+    record.retainedFormula
+      ? ['Retained formula (not live)', record.retainedFormula]
+      : ['Implemented formula', record.implementedFormula],
+    ...(record.frameLabel ? [['Frame', record.frameLabel]] : []),
     ['Acquired (UTC)', acquisition],
     record.sceneIds
       ? ['Scene IDs (adjacent tiles, one pass)', record.sceneIds.join(', ')]
@@ -53,12 +56,15 @@ function card(record) {
 }
 
 try {
-  const response = await fetch('./gallery.json');
+  const response = await fetch(gallery.dataset.manifest || './gallery.json');
   if (!response.ok) throw new Error(`Gallery HTTP ${response.status}`);
   const records = await response.json();
   const featured = records.filter(record => record.images);
-  const liveCount = Number(document.querySelector('[data-live-records]').dataset.liveRecords);
-  document.querySelector('#unfeatured-count').textContent = `${liveCount - featured.length} live indices are outside this gallery.`;
+  const unfeatured = document.querySelector('#unfeatured-count');
+  if (unfeatured) {
+    const liveCount = Number(document.querySelector('[data-live-records]').dataset.liveRecords);
+    unfeatured.textContent = `${liveCount - featured.length} live indices are outside this gallery.`;
+  }
   gallery.replaceChildren(...featured.map(card));
   if (featured.length) {
     const years = new Set(featured.map(record => record.acquisitionTimestamp.slice(0, 4)));

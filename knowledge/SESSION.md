@@ -1,5 +1,21 @@
 # Session Log
 
+## 2026-12-14 — "What failed" page; KCDSI restored; GSIA v4.6
+
+**Goal:** Show, for each record withdrawn from the live set, the frame that explains why.
+**Agent:** Claude Code
+**Status:** Local changes verified. Not committed or pushed. v4.5 and the twelve demotions were pushed earlier the same day (c9e06ae).
+
+- Daniel asked for a "what failed" page for the twelve demoted records (2026-12-14).
+- `docs/failed.html` reuses `gallery.js` and `gallery.css` with `data-manifest="./failed.json"`. `execution/render_demo_gallery.py --failed` renders the `FAILED` frames (retained script on a review frame, not the registry bookmark) into `docs/failed.json`. The gallery and failed pages link to each other.
+- The page holds eleven records, not twelve. Re-rendering KCDSI at zoom 12 and 13 on the Monterey Peninsula showed the overlay marking patches off the rocky headlands of Pebble Beach and Carmel Bay, where kelp canopy grows. The patches repeat in October 2020 and October 2021. A March 2021 heavy-swell scene lit open water across the frame. The demotion had judged only the bay-wide zoom-10 bookmark frame.
+- KCDSI is live again (Claude's decision, not yet reviewed by Daniel): bookmark 36.565/-121.965 zoom 13, window end 2021-10-20, strong, added to the gallery (21 pairs). Live count is 22; M2 is 31. Supplement v4.6 changes that one row.
+- Fairness check for the same error: TPERI was re-run at zoom 13 at Tuktoyaktuk and the Mackenzie Delta and stayed blank. The other ten were not re-run at closer zoom.
+- Checks: `npm test` exit 0; Python tests OK with Shapely; evalscript audit 22 audited, 0 flagged; strict reconciliation against v4.6 clean; browser test clean on both pages at 1280px and 390px.
+
+S.D.G.: Serves readers judging the Atlas's credibility, who can now see the eleven formulas that did not hold up and the scene that shows why, beside the 21 that did.
+Feynman gap: The KCDSI miss shows a demotion can come from a badly framed test. Only TPERI was re-checked at closer zoom; the other ten demotions rest on frames at the original bookmark scale or one alternative site.
+
 ## 2026-12-14 — Twelve demotions, wider search, gallery at 20 pairs; GSIA v4.5
 
 **Goal:** Stop listing records as live when no real scene shows them working, and find working examples for the rest.
@@ -298,3 +314,4 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-08 19:46 — commit: data: select the FM2 thaw-slump bookmark for GSIA v4.3 | README.md,execution/reconcile_preprint_supplement.py,knowledge/SESSION.md,src/atlas-indices.js,task.md
 - 2026-12-08 23:09 — commit: data: demote four unresolved Atlas overlays to context | README.md,atlas.html,docs/index.html,execution/reconcile_preprint_supplement.py,knowledge/SESSION.md
 - 2026-12-14 20:44 — commit: feat: grow the gallery to 17 scene pairs and move seven bookmarks | README.md,docs/gallery.js,docs/gallery.json,docs/img/cctti-d053ad52a528e2d5-overlay.png,docs/img/cctti-d053ad52a528e2d5-truecolor.png
+- 2026-12-14 22:11 — commit: data: demote twelve unproven overlays and move three bookmarks for GSIA v4.5 | README.md,atlas.html,docs/gallery.json,docs/img/cduai-e14ecc4b6431bd56-overlay.png,docs/img/cduai-e14ecc4b6431bd56-truecolor.png

@@ -1,0 +1,306 @@
+[
+  {
+    "key": "tdrasi",
+    "acronym": "TDR-ASI",
+    "name": "Mining Iron-SWIR Context Proxy",
+    "implementedFormula": null,
+    "inferenceLimit": "The overlay lights nearly the whole dry landscape and leaves the mine pits and tailings dark.",
+    "bbox": [
+      -76.4357804,
+      -10.8627298,
+      -76.0842196,
+      -10.5172702
+    ],
+    "frameLabel": "Cerro de Pasco, Peru",
+    "retainedFormula": "max(0, RedBlueContrast−0.05) × max(0, B11/B12−1) × 3",
+    "evalscriptSha256": "e5975fa360e9b25b8d8cbf87973b9aac4314335e10949b825b4bd0f6c80c5917",
+    "acquisitionTimestamp": "2021-07-24T15:26:05.367Z",
+    "sceneId": "S2B_MSIL2A_20210724T151709_N0500_R125_T18LUP_20230214T044040.SAFE",
+    "cloudCover": 0.0,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/tdrasi-edb785f6f3d415b9-overlay.png",
+      "trueColor": "img/tdrasi-edb785f6f3d415b9-truecolor.png"
+    }
+  },
+  {
+    "key": "cbsdi",
+    "acronym": "CBSDI",
+    "name": "Coral Brightness Context Proxy",
+    "implementedFormula": null,
+    "inferenceLimit": "The overlay stays blank over a plainly visible reef. The formula needs green and red to be nearly equal, and shallow reef is much greener than red.",
+    "bbox": [
+      151.8621098,
+      -23.5306312,
+      152.0378902,
+      -23.3693688
+    ],
+    "frameLabel": "Heron Reef, Great Barrier Reef",
+    "retainedFormula": "BlueBrightnessGate × GreenRedContrastGate",
+    "evalscriptSha256": "d255dec68136c461e9def4b881c277bca91cbcb16bb29c12907a3007e5ebe2a3",
+    "acquisitionTimestamp": "2021-08-17T00:03:13.145Z",
+    "sceneId": "S2B_MSIL2A_20210817T000239_N0500_R030_T56KLV_20230119T154058.SAFE",
+    "cloudCover": 3.37,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/cbsdi-280c3fdd5126ad7e-overlay.png",
+      "trueColor": "img/cbsdi-280c3fdd5126ad7e-truecolor.png"
+    }
+  },
+  {
+    "key": "fcli",
+    "acronym": "FCLI",
+    "name": "Floodplain SWIR-Vegetation Context",
+    "implementedFormula": null,
+    "inferenceLimit": "The overlay follows freeways and commercial strips. The reservoir floodplain stays dark.",
+    "bbox": [
+      -95.7278902,
+      29.693709,
+      -95.5521098,
+      29.846291
+    ],
+    "frameLabel": "Addicks Reservoir, Houston TX",
+    "retainedFormula": "max(0, B12−0.18) × max(0, 0.4−NDVI) × 8",
+    "evalscriptSha256": "17749887125dda734e3beb90b3d47d348ebb80ffecd0c80da5cf6bc20c154c3c",
+    "acquisitionTimestamp": "2018-12-03T17:15:17.335Z",
+    "sceneId": "S2B_MSIL2A_20181203T170659_N0500_R069_T15RTN_20230725T021910.SAFE",
+    "cloudCover": 18.62,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/fcli-8a97c5c8f5583c22-overlay.png",
+      "trueColor": "img/fcli-8a97c5c8f5583c22-truecolor.png"
+    },
+    "sceneIds": [
+      "S2B_MSIL2A_20181203T170659_N0500_R069_T15RTN_20230725T021910.SAFE",
+      "S2B_MSIL2A_20181203T170659_N0500_R069_T15RTP_20230725T021910.SAFE"
+    ]
+  },
+  {
+    "key": "ipvsi",
+    "acronym": "IPVSI",
+    "name": "Dense-Canopy Red-Edge Ratio Context",
+    "implementedFormula": null,
+    "inferenceLimit": "The overlay lights dense crops inland as well as shoreline vegetation, so it does not single out marsh. Nothing in it is specific to Phragmites.",
+    "bbox": [
+      -83.3757804,
+      41.7691646,
+      -83.0242196,
+      42.0308354
+    ],
+    "frameLabel": "Detroit River mouth, Lake Erie",
+    "retainedFormula": "DenseCanopyGate × max(0, NDRE/NDVI − 0.5) × 3",
+    "evalscriptSha256": "6919a20e7227930be88ae4cba7564c6accf0e41a8fcc665bac38fab6cbcbb708",
+    "acquisitionTimestamp": "2021-08-22T16:31:50.782Z",
+    "sceneId": "S2A_MSIL2A_20210822T161901_N0500_R040_T17TLG_20230217T125808.SAFE",
+    "cloudCover": 7.59,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/ipvsi-cbd2cfc302b5fb87-overlay.png",
+      "trueColor": "img/ipvsi-cbd2cfc302b5fb87-truecolor.png"
+    }
+  },
+  {
+    "key": "wdptzi",
+    "acronym": "WDPTZI",
+    "name": "Peat Moisture Transition Proxy",
+    "implementedFormula": null,
+    "inferenceLimit": "The overlay lights most of the landscape, not the margins between wet and dry peat. The lit area also changed sharply between nearby dates.",
+    "bbox": [
+      68.8242196,
+      61.4161248,
+      69.1757804,
+      61.5838752
+    ],
+    "frameLabel": "West Siberian peatland",
+    "retainedFormula": "TransitionGate[(B11−B8A)/(B11+B8A)] × |NDWI| × 3",
+    "evalscriptSha256": "ee0b1a2e0220995ab28d5ac544ce0f917de84dabdd799df6114c6051103bb0d3",
+    "acquisitionTimestamp": "2021-08-14T07:02:13.255Z",
+    "sceneId": "S2A_MSIL2A_20210814T065631_N0500_R063_T42VVP_20230213T053614.SAFE",
+    "cloudCover": 0.09,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/wdptzi-ed499fcf83da85a9-overlay.png",
+      "trueColor": "img/wdptzi-ed499fcf83da85a9-truecolor.png"
+    }
+  },
+  {
+    "key": "epdi",
+    "acronym": "EPDI",
+    "name": "Bare-Surface and Water-Turbidity Context",
+    "implementedFormula": null,
+    "inferenceLimit": "The sediment plume is plain in True Color. The overlay lights the river channel, a few ponds, and a sliver of the plume.",
+    "bbox": [
+      -121.9257804,
+      36.7594311,
+      -121.5742196,
+      37.0405689
+    ],
+    "frameLabel": "Pajaro River mouth CA, after the March 2023 levee breach",
+    "retainedFormula": "0.5 × BareSurfaceHeuristic + 3 × TurbidityContrast × WaterGate",
+    "evalscriptSha256": "f1d81add8365e142f9d9545676dd112f5fbe8463a9cb50e11d734f5a6ebb6d08",
+    "acquisitionTimestamp": "2023-03-25T19:04:08.852Z",
+    "sceneId": "S2B_MSIL2A_20230325T185029_N0510_R113_T10SEF_20240825T140948.SAFE",
+    "cloudCover": 6.49,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/epdi-bbce5d79372b52ef-overlay.png",
+      "trueColor": "img/epdi-bbce5d79372b52ef-truecolor.png"
+    },
+    "sceneIds": [
+      "S2B_MSIL2A_20230325T185029_N0510_R113_T10SEF_20240825T140948.SAFE",
+      "S2B_MSIL2A_20230325T185029_N0510_R113_T10SEG_20240825T140948.SAFE",
+      "S2B_MSIL2A_20230325T185029_N0510_R113_T10SFF_20240825T140948.SAFE",
+      "S2B_MSIL2A_20230325T185029_N0510_R113_T10SFG_20240825T140948.SAFE"
+    ]
+  },
+  {
+    "key": "tperi",
+    "acronym": "TPERI",
+    "name": "Thermokarst Pond-Edge Context",
+    "implementedFormula": null,
+    "inferenceLimit": "The overlay lights river sandbars. The ponds in this frame stay dark, as they did at four other Arctic sites.",
+    "bbox": [
+      126.1242196,
+      72.2967031,
+      126.4757804,
+      72.4032969
+    ],
+    "frameLabel": "Lena Delta, Siberia",
+    "retainedFormula": "PeatEdgeGate × max(0, NDWI+0.2) × 3",
+    "evalscriptSha256": "be736f1095c0f7f4d4a30ffab630a3efd6efc5ab1a8af1814d650a49e150975a",
+    "acquisitionTimestamp": "2021-07-29T04:07:33.829Z",
+    "sceneId": "S2B_MSIL2A_20210729T040549_N0500_R047_T52XDF_20230221T045608.SAFE",
+    "cloudCover": 0.08,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/tperi-26fb23467f8c9ef9-overlay.png",
+      "trueColor": "img/tperi-26fb23467f8c9ef9-truecolor.png"
+    }
+  },
+  {
+    "key": "smpdi",
+    "acronym": "SMPDI",
+    "name": "Floating-Material Spectral Contrast",
+    "implementedFormula": null,
+    "inferenceLimit": "The overlay lights open water and leaves the floating seaweed mats dark, the reverse of its purpose.",
+    "bbox": [
+      120.2484391,
+      35.4145032,
+      120.9515609,
+      35.9854968
+    ],
+    "frameLabel": "Yellow Sea off Qingdao, China, during the 2021 green tide",
+    "retainedFormula": "WaterGate × LandReject × [FAI − ((B8A−B11)/(B8A+B11))]",
+    "evalscriptSha256": "7fb67344cc6abc9a04585772325252bc7e781684f053183928e93a8f8c47f124",
+    "acquisitionTimestamp": "2021-06-22T02:47:57.089Z",
+    "sceneId": "S2B_MSIL2A_20210622T023549_N0500_R089_T51STV_20230320T040155.SAFE",
+    "cloudCover": 8.43,
+    "catalogBboxCoveragePct": 92.29100143412523,
+    "trueColorValidPct": 92.04826354980469,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/smpdi-2dafa428d604ff5c-overlay.png",
+      "trueColor": "img/smpdi-2dafa428d604ff5c-truecolor.png"
+    }
+  },
+  {
+    "key": "sabsi",
+    "acronym": "SABSI",
+    "name": "Bright-Snow Red-Green Context",
+    "implementedFormula": null,
+    "inferenceLimit": "The overlay lights the whitest snow. Its brightness gate excludes the darker ice where algae grow.",
+    "bbox": [
+      -49.1757804,
+      66.9814583,
+      -48.8242196,
+      67.1185417
+    ],
+    "frameLabel": "Greenland ice sheet dark zone",
+    "retainedFormula": "BrightSnowGate × max[0, (B04−B03)/(B04+B03)+0.05] × 10",
+    "evalscriptSha256": "a107f6b6213916f049b2909d5d6b29f1cc58430e9b0ae8777eb17602455bc844",
+    "acquisitionTimestamp": "2021-08-01T15:14:01.688Z",
+    "sceneId": "S2A_MSIL2A_20210801T150911_N0500_R025_T22WEV_20230116T100934.SAFE",
+    "cloudCover": 3.3,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/sabsi-9406592d8d179fb2-overlay.png",
+      "trueColor": "img/sabsi-9406592d8d179fb2-truecolor.png"
+    }
+  },
+  {
+    "key": "lisi",
+    "acronym": "LISI",
+    "name": "Canopy NIR/SWIR Structural Contrast",
+    "implementedFormula": null,
+    "inferenceLimit": "The overlay separates forest from water and clearings, as a greenness index would. Nothing in it is specific to lianas.",
+    "bbox": [
+      -79.9378902,
+      9.0632281,
+      -79.7621098,
+      9.2367719
+    ],
+    "frameLabel": "Barro Colorado Island, Panama",
+    "retainedFormula": "2.5 × [(B08−B11)/(B08+B11+6B04−7.5B02+1)] × (B08/B11)",
+    "evalscriptSha256": "9d205d42ba3dae6d2801d3d06a39a5877d38f7dee2c722648556c52643b5eb30",
+    "acquisitionTimestamp": "2021-03-05T15:50:40.111Z",
+    "sceneId": "S2B_MSIL2A_20210305T154549_N0500_R111_T17PPL_20230528T161101.SAFE",
+    "cloudCover": 20.23,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/lisi-7fcb6d1ffab35cf2-overlay.png",
+      "trueColor": "img/lisi-7fcb6d1ffab35cf2-truecolor.png"
+    }
+  },
+  {
+    "key": "dlpehi",
+    "acronym": "DLPEHI",
+    "name": "Sparse-Vegetation and Bare-Soil Dryland Context",
+    "implementedFormula": null,
+    "inferenceLimit": "The overlay is almost blank across the rangeland it was meant to describe.",
+    "bbox": [
+      41.6484391,
+      8.6527674,
+      42.3515609,
+      9.3472326
+    ],
+    "frameLabel": "Eastern Ethiopia, 2020 locust outbreak region",
+    "retainedFormula": "SparseVegGate × MoistureGate × max(0, BSI + 0.1) × 5",
+    "evalscriptSha256": "474d5fcc1099714c3bb0f6b7dc4cd354fcb24c2f6485296932a0ad33fd351a59",
+    "acquisitionTimestamp": "2020-03-01T07:47:09.809Z",
+    "sceneId": "S2A_MSIL2A_20200301T072821_N0500_R049_T37PGK_20230611T143544.SAFE",
+    "cloudCover": 3.78,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/dlpehi-03a093ac9aea4878-overlay.png",
+      "trueColor": "img/dlpehi-03a093ac9aea4878-truecolor.png"
+    },
+    "sceneIds": [
+      "S2A_MSIL2A_20200301T072821_N0500_R049_T37PGK_20230611T143544.SAFE",
+      "S2A_MSIL2A_20200301T072821_N0500_R049_T37PGL_20230611T143544.SAFE",
+      "S2A_MSIL2A_20200301T072821_N0500_R049_T37PHK_20230611T143544.SAFE",
+      "S2A_MSIL2A_20200301T072821_N0500_R049_T37PHL_20230611T143544.SAFE",
+      "S2A_MSIL2A_20200301T072821_N0500_R049_T38PKQ_20230611T143544.SAFE",
+      "S2A_MSIL2A_20200301T072821_N0500_R049_T38PKR_20230611T143544.SAFE"
+    ]
+  }
+]

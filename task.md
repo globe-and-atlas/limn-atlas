@@ -1,5 +1,22 @@
 # Tasks — Visual Alignment QC
 
+## 2026-12-14 — "What failed" page
+
+Scratch: `.tmp/disposable/failed-page/`
+
+- [x] `docs/failed.json` lists one rendered scene pair for each of the eleven records that remain demoted.
+- [x] Each entry states the frame location.
+- [x] Each entry states what the overlay lit instead of its target.
+- [x] Each failed overlay is byte-identical on a repeat request.
+- [x] The gallery page links to the failed page.
+- [x] The failed page links to the gallery page.
+- [x] The failed page loads with zero page errors at 1280px.
+- [x] The failed page loads with zero page errors at 390px.
+- [x] KCDSI is live at the Pebble Beach and Carmel Bay bookmark.
+- [x] The registry reconciles with the v4.6 supplement with zero field differences.
+- [x] npm test passes.
+- [x] The Python renderer tests pass.
+
 ## 2026-12-14 — Wider search and seven demotions
 
 Scratch: `.tmp/disposable/wider-search/`

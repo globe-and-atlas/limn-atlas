@@ -58,8 +58,23 @@ class GalleryRenderTest(unittest.TestCase):
         ):
             self.assertEqual(gallery.main(), 0)
         session.assert_not_called()
-        self.assertEqual(len(out.getvalue().splitlines()), 20)
+        self.assertEqual(len(out.getvalue().splitlines()), 21)
         self.assertTrue(out.getvalue().startswith("bhdfsi: ["))
+
+    def test_failed_selection_uses_review_frames_of_non_live_records(self):
+        selection = gallery.load_selection(failed=True)
+        self.assertEqual([record["key"] for record in selection], list(gallery.FAILED))
+        for record in selection:
+            frame = gallery.FAILED[record["key"]]
+            self.assertFalse(record["canRender"], record["key"])
+            self.assertTrue(record["evalscript"], record["key"])
+            self.assertEqual(record["bookmark"]["date"], frame["date"])
+            self.assertEqual(record["inferenceLimit"], frame["reason"])
+            self.assertEqual(record["frameLabel"], frame["frame"])
+            self.assertTrue(record["retainedFormula"], record["key"])
+            entry = gallery.base_entry(record)
+            self.assertEqual(entry["frameLabel"], frame["frame"])
+        self.assertFalse(set(gallery.FAILED) & set(gallery.FEATURED))
 
     def test_full_run_without_shapely_exits_before_opening_network_session(self):
         with (

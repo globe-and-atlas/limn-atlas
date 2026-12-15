@@ -43,9 +43,9 @@ for (const index of ATLAS_INDICES) {
   }
 }
 
-assert.equal(ATLAS_INDICES.filter(index => index.canRender).length, 21, 'Only source-reviewed live candidates are enabled');
-assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M3').length, 21, 'M3 count matches live proxies');
-assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M2').length, 32, 'M2 count matches executable non-live formulas');
+assert.equal(ATLAS_INDICES.filter(index => index.canRender).length, 22, 'Only source-reviewed live candidates are enabled');
+assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M3').length, 22, 'M3 count matches live proxies');
+assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M2').length, 31, 'M2 count matches executable non-live formulas');
 assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M1').length, 38, 'M1 count includes concepts and two retired formulas');
 
 const byKey = key => {
@@ -57,7 +57,7 @@ const byKey = key => {
 const nonLiveReference = byKey('swri');
 for (const key of [
   'owsi', 'mppdi', 'pdcsi', 'wvtdi',
-  'tdrasi', 'cbsdi', 'fcli', 'ipvsi', 'kcdsi', 'wdptzi', 'epdi',
+  'tdrasi', 'cbsdi', 'fcli', 'ipvsi', 'wdptzi', 'epdi',
   'tperi', 'smpdi', 'sabsi', 'lisi', 'dlpehi',
 ]) {
   const index = byKey(key);
