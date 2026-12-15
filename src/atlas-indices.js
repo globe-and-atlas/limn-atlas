@@ -795,10 +795,10 @@ const RAW_ATLAS_INDICES = [
   physics:'Cover crops maintain distinctive NDVI signature before termination; rapid NDVI drop + BSI increase marks termination event. Timing optimizes nitrogen fixation vs. cash crop planting window.',
   benefit:'Precision timing recommendations for cover crop termination — maximizes nitrogen credit to cash crops.',
   gradient: G.forest,
-  bookmark:{lat:40.63, lng:-89.59, zoom:11, date:'2022-04-01', label:'Illinois — spring cover crop green-up'},
+  bookmark:{lat:40.63, lng:-89.59, zoom:11, date:'2022-03-15', label:'Illinois — early-spring field greenness'},
   source: 'Illinois Department of Agriculture I-COVER program',
   sourceUrl: 'https://agr.illinois.gov/resources/landwater/i-cover.html',
-  justification: 'Targets central Illinois fields during spring green-up (April 1, 2022), catching the critical transition window when cover crops are terminated prior to cash crop sowing.',
+  justification: 'The overlay marks scattered green fields against bare early-March soil in a haze-free True Color frame, and also lights lawns in town. Greenness on one date cannot identify cover crops or their termination.',
   evalscript: genEvalscript(['B02','B04','B08','B11'],`
   let ndvi=(sample.B08-sample.B04)/(sample.B08+sample.B04+0.001);
   let bsi=((sample.B11+sample.B04)-(sample.B08+sample.B02))/((sample.B11+sample.B04)+(sample.B08+sample.B02)+0.001);
@@ -824,10 +824,10 @@ const RAW_ATLAS_INDICES = [
   physics:'Agricultural intrusion into wetlands creates a signature of nitrogen-driven chlorophyll spike at the edge, drainage-induced NDWI decline, and peat organic soil exposure.',
   benefit:'Maps the active agricultural-wetland boundary for conservation enforcement and wetland banking.',
   gradient: G.wetland,
-  bookmark:{lat:25.84, lng:-80.66, zoom:10, date:'2021-12-01', label:'Florida Everglades — agricultural edge'},
+  bookmark:{lat:26.47, lng:-80.52, zoom:11, date:'2021-11-26', label:'Everglades Agricultural Area FL — farm and marsh boundary'},
   source: 'Everglades Foundation on Everglades Agricultural Area peat subsidence',
   sourceUrl: 'https://www.evergladesfoundation.org/post/everglades-restoration-water-and-climate-change',
-  justification: 'Targets the Florida Everglades boundary on December 1, 2021, to map agricultural encroachment and peatland drainage edge collapse dynamics.',
+  justification: 'The overlay lights some fallow fields and field roads on the farm side and leaves the marsh dark in the matched True Color frame. The earlier frame lit the urban strip to the east. It does not measure drainage, subsidence, or encroachment.',
   evalscript: genEvalscript(['B03','B04','B05','B08','B11'],`
   let ndci=(sample.B05-sample.B04)/(sample.B05+sample.B04+0.001);
   let ndwi=(sample.B03-sample.B08)/(sample.B03+sample.B08+0.001);
@@ -1040,10 +1040,10 @@ const RAW_ATLAS_INDICES = [
   physics:'Pavement darkens as asphalt oxidizes and aggregate becomes embedded. Lower B02 reflectance compared to fresh pavement baseline encodes road age/condition.',
   benefit:'City-scale pavement management without expensive ground surveys.',
   gradient: G.urban,
-  bookmark:{lat:42.33, lng:-83.04, zoom:12, date:'2021-08-02', label:'Detroit MI — road infrastructure'},
-  source: 'SEMCOG 2021 pavement condition dataset',
-  sourceUrl: 'https://hub.arcgis.com/maps/SEMCOG%3A%3Apavement-condition-2021',
-  justification: 'Targets Detroit\'s highway system. WMS QC selected August 2, 2021, as the stronger same-location pavement/albedo-decay proof scene.',
+  bookmark:{lat:33.435, lng:-112.01, zoom:13, date:'2021-07-11', label:'Phoenix AZ — Sky Harbor runways and freeways'},
+  source: 'City of Phoenix street pavement maintenance and cool pavement program',
+  sourceUrl: 'https://www.phoenix.gov/administration/departments/streets/initiatives/pavement-maintenance/cool-pavement-program.html',
+  justification: 'The overlay traces freeways and airport runways and taxiways in the matched True Color frame, with a faint display colour. The earlier Detroit frame lit the Detroit River, because dark water passes the same gate. It cannot retrieve pavement age or condition.',
   evalscript: genEvalscript(['B02','B03','B04','B08'],`
   let dark=sample.B02<0.15&&sample.B03<0.15&&sample.B04<0.15?1:0;
   let ndvi=(sample.B08-sample.B04)/(sample.B08+sample.B04+0.001);
@@ -1070,10 +1070,10 @@ const RAW_ATLAS_INDICES = [
   physics:'LFG creates a characteristic annular NDVI depression around landfill boundaries — geometrically distinctive and not mimicked by natural stress. Red-edge chlorosis confirms gas toxicity.',
   benefit:'Maps LFG migration extent — identifies properties with buried methane fire/explosion hazard.',
   gradient: G.urban,
-  bookmark:{lat:40.57, lng:-74.17, zoom:13, date:'2021-08-01', label:'Fresh Kills Landfill Staten Island NY'},
-  source: 'Freshkills Park landfill gas collection and processing',
-  sourceUrl: 'https://freshkillspark.org/landfill-engineering/collection-and-processing',
-  justification: 'Targets Fresh Kills Landfill on Staten Island on August 1, 2021, tracking peripheral soil moisture loss and vegetation chlorosis around a site with documented landfill-gas collection infrastructure.',
+  bookmark:{lat:42.925, lng:-76.845, zoom:13, date:'2021-08-06', label:'Seneca Meadows Landfill NY — landfill in farmland'},
+  source: 'NYSDEC notice: Seneca Meadows Valley Infill project',
+  sourceUrl: 'https://dec.ny.gov/news/environmental-notice-bulletin/2024-04-10/seqr/towns-of-seneca-falls-and-waterloo-seneca-meadows-inc-valley-infill-project',
+  justification: 'The landfill is the largest lit shape in the matched True Color frame; bare lots in the nearby town also respond. The earlier Fresh Kills frame lit tidal water and housing. Dry low-vegetation surfaces cannot establish landfill-gas stress.',
   evalscript: genEvalscript(['B04','B05','B08','B8A','B11'],`
   let ndvi=(sample.B08-sample.B04)/(sample.B08+sample.B04+0.001);
   let redEdge=(sample.B05-sample.B04)/(sample.B05+sample.B04+0.001);
@@ -1089,10 +1089,10 @@ const RAW_ATLAS_INDICES = [
   physics:'Leachate migrates downslope creating phytotoxic stress (NDVI decline) combined with anomalous water signal (NDWI) in areas without natural surface water.',
   benefit:'Environmental justice screening — detects leachate impacts on communities downstream of landfills.',
   gradient: G.urban,
-  bookmark:{lat:40.73, lng:-73.94, zoom:13, date:'2021-06-30', label:'Newtown Creek NY — urban waterway'},
-  source: 'NOAA Newtown Creek hazardous-waste profile',
-  sourceUrl: 'https://darrp.noaa.gov/hazardous-waste/newtown-creek',
-  justification: 'Targets Newtown Creek, NY, on July 15, 2021, detecting runoff and degradation indicators in a highly urbanized waterway with EPA Superfund documentation.',
+  bookmark:{lat:42.925, lng:-76.845, zoom:13, date:'2021-06-27', label:'Seneca Meadows Landfill NY — ponds beside the landfill'},
+  source: 'NYSDEC notice: Seneca Meadows Valley Infill project',
+  sourceUrl: 'https://dec.ny.gov/news/environmental-notice-bulletin/2024-04-10/seqr/towns-of-seneca-falls-and-waterloo-seneca-meadows-inc-valley-infill-project',
+  justification: 'The overlay lights the ponds beside the landfill and also the nearby river, because the formula responds to any open water. The earlier Newtown Creek frame lit the whole East River. It cannot identify leachate or attribute a source.',
   evalscript: genEvalscript(['B03','B04','B08','B11'],`
   let ndvi=(sample.B08-sample.B04)/(sample.B08+sample.B04+0.001);
   let ndwi=(sample.B03-sample.B08)/(sample.B03+sample.B08+0.001);
@@ -1197,10 +1197,10 @@ const RAW_ATLAS_INDICES = [
   physics:'Active ebullition ponds are open sediment-covered shallow water: high NDWI (water), low NDVI (no aquatic vegetation), and low chlorophyll index (bare water surface).',
   benefit:'Maps active methane-ebullition ponds — the largest unmonitored non-CO₂ greenhouse gas source in Arctic.',
   gradient: G.perm,
-  bookmark:{lat:62.5, lng:76.0, zoom:10, date:'2021-08-15', label:'West Siberian Plain — methane pond'},
+  bookmark:{lat:62.5, lng:76.0, zoom:10, date:'2021-09-27', label:'West Siberian Plain — shallow thermokarst lakes'},
   source: 'High carbon emissions from thermokarst lakes of Western Siberia',
   sourceUrl: 'https://www.nature.com/articles/s41467-019-09592-1',
-  justification: 'Targets the thermokarst-dense West Siberian Plain in mid-August 2021, isolating open sediment-laden ponds in the same Western Siberian lake region documented for high carbon and methane emissions.',
+  justification: 'The overlay marks the pale shallow lakes in the matched True Color frame and leaves the dark deep ponds unlit. This late-September search window illustrates open shallow water and cannot establish methane release.',
   evalscript: genEvalscript(['B03','B04','B05','B08','B11'],`
   let ndwi=(sample.B03-sample.B08)/(sample.B03+sample.B08+0.001);
   let ndvi=(sample.B08-sample.B04)/(sample.B08+sample.B04+0.001);
@@ -1454,10 +1454,10 @@ const RAW_ATLAS_INDICES = [
   physics:'Tidal flats are periodically inundated. High NDWI percentile spread = full tidal habitat. Mid-range NDWI in single date captures the transition zone most sensitive to tidal dynamics.',
   benefit:'Maps tidal flat habitat dynamics — critical for migratory shorebird populations and blue carbon.',
   gradient: G.wetland,
-  bookmark:{lat:37.76, lng:119.18, zoom:11, date:'2021-10-01', label:'Yellow River Delta China — tidal flat'},
+  bookmark:{lat:37.76, lng:119.18, zoom:11, date:'2021-09-08', label:'Yellow River Delta China — tidal flat'},
   source: 'Frontiers study of Yellow River Delta tidal-flat dynamics',
   sourceUrl: 'https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2023.1259081/full',
-  justification: 'Targets the extensive tidal flats of the Yellow River Delta. October 2021 captures tidally active mudflats vital for migratory birds and coastal carbon research.',
+  justification: 'The overlay follows the shoreline fringe and the shallow turbid band around the delta in a cloud-free True Color frame. A single date cannot establish tidal stage, flat extent, or change.',
   evalscript: genEvalscript(['B03','B08','B11'],`
   let ndwi=(sample.B03-sample.B08)/(sample.B03+sample.B08+0.001);
   let tidalZone=ndwi>-0.1&&ndwi<0.4?1:0;
@@ -2043,7 +2043,7 @@ const FORMULA_V2_OVERRIDES = {
     proposedFormula: 'Clear-observation NDWI percentile spread across a tidal time series',
     physics: 'The live layer contains no variability calculation. It displays a single-date intermediate wetness condition.',
     benefit: 'Selects likely tidal-transition surfaces for a hydroperiod time-series analysis.',
-    bookmark: { date: '2021-08-17' },
+    bookmark: { date: '2021-09-08' },
   },
   dlpehi: {
     name: 'Sparse-Vegetation and Bare-Soil Dryland Context',
@@ -2184,11 +2184,15 @@ const ARTICLE_LEADS = {
   },
 };
 
+// Bookmarks moved on 2026-12-14. Their display QC comes from the scene-pinned
+// gallery render, not the 2026-12-08 WMS window. pcadi and lrdvsi scored moderate.
+const SCENE_PINNED_QC_KEYS = new Set(['mepsi', 'tfidi', 'cctti', 'lfgvi', 'pcadi', 'wdacsi', 'lrdvsi']);
+
 const STRONG_ARTICLE_QC_KEYS = new Set([
   'rrfi', 'ttapi',
   'bhdfsi', 'lfmpi', 'saci', 'peti', 'csrc', 'fcli', 'smpdi', 'cbsdi',
   'npdefi', 'pdsdi', 'cctti', 'wdacsi', 'tdrasi', 'ecaci',
-  'hsai', 'pcadi', 'lfgvi', 'lrdvsi', 'pcei', 'sabsi', 'mepsi', 'lisi',
+  'hsai', 'lfgvi', 'pcei', 'sabsi', 'mepsi', 'lisi',
   'dlpehi', 'mhssp', 'tfidi', 'wdptzi', 'ipvsi',
 ]);
 
@@ -2494,7 +2498,7 @@ function reconcileAtlasIndex(index) {
     acquisitionTimestamp: articleLead?.acquisitionTimestamp || null,
     acquisitionCloudCover: articleLead?.acquisitionCloudCover || null,
     articleQcStatus: merged.canRender
-      ? (STRONG_ARTICLE_QC_KEYS.has(index.key) ? 'Strong overlay at the current bookmark/date in 2026-12-08 WMS QC' : 'Moderate or weaker overlay in 2026-12-08 WMS QC')
+      ? `${STRONG_ARTICLE_QC_KEYS.has(index.key) ? 'Strong overlay at the current bookmark/date' : 'Moderate or weaker overlay'} in ${SCENE_PINNED_QC_KEYS.has(index.key) ? '2026-12-14 scene-pinned QC' : '2026-12-08 WMS QC'}`
       : 'Not pixel-QC eligible because the proposed workflow is not implemented',
     formulaVersion: '2.0',
   };

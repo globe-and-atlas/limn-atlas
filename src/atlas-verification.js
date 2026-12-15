@@ -223,31 +223,26 @@ export const ATLAS_VERIFICATION = {
   },
   PCADI: {
     tier: 'Strong',
-    basis: 'Detroit and Michigan pavement-condition records support a pavement-condition demonstration around the bookmark.',
+    basis: 'City of Phoenix records document its street pavement maintenance and cool pavement programs. They establish the paved setting, not pavement age or condition at any pixel.',
     sources: [
-      { type: 'Context', label: 'City of Detroit streets and mobility', url: 'https://detroitmi.gov/departments/department-public-works/complete-streets' },
-      { type: 'Dataset', label: 'SEMCOG 2021 pavement condition dataset', url: 'https://hub.arcgis.com/maps/SEMCOG%3A%3Apavement-condition-2021' },
-      { type: 'Dataset', label: 'SEMCOG pavement condition open-data layer', url: 'https://maps-semcog.opendata.arcgis.com/datasets/SEMCOG%3A%3Apavement-condition/explore' },
-      { type: 'Event', label: 'City of Detroit 2021 pavement and ground-movement report', url: 'https://detroitmi.gov/sites/detroitmi.localhost/files/2021-12/Dearborn%20and%20Fort%20-%20Final%20Geotechnical%20Engineers%20Causal%20Report-compressed.pdf' },
+      { type: 'Context', label: 'City of Phoenix cool pavement program', url: 'https://www.phoenix.gov/administration/departments/streets/initiatives/pavement-maintenance/cool-pavement-program.html' },
+      { type: 'Context', label: 'City of Phoenix: cool pavement reaches 200 miles', url: 'https://www.phoenix.gov/newsroom/street-transportation-department-news/cool-pavement-hits-200-miles.html' },
     ],
   },
   LFGVI: {
     tier: 'Strong',
-    basis: 'Fresh Kills gas-collection infrastructure and landfill reporting are site-specific and match the landfill-gas vegetation-stress bookmark.',
+    basis: 'New York DEC notices document the Seneca Meadows landfill in Seneca Falls and Waterloo. They establish the site, not vegetation stress or landfill gas.',
     sources: [
-      { type: 'Event', label: 'Freshkills Park landfill gas collection and processing', url: 'https://freshkillspark.org/landfill-engineering/collection-and-processing' },
-      { type: 'Dataset', label: 'New York DEC Fresh Kills landfill gas recovery annual report', url: 'https://extapps.dec.ny.gov/fs/projects/SWMF/Annual%20Reports_Solid%20Waste%20Management%20Facility/Annual%20Reports_by%20Activity%20Type/Landfill/Landfill%20Annual%20Reports%20-%202022/R2/43F21_Fresh_Kills_Landfill_Gas_Recovery_R1_2022.2023-2-24.AR.pdf' },
-      { type: 'Context', label: 'NYC Council landfill report', url: 'https://council.nyc.gov/joseph-borelli/wp-content/uploads/sites/52/2017/05/Landfill-Report-FINAL.pdf' },
-      { type: 'Context', label: 'Urban Omnibus Fresh Kills leachate and landscape report', url: 'https://urbanomnibus.net/2017/08/capturing-change-leachate-and-landscape/' },
+      { type: 'Context', label: 'NYSDEC notice: Seneca Meadows Valley Infill project (2024)', url: 'https://dec.ny.gov/news/environmental-notice-bulletin/2024-04-10/seqr/towns-of-seneca-falls-and-waterloo-seneca-meadows-inc-valley-infill-project' },
+      { type: 'Context', label: 'NYSDEC public notice: Seneca Meadows Valley Infill project (2022)', url: 'https://dec.ny.gov/news/environmental-notice-bulletin/2022-12-14/public-notice/town-of-waterloo-seneca-meadows-inc-valley-infill-project' },
     ],
   },
   'LRD-VSI': {
     tier: 'Strong',
-    basis: 'NOAA, local Superfund, and New York DEC sources document Newtown Creek, matching the urban waterway runoff/degradation bookmark.',
+    basis: 'New York DEC notices document the Seneca Meadows landfill in Seneca Falls and Waterloo. They establish the site, not leachate or a source.',
     sources: [
-      { type: 'Event', label: 'NOAA Newtown Creek hazardous-waste profile', url: 'https://darrp.noaa.gov/hazardous-waste/newtown-creek' },
-      { type: 'Context', label: 'Newtown Creek CAG Superfund site overview', url: 'https://newtowncreekcag.org/about-the-superfund-site/' },
-      { type: 'Dataset', label: 'New York DEC Newtown Creek long-term control plan', url: 'https://extapps.dec.ny.gov/docs/water_pdf/2017ntcreekltcp.pdf' },
+      { type: 'Context', label: 'NYSDEC notice: Seneca Meadows Valley Infill project (2024)', url: 'https://dec.ny.gov/news/environmental-notice-bulletin/2024-04-10/seqr/towns-of-seneca-falls-and-waterloo-seneca-meadows-inc-valley-infill-project' },
+      { type: 'Context', label: 'NYSDEC public notice: Seneca Meadows Valley Infill project (2022)', url: 'https://dec.ny.gov/news/environmental-notice-bulletin/2022-12-14/public-notice/town-of-waterloo-seneca-meadows-inc-valley-infill-project' },
     ],
   },
   TPERI: {

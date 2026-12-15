@@ -35,7 +35,9 @@ function card(record) {
   const fields = [
     ['Implemented formula', record.implementedFormula],
     ['Acquired (UTC)', acquisition],
-    ['Scene ID', record.sceneId],
+    record.sceneIds
+      ? ['Scene IDs (adjacent tiles, one pass)', record.sceneIds.join(', ')]
+      : ['Scene ID', record.sceneId],
     ['Tile cloud cover', `${record.cloudCover}%`],
   ];
   for (const [label, value] of fields) {

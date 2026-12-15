@@ -15,6 +15,7 @@ from datetime import date, datetime, time, timedelta, timezone
 from importlib.util import find_spec
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from time import sleep
 from typing import Any
 
 import requests
@@ -33,9 +34,15 @@ MAX_CLOUD = 30
 MIN_COVERAGE = 0.90
 SHAPELY_INSTALL = "Gallery footprint checks require Shapely. Install it with: python3 -m pip install Shapely==2.1.2"
 TIMEOUT = 90
+# Process sometimes answers 200 with no tiles for a scene Catalog just listed.
+ATTEMPTS = 6
+RETRY_SECONDS = 3
 LOGGER = logging.getLogger(__name__)
 
-# Exactly the context-visible keys from the 2026-10-25 visual screen.
+# Records whose overlay follows something a reader can see in the paired True Color frame.
+# Ten come from the 2026-10-25 visual screen. The 2026-12-14 review of every live
+# Sentinel-2 record added ttapi and mhssp, then six more after their bookmarks moved
+# to a better date or site. dlpehi was dropped because its overlay is nearly empty.
 FEATURED = {
     "bhdfsi": "Hillside reflectance cannot establish debris-flow susceptibility.",
     "lfmpi": "The reflectance contrast does not quantify live-fuel moisture.",
@@ -46,33 +53,50 @@ FEATURED = {
     "pdsdi": "Crop type, growth stage, and moisture can each change the response.",
     "ecaci": "Surface reflectance does not measure temperature or canopy loss over time.",
     "hsai": "Low vegetation and bare surfaces do not measure access to shade.",
-    "mepsi": "Open-water reflectance does not measure methane release from ponds.",
-    "dlpehi": "Sparse vegetation and bare soil do not establish locust egg-laying habitat.",
+    "mepsi": "Shallow open water does not measure methane release from ponds.",
+    "ttapi": "Exposed wet ground at a thaw slump does not establish thaw rate, peat chemistry, or emissions.",
+    "mhssp": "The overlay follows turbid river water and does not measure oxygen or methane.",
+    "tfidi": "One date cannot establish tidal stage, flat extent, or change.",
+    "lfgvi": "Dry, low-vegetation surfaces do not establish landfill-gas stress.",
+    "pcadi": "Dark paved surfaces do not reveal pavement age or condition.",
+    "wdacsi": "Fallow fields at a wetland edge do not measure drainage or subsidence.",
+    "lrdvsi": "The overlay responds to any open water and cannot identify leachate.",
+    "cctti": "Greenness on one date cannot identify cover crops; lawns respond too.",
 }
 
 
 class SceneUnavailable(ValueError):
     """A request could not establish a unique matching tile."""
 
-    def __init__(self, reason: str, *, best_coverage: float | None = None):
+    def __init__(self, reason: str, *, best_coverage: float | None = None, transient: bool = False):
         super().__init__(reason)
         self.best_coverage = best_coverage
+        self.transient = transient
 
 
-def load_selection() -> list[dict[str, Any]]:
+def load_selection(candidates: bool = False) -> list[dict[str, Any]]:
+    """Return the featured records, or every live Sentinel-2 record for review."""
     export = """
 import { ATLAS_INDICES } from './src/atlas-indices.js';
 console.log(JSON.stringify(ATLAS_INDICES.map(({
-  key, acronym, name, implementedFormula, bookmark, evalscript, canRender
-}) => ({ key, acronym, name, implementedFormula, bookmark, evalscript, canRender }))));
+  key, acronym, name, implementedFormula, bookmark, evalscript, canRender, platformShort
+}) => ({ key, acronym, name, implementedFormula, bookmark, evalscript, canRender, platformShort }))));
 """
     result = subprocess.run(
         ["node", "--input-type=module", "-e", export],
         check=True, cwd=ROOT, capture_output=True, text=True,
     )
     records = {record["key"]: record for record in json.loads(result.stdout)}
+    chosen = FEATURED
+    if candidates:
+        # Candidate frames are for visual review only, so they carry no limit text yet.
+        chosen = {
+            key: FEATURED.get(key, "")
+            for key, record in records.items()
+            if record["canRender"] and record["evalscript"] and record["platformShort"] == "S2"
+        }
     selection = []
-    for key, limit in FEATURED.items():
+    for key, limit in chosen.items():
         record = records[key]
         if not record["canRender"] or not record["evalscript"]:
             raise ValueError(f"The selected index {key} has no live evalscript")
@@ -104,11 +128,21 @@ def iso(moment: datetime) -> str:
     return moment.isoformat().replace("+00:00", "Z")
 
 
+def datatake(product_id: str) -> str | None:
+    """Identify the satellite pass a product belongs to, ignoring its MGRS tile."""
+    parts = product_id.removesuffix(".SAFE").split("_")
+    if len(parts) != 7 or not parts[5].startswith("T"):
+        return None
+    return "_".join(parts[:5])
+
+
 def catalog_scene(
     session: requests.Session, record: dict[str, Any],
-) -> tuple[dict[str, Any], float]:
+) -> tuple[list[dict[str, Any]], float]:
+    """Choose one tile, or adjacent tiles of one pass when no single tile covers the frame."""
     from shapely.errors import ShapelyError
     from shapely.geometry import box, shape
+    from shapely.ops import unary_union
 
     end = datetime.combine(date.fromisoformat(record["bookmark"]["date"]), time.max, timezone.utc)
     start = (end - timedelta(days=15)).replace(hour=0, minute=0, second=0, microsecond=0)
@@ -139,7 +173,7 @@ def catalog_scene(
                 coverage = footprint.intersection(extent).area / extent.area
             except (AttributeError, KeyError, TypeError, ValueError, ShapelyError):
                 continue
-            candidates.append((coverage, cloud, item["id"], item))
+            candidates.append((coverage, cloud, item["id"], item, footprint))
         cursor = page.get("context", {}).get("next")
         if cursor is None:
             break
@@ -149,20 +183,45 @@ def catalog_scene(
         query["next"] = cursor
     if not candidates:
         raise SceneUnavailable("Catalog found no scene with a usable footprint in the bookmark window at or below 30% cloud cover; best bbox coverage unavailable")
-    coverage, _, _, item = min(candidates, key=lambda candidate: (-candidate[0], candidate[1], candidate[2]))
-    if coverage < MIN_COVERAGE:
-        raise SceneUnavailable(
-            f"Best Catalog bbox coverage was {coverage:.2%}, below the {MIN_COVERAGE:.0%} minimum",
-            best_coverage=coverage,
-        )
-    return item, coverage
+    # Options are single tiles that cover the frame, plus adjacent tiles of one
+    # pass joined when no tile of that pass covers it alone. The clearest option
+    # wins. Tile cloud cover is a whole-tile figure, so it only ranks scenes; the
+    # True Color check judges the frame itself.
+    options = [
+        (cloud, -coverage, product, [item])
+        for coverage, cloud, product, item, _ in candidates if coverage >= MIN_COVERAGE
+    ]
+    best = max(candidate[0] for candidate in candidates)
+    passes: dict[str, list[tuple[Any, ...]]] = {}
+    for candidate in candidates:
+        name = datatake(candidate[2])
+        if name:
+            passes.setdefault(name, []).append(candidate)
+    for name, tiles in passes.items():
+        if len(tiles) < 2 or any(tile[0] >= MIN_COVERAGE for tile in tiles):
+            continue
+        joined = unary_union([tile[4] for tile in tiles]).intersection(extent).area / extent.area
+        best = max(best, joined)
+        if joined >= MIN_COVERAGE:
+            ordered = [tile[3] for tile in sorted(tiles, key=lambda tile: tile[2])]
+            options.append((max(tile[1] for tile in tiles), -joined, name, ordered))
+    if options:
+        _, negative_coverage, _, scenes = min(options, key=lambda option: option[:3])
+        return scenes, -negative_coverage
+    coverage = best
+    raise SceneUnavailable(
+        f"Best Catalog bbox coverage was {coverage:.2%}, below the {MIN_COVERAGE:.0%} minimum",
+        best_coverage=coverage,
+    )
 
 
-def pin_evalscript(script: str, product_id: str) -> str:
+def pin_evalscript(script: str, product_ids: list[str]) -> str:
     # Keep the original pixel math and masks. TILE supplies an array of samples
     # and exposes tile metadata, so adapt the existing single-sample function.
-    product = json.dumps(product_id.removesuffix(".SAFE"))
+    # Where two tiles of one pass overlap, use the first sample that has data.
+    products = json.dumps([product_id.removesuffix(".SAFE") for product_id in product_ids])
     return script + f"""
+const galleryProducts = {products};
 const gallerySetup = setup;
 setup = function () {{
   const config = gallerySetup();
@@ -171,11 +230,12 @@ setup = function () {{
 }};
 const galleryEvaluatePixel = evaluatePixel;
 evaluatePixel = function (samples) {{
-  return samples.length === 1 ? galleryEvaluatePixel(samples[0]) : [0, 0, 0, 0];
+  if (samples.length === 0 || samples.length > galleryProducts.length) return [0, 0, 0, 0];
+  return galleryEvaluatePixel(samples.find(sample => sample.dataMask !== 0) || samples[0]);
 }};
 function preProcessScenes(collections) {{
   collections.scenes.tiles = collections.scenes.tiles.filter(tile =>
-    tile.dataPath && tile.dataPath.split('/').some(part => part.replace(/\\.SAFE$/, '') === {product})
+    tile.dataPath && tile.dataPath.split('/').some(part => galleryProducts.includes(part.replace(/\\.SAFE$/, '')))
   );
   return collections;
 }}
@@ -188,16 +248,18 @@ function updateOutputMetadata(scenes, inputMetadata, outputMetadata) {{
 
 
 def process_image(
-    session: requests.Session, bbox: list[float], scene: dict[str, Any], script: str,
-) -> tuple[bytes, dict[str, Any]]:
-    acquired = datetime.fromisoformat(scene["properties"]["datetime"].replace("Z", "+00:00"))
+    session: requests.Session, bbox: list[float], scenes: list[dict[str, Any]], script: str,
+) -> tuple[bytes, list[dict[str, Any]]]:
+    products = [scene["id"].removesuffix(".SAFE") for scene in scenes]
+    times = [datetime.fromisoformat(scene["properties"]["datetime"].replace("Z", "+00:00")) for scene in scenes]
+    first, last = min(times), max(times)
     padding = timedelta(seconds=1)
     request = {
         "input": {
             "bounds": {"bbox": bbox, "properties": {"crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"}},
             "data": [{
                 "type": COLLECTION,
-                "dataFilter": {"timeRange": {"from": iso(acquired - padding), "to": iso(acquired + padding)}},
+                "dataFilter": {"timeRange": {"from": iso(first - padding), "to": iso(last + padding)}},
                 "processing": {"upsampling": "BILINEAR", "downsampling": "BILINEAR"},
             }],
         },
@@ -209,7 +271,7 @@ def process_image(
                 {"identifier": "userdata", "format": {"type": "application/json"}},
             ],
         },
-        "evalscript": pin_evalscript(script, scene["id"]),
+        "evalscript": pin_evalscript(script, products),
     }
     response = session.post(
         f"{SENTINEL_HUB}/process/v1", json=request,
@@ -219,20 +281,40 @@ def process_image(
     with tarfile.open(fileobj=io.BytesIO(response.content), mode="r:*") as bundle:
         with bundle.extractfile("userdata.json") as metadata_file:
             tiles = json.load(metadata_file)["tiles"]
-        if len(tiles) != 1:
-            raise SceneUnavailable(f"Process reported {len(tiles)} matching tiles for {scene['id']}; expected one")
-        tile = tiles[0]
-        product_parts = {part.removesuffix(".SAFE") for part in tile["dataPath"].split("/")}
-        tile_date = datetime.fromisoformat(tile["date"].replace("Z", "+00:00"))
-        if scene["id"].removesuffix(".SAFE") not in product_parts or abs(tile_date - acquired) > padding:
-            raise SceneUnavailable("Process tile identity or acquisition time disagrees with Catalog")
+        if not 1 <= len(tiles) <= len(products):
+            raise SceneUnavailable(
+                f"Process reported {len(tiles)} matching tiles for {', '.join(products)}; expected 1 to {len(products)}",
+                transient=not tiles,
+            )
+        used = set()
+        for tile in tiles:
+            matched = {part.removesuffix(".SAFE") for part in tile["dataPath"].split("/")} & set(products)
+            tile_date = datetime.fromisoformat(tile["date"].replace("Z", "+00:00"))
+            if len(matched) != 1 or matched & used or not first - padding <= tile_date <= last + padding:
+                raise SceneUnavailable("Process tile identity or acquisition time disagrees with Catalog")
+            used |= matched
+        tiles = sorted(tiles, key=lambda tile: tile["dataPath"])
         with bundle.extractfile("default.png") as image_file:
             png = image_file.read()
     with Image.open(io.BytesIO(png)) as image:
         if image.format != "PNG" or image.size != (SIZE, SIZE):
             raise SceneUnavailable("Process returned an invalid PNG comparison frame")
         image.verify()
-    return png, tile
+    return png, tiles
+
+
+def process_with_retry(
+    session: requests.Session, record: dict[str, Any], scenes: list[dict[str, Any]], script: str,
+) -> tuple[bytes, list[dict[str, Any]]]:
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            return process_image(session, record["bbox"], scenes, script)
+        except SceneUnavailable as error:
+            if not error.transient or attempt == ATTEMPTS:
+                raise
+            LOGGER.info("%s attempt %s: %s; retrying", record["key"], attempt, error)
+            sleep(RETRY_SECONDS * attempt)
+    raise AssertionError("unreachable")
 
 
 def write_atomic(path: Path, data: bytes) -> None:
@@ -248,43 +330,63 @@ def write_atomic(path: Path, data: bytes) -> None:
 
 
 def render_entry(
-    session: requests.Session, record: dict[str, Any], entry: dict[str, Any],
+    session: requests.Session, record: dict[str, Any], entry: dict[str, Any], out: Path = DOCS,
 ) -> None:
-    scene, coverage = catalog_scene(session, record)
+    scenes, coverage = catalog_scene(session, record)
     entry.update(
-        acquisitionTimestamp=scene["properties"]["datetime"],
-        sceneId=scene["id"],
-        cloudCover=scene["properties"]["eo:cloud_cover"],
+        acquisitionTimestamp=min(scene["properties"]["datetime"] for scene in scenes),
+        sceneId=scenes[0]["id"],
+        cloudCover=max(scene["properties"]["eo:cloud_cover"] for scene in scenes),
         catalogBboxCoveragePct=coverage * 100,
     )
-    true_color, color_tile = process_image(session, record["bbox"], scene, TRUE_COLOR_EVALSCRIPT)
+    if len(scenes) > 1:
+        # Adjacent tiles of one pass; the card lists every product.
+        entry["sceneIds"] = [scene["id"] for scene in scenes]
+    for attempt in range(1, ATTEMPTS + 1):
+        true_color, color_tile = process_with_retry(session, record, scenes, TRUE_COLOR_EVALSCRIPT)
+        overlay, overlay_tile = process_with_retry(session, record, scenes, record["evalscript"])
+        with Image.open(io.BytesIO(overlay)) as frame:
+            blank = frame.convert("RGBA").getchannel("A").getbbox() is None
+        # A multi-tile answer can arrive with tiles missing, and an overlay can
+        # arrive fully transparent for a scene that renders on the next request.
+        complete = overlay_tile == color_tile and len(color_tile) == len(scenes)
+        if complete and not blank:
+            # An overlay has also arrived with part of its pixels missing while the
+            # tile list looked complete, so accept it only when a second request
+            # returns the same bytes.
+            again, _ = process_with_retry(session, record, scenes, record["evalscript"])
+            if again == overlay:
+                break
+            complete = False
+        if attempt == ATTEMPTS:
+            if complete:
+                raise SceneUnavailable("Overlay has no visible pixels")
+            raise SceneUnavailable("The overlay did not repeat, or the responses did not both return every Catalog tile")
+        LOGGER.info("%s attempt %s: incomplete or blank answer; retrying", record["key"], attempt)
+        sleep(RETRY_SECONDS * attempt)
     with Image.open(io.BytesIO(true_color)) as frame:
         alpha = frame.convert("RGBA").getchannel("A").histogram()
         valid = 1 - alpha[0] / sum(alpha)
     entry.update(trueColorValidPct=valid * 100, renderDate=datetime.now(timezone.utc).date().isoformat())
     if valid < MIN_COVERAGE:
         raise SceneUnavailable(f"True Color coverage was {valid:.2%}, below the {MIN_COVERAGE:.0%} minimum")
-    overlay, overlay_tile = process_image(session, record["bbox"], scene, record["evalscript"])
-    if overlay_tile != color_tile:
-        raise SceneUnavailable("The overlay and True Color responses came from different tiles")
-    with Image.open(io.BytesIO(overlay)) as frame:
-        if frame.convert("RGBA").getchannel("A").getbbox() is None:
-            raise SceneUnavailable("Overlay has no visible pixels")
 
     # Derive filenames from the image pair so an interrupted run cannot
     # overwrite the images referenced by the existing manifest.
     revision = hashlib.sha256(overlay + true_color).hexdigest()[:16]
     prefix = f"img/{record['key']}-{revision}"
     image_paths = {"overlay": f"{prefix}-overlay.png", "trueColor": f"{prefix}-truecolor.png"}
-    (DOCS / "img").mkdir(exist_ok=True)
+    (out / "img").mkdir(parents=True, exist_ok=True)
     for label, image in (("overlay", overlay), ("trueColor", true_color)):
-        write_atomic(DOCS / image_paths[label], image)
+        write_atomic(out / image_paths[label], image)
     entry["images"] = image_paths
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="List selected indices and bboxes without network or file writes.")
+    parser.add_argument("--only", help="Comma-separated keys to render. Other entries keep their manifest record.")
+    parser.add_argument("--candidates", type=Path, help="Render every live Sentinel-2 record into this directory for visual review. docs/ is left alone.")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     if not args.dry_run:
@@ -298,13 +400,22 @@ def main() -> int:
             LOGGER.error("Set CDSE_CLIENT_ID and CDSE_CLIENT_SECRET in .env before rendering.")
             return 2
 
-    selection = load_selection()
+    selection = load_selection(candidates=bool(args.candidates))
+    out = args.candidates.resolve() if args.candidates else DOCS
+    only = {key.strip() for key in args.only.split(",") if key.strip()} if args.only else None
+    if only and only - {record["key"] for record in selection}:
+        LOGGER.error("Unknown keys: %s", ", ".join(sorted(only - {record["key"] for record in selection})))
+        return 2
     if args.dry_run:
         for record in selection:
             print(f"{record['key']}: {record['bbox']}")
         return 0
 
-    manifest = DOCS / "gallery.json"
+    manifest = out / "gallery.json"
+    kept = {}
+    if only:
+        kept = {entry["key"]: entry for entry in json.loads(manifest.read_text())}
+    out.mkdir(parents=True, exist_ok=True)
     with requests.Session() as session:
         try:
             response = session.post(
@@ -322,8 +433,12 @@ def main() -> int:
         rendered = 0
         for record in selection:
             entry = base_entry(record)
+            previous = kept.get(record["key"])
+            if only and record["key"] not in only and previous and previous["evalscriptSha256"] == entry["evalscriptSha256"]:
+                entries.append({**entry, **previous})
+                continue
             try:
-                render_entry(session, record, entry)
+                render_entry(session, record, entry, out)
                 LOGGER.info("%s rendered from %s (%.2f%% valid True Color)", record["key"], entry["sceneId"], entry["trueColorValidPct"])
                 rendered += 1
             except (requests.RequestException, ValueError, OSError, KeyError, tarfile.TarError) as error:

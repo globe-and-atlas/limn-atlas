@@ -58,7 +58,7 @@ class GalleryRenderTest(unittest.TestCase):
         ):
             self.assertEqual(gallery.main(), 0)
         session.assert_not_called()
-        self.assertEqual(len(out.getvalue().splitlines()), 11)
+        self.assertEqual(len(out.getvalue().splitlines()), 18)
         self.assertTrue(out.getvalue().startswith("bhdfsi: ["))
 
     def test_full_run_without_shapely_exits_before_opening_network_session(self):
@@ -81,8 +81,18 @@ class GalleryRenderTest(unittest.TestCase):
             Mock(**{"json.return_value": {"features": [catalog_item("sliver", 0, 2)], "context": {"next": 1}}}),
             Mock(**{"json.return_value": {"features": [full]}}),
         ]
-        self.assertEqual(gallery.catalog_scene(session, record), (full, 1.0))
+        self.assertEqual(gallery.catalog_scene(session, record), ([full], 1.0))
         self.assertEqual(session.post.call_args.kwargs["json"]["next"], 1)
+
+    @requires_shapely
+    def test_catalog_prefers_the_clearest_tile_that_covers_the_frame(self):
+        record = {**self.record, "bbox": [0, 0, 10, 10]}
+        clear = catalog_item("clear", 1, 9.5)
+        session = Mock()
+        session.post.return_value.json.return_value = {"features": [catalog_item("cloudy-full", 24, 10), clear]}
+        scenes, coverage = gallery.catalog_scene(session, record)
+        self.assertEqual(scenes, [clear])
+        self.assertAlmostEqual(coverage, 0.95)
 
     @requires_shapely
     def test_catalog_breaks_coverage_ties_by_cloud_then_product_id(self):
@@ -92,7 +102,7 @@ class GalleryRenderTest(unittest.TestCase):
         session.post.return_value.json.return_value = {
             "features": [catalog_item("b-best", 4, 10), catalog_item("a-cloudy", 5, 10), preferred],
         }
-        self.assertEqual(gallery.catalog_scene(session, record), (preferred, 1.0))
+        self.assertEqual(gallery.catalog_scene(session, record), ([preferred], 1.0))
 
     @requires_shapely
     def test_catalog_rejects_coverage_under_ninety_percent(self):
@@ -110,6 +120,83 @@ class GalleryRenderTest(unittest.TestCase):
         with self.assertRaisesRegex(gallery.SceneUnavailable, "Catalog found no scene"):
             gallery.catalog_scene(session, self.record)
 
+    @requires_shapely
+    def test_catalog_joins_adjacent_tiles_of_one_pass(self):
+        record = {**self.record, "bbox": [0, 0, 10, 10]}
+        west = catalog_item("S2A_MSIL2A_20230427T133151_N0509_R081_T22JCQ_20230427T183900", 3, 6)
+        east = catalog_item("S2A_MSIL2A_20230427T133151_N0509_R081_T22JDQ_20230427T183900", 9, 10)
+        east["geometry"]["coordinates"][0] = [[5, 0], [10, 0], [10, 10], [5, 10], [5, 0]]
+        other_pass = catalog_item("S2B_MSIL2A_20230425T132239_N0509_R038_T22JDQ_20230425T170000", 0, 8)
+        session = Mock()
+        session.post.return_value.json.return_value = {"features": [east, other_pass, west]}
+        self.assertEqual(gallery.catalog_scene(session, record), ([west, east], 1.0))
+
+    @requires_shapely
+    def test_catalog_prefers_a_clear_joined_pass_over_a_cloudy_single_tile(self):
+        record = {**self.record, "bbox": [0, 0, 10, 10]}
+        west = catalog_item("S2A_MSIL2A_20230427T133151_N0509_R081_T22JCQ_20230427T183900", 1, 6)
+        east = catalog_item("S2A_MSIL2A_20230427T133151_N0509_R081_T22JDQ_20230427T183900", 2, 10)
+        east["geometry"]["coordinates"][0] = [[5, 0], [10, 0], [10, 10], [5, 10], [5, 0]]
+        cloudy = catalog_item("S2B_MSIL2A_20230425T132239_N0509_R038_T22JDQ_20230425T170000", 24, 10)
+        session = Mock()
+        session.post.return_value.json.return_value = {"features": [cloudy, east, west]}
+        self.assertEqual(gallery.catalog_scene(session, record), ([west, east], 1.0))
+
+    @requires_shapely
+    def test_catalog_never_joins_tiles_from_different_passes(self):
+        record = {**self.record, "bbox": [0, 0, 10, 10]}
+        west = catalog_item("S2A_MSIL2A_20230427T133151_N0509_R081_T22JCQ_20230427T183900", 3, 6)
+        east = catalog_item("S2B_MSIL2A_20230425T132239_N0509_R038_T22JDQ_20230425T170000", 0, 10)
+        east["geometry"]["coordinates"][0] = [[5, 0], [10, 0], [10, 10], [5, 10], [5, 0]]
+        session = Mock()
+        session.post.return_value.json.return_value = {"features": [east, west]}
+        with self.assertRaisesRegex(gallery.SceneUnavailable, "60.00%"):
+            gallery.catalog_scene(session, record)
+
+    def test_process_accepts_one_tile_per_product_of_a_joined_pass(self):
+        other = PRODUCT.replace("T22JCQ", "T22JDQ")
+        scenes = [SCENE, {**SCENE, "id": other}]
+        tiles = [TILE, {**TILE, "dataPath": f"creo://EODATA/{other}.SAFE/GRANULE", "shId": 124}]
+        session = Mock()
+        session.post.return_value = process_response(tiles)
+        _, reported = gallery.process_image(session, self.record["bbox"], scenes, self.record["evalscript"])
+        self.assertEqual(reported, tiles)
+        session.post.return_value = process_response([TILE, TILE])
+        with self.assertRaises(gallery.SceneUnavailable):
+            gallery.process_image(session, self.record["bbox"], scenes, self.record["evalscript"])
+
+    def test_render_retries_an_empty_process_answer(self):
+        png = io.BytesIO()
+        Image.new("RGBA", (gallery.SIZE, gallery.SIZE), "black").save(png, format="PNG")
+        empty = gallery.SceneUnavailable("Process reported 0 matching tiles", transient=True)
+        entry = gallery.base_entry(self.record)
+        with (
+            patch.object(gallery, "catalog_scene", return_value=([SCENE], 1.0)),
+            patch.object(gallery, "process_image", side_effect=[empty, *[(png.getvalue(), [TILE])] * 3]),
+            patch.object(gallery, "sleep") as wait,
+            patch.object(gallery, "write_atomic"),
+            patch.object(Path, "mkdir"),
+        ):
+            gallery.render_entry(Mock(), self.record, entry)
+        wait.assert_called_once()
+        self.assertTrue(entry["images"]["overlay"].endswith("-overlay.png"))
+
+    def test_render_rejects_an_overlay_that_does_not_repeat(self):
+        def frame(colour):
+            png = io.BytesIO()
+            Image.new("RGBA", (gallery.SIZE, gallery.SIZE), colour).save(png, format="PNG")
+            return png.getvalue(), [TILE]
+        entry = gallery.base_entry(self.record)
+        answers = [frame("black"), frame("red"), frame("blue")] * gallery.ATTEMPTS
+        with (
+            patch.object(gallery, "catalog_scene", return_value=([SCENE], 1.0)),
+            patch.object(gallery, "process_image", side_effect=answers),
+            patch.object(gallery, "sleep"),
+        ):
+            with self.assertRaisesRegex(gallery.SceneUnavailable, "every Catalog tile|repeat"):
+                gallery.render_entry(Mock(), self.record, entry)
+        self.assertIsNone(entry["images"])
+
     def test_render_excludes_low_true_color_pixel_coverage(self):
         frame = Image.new("RGBA", (gallery.SIZE, gallery.SIZE))
         frame.paste("black", (0, 0, gallery.SIZE // 2, gallery.SIZE))
@@ -117,8 +204,8 @@ class GalleryRenderTest(unittest.TestCase):
         frame.save(png, format="PNG")
         entry = gallery.base_entry(self.record)
         with (
-            patch.object(gallery, "catalog_scene", return_value=(SCENE, 1.0)),
-            patch.object(gallery, "process_image", return_value=(png.getvalue(), TILE)),
+            patch.object(gallery, "catalog_scene", return_value=([SCENE], 1.0)),
+            patch.object(gallery, "process_image", return_value=(png.getvalue(), [TILE])),
         ):
             with self.assertRaisesRegex(gallery.SceneUnavailable, "50.00%"):
                 gallery.render_entry(Mock(), self.record, entry)
@@ -129,8 +216,8 @@ class GalleryRenderTest(unittest.TestCase):
         session = Mock()
         session.post.return_value = process_response([TILE])
         for script in (self.record["evalscript"], gallery.TRUE_COLOR_EVALSCRIPT):
-            _, tile = gallery.process_image(session, self.record["bbox"], SCENE, script)
-            self.assertEqual(tile, TILE)
+            _, tiles = gallery.process_image(session, self.record["bbox"], [SCENE], script)
+            self.assertEqual(tiles, [TILE])
             self.assertTrue(session.post.call_args.kwargs["json"]["evalscript"].startswith(script))
         overlay, true_color = [call.kwargs["json"] for call in session.post.call_args_list]
         self.assertEqual(overlay["input"], true_color["input"])
@@ -142,4 +229,4 @@ class GalleryRenderTest(unittest.TestCase):
                 session = Mock()
                 session.post.return_value = process_response(tiles)
                 with self.assertRaises(gallery.SceneUnavailable):
-                    gallery.process_image(session, self.record["bbox"], SCENE, self.record["evalscript"])
+                    gallery.process_image(session, self.record["bbox"], [SCENE], self.record["evalscript"])

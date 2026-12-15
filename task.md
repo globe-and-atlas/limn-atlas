@@ -1,5 +1,25 @@
 # Tasks — Visual Alignment QC
 
+## 2026-12-14 — Gallery expansion
+
+- [x] The renderer joins adjacent tiles only within one satellite pass.
+- [x] A multi-tile pair is saved only when both frames return every Catalog tile.
+- [x] An empty Process answer is retried.
+- [x] Every live Sentinel-2 record has a candidate render or a recorded exclusion reason.
+- [x] Each rendered candidate has a recorded visual disposition.
+- [x] The gallery manifest lists 17 image pairs.
+- [x] Each of the seven moved bookmarks has a source that returns HTTP 200.
+- [x] Each published overlay is byte-identical on a repeat request.
+- [x] The v4.4 supplement reconciles with zero field differences.
+- [x] The v4.3 comparison reports differences only for the seven moved records.
+- [x] The strong display set matches the 27 strong v4.4 verdicts.
+- [x] npm test passes.
+- [x] The Python renderer tests pass.
+- [x] The gallery browser test passes at 1280px.
+- [x] The gallery browser test passes at 390px.
+- [x] Daniel approved adding all seven rescued pairs and updating their bookmarks.
+- [x] The changes are committed.
+
 ## 2026-12-08 — v4.3 non-live proof targets
 
 - [x] OWSI uses the SWRI non-live status.

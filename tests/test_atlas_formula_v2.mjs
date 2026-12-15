@@ -83,7 +83,7 @@ assert.doesNotMatch(byKey('tseai').formula, /\/ Σ/, 'TSEAI removes the dimensio
 assert.match(byKey('nfcai').physics, /launched in 2025/, 'NFCAI has the correct NISAR launch year');
 assert.doesNotMatch(byKey('puenpi').formula, /− NPP_PACE/, 'PUENPI no longer subtracts aquatic production as a loss term');
 
-assert.equal(byKey('tfidi').bookmark.date, '2021-08-17', 'TFIDI uses the stronger tested tidal-zone date');
+assert.equal(byKey('tfidi').bookmark.date, '2021-09-08', 'TFIDI uses the cloud-free tidal-zone date from the 2026-12-14 review');
 assert.equal(byKey('ipvsi').bookmark.date, '2021-09-01', 'IPVSI uses the stronger tested invasion-context date');
 assert.match(byKey('lfmpi').articleSuitability, /Recommended/, 'LFMPI replaces retired SF-EII in the article lead set');
 assert.ok(byKey('lfmpi').acquisitionTimestamp, 'Recommended article leads expose a representative acquisition timestamp');

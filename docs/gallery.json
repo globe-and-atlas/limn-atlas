@@ -17,7 +17,7 @@
     "cloudCover": 0.0,
     "catalogBboxCoveragePct": 100.0,
     "trueColorValidPct": 100.0,
-    "renderDate": "2026-12-08",
+    "renderDate": "2026-12-15",
     "images": {
       "overlay": "img/bhdfsi-0bf611a8447e3e4a-overlay.png",
       "trueColor": "img/bhdfsi-0bf611a8447e3e4a-truecolor.png"
@@ -36,15 +36,22 @@
       34.4252465
     ],
     "evalscriptSha256": "11cdc137c7a655ba892d0bd2b46081c406b10549320ea506c611c71e8272d925",
-    "acquisitionTimestamp": null,
-    "sceneId": null,
-    "cloudCover": null,
-    "catalogBboxCoveragePct": 48.01517757538133,
-    "trueColorValidPct": null,
-    "renderDate": null,
-    "images": null,
-    "status": "excluded",
-    "skipReason": "Best Catalog bbox coverage was 48.02%, below the 90% minimum"
+    "acquisitionTimestamp": "2021-08-01T18:44:48.307Z",
+    "sceneId": "S2A_MSIL2A_20210801T182921_N0500_R027_T11SLT_20230115T093922.SAFE",
+    "cloudCover": 2.23,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/lfmpi-fc212260f7d77e3c-overlay.png",
+      "trueColor": "img/lfmpi-fc212260f7d77e3c-truecolor.png"
+    },
+    "sceneIds": [
+      "S2A_MSIL2A_20210801T182921_N0500_R027_T11SLT_20230115T093922.SAFE",
+      "S2A_MSIL2A_20210801T182921_N0500_R027_T11SLU_20230115T093922.SAFE",
+      "S2A_MSIL2A_20210801T182921_N0500_R027_T11SMT_20230115T093922.SAFE",
+      "S2A_MSIL2A_20210801T182921_N0500_R027_T11SMU_20230115T093922.SAFE"
+    ]
   },
   {
     "key": "peti",
@@ -59,15 +66,23 @@
       41.922652
     ],
     "evalscriptSha256": "91b1a62f7a21526053296030d32b83958c8d5cb0ed871bc6100b8774033a4890",
-    "acquisitionTimestamp": null,
-    "sceneId": null,
-    "cloudCover": null,
-    "catalogBboxCoveragePct": 73.32601247998117,
-    "trueColorValidPct": null,
-    "renderDate": null,
-    "images": null,
-    "status": "excluded",
-    "skipReason": "Best Catalog bbox coverage was 73.33%, below the 90% minimum"
+    "acquisitionTimestamp": "2019-07-24T16:31:53.609Z",
+    "sceneId": "S2A_MSIL2A_20190724T161911_N0500_R040_T16TGL_20230624T131412.SAFE",
+    "cloudCover": 28.34,
+    "catalogBboxCoveragePct": 94.47808316968379,
+    "trueColorValidPct": 94.12345886230469,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/peti-5192d2f247123cba-overlay.png",
+      "trueColor": "img/peti-5192d2f247123cba-truecolor.png"
+    },
+    "sceneIds": [
+      "S2A_MSIL2A_20190724T161911_N0500_R040_T16TGL_20230624T131412.SAFE",
+      "S2A_MSIL2A_20190724T161911_N0500_R040_T16TGM_20230624T131412.SAFE",
+      "S2A_MSIL2A_20190724T161911_N0500_R040_T17TKF_20230624T131412.SAFE",
+      "S2A_MSIL2A_20190724T161911_N0500_R040_T17TKG_20230624T131412.SAFE",
+      "S2A_MSIL2A_20190724T161911_N0500_R040_T17TLG_20230624T131412.SAFE"
+    ]
   },
   {
     "key": "csrc",
@@ -87,7 +102,7 @@
     "cloudCover": 0.06,
     "catalogBboxCoveragePct": 100.0,
     "trueColorValidPct": 100.0,
-    "renderDate": "2026-12-08",
+    "renderDate": "2026-12-15",
     "images": {
       "overlay": "img/csrc-fc645580030c629e-overlay.png",
       "trueColor": "img/csrc-fc645580030c629e-truecolor.png"
@@ -106,15 +121,15 @@
       35.8327663
     ],
     "evalscriptSha256": "7fca4d0d876ceed006e5446ed2b2be75ae766062e612d69bf0b3589e00a0ee3f",
-    "acquisitionTimestamp": "2021-05-13T17:54:10.209Z",
-    "sceneId": "S2B_MSIL2A_20210513T173859_N0500_R098_T13SDV_20230208T073530.SAFE",
-    "cloudCover": 2.86,
-    "catalogBboxCoveragePct": 94.29393687513289,
+    "acquisitionTimestamp": "2021-05-06T18:04:04.413Z",
+    "sceneId": "S2B_MSIL2A_20210506T174909_N0500_R141_T13SDV_20230401T230110.SAFE",
+    "cloudCover": 0.0,
+    "catalogBboxCoveragePct": 94.29389793852448,
     "trueColorValidPct": 93.77021789550781,
-    "renderDate": "2026-12-08",
+    "renderDate": "2026-12-15",
     "images": {
-      "overlay": "img/rrfi-e9fa7642e2371bca-overlay.png",
-      "trueColor": "img/rrfi-e9fa7642e2371bca-truecolor.png"
+      "overlay": "img/rrfi-b80653badecb5fee-overlay.png",
+      "trueColor": "img/rrfi-b80653badecb5fee-truecolor.png"
     }
   },
   {
@@ -135,7 +150,7 @@
     "cloudCover": 9.47,
     "catalogBboxCoveragePct": 99.35046123968388,
     "trueColorValidPct": 98.11668395996094,
-    "renderDate": "2026-12-08",
+    "renderDate": "2026-12-15",
     "images": {
       "overlay": "img/npdefi-27022bdc4ea4eded-overlay.png",
       "trueColor": "img/npdefi-27022bdc4ea4eded-truecolor.png"
@@ -159,7 +174,7 @@
     "cloudCover": 0.27,
     "catalogBboxCoveragePct": 100.0,
     "trueColorValidPct": 100.0,
-    "renderDate": "2026-12-08",
+    "renderDate": "2026-12-15",
     "images": {
       "overlay": "img/pdsdi-3c7dbf238f8eca1d-overlay.png",
       "trueColor": "img/pdsdi-3c7dbf238f8eca1d-truecolor.png"
@@ -178,15 +193,22 @@
       33.5966654
     ],
     "evalscriptSha256": "404e2c8f8fbf25c7db7430819be33945f68b7e7c81422aa3d750034233f855d1",
-    "acquisitionTimestamp": null,
-    "sceneId": null,
-    "cloudCover": null,
-    "catalogBboxCoveragePct": 66.88385873528745,
-    "trueColorValidPct": null,
-    "renderDate": null,
-    "images": null,
-    "status": "excluded",
-    "skipReason": "Best Catalog bbox coverage was 66.88%, below the 90% minimum"
+    "acquisitionTimestamp": "2021-06-21T18:24:50.89Z",
+    "sceneId": "S2B_MSIL2A_20210621T180919_N0500_R084_T12SUB_20230211T221226.SAFE",
+    "cloudCover": 0.01,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/ecaci-6019fe22daedede2-overlay.png",
+      "trueColor": "img/ecaci-6019fe22daedede2-truecolor.png"
+    },
+    "sceneIds": [
+      "S2B_MSIL2A_20210621T180919_N0500_R084_T12SUB_20230211T221226.SAFE",
+      "S2B_MSIL2A_20210621T180919_N0500_R084_T12SUC_20230211T221226.SAFE",
+      "S2B_MSIL2A_20210621T180919_N0500_R084_T12SVB_20230211T221226.SAFE",
+      "S2B_MSIL2A_20210621T180919_N0500_R084_T12SVC_20230211T221226.SAFE"
+    ]
   },
   {
     "key": "hsai",
@@ -204,19 +226,19 @@
     "acquisitionTimestamp": null,
     "sceneId": null,
     "cloudCover": null,
-    "catalogBboxCoveragePct": 63.14694435512883,
+    "catalogBboxCoveragePct": 84.9840063037711,
     "trueColorValidPct": null,
     "renderDate": null,
     "images": null,
     "status": "excluded",
-    "skipReason": "Best Catalog bbox coverage was 63.15%, below the 90% minimum"
+    "skipReason": "Best Catalog bbox coverage was 84.98%, below the 90% minimum"
   },
   {
     "key": "mepsi",
     "acronym": "MEPSI",
     "name": "Open Shallow-Water Pond Context",
     "implementedFormula": "I[NDWI>0.1 and NDVI<0.15 and NDCI<0.05] × max(0, NDWI) × 3",
-    "inferenceLimit": "Open-water reflectance does not measure methane release from ponds.",
+    "inferenceLimit": "Shallow open water does not measure methane release from ponds.",
     "bbox": [
       75.6484391,
       62.3376672,
@@ -224,37 +246,213 @@
       62.6623328
     ],
     "evalscriptSha256": "8327311c23f1b6dc5f8207d88daf37fc8710b22a678a69f7db9fa57390f2e3ca",
-    "acquisitionTimestamp": null,
-    "sceneId": null,
-    "cloudCover": null,
-    "catalogBboxCoveragePct": 79.84106374768186,
-    "trueColorValidPct": null,
-    "renderDate": null,
-    "images": null,
-    "status": "excluded",
-    "skipReason": "Best Catalog bbox coverage was 79.84%, below the 90% minimum"
+    "acquisitionTimestamp": "2021-09-27T06:41:43.665Z",
+    "sceneId": "S2A_MSIL2A_20210927T063631_N0500_R120_T43VEK_20230125T151743.SAFE",
+    "cloudCover": 0.0,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/mepsi-58424418a7fb4628-overlay.png",
+      "trueColor": "img/mepsi-58424418a7fb4628-truecolor.png"
+    }
   },
   {
-    "key": "dlpehi",
-    "acronym": "DLPEHI",
-    "name": "Sparse-Vegetation and Bare-Soil Dryland Context",
-    "implementedFormula": "I[0.05<NDVI<0.35] × I[−0.3<NDWI<0.1] × max(0, BSI + 0.1) × 5",
-    "inferenceLimit": "Sparse vegetation and bare soil do not establish locust egg-laying habitat.",
+    "key": "ttapi",
+    "acronym": "TT-API",
+    "name": "Wet Exposed-Peat Context",
+    "implementedFormula": "PeatReflectanceHeuristic × max(0,0.3−NDVI) × max(0,NDWI+0.3) × 8",
+    "inferenceLimit": "Exposed wet ground at a thaw slump does not establish thaw rate, peat chemistry, or emissions.",
     "bbox": [
-      41.6484391,
-      8.6527674,
-      42.3515609,
-      9.3472326
+      -135.2518745,
+      67.2466331,
+      -135.2079294,
+      67.2636235
     ],
-    "evalscriptSha256": "474d5fcc1099714c3bb0f6b7dc4cd354fcb24c2f6485296932a0ad33fd351a59",
-    "acquisitionTimestamp": null,
-    "sceneId": null,
-    "cloudCover": null,
-    "catalogBboxCoveragePct": 51.18236754734884,
-    "trueColorValidPct": null,
-    "renderDate": null,
-    "images": null,
-    "status": "excluded",
-    "skipReason": "Best Catalog bbox coverage was 51.18%, below the 90% minimum"
+    "evalscriptSha256": "8c86857a35f914a8f0be3e2eac8a24c3f145cfb25ca0bbcd0de900edb55366a4",
+    "acquisitionTimestamp": "2021-08-05T20:46:26.552Z",
+    "sceneId": "S2B_MSIL2A_20210805T204019_N0500_R014_T08WMV_20230624T143533.SAFE",
+    "cloudCover": 0.01,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/ttapi-8d6c8ccb19281eca-overlay.png",
+      "trueColor": "img/ttapi-8d6c8ccb19281eca-truecolor.png"
+    }
+  },
+  {
+    "key": "mhssp",
+    "acronym": "MHSSP",
+    "name": "Open Anoxic-Surface Context Proxy",
+    "implementedFormula": "max(0,NDWI) × max(0, 0.3−NDVI) × max(0, 0.1−(B05−B04)/(B05+B04)) × 20",
+    "inferenceLimit": "The overlay follows turbid river water and does not measure oxygen or methane.",
+    "bbox": [
+      -89.8515609,
+      28.6925179,
+      -89.1484391,
+      29.3074821
+    ],
+    "evalscriptSha256": "94bd13ca5ff60b7f72f191973aa1a6d83abc1ed4313bcc314dad5cce6ad4d7d2",
+    "acquisitionTimestamp": "2021-06-26T16:45:30.758Z",
+    "sceneId": "S2A_MSIL2A_20210626T162901_N0500_R083_T15RYM_20230202T090401.SAFE",
+    "cloudCover": 13.4,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/mhssp-b945378370976797-overlay.png",
+      "trueColor": "img/mhssp-b945378370976797-truecolor.png"
+    },
+    "sceneIds": [
+      "S2A_MSIL2A_20210626T162901_N0500_R083_T15RYM_20230202T090401.SAFE",
+      "S2A_MSIL2A_20210626T162901_N0500_R083_T15RYN_20230202T090401.SAFE",
+      "S2A_MSIL2A_20210626T162901_N0500_R083_T16RBS_20230202T090401.SAFE",
+      "S2A_MSIL2A_20210626T162901_N0500_R083_T16RBT_20230202T090401.SAFE"
+    ]
+  },
+  {
+    "key": "tfidi",
+    "acronym": "TFIDI",
+    "name": "Single-Date Tidal-Zone Wetness Context",
+    "implementedFormula": "I[−0.1<NDWI<0.4] × I[B11<0.1] × max(0,NDWI+0.15) × 2",
+    "inferenceLimit": "One date cannot establish tidal stage, flat extent, or change.",
+    "bbox": [
+      119.0042196,
+      37.621031,
+      119.3557804,
+      37.898969
+    ],
+    "evalscriptSha256": "912e0c1d83c2e5f203f6f398ea9eb23dcbad7b7568f80e4ede3026504b9f8d1d",
+    "acquisitionTimestamp": "2021-09-08T02:57:28.66Z",
+    "sceneId": "S2A_MSIL2A_20210908T024551_N0500_R132_T50SPG_20230122T204939.SAFE",
+    "cloudCover": 0.07,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/tfidi-41efd5f618a3fc98-overlay.png",
+      "trueColor": "img/tfidi-41efd5f618a3fc98-truecolor.png"
+    }
+  },
+  {
+    "key": "lfgvi",
+    "acronym": "LFGVI",
+    "name": "Landfill Vegetation-Stress Context",
+    "implementedFormula": "max(0,0.5−NDVI) × max(0,0.2−RedEdgeContrast) × max(0,0.3−NDMI) × 20",
+    "inferenceLimit": "Dry, low-vegetation surfaces do not establish landfill-gas stress.",
+    "bbox": [
+      -76.8889451,
+      42.8928214,
+      -76.8010549,
+      42.9571786
+    ],
+    "evalscriptSha256": "cb0f098f1d3ce827b6e3fda2b8551abae3a55d58d2fb2366257f363a272eb6eb",
+    "acquisitionTimestamp": "2021-08-06T16:11:25.681Z",
+    "sceneId": "S2A_MSIL2A_20210806T155911_N0500_R097_T18TUN_20230117T150904.SAFE",
+    "cloudCover": 0.08,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/lfgvi-b8cdddcd4752516e-overlay.png",
+      "trueColor": "img/lfgvi-b8cdddcd4752516e-truecolor.png"
+    }
+  },
+  {
+    "key": "pcadi",
+    "acronym": "PCADI",
+    "name": "Dark Paved-Surface Context",
+    "implementedFormula": "I[B02,B03,B04<0.15 and NDVI<0.05] × (1−8×mean(B02,B03,B04))",
+    "inferenceLimit": "Dark paved surfaces do not reveal pavement age or condition.",
+    "bbox": [
+      -112.0539451,
+      33.3983273,
+      -111.9660549,
+      33.4716727
+    ],
+    "evalscriptSha256": "c4afb79eb52436e3c98b1fde2a941854ba330ed5bb0bc42960c40c526787c70d",
+    "acquisitionTimestamp": "2021-07-11T18:24:49.481Z",
+    "sceneId": "S2B_MSIL2A_20210711T180919_N0500_R084_T12SVC_20230126T232855.SAFE",
+    "cloudCover": 0.0,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/pcadi-d8ce42254c54035d-overlay.png",
+      "trueColor": "img/pcadi-d8ce42254c54035d-truecolor.png"
+    }
+  },
+  {
+    "key": "wdacsi",
+    "acronym": "WDA-CSI",
+    "name": "Wetland-Agriculture Edge Context",
+    "implementedFormula": "max(0, NDCI) × max(0, −NDWI) × OrganicSurfaceHeuristic × 10",
+    "inferenceLimit": "Fallow fields at a wetland edge do not measure drainage or subsidence.",
+    "bbox": [
+      -80.6957804,
+      26.312647,
+      -80.3442196,
+      26.627353
+    ],
+    "evalscriptSha256": "2bb56922d1d7cf7754c79813a0400fab04177d7a1b5dd69e78066e535187917b",
+    "acquisitionTimestamp": "2021-11-26T16:05:54.403Z",
+    "sceneId": "S2B_MSIL2A_20211126T160509_N0500_R054_T17RNK_20221231T133627.SAFE",
+    "cloudCover": 0.23,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/wdacsi-4b9b682edd52e412-overlay.png",
+      "trueColor": "img/wdacsi-4b9b682edd52e412-truecolor.png"
+    }
+  },
+  {
+    "key": "lrdvsi",
+    "acronym": "LRD-VSI",
+    "name": "Vegetation-Moisture Anomaly Context",
+    "implementedFormula": "max(0,0.4−NDVI) × max(0,NDWI+0.2) × 5",
+    "inferenceLimit": "The overlay responds to any open water and cannot identify leachate.",
+    "bbox": [
+      -76.8889451,
+      42.8928214,
+      -76.8010549,
+      42.9571786
+    ],
+    "evalscriptSha256": "211d22a29e26b63d758e5e9f78ea84acf80a05fc08225ad6396371845d75f04f",
+    "acquisitionTimestamp": "2021-06-17T16:11:22.982Z",
+    "sceneId": "S2A_MSIL2A_20210617T155901_N0500_R097_T18TUN_20230214T073105.SAFE",
+    "cloudCover": 17.34,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/lrdvsi-225735b83cfc0397-overlay.png",
+      "trueColor": "img/lrdvsi-225735b83cfc0397-truecolor.png"
+    }
+  },
+  {
+    "key": "cctti",
+    "acronym": "CCTTI",
+    "name": "Single-Scene Cover Greenness and Bare-Soil Contrast",
+    "implementedFormula": "min(1, 4 × max(0, NDVI−0.25) × [1−max(0, BSI)]); NDVI = (B08−B04)/(B08+B04+0.001), BSI = [(B11+B04)−(B08+B02)]/[(B11+B04)+(B08+B02)+0.001]. Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6.",
+    "inferenceLimit": "Greenness on one date cannot identify cover crops; lawns respond too.",
+    "bbox": [
+      -89.7657804,
+      40.4965949,
+      -89.4142196,
+      40.7634051
+    ],
+    "evalscriptSha256": "2aaf1bbf7c283d76dde7097f29c6de5bfd2939ee688fd6e8a45698d9b14d0d87",
+    "acquisitionTimestamp": "2022-03-09T17:02:19.066Z",
+    "sceneId": "S2A_MSIL2A_20220309T165131_N0510_R026_T15TYF_20240524T142536.SAFE",
+    "cloudCover": 0.39,
+    "catalogBboxCoveragePct": 94.49089025654358,
+    "trueColorValidPct": 93.55087280273438,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/cctti-d053ad52a528e2d5-overlay.png",
+      "trueColor": "img/cctti-d053ad52a528e2d5-truecolor.png"
+    }
   }
 ]

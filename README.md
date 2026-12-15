@@ -142,7 +142,7 @@ python3 execution/render_demo_gallery.py --dry-run
 python3 execution/render_demo_gallery.py
 ```
 
-Run from the repository root with Node installed. Dry-run lists the selected extents without Shapely or CDSE credentials. Full renders use Shapely for footprint intersections and CDSE OAuth values from `.env`. Catalog supplies the product ID and acquisition time. The renderer requires both Process API responses to report the same Sentinel-2 L2A tile before saving the pair. The search uses each bookmark's 15-day window, with a 30% tile cloud-cover ceiling. Per-card limits are part of the gallery selection, and the manifest records the SHA-256 of the unmodified registry evalscript.
+Run from the repository root with Node installed. Dry-run lists the selected extents without Shapely or CDSE credentials. Full renders use Shapely for footprint intersections and CDSE OAuth values from `.env`. Catalog supplies the product ID and acquisition time. The renderer requires both Process API responses to report the same Sentinel-2 L2A tiles before saving the pair. When no single tile covers 90% of a frame, it joins adjacent tiles from one satellite pass and the card lists every product. It never mixes passes. Process sometimes returns no tiles for a scene Catalog has just listed, so each request is retried. `--only key,key` renders the named records and keeps the others. `--candidates DIR` renders every live Sentinel-2 record into a scratch directory for visual review and leaves `docs/` alone. The search uses each bookmark's 15-day window, with a 30% tile cloud-cover ceiling. Among scenes that cover 90% of the frame, the one with the lowest tile cloud cover is used. An overlay is saved only when a second request returns identical bytes. Per-card limits are part of the gallery selection, and the manifest records the SHA-256 of the unmodified registry evalscript.
 
 The renderer reselects within each existing bookmark window. It ranks Catalog footprints by bbox coverage, then by cloud cover and product ID. A scene must cover at least 90% of the bbox in Catalog. At least 90% of the rendered True Color pixels must also be non-transparent. The manifest records exclusions, the best available Catalog coverage, and measured True Color coverage wherever a frame was rendered. Review regenerated image pairs before publishing.
 
@@ -218,7 +218,7 @@ The static audit flags Sentinel-2 band references such as `sample.Bxx` when the 
 
 - **Preprint:** *The Global Spectral Index Atlas*, version 3 — [ESS Open Archive](https://doi.org/10.22541/essoar.15004217/v3)
 - **Registry source and supplement:** [globe-and-atlas/remote-sensing-research](https://github.com/globe-and-atlas/remote-sensing-research)
-- **Current viewer supplement:** GSIA v4.3 dated 2026-12-08, including the Peel Plateau TT-API bookmark. Renamed records retain their exact preprint v3 names as aliases.
+- **Current viewer supplement:** GSIA v4.4 dated 2026-12-14. It adds seven bookmark changes to v4.3: new dates for MEPSI, TFIDI and CCTTI, and new sites for LFGVI, LRD-VSI, PCADI and WDA-CSI. Renamed records retain their exact preprint v3 names as aliases.
 - **Current implementation snapshot:** this repository, at the latest `demo-v*` tag; cite the tag and its commit hash.
 - **Historical audit snapshot:** tag `gsia-v3-audit` (`dd12f3c`, 2026-07-25) predates the 2026-10-25 scientific QC and server-side credential security fix.
 

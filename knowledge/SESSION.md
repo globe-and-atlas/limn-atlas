@@ -1,5 +1,26 @@
 # Session Log
 
+## 2026-12-14 — Gallery expansion from 5 to 17 pairs; GSIA v4.4 bookmarks
+
+**Goal:** Grow the public static gallery with pairs whose overlay follows something visible in True Color, and move bookmarks that showed the wrong thing.
+**Agent:** Claude Code
+**Status:** Local changes verified in limn-atlas and remote-sensing-research. Not committed or pushed.
+
+- All 32 live Sentinel-2 records were rendered from one pinned scene and judged against True Color by Claude. Ten matched at their bookmark. A search of up to four alternative dates (22 records) and 15 alternative sites (8 records) rescued seven more.
+- Daniel approved adding all seven and updating their bookmarks (2026-12-14).
+  - New window end, same frame: mepsi 2021-09-27, tfidi 2021-09-08 (also in its override block), cctti 2022-03-15 (pinned scene 2022-03-09; the later end keeps a snowy 2022-02-27 scene out of the window).
+  - New site: lfgvi and lrdvsi to Seneca Meadows landfill NY, pcadi to Phoenix Sky Harbor, wdacsi to the Everglades Agricultural Area boundary. Sources and `atlas-verification.js` entries follow the new sites.
+- Gallery: 17 pairs, hsai still excluded (84.98% coverage). dlpehi was dropped from the featured list; its overlay is nearly empty on every tested date.
+- Renderer changes: adjacent tiles of one pass are joined when no single tile covers 90% of a frame; among covering options the lowest tile cloud cover wins (this moved rrfi from 2021-05-13 to 2021-05-06); empty answers are retried; an overlay is saved only when a second request returns identical bytes. New flags `--only` and `--candidates DIR`.
+- Sentinel Hub Process API returned 200 with zero tiles on about half of requests, sometimes a fully transparent overlay, and once an overlay with a third of its pixels missing (lfmpi). All 17 published overlays were confirmed byte-identical on a repeat request.
+- GSIA v4.4 supplement (`remote-sensing-research/preprint/gsia_preprint_v4.4_status_supplement_2026-12-14.csv`) changes those seven rows only. Display values for them come from the scene-pinned render. pcadi and lrdvsi score moderate, so the strong set is 27 of 33. Strict reconciliation: zero drift against v4.4, 23 field differences against v4.3.
+- Still not matching at any tested date or site: tdrasi, cbsdi, sabsi, ipvsi, fcli, kcdsi, cduai, epdi, wdptzi, dlpehi, tperi, pcei, smpdi, hsai, lisi. Several are in the strong display set, which measures brightness only. No maturity status was changed.
+- npm test, 16 Python renderer tests, the 33-script audit (zero flags) and the gallery browser test at 1280px and 390px pass.
+- Review evidence: `.tmp/disposable/gallery-expansion/` (about 130 MB: candidate, date and site renders, review sheets, `review.html`). Keep until Daniel has finished reviewing; no `.cleanup-complete.json` yet.
+
+S.D.G.: A preprint reader sees 17 scene-pinned pairs they can check by eye, and each moved bookmark says what the earlier frame got wrong.
+Feynman gap: One reviewer judged the matches. Failed verdicts from the date and site searches were not repeat-rendered, so a partial answer from the service could have hidden a real response in a few of them.
+
 ## 2026-12-08 — GSIA v4.3 context-only demotions
 
 **Goal:** Keep OWSI, MP-PDI, PDCSI, and WVTDI as documented candidates pending credible visual proof targets.
@@ -254,3 +275,4 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-08 16:36 — commit: data: keep KCDSI and OWSI on their v4 bookmark dates | src/atlas-indices.js
 - 2026-12-08 16:51 — commit: fix: gate OWSI surface contrast over clear water | README.md,execution/reconcile_preprint_supplement.py,knowledge/SESSION.md,src/atlas-indices.js,task.md
 - 2026-12-08 19:46 — commit: data: select the FM2 thaw-slump bookmark for GSIA v4.3 | README.md,execution/reconcile_preprint_supplement.py,knowledge/SESSION.md,src/atlas-indices.js,task.md
+- 2026-12-08 23:09 — commit: data: demote four unresolved Atlas overlays to context | README.md,atlas.html,docs/index.html,execution/reconcile_preprint_supplement.py,knowledge/SESSION.md
