@@ -1,5 +1,34 @@
 # Tasks — Visual Alignment QC
 
+## 2026-12-14 — Wider search and seven demotions
+
+Scratch: `.tmp/disposable/wider-search/`
+
+- [x] HSAI has a recorded visual disposition from the wider search.
+- [x] LISI has a recorded visual disposition from the wider search.
+- [x] SABSI has a recorded visual disposition from the wider search.
+- [x] CD-UAI has a recorded visual disposition from the wider search.
+- [x] DLPEHI has a recorded visual disposition from the wider search.
+- [x] TPERI has a recorded visual disposition from the wider search.
+- [x] PCEI has a recorded visual disposition from the wider search.
+- [x] SMPDI has a recorded visual disposition from the wider search.
+- [x] TDR-ASI uses the SWRI non-live status.
+- [x] CBSDI uses the SWRI non-live status.
+- [x] FCLI uses the SWRI non-live status.
+- [x] IPVSI uses the SWRI non-live status.
+- [x] KCDSI uses the SWRI non-live status.
+- [x] WDPTZI uses the SWRI non-live status.
+- [x] EPDI uses the SWRI non-live status.
+- [x] TPERI uses the SWRI non-live status.
+- [x] SMPDI uses the SWRI non-live status.
+- [x] SABSI uses the SWRI non-live status.
+- [x] LISI uses the SWRI non-live status.
+- [x] DLPEHI uses the SWRI non-live status.
+- [x] The twelve retained evalscripts match the previous committed bytes.
+- [x] The registry reconciles with the v4.5 supplement with zero field differences.
+- [x] npm test passes.
+- [x] The Python renderer tests pass.
+
 ## 2026-12-14 — Gallery expansion
 
 - [x] The renderer joins adjacent tiles only within one satellite pass.

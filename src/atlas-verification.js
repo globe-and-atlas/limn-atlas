@@ -123,12 +123,10 @@ export const ATLAS_VERIFICATION = {
   },
   'CD-UAI': {
     tier: 'Strong',
-    basis: 'Pearl River Estuary sediment dynamics are directly documented by estuary-change and suspended-sediment remote-sensing studies.',
+    basis: 'NASA Earth Observatory records document the Wax Lake and Atchafalaya deltas and the river sediment that builds them. They establish the setting, not sediment concentration at any pixel.',
     sources: [
-      { type: 'Event', label: 'Scientific Reports Pearl River Estuary sediment dynamics', url: 'https://www.nature.com/articles/s41598-021-96183-0' },
-      { type: 'Context', label: 'PMC mirror of Pearl River Estuary morphology study', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8371162/' },
-      { type: 'Context', label: 'Frontiers Pearl River sediment-load variability study', url: 'https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2022.983517/full' },
-      { type: 'Context', label: 'EGU Pearl River sediment concentration remote-sensing abstract', url: 'https://meetingorganizer.copernicus.org/EGU21/EGU21-331.html' },
+      { type: 'Context', label: 'NASA Earth Observatory: Growing Deltas in Atchafalaya Bay', url: 'https://science.nasa.gov/earth/earth-observatory/world-of-change/wax-lake/' },
+      { type: 'Context', label: 'NASA Earth Observatory: Sediment in the Gulf of Mexico', url: 'https://science.nasa.gov/earth/earth-observatory/sediment-in-the-gulf-of-mexico-38273' },
       { type: 'Method', label: 'Remote sensing of estuarine suspended sediment', url: 'https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.713907/full' },
     ],
   },
@@ -213,7 +211,7 @@ export const ATLAS_VERIFICATION = {
   },
   HSAI: {
     tier: 'Strong',
-    basis: 'NASA urban-heating data, Houston heat surveillance, and Houston urban heat research support the heat-shelter absence bookmark.',
+    basis: 'NASA urban-heating data, Houston heat surveillance, and Houston urban heat research document the urban heat setting. They establish the setting, not shade access at any pixel.',
     sources: [
       { type: 'Dataset', label: 'NASA VEDA Urban Heating dashboard', url: 'https://www.earthdata.nasa.gov/dashboard/data-catalog/urban-heating' },
       { type: 'Dataset', label: 'Houston Health heat-related illness surveillance dashboard', url: 'https://www.houstonhealth.org/data-dashboards/houston-summer-surveillance-heat-related-illness-hri-heat-exacerbated-health-monitoring' },
@@ -275,11 +273,11 @@ export const ATLAS_VERIFICATION = {
   },
   PCEI: {
     tier: 'Strong',
-    basis: 'Hudson Bay peatland carbon context is locally supported by peatland literature, conservation synthesis, and global peatland assessment.',
+    basis: 'Government of Ireland and Bord na Móna records document industrial peat extraction on the Blackwater bog group and its rehabilitation. They establish the bare-peat setting, not carbon loss at any pixel.',
     sources: [
+      { type: 'Context', label: 'Government of Ireland: Bord na Móna Bog Rehabilitation Scheme', url: 'https://www.gov.ie/en/publication/136a7-bord-na-mona-bog-rehabilitation-scheme' },
+      { type: 'Context', label: 'Bord na Móna peatland restoration', url: 'https://www.bnm.ie/peatlands/peatland-restoration/' },
       { type: 'Context', label: 'UNEP Global Peatlands Assessment', url: 'https://www.unep.org/resources/global-peatlands-assessment-2022' },
-      { type: 'Context', label: 'WCS Canada Hudson Bay Lowland peatland synthesis', url: 'https://wcscanada.org/about/our-programs/forests-peatlands-and-climate-change/synthesis-of-peatland-knowledge-in-the-hudson-bay-lowland/' },
-      { type: 'Context', label: 'NASA NTRS Hudson Bay peat carbon accumulation study', url: 'https://ntrs.nasa.gov/citations/20220008160' },
     ],
   },
   SABSI: {

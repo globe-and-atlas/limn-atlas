@@ -62,6 +62,8 @@ FEATURED = {
     "wdacsi": "Fallow fields at a wetland edge do not measure drainage or subsidence.",
     "lrdvsi": "The overlay responds to any open water and cannot identify leachate.",
     "cctti": "Greenness on one date cannot identify cover crops; lawns respond too.",
+    "pcei": "Bare milled peat and ploughed fields both respond; the overlay does not measure peat carbon.",
+    "cduai": "Red-brown water colour does not measure sediment concentration or its source.",
 }
 
 

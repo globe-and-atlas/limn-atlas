@@ -455,7 +455,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'epdi', acronym:'EPDI', domain:'waterquality',
   name:'Erosion Pulse Delivery Index',
-  platform:'Sentinel-2', platformShort:'S2', novelty:'T1', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T1', canRender:false,
   formula:'BSI_upslope_change × turbidity_downstream × persistence',
   physics:'Upslope bare soil (BSI) combined with downstream turbidity spike (B04/B03 anomaly) identifies an active erosion-to-channel delivery linkage.',
   benefit:'Identifies which hillslopes are actively delivering sediment to streams — targets remediation.',
@@ -463,7 +463,7 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:36.90, lng:-121.75, zoom:11, date:'2023-03-17', label:'Pajaro River CA — levee-breach sediment pulse'},
   source: 'California DWR Pajaro River levee break response (2023)',
   sourceUrl: 'https://water.ca.gov/News/Blog/2023/Mar-23/DWR-Supports-Flood-Fight-Efforts-at-Pajaro-River-Levee-Break',
-  justification: 'Targets the Pajaro River floodplain one week after the March 2023 levee breach, aligning the erosion-delivery bookmark with a site-specific flood-fight and sediment-response source.',
+  justification: 'Context target only. In the 2026-12-14 scene-pinned review the overlay lit only the edge of the Pajaro sediment plume on every tested date, not the plume or the breached floodplain.',
   evalscript: genEvalscript(['B03','B04','B08','B11'],`
   let bareGate=sample.B11>0.2&&sample.B04>sample.B08?1:0;
   let turb=(sample.B04-sample.B03)/(sample.B04+sample.B03+0.001);
@@ -526,7 +526,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'fcli', acronym:'FCLI', domain:'waterquality',
   name:'Floodplain Contamination Legacy Index',
-  platform:'Sentinel-2', platformShort:'S2', novelty:'T1', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T1', canRender:false,
   formula:'SWIR2_anomaly × (1−NDVI_next_season)',
   physics:'Metal-contaminated flood sediments alter SWIR2 reflectance; phytotoxic suppression of next-season vegetation confirms legacy impact on inundated floodplains.',
   benefit:'Environmental justice triage for communities farming floodplains after industrial spills.',
@@ -534,7 +534,7 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:29.77, lng:-95.64, zoom:12, date:'2018-10-15', label:'Houston Addicks Reservoir TX — post-Harvey'},
   source: 'EPA Harvey Response / USGS Sediment Studies',
   sourceUrl: 'https://www.epa.gov/archive/epa/newsreleases/status-water-systems-areas-affected-harvey.html',
-  justification: 'Targets Addicks Reservoir in Houston, TX, which was heavily inundated during Hurricane Harvey in late 2017. The October 2018 date tracks the legacy soil and vegetation stress responses one year after the flood sediments settled.',
+  justification: 'Context target only. In the 2026-12-14 scene-pinned review the overlay lit roads and paved surfaces around Addicks Reservoir on every tested date, not floodplain sediment.',
   evalscript: genEvalscript(['B04','B08','B11','B12'],`
   let ndvi=(sample.B08-sample.B04)/(sample.B08+sample.B04+0.001);
   let swir2Anom=Math.max(0,sample.B12-0.18);
@@ -557,7 +557,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'smpdi', acronym:'SMPDI', domain:'marine',
   name:'Sargassum vs. Microplastic Discrimination Index',
-  platform:'Sentinel-2 + EMIT', platformShort:'S2', novelty:'T1', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T1', canRender:false,
   formula:'WaterGate × LandReject × [FAI − ((B8A−B11)/(B8A+B11))]',
   physics:'Sargassum has active photosynthesis — strong 680 nm chlorophyll absorption. Microplastics have suppressed NIR and no chlorophyll. A water-context gate and SWIR land rejection prevent terrestrial vegetation and bright island edges from being treated as floating material.',
   benefit:'Separates two critically different ocean pollution types — enabling targeted cleanup strategies.',
@@ -565,7 +565,7 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:18.0, lng:-65.0, zoom:12, date:'2022-07-02', label:'Caribbean — water-gated Sargassum belt'},
   source: 'USF Sargassum Watch System Caribbean bulletins',
   sourceUrl: 'https://optics.marine.usf.edu/projects/saws.html',
-  justification: 'Targets the Caribbean Sea south of Puerto Rico during the 2022 Sargassum season. After adding water-context and land-rejection gates, WMS QC selected July 2, 2022, at zoom 12 as a strong water-only proof target with 2.396% high-signal coverage.',
+  justification: 'Context target only. In the 2026-12-14 wider search the overlay lit speckle over open water, cloud edges, and bright shallows off Quintana Roo, Martinique, and Barbados. Off Qingdao it lit open water and left the visible floating Ulva mats dark.',
   evalscript: genEvalscript(['B03','B04','B08','B8A','B11','B12'],`
   let fai=sample.B08-(sample.B04+(sample.B12-sample.B04)*((833-665)/(2190-665)));
   let swirNdvi=(sample.B8A-sample.B11)/(sample.B8A+sample.B11+0.001);
@@ -580,7 +580,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'cbsdi', acronym:'CBSDI', domain:'marine',
   name:'Coral Bleaching Stage Discrimination Index',
-  platform:'Sentinel-2 + PRISMA', platformShort:'S2', novelty:'T1', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T1', canRender:false,
   formula:'Stage1=(B3−B4)/(B3+B4) | Stage2=B2/(B3+B4+B1) | Stage3=(B3/B4)−(B2/B4)',
   physics:'Pale corals (stage 1): green-to-red ratio. Fully bleached (stage 2): blue dominance. Algae-colonized dead (stage 3): green/red differential. Each stage maps to a distinct spectral signature.',
   benefit:'Monitors bleaching extent and stage at 10 m — actionable for marine park management within days.',
@@ -588,7 +588,7 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:-18.29, lng:147.70, zoom:11, date:'2020-03-15', label:'Great Barrier Reef — bleaching event'},
   source: 'Mongabay report on the 2020 Great Barrier Reef bleaching event',
   sourceUrl: 'https://news.mongabay.com/2020/04/great-barrier-reef-suffers-biggest-bleaching-event-yet/',
-  justification: 'Targets the central Great Barrier Reef during the severe mass bleaching event of March 2020, triggered by prolonged elevated sea surface temperatures.',
+  justification: 'Context target only. In the 2026-12-14 scene-pinned review the overlay lit sensor stripes over open water at the bookmark. It stayed blank over mapped reef at Heron Island and Lizard Island, because shallow reef is greener than the green-red gate allows.',
   evalscript: genEvalscript(['B02','B03','B04'],`
   let stage1=(sample.B03-sample.B04)/(sample.B03+sample.B04+0.001);
   let bleached=stage1<0.05&&sample.B02>0.06?1:0;
@@ -598,7 +598,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'kcdsi', acronym:'KCDSI', domain:'marine',
   name:'Kelp Canopy Density and Stress Index',
-  platform:'Sentinel-2 + S3', platformShort:'S2', novelty:'T2', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T2', canRender:false,
   formula:'NDVI_kelp × (1−NDWI) in kelp-depth water',
   physics:'Surface kelp canopy elevates NIR while suppressing SWIR; stressed or dying kelp shows declining NDVI at same water depth. Shallow coastal bathymetry gate isolates kelp zone.',
   benefit:'Monitors kelp forest extent and health — foundation of nearshore marine food webs.',
@@ -607,7 +607,7 @@ const RAW_ATLAS_INDICES = [
   legend: ['Sparse', 'Dense kelp'],
   source: 'Monterey Bay National Marine Sanctuary Kelp Studies',
   sourceUrl: 'https://montereybay.noaa.gov/',
-  justification: 'Targets the kelp forest canopy along the Monterey Peninsula. WMS QC date/zoom sweep selected December 30, 2021, at zoom 10 as a strong proof target with 2.863% high-signal coverage.',
+  justification: 'Context target only. In the 2026-12-14 scene-pinned review the overlay followed the surf line along Monterey Bay on every tested date, not the kelp canopy.',
   evalscript: genEvalscript(['B03','B04','B08','B11'],`
   let ndvi=(sample.B08-sample.B04)/(sample.B08+sample.B04+0.001);
   let waterVeg=(sample.B11<0.04&&sample.B03<0.16)?1:0;
@@ -690,10 +690,10 @@ const RAW_ATLAS_INDICES = [
   physics:'Dredging creates characteristic turbid plumes with elevated B04/B03 ratio in marine water, distinguishable from riverine sediment by spatial pattern and B11 absorption.',
   benefit:'Marine permit compliance monitoring — detects unauthorized dredge discharge into protected zones.',
   gradient: G.silt,
-  bookmark:{lat:22.37, lng:113.69, zoom:10, date:'2021-04-01', label:'Pearl River estuary — silt plume'},
-  source: 'Scientific Reports study on anthropogenic change in Pearl River Estuary sediment dynamics',
-  sourceUrl: 'https://www.nature.com/articles/s41598-021-96183-0',
-  justification: 'Targets the Pearl River Estuary near Hong Kong on April 1, 2021, validating coastal dredging and heavy suspended marine sediment plume dynamics.',
+  bookmark:{lat:29.45, lng:-91.40, zoom:10, date:'2022-02-20', label:'Atchafalaya Bay LA — river sediment plume at the Wax Lake and Atchafalaya deltas'},
+  source: 'NASA Earth Observatory: Growing Deltas in Atchafalaya Bay',
+  sourceUrl: 'https://science.nasa.gov/earth/earth-observatory/world-of-change/wax-lake/',
+  justification: 'Atchafalaya Bay, Louisiana, on a cloud-free February 2022 pass. No pass covered the earlier Pearl River frame in its window, and on later dates the response there was patchy. Here the overlay follows the brown river water through the delta channels and into the bay. Greener turbid water farther offshore stays dark. It shows red-brown water colour, not sediment concentration, source, or dredging.',
   evalscript: genEvalscript(['B03','B04','B08','B11'],`
   let turb=(sample.B04-sample.B03)/(sample.B04+sample.B03+0.001);
   let water=sample.B11<sample.B04?1:0;
@@ -859,7 +859,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'tdrasi', acronym:'TDR-ASI', domain:'mining',
   name:'Tailings Dam Runout & Acid Silt Index',
-  platform:'Sentinel-2', platformShort:'S2', novelty:'T1', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T1', canRender:false,
   formula:'jarosite_signal × sulfate_absorption × mine_proximity_weight',
   physics:'Jarosite (yellow iron sulfate) has a distinctive B04/B03 ratio above background. Sulfate-rich silt downstream of failed tailings dams shows combined iron oxide and SWIR sulfate signature.',
   benefit:'Forensic mapping of tailings runout extent — guides remediation boundary and community health response.',
@@ -867,7 +867,7 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:-10.69, lng:-76.26, zoom:11, date:'2021-08-01', label:'Cerro de Pasco Peru — mining tailings'},
   source: 'NASA Earth Observatory: Mining Peru\'s Cerro de Pasco',
   sourceUrl: 'https://science.nasa.gov/earth/earth-observatory/mining-perus-cerro-de-pasco-144481/',
-  justification: 'Targets active tailings impoundments in Cerro de Pasco, Peru, on August 1, 2021, with the citation now tied to the same mining district and tailings landscape.',
+  justification: 'Context target only. In the 2026-12-14 scene-pinned review the overlay lit the dry landscape around Cerro de Pasco and left the mine workings dark. A second trial at the Rio Tinto mines in Spain gave the same result.',
   evalscript: genEvalscript(['B02','B03','B04','B11','B12'],`
   let jarosite=(sample.B04-sample.B02)/(sample.B04+sample.B02+0.001);
   let sulfate=sample.B11/(sample.B12+0.001);
@@ -992,10 +992,10 @@ const RAW_ATLAS_INDICES = [
   physics:'Absence of tree canopy in residential areas creates heat exposure vulnerability. Low NDVI + high bare soil index flags neighborhoods with insufficient shade cover.',
   benefit:'Identifies heat-vulnerable neighborhoods lacking cooling canopy — targets tree-planting programs.',
   gradient: G.urban,
-  bookmark:{lat:29.76, lng:-95.37, zoom:11, date:'2021-08-01', label:'Houston TX — urban heat vulnerability'},
+  bookmark:{lat:29.76, lng:-95.37, zoom:11, date:'2023-08-20', label:'Houston TX — paved and bare urban surfaces'},
   source: 'NASA VEDA Urban Heating dashboard',
   sourceUrl: 'https://www.earthdata.nasa.gov/dashboard/data-catalog/urban-heating',
-  justification: 'Targets Houston, TX, on August 1, 2021, mapping neighborhoods with high bare soil/asphalt and low tree canopy cover under a source that explicitly supports urban heating analysis.',
+  justification: 'Central Houston on a clear August 2023 pass. The 2021 window had only one pass that covered the frame, and it was cloudy. In the 2023 scene the overlay follows freeways, downtown, and industrial districts, and leaves tree-covered neighbourhoods dark. It shows low vegetation and bare or paved surfaces, not heat exposure or access to shade.',
   evalscript: genEvalscript(['B02','B04','B08','B11'],`
   let ndvi=(sample.B08-sample.B04)/(sample.B08+sample.B04+0.001);
   let bsi=((sample.B11+sample.B04)-(sample.B08+sample.B02))/((sample.B11+sample.B04)+(sample.B08+sample.B02)+0.001);
@@ -1123,7 +1123,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'tperi', acronym:'TPERI', domain:'permafrost',
   name:'Thermokarst Pond Expansion Rate Index',
-  platform:'Sentinel-2 bi-temporal', platformShort:'S2', novelty:'T1', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T1', canRender:false,
   formula:'Δ(B11_t1−B11_t2) / Δ(B03_t1−B03_t2) — active expansion proxy',
   physics:'Active thermokarst expansion creates transitional wet margins — detected as NDWI increase combined with SWIR2 change. Single-date approximation: wet peat edge anomaly.',
   benefit:'Provides the rate signal needed for carbon flux modeling — "how fast is this pond growing."',
@@ -1131,7 +1131,7 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:68.4, lng:-134.9, zoom:11, date:'2021-08-15', label:'Mackenzie Delta Canada — thermokarst'},
   source: 'Natural Resources Canada Mackenzie Valley permafrost monitoring publication',
   sourceUrl: 'https://ostrnrcan-dostrncan.canada.ca/entities/publication/322833e9-a6fa-41bc-8b67-de66b1b39940',
-  justification: 'Targets permafrost slumps and thaw lakes in the Mackenzie Delta, Canada. Mid-August represents peak seasonal thaw before freeze-up begins.',
+  justification: 'Context target only. In the 2026-12-14 wider search the overlay lit river sandbars in the Lena Delta and stayed blank over thermokarst ponds in the Mackenzie Delta, the Tuktoyaktuk coastlands, and near Teshekpuk Lake.',
   evalscript: genEvalscript(['B03','B08','B11','B12'],`
   let ndwi=(sample.B03-sample.B08)/(sample.B03+sample.B08+0.001);
   let peatEdge=sample.B12>0.08&&ndwi>-0.2&&ndwi<0.4?1:0;
@@ -1145,10 +1145,10 @@ const RAW_ATLAS_INDICES = [
   physics:'Exposed dark peat (thawed, not waterlogged) has distinctive spectral signature: low NIR (low NDVI), elevated SWIR2 from organic matter, and low surface moisture (low NDWI).',
   benefit:'Satellite proxy for peat carbon vulnerability — identifies zones at highest risk of rapid oxidation.',
   gradient: G.perm,
-  bookmark:{lat:55.0, lng:-84.0, zoom:11, date:'2021-09-01', label:'Hudson Bay lowlands — peat exposure'},
-  source: 'WCS Canada Hudson Bay Lowland peatland synthesis',
-  sourceUrl: 'https://wcscanada.org/about/our-programs/forests-peatlands-and-climate-change/synthesis-of-peatland-knowledge-in-the-hudson-bay-lowland/',
-  justification: 'Targets the massive peatland complex of the Hudson Bay Lowlands. September 1, 2021, represents a late-summer dry period exposing peat margins to air-driven oxidation.',
+  bookmark:{lat:53.30, lng:-7.90, zoom:12, date:'2018-06-30', label:'County Offaly, Ireland — milled peat bogs east of the Shannon'},
+  source: 'Government of Ireland: Bord na Móna Bog Rehabilitation Scheme',
+  sourceUrl: 'https://www.gov.ie/en/publication/136a7-bord-na-mona-bog-rehabilitation-scheme',
+  justification: 'Industrial peat bogs of the Blackwater group in County Offaly, during the dry summer of 2018 and before harvesting ended. The earlier Hudson Bay Lowlands frame gave a faint, diffuse response over intact peatland. Here the overlay follows the bare milled-peat fields and leaves pasture dark. Ploughed fields also respond. It shows bare, dry, low-greenness ground, not peat carbon or oxidation.',
   evalscript: genEvalscript(['B03','B04','B08','B12'],`
   let ndvi=(sample.B08-sample.B04)/(sample.B08+sample.B04+0.001);
   let ndwi=(sample.B03-sample.B08)/(sample.B03+sample.B08+0.001);
@@ -1159,7 +1159,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'sabsi', acronym:'SABSI', domain:'permafrost',
   name:'Snow/Ice Algae Bloom Severity Index',
-  platform:'Sentinel-2 + Planet', platformShort:'S2', novelty:'T2', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T2', canRender:false,
   formula:'NDSI_snow × algae_pigment_proxy (red-green shift on snow)',
   physics:'Snow algae (Chlamydomonas nivalis) creates "watermelon snow" — red pigmentation reduces snow B03 reflectance relative to B04, creating a distinctive spectral signature on otherwise bright snow.',
   benefit:'Maps snow algae proliferation accelerating melt — a climate feedback amplifier in Arctic regions.',
@@ -1167,7 +1167,7 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:67.0, lng:-45.0, zoom:11, date:'2021-08-01', label:'Greenland ice sheet — algae bloom'},
   source: 'Greenland Ice Sheet Algae Project / Nature',
   sourceUrl: 'https://www.nature.com/articles/s41561-020-0582-5',
-  justification: 'Targets the western dark zone of the Greenland Ice Sheet. The August 1, 2021, date captures peak snow algae colonization that darkens the ice and increases melt rates.',
+  justification: 'Context target only. In the 2026-12-14 wider search the overlay lit all bright snow on the Harding Icefield and the Greenland interior. In the Greenland dark zone it lit the whitest snow and left the darker ice unlit, because the brightness gate excludes it.',
   evalscript: genEvalscript(['B02','B03','B04'],`
   let snow=sample.B02>0.4&&sample.B03>0.4?1:0;
   let algae=(sample.B04-sample.B03)/(sample.B04+sample.B03+0.001);
@@ -1241,7 +1241,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'lisi', acronym:'LISI', domain:'tropicalforest',
   name:'Liana Infestation Structural Index',
-  platform:'Sentinel-2', platformShort:'S2', novelty:'T2', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T2', canRender:false,
   formula:'2.5×[(B08−B11)/(B08+6B04−7.5B02+1)] × (B08/B11)',
   physics:'Lianas have higher SWIR1 absorption than tree canopies due to different leaf water content and structure. EVI-like combination × SWIR ratio discriminates vine-dominated from tree canopy.',
   benefit:'Maps liana infestation extent — lianas suppress forest carbon storage by 20–30%.',
@@ -1249,7 +1249,7 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:1.0, lng:113.0, zoom:11, date:'2021-06-02', label:'Borneo — liana-infested forest'},
   source: 'PMC review on remote sensing for liana infestation detection',
   sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12035525/',
-  justification: 'Targets degraded secondary tropical forests in Central Kalimantan, Borneo, where lianas have choked the tree canopy following historic commercial selective logging.',
+  justification: 'Context target only. No clear pass covered the Borneo bookmark in its window. In the 2026-12-14 wider search the overlay separated closed forest from clearings at Barro Colorado Island and the Tapajós National Forest, with no response specific to lianas.',
   evalscript: genEvalscript(['B02','B04','B08','B11'],`
   let denom=sample.B08+sample.B11+6*sample.B04-7.5*sample.B02+1;
   let lisi=2.5*((sample.B08-sample.B11)/(denom+0.001))*(sample.B08/(sample.B11+0.001));
@@ -1369,7 +1369,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'dlpehi', acronym:'DLPEHI', domain:'dryland',
   name:'Desert Locust Pre-Emergence Habitat Index',
-  platform:'Sentinel-2 + GPM', platformShort:'S2', novelty:'T1', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T1', canRender:false,
   formula:'NDWI × (0.1<NDVI<0.3) × (NDTI>−0.2) — without rainfall gate',
   physics:'Oviposition habitat requires moist sandy soil + sparse vegetation + sandy loam texture. S2 approximation without rainfall gate; GPM data adds rainfall confirmation in operational use.',
   benefit:'2–4 week earlier warning of locust outbreak habitat — enables preventive treatment before swarm formation.',
@@ -1377,7 +1377,7 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:9.0, lng:42.0, zoom:10, date:'2020-02-01', label:'East Africa — 2020 locust outbreak region'},
   source: 'FAO desert locust crisis response page',
   sourceUrl: 'https://www.fao.org/emergencies/where-we-work/desert-locust-crisis/',
-  justification: 'Targets the dry rangelands of eastern Ethiopia. The February 2020 date captures the critical green-up and soil moisture conditions that triggered the historic East African locust swarms.',
+  justification: 'Context target only. In the 2026-12-14 wider search the overlay was nearly blank over eastern Ethiopia on four dates. Near Marsabit, Kenya, it lit bare sandy plains as one uniform class, and the response in the Thar Desert and the Gezira was patchy.',
   evalscript: genEvalscript(['B02','B03','B04','B08','B11'],`
   let ndvi=(sample.B08-sample.B04)/(sample.B08+sample.B04+0.001);
   let ndwi=(sample.B03-sample.B08)/(sample.B03+sample.B08+0.001);
@@ -1467,7 +1467,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'wdptzi', acronym:'WDPTZI', domain:'wetland',
   name:'Wet-Dry Peatland Transition Zone Index',
-  platform:'Sentinel-2', platformShort:'S2', novelty:'T1', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T1', canRender:false,
   formula:'Gradient magnitude of (B11−B8A)/(B11+B8A) — Sobel edge proxy',
   physics:'Wet-dry peatland boundary creates a sharp SWIR1/NIR gradient — detectable as an abrupt spatial change in the moisture index. Edge detection approximated by threshold on SWIR/NIR ratio.',
   benefit:'Maps peat carbon vulnerability boundaries — where lowered water table exposes peat to oxidation.',
@@ -1475,7 +1475,7 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:61.5, lng:69.0, zoom:11, date:'2021-07-15', label:'West Siberia — peatland transition zone'},
   source: 'The Cryosphere study of Western Siberian thermokarst lake waters',
   sourceUrl: 'https://tc.copernicus.org/articles/8/1177/2014/tc-8-1177-2014.pdf',
-  justification: 'Targets the vast peatlands of the West Siberian Lowlands. Mid-July 2021 captures high-contrast vegetation moisture differences at wet-dry peatland margins, now tied to a Western Siberian thermokarst and peatland-lake source.',
+  justification: 'Context target only. In the 2026-12-14 scene-pinned review the overlay changed sharply between nearby dates over the same West Siberian peatland, so no date gave a stable transition pattern.',
   evalscript: genEvalscript(['B03','B08','B8A','B11'],`
   let swirNir=(sample.B11-sample.B8A)/(sample.B11+sample.B8A+0.001);
   let transition=Math.abs(swirNir)>0.05&&Math.abs(swirNir)<0.3?1:0;
@@ -1486,7 +1486,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'ipvsi', acronym:'IPVSI', domain:'wetland',
   name:'Invasive Phragmites vs. Native Vegetation Discrimination',
-  platform:'Sentinel-2 seasonal', platformShort:'S2', novelty:'T2', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T2', canRender:false,
   formula:'Red-edge structural proxy for dense monoculture vs. diverse native marsh',
   physics:'Invasive Phragmites forms dense monocultures with distinctive high NIR and low red-edge separation. Native wetland diversity creates more spectrally heterogeneous signals.',
   benefit:'Maps invasive Phragmites extent — guides targeted herbicide treatment to restore native wetlands.',
@@ -1494,7 +1494,7 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:41.9, lng:-83.2, zoom:11, date:'2021-10-01', label:'Detroit River marshes — Phragmites invasion'},
   source: 'Great Lakes Phragmites Collaborative',
   sourceUrl: 'https://www.greatlakesphragmites.net/',
-  justification: 'Targets the Detroit River coastal marshes. October 1, 2021, represents the late-fall senescence period when Phragmites remains green longer than diverse native marsh grasses, enhancing spectral contrast.',
+  justification: 'Context target only. In the 2026-12-14 scene-pinned review the overlay lit cropland at the Detroit River bookmark. At the Great Salt Lake marshes it lit suburbs along with marsh.',
   evalscript: genEvalscript(['B04','B05','B08','B11'],`
   let ndvi=(sample.B08-sample.B04)/(sample.B08+sample.B04+0.001);
   let ndre=(sample.B08-sample.B05)/(sample.B08+sample.B05+0.001);
@@ -1706,6 +1706,8 @@ const EXECUTABLE_NONLIVE_KEYS = new Set([
   'swri', 'dwci', 'gmcpi', 'mdspi', 'spei', 'scspi', 'trsi', 'ccrbi',
   'ierpi', 'spsri', 'fgdci', 'ubcdi', 'fedgi', 'slsdi', 'aibeai', 'pwtdi',
   'owsi', 'mppdi', 'pdcsi', 'wvtdi',
+  'tdrasi', 'cbsdi', 'fcli', 'ipvsi', 'kcdsi', 'wdptzi', 'epdi',
+  'tperi', 'smpdi', 'sabsi', 'lisi', 'dlpehi',
 ]);
 
 const CONTRIBUTION_FROM_LEGACY_TIER = {
@@ -1785,10 +1787,11 @@ const FORMULA_V2_OVERRIDES = {
   epdi: {
     name: 'Bare-Surface and Water-Turbidity Context',
     formula: '0.5 × BareSurfaceHeuristic + 3 × TurbidityContrast × WaterGate',
-    implementedFormula: '0.5 × BareSurfaceHeuristic + 3 × TurbidityContrast × WaterGate',
+    implementedFormula: null,
     proposedFormula: 'ΔBSI_upslope × TurbidityAnomaly_downstream × Persistence with flow-network linkage',
-    physics: 'The live formula adds same-pixel bare-surface and water-turbidity features. It does not compute upslope/downstream linkage, change, or persistence.',
-    benefit: 'Context layer for designing an erosion-delivery time-series study.',
+    physics: 'The retained script adds same-pixel bare-surface and water-turbidity features. It does not compute upslope/downstream linkage, change, or persistence.',
+    benefit: 'Compare the retained bare-surface and turbidity feature with mapped sediment plumes and clear-water controls before proposing a live proof target.',
+    requiredInputs: ['Sentinel-2'],
     // 2026-07-23 QC: this WMS response has a smaller no-data gap at the bookmarked date. Swept
     // ±60 days/step 15; every date before 2023-03-17 is before the levee breach this bookmark
     // documents, and both tested post-breach alternatives (04-01, 05-16) still showed a gap (or a
@@ -1814,20 +1817,19 @@ const FORMULA_V2_OVERRIDES = {
   fcli: {
     name: 'Floodplain SWIR-Vegetation Context',
     formula: 'max(0, B12−0.18) × max(0, 0.4−NDVI) × 8',
-    implementedFormula: 'max(0, B12−0.18) × max(0, 0.4−NDVI) × 8',
+    implementedFormula: null,
     proposedFormula: 'SWIR2 anomaly after inundation × next-season vegetation suppression',
-    physics: 'The live layer is a single-scene SWIR2 and low-vegetation feature. It does not compute an anomaly, flood history, contamination, or next-season response.',
-    benefit: 'Identifies candidate floodplain surface context for a longitudinal contamination study.',
+    physics: 'The retained script is a single-scene SWIR2 and low-vegetation feature. It does not compute an anomaly, flood history, contamination, or next-season response.',
+    benefit: 'Compare the retained SWIR2 and low-vegetation feature with mapped flood sediment and paved-surface controls before proposing a live proof target.',
+    requiredInputs: ['Sentinel-2'],
   },
   smpdi: {
     name: 'Floating-Material Spectral Contrast',
-    platform: 'Sentinel-2',
-    platformShort: 'S2',
     requiredInputs: ['Sentinel-2 L2A'],
-    implementedFormula: 'WaterGate × LandReject × [FAI_B12baseline − ((B8A−B11)/(B8A+B11))]',
+    implementedFormula: null,
     proposedFormula: 'Polymer-versus-biomass discrimination using imaging spectroscopy (e.g. EMIT) with labeled floating-material references',
-    physics: 'The live feature combines a floating-algae-style baseline residual with NIR/SWIR contrast and water/land gates. The baseline is interpolated B04→B12 rather than the B04→B11 pairing used in common Sentinel-2 FAI implementations, so it is an FAI variant and not the canonical index. Sargassum-versus-plastic discrimination has not been independently evaluated, and the live layer uses no EMIT data.',
-    benefit: 'Candidate feature for labeled floating-material classification against established FDI baselines (Biermann et al., 2020).',
+    physics: 'The retained script combines a floating-algae-style baseline residual with NIR/SWIR contrast and water/land gates. The baseline is interpolated B04→B12 rather than the B04→B11 pairing used in common Sentinel-2 FAI implementations, so it is an FAI variant and not the canonical index. Sargassum-versus-plastic discrimination has not been independently evaluated, and the retained script uses no EMIT data.',
+    benefit: 'Compare the retained floating-material feature with labelled floating mats, open-water, and shallow-water controls and with established FDI baselines (Biermann et al., 2020) before proposing a live proof target.',
   },
   owsi: {
     name: 'Oil-Related Surface Contrast Proxy',
@@ -1852,18 +1854,20 @@ const FORMULA_V2_OVERRIDES = {
   cbsdi: {
     name: 'Coral Brightness Context Proxy',
     formula: 'BlueBrightnessGate × GreenRedContrastGate',
-    implementedFormula: 'I[(B03−B04)/(B03+B04) < 0.05 and B02 > 0.06] × (0.5 + 3B02)',
+    implementedFormula: null,
     proposedFormula: 'Multi-date, depth-corrected benthic change model with field coral-condition labels',
-    physics: 'The live code implements one brightness/green-red condition only. It does not implement the advertised three stages or determine bleaching, mortality, or algal colonization.',
-    benefit: 'Single-scene shallow-water brightness context for selecting field-reviewed change targets.',
+    physics: 'The retained script implements one brightness/green-red condition only. It does not implement the advertised three stages or determine bleaching, mortality, or algal colonization.',
+    benefit: 'Compare the retained brightness gate with mapped reef and open-water controls before proposing a live proof target.',
+    requiredInputs: ['Sentinel-2 + PRISMA'],
   },
   kcdsi: {
     name: 'Floating or Shallow-Water Vegetation Context',
     formula: 'max(0, NDVI) × WaterVegetationGate',
-    implementedFormula: 'max(0, NDVI) × I[B11<0.04 and B03<0.16]',
+    implementedFormula: null,
     proposedFormula: 'Depth-corrected multi-date kelp-canopy condition model',
-    physics: 'The live layer displays positive NDVI under a simple low-SWIR water-context gate. It does not correct bathymetry or measure kelp stress.',
-    benefit: 'Candidate floating/shallow vegetation context for labeled kelp mapping.',
+    physics: 'The retained script displays positive NDVI under a simple low-SWIR water-context gate. It does not correct bathymetry or measure kelp stress.',
+    benefit: 'Compare the retained water-gated NDVI feature with mapped kelp canopy and surf-zone controls before proposing a live proof target.',
+    requiredInputs: ['Sentinel-2 + S3'],
   },
   cduai: {
     name: 'Coastal Water Turbidity Context',
@@ -1901,10 +1905,11 @@ const FORMULA_V2_OVERRIDES = {
   tdrasi: {
     name: 'Mining Iron-SWIR Context Proxy',
     formula: 'max(0, RedBlueContrast−0.05) × max(0, B11/B12−1) × 3',
-    implementedFormula: 'max(0, RedBlueContrast−0.05) × max(0, B11/B12−1) × 3',
+    implementedFormula: null,
     proposedFormula: 'Field-informed mineral/turbidity anomaly with mine, channel, and time-series context',
-    physics: 'The live formula contains no mine-proximity term and cannot uniquely identify jarosite, sulfate, or a tailings release from Sentinel-2 ratios.',
-    benefit: 'Mining-area iron/SWIR context for field-informed mineral analysis.',
+    physics: 'The retained script contains no mine-proximity term and cannot uniquely identify jarosite, sulfate, or a tailings release from Sentinel-2 ratios.',
+    benefit: 'Compare the retained iron and SWIR contrast with mapped tailings and dry-soil controls before proposing a live proof target.',
+    requiredInputs: ['Sentinel-2'],
   },
   ecaci: {
     name: 'Urban Canopy-Loss & Dry-Surface Context Index',
@@ -1987,22 +1992,21 @@ const FORMULA_V2_OVERRIDES = {
   tperi: {
     name: 'Thermokarst Pond-Edge Context',
     formula: 'PeatEdgeGate × max(0, NDWI+0.2) × 3',
-    implementedFormula: 'I[B12>0.08 and −0.2<NDWI<0.4] × max(0,NDWI+0.2) × 3',
+    implementedFormula: null,
     proposedFormula: 'Expansion rate = [Area(t2)−Area(t1)] / [t2−t1], with boundary-registration uncertainty',
-    physics: 'The live layer is a single-scene wet peat-edge feature. Rate and expansion require registered dates and mapped boundaries.',
-    benefit: 'Selects candidate pond margins for a reproducible change-rate workflow.',
-    units: 'Live: dimensionless context; proposed rate: area/time or distance/time',
+    physics: 'The retained script is a single-scene wet peat-edge feature. Rate and expansion require registered dates and mapped boundaries.',
+    benefit: 'Compare the retained pond-edge gate with mapped thermokarst pond margins and river-bar controls before proposing a live proof target.',
+    requiredInputs: ['Sentinel-2 bi-temporal'],
+    units: 'Retained script: dimensionless context; proposed rate: area/time or distance/time',
   },
   sabsi: {
     name: 'Bright-Snow Red-Green Context',
-    platform: 'Sentinel-2',
-    platformShort: 'S2',
     requiredInputs: ['Sentinel-2 L2A'],
     formula: 'BrightSnowGate × max[0, (B04−B03)/(B04+B03)+0.05] × 10',
-    implementedFormula: 'I[B02>0.4 and B03>0.4] × max[0, (B04−B03)/(B04+B03)+0.05] × 10',
+    implementedFormula: null,
     proposedFormula: 'SnowMask × pigment model calibrated to algae abundance and impurities, with higher-cadence imagery (e.g. Planet) for bloom timing',
-    physics: 'The live code uses visible-band brightness rather than NDSI and cannot uniquely attribute red snow to algae. The absolute brightness gates (B02, B03 > 0.4) assume offset-corrected surface reflectance. The live layer uses no Planet data.',
-    benefit: 'Red/green spectral context over bright snow for field-reviewed algae studies.',
+    physics: 'The retained script uses visible-band brightness rather than NDSI and cannot uniquely attribute red snow to algae. The absolute brightness gates (B02, B03 > 0.4) assume offset-corrected surface reflectance. The retained script uses no Planet data.',
+    benefit: 'Compare the retained red-green contrast with sampled snow-algae sites and clean-snow controls before proposing a live proof target.',
   },
   pwtdi: {
     name: 'Peatland Water-Table Calibration Model',
@@ -2047,31 +2051,30 @@ const FORMULA_V2_OVERRIDES = {
   },
   dlpehi: {
     name: 'Sparse-Vegetation and Bare-Soil Dryland Context',
-    platform: 'Sentinel-2',
-    platformShort: 'S2',
     requiredInputs: ['Sentinel-2 L2A'],
     formula: 'SparseVegGate × MoistureGate × max(0, BSI + 0.1) × 5',
-    implementedFormula: 'I[0.05<NDVI<0.35] × I[−0.3<NDWI<0.1] × max(0, BSI + 0.1) × 5',
+    implementedFormula: null,
     proposedFormula: 'Oviposition-habitat model combining soil moisture, sparse-vegetation cover, and soil texture with a rainfall gate (e.g. GPM) and validated against ground locust survey records',
-    physics: 'The live layer gates on a sparse-vegetation NDVI window and an intermediate NDWI window, then scales a standard bare-soil index. The advertised NDTI texture term is NOT implemented — NDTI requires B12, which this script does not load — and a BSI bare-soil contrast stands in for it. The NDVI window is 0.05–0.35 as coded, not the 0.1–0.3 previously advertised, and NDWI acts as a gate rather than a multiplicative factor. There is no rainfall input, so no GPM data is used.',
-    benefit: 'Dryland surface-context screening. Locust habitat or outbreak warning requires rainfall history, soil texture, and ground survey confirmation.',
+    physics: 'The retained script gates on a sparse-vegetation NDVI window and an intermediate NDWI window, then scales a standard bare-soil index. The advertised NDTI texture term is NOT implemented — NDTI requires B12, which this script does not load — and a BSI bare-soil contrast stands in for it. The NDVI window is 0.05–0.35 as coded, not the 0.1–0.3 previously advertised, and NDWI acts as a gate rather than a multiplicative factor. There is no rainfall input, so no GPM data is used.',
+    benefit: 'Compare the retained sparse-vegetation and bare-soil gate with surveyed dryland cover classes before proposing a live proof target. Locust habitat or outbreak warning requires rainfall history, soil texture, and ground survey confirmation.',
   },
   lisi: {
     name: 'Canopy NIR/SWIR Structural Contrast',
     formula: '2.5 × [(B08−B11)/(B08+B11+6B04−7.5B02+1)] × (B08/B11)',
-    implementedFormula: '2.5 × [(B08−B11)/(B08+B11+6B04−7.5B02+1)] × (B08/B11)',
+    implementedFormula: null,
     proposedFormula: 'Liana-infestation mapping calibrated to crown-level infestation labels with geographically blocked evaluation',
-    physics: 'The live layer scales a NIR/SWIR difference by an EVI-style denominator and a NIR:SWIR1 ratio. The denominator includes a B11 term that earlier documentation omitted, so it is not the EVI denominator despite the similar shape; the expression is an EVI-inspired structural contrast rather than EVI applied to lianas. Liana-versus-tree separation is hypothesized, not demonstrated.',
-    benefit: 'Low-cost canopy-structure contrast to be evaluated against crown-level liana labels and prior UAV/airborne work (Waite et al., 2019; Chandler et al., 2021).',
+    physics: 'The retained script scales a NIR/SWIR difference by an EVI-style denominator and a NIR:SWIR1 ratio. The denominator includes a B11 term that earlier documentation omitted, so it is not the EVI denominator despite the similar shape; the expression is an EVI-inspired structural contrast rather than EVI applied to lianas. Liana-versus-tree separation is hypothesized, not demonstrated.',
+    benefit: 'Compare the retained canopy contrast with crown-level liana labels and prior UAV/airborne work (Waite et al., 2019; Chandler et al., 2021) before proposing a live proof target.',
+    requiredInputs: ['Sentinel-2'],
   },
   ipvsi: {
     name: 'Dense-Canopy Red-Edge Ratio Context',
     formula: 'DenseCanopyGate × max(0, NDRE/NDVI − 0.5) × 3',
-    implementedFormula: 'I[NDVI>0.6 and NDRE>0.3] × max(0, NDRE/NDVI − 0.5) × 3',
+    implementedFormula: null,
     proposedFormula: 'Seasonal multi-date Phragmites discrimination calibrated to mapped stands of invasive and native marsh vegetation',
-    physics: 'The live layer is single-date, not seasonal. It gates on dense green canopy and displays the red-edge-to-NDVI ratio above a fixed offset. Dense monoculture and species-diverse marsh are not separated by this expression alone; the ratio responds to canopy density and chlorophyll, which many wetland species share.',
-    benefit: 'Selects dense-canopy wetland patches for field or multi-date review; it does not identify Phragmites or any other species.',
-    temporalOperator: 'Single-scene; proposed workflow requires a seasonal series',
+    physics: 'The retained script is single-date, not seasonal. It gates on dense green canopy and displays the red-edge-to-NDVI ratio above a fixed offset. Dense monoculture and species-diverse marsh are not separated by this expression alone; the ratio responds to canopy density and chlorophyll, which many wetland species share.',
+    benefit: 'Compare the retained dense-canopy red-edge ratio with mapped Phragmites stands, cropland, and suburban tree cover before proposing a live proof target.',
+    requiredInputs: ['Sentinel-2 seasonal'],
     bookmark: { date: '2021-09-01' },
   },
   wvtdi: {
@@ -2086,10 +2089,11 @@ const FORMULA_V2_OVERRIDES = {
   wdptzi: {
     name: 'Peat Moisture Transition Proxy',
     formula: 'TransitionGate[(B11−B8A)/(B11+B8A)] × |NDWI| × 3',
-    implementedFormula: 'I[0.05<|(B11−B8A)/(B11+B8A)|<0.3] × |NDWI| × 3',
+    implementedFormula: null,
     proposedFormula: 'Spatial gradient magnitude or edge detector applied to a co-registered peat-moisture surface',
-    physics: 'The live evalscript is per-pixel and does not calculate a Sobel operator or neighborhood gradient.',
-    benefit: 'Moisture-transition context for a later spatial edge-analysis workflow.',
+    physics: 'The retained script is per-pixel and does not calculate a Sobel operator or neighborhood gradient.',
+    benefit: 'Compare the retained moisture-transition gate across dates over mapped peatland margins before proposing a live proof target.',
+    requiredInputs: ['Sentinel-2'],
   },
   cmsti: {
     name: 'Clay-Mineral Absorption-Position Model',
@@ -2164,11 +2168,6 @@ const ARTICLE_LEADS = {
     acquisitionTimestamp: '2019-08-01T16:28:39.024Z',
     acquisitionCloudCover: '0.00%',
   },
-  epdi: {
-    articleAngle: 'Pajaro levee-breach sediment context, described as a same-scene proxy rather than routed sediment delivery.',
-    acquisitionTimestamp: '2023-03-15T18:51:39.024Z',
-    acquisitionCloudCover: '6.90%',
-  },
   ecaci: {
     articleAngle: 'Phoenix exposed-surface and low-canopy context during extreme summer heat.',
     // Bookmark moved from 2021-07-20 to 2021-07-05 (see FORMULA_V2_OVERRIDES.ecaci) to drop a
@@ -2177,23 +2176,21 @@ const ARTICLE_LEADS = {
     acquisitionTimestamp: null,
     acquisitionCloudCover: null,
   },
-  tdrasi: {
-    articleAngle: 'Cerro de Pasco mining-area iron/SWIR context without mineral or spill-boundary attribution.',
-    acquisitionTimestamp: '2021-07-24T15:17:09.024Z',
-    acquisitionCloudCover: '0.00%',
-  },
 };
 
 // Bookmarks moved on 2026-12-14. Their display QC comes from the scene-pinned
 // gallery render, not the 2026-12-08 WMS window. pcadi and lrdvsi scored moderate.
-const SCENE_PINNED_QC_KEYS = new Set(['mepsi', 'tfidi', 'cctti', 'lfgvi', 'pcadi', 'wdacsi', 'lrdvsi']);
+const SCENE_PINNED_QC_KEYS = new Set([
+  'mepsi', 'tfidi', 'cctti', 'lfgvi', 'pcadi', 'wdacsi', 'lrdvsi',
+  'hsai', 'pcei', 'cduai',
+]);
 
 const STRONG_ARTICLE_QC_KEYS = new Set([
   'rrfi', 'ttapi',
-  'bhdfsi', 'lfmpi', 'saci', 'peti', 'csrc', 'fcli', 'smpdi', 'cbsdi',
-  'npdefi', 'pdsdi', 'cctti', 'wdacsi', 'tdrasi', 'ecaci',
-  'hsai', 'lfgvi', 'pcei', 'sabsi', 'mepsi', 'lisi',
-  'dlpehi', 'mhssp', 'tfidi', 'wdptzi', 'ipvsi',
+  'bhdfsi', 'lfmpi', 'saci', 'peti', 'csrc', 'cduai',
+  'npdefi', 'pdsdi', 'cctti', 'wdacsi', 'ecaci',
+  'hsai', 'lfgvi', 'pcei', 'mepsi',
+  'mhssp', 'tfidi',
 ]);
 
 function maturityFor(index) {
@@ -2252,10 +2249,10 @@ const V4_RECORD_OVERRIDES = {
     "benefit": "Test the contrasts with field taxonomy, pigment observations, and toxin assays."
   },
   "smpdi": {
-    "implementedFormula": "D = clip(20 × (FAI_B12baseline − (B8A−B11)/(B8A+B11+0.001)) + 0.3, 0, 1) × I[MNDWI>0.05 or B11<0.06] × I[B11≤0.12 or MNDWI≥0]; FAI_B12baseline = B08−[B04+(B12−B04)×(833−665)/(2190−665)], MNDWI = (B03−B11)/(B03+B11+0.001). D≤0 is transparent. Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6."
+    "implementedFormula": null
   },
   "kcdsi": {
-    "implementedFormula": "V = max(0, (B08−B04)/(B08+B04+0.001)) × I[B11<0.04 and B03<0.16]. V<0.04 is transparent. Otherwise the ramp receives min(1, 3 × V). Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6."
+    "implementedFormula": null
   },
   "mdspi": {
     "physics": "Hypothesis: Mangrove canopy damage can reduce vegetation reflectance and expose substrate, changing the spatial pattern of greenness and bare-soil contrast. The proposed feature pairs NDVI loss with increased BSI inside a mangrove mask. It cannot separate dieback from seasonal leaf changes, tides, or storm disturbance.",
@@ -2363,7 +2360,7 @@ const V4_RECORD_OVERRIDES = {
     "requiredInputs": ["Sentinel-2"]
   },
   "lisi": {
-    "implementedFormula": "clip(0.5 × 2.5 × (B08−B11)/(B08+B11+6B04−7.5B02+1+0.001) × B08/(B11+0.001), 0, 1). Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6."
+    "implementedFormula": null
   },
   "ubcdi": {
     "physics": "Hypothesis: Canopy damage can reduce NIR reflectance and change SWIR2, while intact foliage can obscure understory burning from an optical sensor. The proposed single-date feature combines NBR, which already includes SWIR2, with a further SWIR2 elevation term. It cannot establish the burned layer, carbon loss, or recovery trajectory.",

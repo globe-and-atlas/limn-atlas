@@ -223,15 +223,20 @@
       29.9125971
     ],
     "evalscriptSha256": "b39cbf21005007b03f92e691fff09257454c3c8f881bcb2fb1df5b82ccc32223",
-    "acquisitionTimestamp": null,
-    "sceneId": null,
-    "cloudCover": null,
-    "catalogBboxCoveragePct": 84.9840063037711,
-    "trueColorValidPct": null,
-    "renderDate": null,
-    "images": null,
-    "status": "excluded",
-    "skipReason": "Best Catalog bbox coverage was 84.98%, below the 90% minimum"
+    "acquisitionTimestamp": "2023-08-19T17:15:27.32Z",
+    "sceneId": "S2B_MSIL2A_20230819T165849_N0510_R069_T15RTN_20241029T232441.SAFE",
+    "cloudCover": 7.87,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/hsai-a1b98ff1f6ec3e11-overlay.png",
+      "trueColor": "img/hsai-a1b98ff1f6ec3e11-truecolor.png"
+    },
+    "sceneIds": [
+      "S2B_MSIL2A_20230819T165849_N0510_R069_T15RTN_20241029T232441.SAFE",
+      "S2B_MSIL2A_20230819T165849_N0510_R069_T15RTP_20241029T232441.SAFE"
+    ]
   },
   {
     "key": "mepsi",
@@ -453,6 +458,54 @@
     "images": {
       "overlay": "img/cctti-d053ad52a528e2d5-overlay.png",
       "trueColor": "img/cctti-d053ad52a528e2d5-truecolor.png"
+    }
+  },
+  {
+    "key": "pcei",
+    "acronym": "PCEI",
+    "name": "Low-Greenness Dry-Surface Contrast",
+    "implementedFormula": "min(1, 6 × max(0, 0.5−NDVI) × max(0, −NDWI) × I[B12>0.08]); NDVI = (B08−B04)/(B08+B04+0.001), NDWI = (B03−B08)/(B03+B08+0.001). Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6.",
+    "inferenceLimit": "Bare milled peat and ploughed fields both respond; the overlay does not measure peat carbon.",
+    "bbox": [
+      -7.9878902,
+      53.2474746,
+      -7.8121098,
+      53.3525254
+    ],
+    "evalscriptSha256": "f811b240ce45ee364d734a895b672b1bf0745b24b092d6751363b0a5e36bbc74",
+    "acquisitionTimestamp": "2018-06-28T11:56:28.666Z",
+    "sceneId": "S2A_MSIL2A_20180628T115401_N0500_R023_T29UNV_20230723T165436.SAFE",
+    "cloudCover": 1.24,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/pcei-48f365ef115ace3a-overlay.png",
+      "trueColor": "img/pcei-48f365ef115ace3a-truecolor.png"
+    }
+  },
+  {
+    "key": "cduai",
+    "acronym": "CD-UAI",
+    "name": "Coastal Water Turbidity Context",
+    "implementedFormula": "max(0, RedGreenContrast + 0.05) × WaterGate × 6",
+    "inferenceLimit": "Red-brown water colour does not measure sediment concentration or its source.",
+    "bbox": [
+      -91.7515609,
+      29.143866,
+      -91.0484391,
+      29.756134
+    ],
+    "evalscriptSha256": "cc2df31e79a8eecd119fdcabd30a63a14fa8475655b5bc80a555824079aa0ebb",
+    "acquisitionTimestamp": "2022-02-09T16:55:25.515Z",
+    "sceneId": "S2B_MSIL2A_20220209T164429_N0510_R126_T15RXN_20240512T235954.SAFE",
+    "cloudCover": 0.0,
+    "catalogBboxCoveragePct": 100.0,
+    "trueColorValidPct": 100.0,
+    "renderDate": "2026-12-15",
+    "images": {
+      "overlay": "img/cduai-e14ecc4b6431bd56-overlay.png",
+      "trueColor": "img/cduai-e14ecc4b6431bd56-truecolor.png"
     }
   }
 ]

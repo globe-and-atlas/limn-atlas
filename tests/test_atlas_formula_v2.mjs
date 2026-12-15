@@ -43,9 +43,9 @@ for (const index of ATLAS_INDICES) {
   }
 }
 
-assert.equal(ATLAS_INDICES.filter(index => index.canRender).length, 33, 'Only source-reviewed live candidates are enabled');
-assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M3').length, 33, 'M3 count matches live proxies');
-assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M2').length, 20, 'M2 count matches executable non-live formulas');
+assert.equal(ATLAS_INDICES.filter(index => index.canRender).length, 21, 'Only source-reviewed live candidates are enabled');
+assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M3').length, 21, 'M3 count matches live proxies');
+assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M2').length, 32, 'M2 count matches executable non-live formulas');
 assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M1').length, 38, 'M1 count includes concepts and two retired formulas');
 
 const byKey = key => {
@@ -55,7 +55,11 @@ const byKey = key => {
 };
 
 const nonLiveReference = byKey('swri');
-for (const key of ['owsi', 'mppdi', 'pdcsi', 'wvtdi']) {
+for (const key of [
+  'owsi', 'mppdi', 'pdcsi', 'wvtdi',
+  'tdrasi', 'cbsdi', 'fcli', 'ipvsi', 'kcdsi', 'wdptzi', 'epdi',
+  'tperi', 'smpdi', 'sabsi', 'lisi', 'dlpehi',
+]) {
   const index = byKey(key);
   for (const field of ['canRender', 'platform', 'platformShort', 'maturity', 'formulaStatus', 'implementedFormula']) {
     assert.equal(index[field], nonLiveReference[field], `${key} shares SWRI's ${field}`);
@@ -90,9 +94,9 @@ assert.ok(byKey('lfmpi').acquisitionTimestamp, 'Recommended article leads expose
 assert.doesNotMatch(byKey('sfeii').articleSuitability, /Recommended/, 'Retired SF-EII is not an article lead');
 
 const reconciledLiveKeys = [
-  'bhdfsi', 'saci', 'peti', 'csrc', 'rrfi', 'epdi', 'fcli', 'cbsdi',
-  'kcdsi', 'cduai', 'pdsdi', 'wdacsi', 'tdrasi', 'hsai',
-  'pcadi', 'lfgvi', 'lrdvsi', 'ttapi', 'tperi', 'sabsi', 'tfidi', 'wdptzi',
+  'bhdfsi', 'saci', 'peti', 'csrc', 'rrfi',
+  'cduai', 'pdsdi', 'wdacsi', 'hsai',
+  'pcadi', 'lfgvi', 'lrdvsi', 'ttapi', 'tfidi',
 ];
 
 for (const key of reconciledLiveKeys) {

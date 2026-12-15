@@ -7,7 +7,7 @@ import test from 'node:test';
 
 const root = resolve(import.meta.dirname, '..');
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' });
-const featured = ['bhdfsi', 'lfmpi', 'peti', 'csrc', 'rrfi', 'npdefi', 'pdsdi', 'ecaci', 'hsai', 'mepsi', 'ttapi', 'mhssp', 'tfidi', 'lfgvi', 'pcadi', 'wdacsi', 'lrdvsi', 'cctti'];
+const featured = ['bhdfsi', 'lfmpi', 'peti', 'csrc', 'rrfi', 'npdefi', 'pdsdi', 'ecaci', 'hsai', 'mepsi', 'ttapi', 'mhssp', 'tfidi', 'lfgvi', 'pcadi', 'wdacsi', 'lrdvsi', 'cctti', 'pcei', 'cduai'];
 
 test('source files contain no default WMS configuration instance URL', () => {
   const literalWmsInstance = /https?:\/\/[^\s'"`]+\/ogc\/wms\/[\w-]+(?=[\s'"`?\/]|$)/i;

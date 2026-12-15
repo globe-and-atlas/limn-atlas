@@ -58,7 +58,7 @@ class GalleryRenderTest(unittest.TestCase):
         ):
             self.assertEqual(gallery.main(), 0)
         session.assert_not_called()
-        self.assertEqual(len(out.getvalue().splitlines()), 18)
+        self.assertEqual(len(out.getvalue().splitlines()), 20)
         self.assertTrue(out.getvalue().startswith("bhdfsi: ["))
 
     def test_full_run_without_shapely_exits_before_opening_network_session(self):

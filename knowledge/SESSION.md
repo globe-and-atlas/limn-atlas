@@ -1,5 +1,26 @@
 # Session Log
 
+## 2026-12-14 — Twelve demotions, wider search, gallery at 20 pairs; GSIA v4.5
+
+**Goal:** Stop listing records as live when no real scene shows them working, and find working examples for the rest.
+**Agent:** Claude Code
+**Status:** Verified in limn-atlas and remote-sensing-research. The 17-pair gallery and v4.4 were committed and pushed earlier the same day (6e299b5).
+
+- Daniel approved demoting seven records and running a wider search on eight (2026-12-14). His reasoning: a band ratio with no demonstrable scene should not sit beside ones that have one.
+- Demoted to context-only, following the 2026-12-08 pattern (SWRI status, evalscript bytes unchanged, `implementedFormula: null`, added to `EXECUTABLE_NONLIVE_KEYS`): tdrasi, cbsdi, fcli, ipvsi, kcdsi, wdptzi, epdi. tdrasi and epdi were also removed from `ARTICLE_LEADS`.
+- Wider search: 86 site and date candidates for hsai, lisi, sabsi, cduai, dlpehi, tperi, pcei, smpdi; 68 rendered, each with the repeat-render check. Judged by Claude against True Color.
+  - Clear match, bookmark moved, added to the gallery: hsai (Houston, window end 2023-08-20), pcei (County Offaly milled-peat bogs, 53.30/-7.90 zoom 12, window end 2018-06-30), cduai (Atchafalaya Bay, 29.45/-91.40 zoom 10, window end 2022-02-20; now strong).
+  - Generic response only: lisi (separates forest canopy from clearings at Barro Colorado and Tapajós; nothing liana-specific), dlpehi (lights bare sandy plains at Marsabit; blank in Ethiopia).
+  - Wrong surface at every candidate: tperi (river sandbars, blank over thermokarst ponds), smpdi (speckle, cloud edges and shallows; dark over visible Ulva mats off Qingdao), sabsi (all bright snow; the brightness gate excludes dark algae-bearing ice).
+- Daniel then approved demoting those five as well (tperi, smpdi, sabsi, lisi, dlpehi). Live count is 21 (20 Sentinel-2 plus SACI); M2 is 32. Every live Sentinel-2 record now has a gallery pair.
+- Strong display set is 19 of 21; pcadi and lrdvsi are moderate.
+- `execution/reconcile_preprint_supplement.py` defaults to v4.5. Strict reconciliation: 0 count problems, 0 field drift.
+- Checks: `npm test` exit 0; Python tests OK with Shapely; evalscript audit 21 audited, 0 flagged; gallery browser test clean at 1280px and 390px.
+- Scratch `.tmp/disposable/wider-search/` was removed after the decision.
+
+S.D.G.: Serves readers of the Atlas showcase, who now see 21 live records, 20 of them with a scene pair that lands on the named surface, instead of 33 where 15 did not.
+Feynman gap: One reviewer judged every match by eye. No overlay has been scored against a mapped outline of its target, so "follows the surface" is a visual judgement, not a measured one.
+
 ## 2026-12-14 — Gallery expansion from 5 to 17 pairs; GSIA v4.4 bookmarks
 
 **Goal:** Grow the public static gallery with pairs whose overlay follows something visible in True Color, and move bookmarks that showed the wrong thing.
@@ -276,3 +297,4 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-08 16:51 — commit: fix: gate OWSI surface contrast over clear water | README.md,execution/reconcile_preprint_supplement.py,knowledge/SESSION.md,src/atlas-indices.js,task.md
 - 2026-12-08 19:46 — commit: data: select the FM2 thaw-slump bookmark for GSIA v4.3 | README.md,execution/reconcile_preprint_supplement.py,knowledge/SESSION.md,src/atlas-indices.js,task.md
 - 2026-12-08 23:09 — commit: data: demote four unresolved Atlas overlays to context | README.md,atlas.html,docs/index.html,execution/reconcile_preprint_supplement.py,knowledge/SESSION.md
+- 2026-12-14 20:44 — commit: feat: grow the gallery to 17 scene pairs and move seven bookmarks | README.md,docs/gallery.js,docs/gallery.json,docs/img/cctti-d053ad52a528e2d5-overlay.png,docs/img/cctti-d053ad52a528e2d5-truecolor.png

@@ -6,7 +6,7 @@ Atlas is not a detector catalogue. It is a **hypothesis registry**: every record
 
 Atlas is published as a preprint — *The Global Spectral Index Atlas (GSIA)*, [current version 3](https://doi.org/10.22541/essoar.15004217/v3). This repository includes the [static gallery](docs/index.html) and a viewer you can run locally. Registry source and the machine-readable supplement live at [globe-and-atlas/remote-sensing-research](https://github.com/globe-and-atlas/remote-sensing-research).
 
-**Live formula overlays require the Sentinel WMS switch.** The default Earth Engine view shows True Color context for every entry. When Sentinel WMS is armed, 33 of the 91 records can execute a per-index evalscript; the remaining 58 are documented as non-live or specified concepts. CI runs the static band-declaration and output-shape audit on pushes and pull requests and fails if the audit flags a script.
+**Live formula overlays require the Sentinel WMS switch.** The default Earth Engine view shows True Color context for every entry. When Sentinel WMS is armed, 21 of the 91 records can execute a per-index evalscript; the remaining 70 are documented as non-live or specified concepts. CI runs the static band-declaration and output-shape audit on pushes and pull requests and fails if the audit flags a script.
 
 ---
 
@@ -28,11 +28,11 @@ The info panel pairs **Observable**, which includes the limits of inference, wit
 
 ## What it does
 
-- **Renders 32 Sentinel-2 overlays and 1 Sentinel-5P overlay**, with per-record evalscripts and 12 distinct shared domain palettes across the 33 live records. The Sentinel-5P layer, SACI, uses the TROPOMI UV Absorbing Aerosol Index.
+- **Renders 20 Sentinel-2 overlays and 1 Sentinel-5P overlay**, with per-record evalscripts and 9 distinct shared domain palettes across the 21 live records. The Sentinel-5P layer, SACI, uses the TROPOMI UV Absorbing Aerosol Index.
 - **Separates proposed from implemented formulas** — where a record's concept requires terrain, rainfall, time series, or a sensor the live layer does not read, the interface says so instead of implying the full method runs
 - **Organizes by capability family**, so algebraic variants, supporting components, and future workflows are not presented as 91 independent inventions
 - **Publishes authorship and priority per record** — explicit claims where they exist, and the registry-wide "priority not established" default elsewhere
-- **Provides sources for 55 of 91 records**, including all 33 live records and 22 of 58 non-live records. The bookmark map includes 90 source-reviewed event references across 18 records and distinguishes the imagery search window from the event date.
+- **Provides sources for 55 of 91 records**, including all 21 live records and 34 of 70 non-live records. The bookmark map includes 90 source-reviewed event references across 18 records and distinguishes the imagery search window from the event date.
 - **Demonstrates three Sentinel-1 and two Sentinel-5P products** (S1-OWF, S1-URB, S1-VVS, S5P-NO2, S5P-SO2), deliberately excluded from the 91 because they demonstrate sensor access rather than propose a formulation
 
 ---
@@ -43,8 +43,8 @@ The info panel pairs **Observable**, which includes the limits of inference, wit
 
 | Code | State | Count | Meaning |
 |---|---|---:|---|
-| M3 | Demonstrated | 33 | Renders live; reviewed example with date, location, provenance |
-| M2 | Executable | 20 | Entry-specific code runs, but is not exposed as a live layer |
+| M3 | Demonstrated | 21 | Renders live; reviewed example with date, location, provenance |
+| M2 | Executable | 32 | Entry-specific code runs, but is not exposed as a live layer |
 | M1 | Specified / retired | 38 | Documented research object or retired formula; not a live calculation |
 | V1 | Independently evaluated | 0 | Requires labels, hard negatives, holdouts, uncertainty, baselines |
 | V2 | Externally replicated | 0 | Independent data or team reproduces useful performance |
@@ -75,18 +75,18 @@ Targeted prior-art review found related earlier work in several domains, so cata
 | Domain | Records | Live (M3) |
 |---|---:|---:|
 | Wildfire & Post-Fire | 7 | 3 |
-| Water Quality & Freshwater | 11 | 5 |
-| Marine & Coastal | 10 | 4 |
+| Water Quality & Freshwater | 11 | 3 |
+| Marine & Coastal | 10 | 1 |
 | Agriculture & Food | 7 | 4 |
-| Mining & Industrial | 8 | 1 |
+| Mining & Industrial | 8 | 0 |
 | Urban & Infrastructure | 8 | 5 |
-| Permafrost & Arctic | 7 | 5 |
-| Tropical Forest | 6 | 1 |
-| Dryland & Arid | 6 | 1 |
-| Wetland & Peatland | 6 | 4 |
+| Permafrost & Arctic | 7 | 3 |
+| Tropical Forest | 6 | 0 |
+| Dryland & Arid | 6 | 0 |
+| Wetland & Peatland | 6 | 2 |
 | Hyperspectral-Enabled | 8 | 0 |
 | Cross-Sensor Fusion | 7 | 0 |
-| **Total** | **91** | **33** |
+| **Total** | **91** | **21** |
 
 Hyperspectral and fusion domains have no live layers by design — they specify workflows requiring EMIT, EnMAP, PACE, InSAR, or NISAR that a single-scene Sentinel-2 evalscript cannot perform.
 
@@ -107,7 +107,7 @@ The distinction that makes the registry honest:
 
 `FORMULA_V2_OVERRIDES` in `src/atlas-indices.js` carries the corrections. Where a record's name or description once implied more than the code does, the override supplies honest text and the original stays in `legacyFormula` for traceability.
 
-Every live Sentinel-2 formula runs after the clear-pixel mask (CLM 0 and SCL 4, 5, or 6, with SCL 11 also allowed for SABSI). The v4 correction records previously omitted display gains for `bhdfsi`, `csrc`, `smpdi`, `kcdsi`, `cctti`, `pcei`, `pdcsi`, and `lisi`. The archived v4.2 `owsi` script uses a display ramp from 1.18 to 1.40. In v4.3 the record is context-only.
+Every live Sentinel-2 formula runs after the clear-pixel mask (CLM 0 and SCL 4, 5, or 6). The retained, non-live SABSI script also allows SCL 11. The v4 correction records previously omitted display gains for `bhdfsi`, `csrc`, `smpdi`, `kcdsi`, `cctti`, `pcei`, `pdcsi`, and `lisi`. The archived v4.2 `owsi` script uses a display ramp from 1.18 to 1.40. In v4.3 the record is context-only.
 
 A worked example — a dryland index advertised an `NDTI > −0.2` term that was never implemented, because NDTI needs a band the script never loaded:
 
@@ -207,7 +207,7 @@ node tests/test_verified_bookmark_dates.mjs     # No bookmark offers a pre-Senti
 node tests/test_atlas_catalog_service.mjs       # Server-side token and catalog pagination
 node tests/test_atlas_cloud_mask.mjs            # Optical cloud rejection and S5P isolation
 
-python3 execution/audit_atlas_evalscripts.py    # Must report 33 audited, 0 flagged
+python3 execution/audit_atlas_evalscripts.py    # Must report 21 audited, 0 flagged
 ```
 
 The static audit flags Sentinel-2 band references such as `sample.Bxx` when the script omits the band from `setup()`. An undeclared input can silently corrupt the calculation.
@@ -218,7 +218,7 @@ The static audit flags Sentinel-2 band references such as `sample.Bxx` when the 
 
 - **Preprint:** *The Global Spectral Index Atlas*, version 3 — [ESS Open Archive](https://doi.org/10.22541/essoar.15004217/v3)
 - **Registry source and supplement:** [globe-and-atlas/remote-sensing-research](https://github.com/globe-and-atlas/remote-sensing-research)
-- **Current viewer supplement:** GSIA v4.4 dated 2026-12-14. It adds seven bookmark changes to v4.3: new dates for MEPSI, TFIDI and CCTTI, and new sites for LFGVI, LRD-VSI, PCADI and WDA-CSI. Renamed records retain their exact preprint v3 names as aliases.
+- **Current viewer supplement:** GSIA v4.5 dated 2026-12-14. It demotes twelve records to context-only (TDR-ASI, CBSDI, FCLI, IPVSI, KCDSI, WDPTZI, EPDI, TPERI, SMPDI, SABSI, LISI and DLPEHI) and moves three bookmarks (HSAI, PCEI and CD-UAI). v4.4 added seven bookmark changes to v4.3. Renamed records retain their exact preprint v3 names as aliases.
 - **Current implementation snapshot:** this repository, at the latest `demo-v*` tag; cite the tag and its commit hash.
 - **Historical audit snapshot:** tag `gsia-v3-audit` (`dd12f3c`, 2026-07-25) predates the 2026-10-25 scientific QC and server-side credential security fix.
 
