@@ -58,7 +58,7 @@ class GalleryRenderTest(unittest.TestCase):
         ):
             self.assertEqual(gallery.main(), 0)
         session.assert_not_called()
-        self.assertEqual(len(out.getvalue().splitlines()), 17)
+        self.assertEqual(len(out.getvalue().splitlines()), 16)
         self.assertTrue(out.getvalue().startswith("bhdfsi: ["))
 
     def test_failed_selection_uses_review_frames_of_non_live_records(self):

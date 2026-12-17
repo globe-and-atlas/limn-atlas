@@ -28,11 +28,11 @@ The info panel pairs **Observable**, which includes the limits of inference, wit
 
 ## What it does
 
-- **Renders 17 Sentinel-2 overlays and 1 Sentinel-5P overlay**, with per-record evalscripts and 10 distinct shared domain palettes across the 18 live records. The Sentinel-5P layer, SACI, uses the TROPOMI UV Absorbing Aerosol Index.
+- **Renders 16 Sentinel-2 overlays and 1 Sentinel-5P overlay**, with per-record evalscripts and 10 distinct shared domain palettes across the 17 live records. The Sentinel-5P layer, SACI, uses the TROPOMI UV Absorbing Aerosol Index.
 - **Separates proposed from implemented formulas** — where a record's concept requires terrain, rainfall, time series, or a sensor the live layer does not read, the interface says so instead of implying the full method runs
 - **Organizes by capability family**, so algebraic variants, supporting components, and future workflows are not presented as 91 independent inventions
 - **Publishes authorship and priority per record** — explicit claims where they exist, and the registry-wide "priority not established" default elsewhere
-- **Provides sources for 55 of 91 records**, including all 18 live records and 37 of 73 non-live records. The bookmark map includes 90 source-reviewed event references across 18 records and distinguishes the imagery search window from the event date.
+- **Provides sources for 55 of 91 records**, including all 17 live records and 38 of 74 non-live records. The bookmark map includes 90 source-reviewed event references across 18 records and distinguishes the imagery search window from the event date.
 - **Demonstrates three Sentinel-1 and two Sentinel-5P products** (S1-OWF, S1-URB, S1-VVS, S5P-NO2, S5P-SO2), deliberately excluded from the 91 because they demonstrate sensor access rather than propose a formulation
 
 ---
@@ -43,8 +43,8 @@ The info panel pairs **Observable**, which includes the limits of inference, wit
 
 | Code | State | Count | Meaning |
 |---|---|---:|---|
-| M3 | Demonstrated | 18 | Renders live; reviewed example with date, location, provenance |
-| M2 | Executable | 35 | Entry-specific code runs, but is not exposed as a live layer |
+| M3 | Demonstrated | 17 | Renders live; reviewed example with date, location, provenance |
+| M2 | Executable | 36 | Entry-specific code runs, but is not exposed as a live layer |
 | M1 | Specified / retired | 38 | Documented research object or retired formula; not a live calculation |
 | V1 | Independently evaluated | 0 | Requires labels, hard negatives, holdouts, uncertainty, baselines |
 | V2 | Externally replicated | 0 | Independent data or team reproduces useful performance |
@@ -53,12 +53,12 @@ The info panel pairs **Observable**, which includes the limits of inference, wit
 
 ### Evidence level
 
-Each live record also carries an evidence level from the 2026-12-15 review. It is separate from display QC, which only says whether an overlay is easy to see.
+Each live record also carries an evidence level from the 2026-12-15 review. MEPSI was withdrawn on 2026-12-17 after a reference-map test. It is separate from display QC, which only says whether an overlay is easy to see.
 
 | Level | Count | Meaning |
 |---|---:|---|
 | Cross-site tested | 2 | Compared with outside measurements at several places: BH-DFSI and CD-UAI |
-| Demonstrated | 8 | Follows a surface visible in True Color; nothing measured |
+| Demonstrated | 7 | Follows a surface visible in True Color; nothing measured |
 | Experimental | 8 | Responds, but what it responds to is unresolved |
 
 No level reaches V1. Simpler standard methods did as well or better overall on both cross-site records. The tables are in [`docs/evidence/`](docs/evidence/README.md).
@@ -155,7 +155,7 @@ python3 execution/render_demo_gallery.py
 python3 execution/render_demo_gallery.py --failed
 ```
 
-The `--failed` run writes `docs/failed.json` for the [What failed](https://globe-and-atlas.github.io/limn-atlas/failed.html) page. It renders one frame for each of the fifteen records withdrawn from the live set, using the retained script, to show what the script lit in place of its target.
+The `--failed` run writes `docs/failed.json` for the [What failed](https://globe-and-atlas.github.io/limn-atlas/failed.html) page. It renders one frame for each of the sixteen records withdrawn from the live set, using the retained script, to show what the script lit in place of its target.
 
 Run from the repository root with Node installed. Dry-run lists the selected extents without Shapely or CDSE credentials. Full renders use Shapely for footprint intersections and CDSE OAuth values from `.env`. Catalog supplies the product ID and acquisition time. The renderer requires both Process API responses to report the same Sentinel-2 L2A tiles before saving the pair. When no single tile covers 90% of a frame, it joins adjacent tiles from one satellite pass and the card lists every product. It never mixes passes. Process sometimes returns no tiles for a scene Catalog has just listed, so each request is retried. `--only key,key` renders the named records and keeps the others. `--candidates DIR` renders every live Sentinel-2 record into a scratch directory for visual review and leaves `docs/` alone. The search uses each bookmark's 15-day window, with a 30% tile cloud-cover ceiling. Among scenes that cover 90% of the frame, the one with the lowest tile cloud cover is used. An overlay is saved only when a second request returns identical bytes. Per-card limits are part of the gallery selection, and the manifest records the SHA-256 of the unmodified registry evalscript.
 

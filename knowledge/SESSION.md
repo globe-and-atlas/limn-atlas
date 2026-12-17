@@ -1,5 +1,54 @@
 # Session Log
 
+## 2026-12-17 — MEPSI withdrawn; GSIA v4.8
+
+**Goal:** Move MEPSI to the "What failed" page after it lost to NDWI at all three reference-map sites.
+**Agent:** Claude Code
+**Status:** Verified locally in limn-atlas and remote-sensing-research. Not committed or pushed. Daniel approved the demotion on 2026-12-17.
+
+- Registry: MEPSI follows the v4.7 pattern (SWRI status, `implementedFormula: null`, added to `EXECUTABLE_NONLIVE_KEYS`, no evidence level, removed from the strong and scene-pinned QC sets). Evalscript bytes unchanged. Its retained formula now spells out the gate instead of "PondGate".
+- Counts: 17 live (16 Sentinel-2 plus SACI), M2 36, gallery 16 pairs, failed page 16, demonstrated 7. 16 of 17 live records are strong; PCADI is moderate.
+- The failed card reuses the gallery image pair. `--failed --dry-run` gives the same bbox, and the script hash is unchanged, so nothing was re-rendered and no Copernicus units were spent.
+- Rivals page (still local): MEPSI card and images removed. `OURS["mepsi"]` stays for `execution/score_reference_maps.py`. The rules file has a dated note.
+- `remote-sensing-research/preprint/gsia_preprint_v4.8_status_supplement_2026-12-17.csv` changes only the MEPSI row (the same 16 fields as RRFI in v4.7). The sidecar is a copy of v4.7. The catalog was regenerated. Both READMEs were updated.
+- Checks: npm test exit 0; Python tests OK (8 Shapely tests skipped); evalscript audit 17, 0 flagged; strict reconciliation against v4.8, 0 drift; gallery, failed and rivals browser tests clean at 1280px and 390px.
+
+S.D.G.: Serves Atlas readers. The live set no longer includes a pond index that misses most ponds, and the failed page shows the frame where that is visible.
+Feynman gap: Whether a corrected gate (for example, dropping NDCI on dark water) would beat NDWI is untested. Plain NDWI already scores 0.98 to 1.00, so there is little room.
+
+## 2026-12-17 — MEPSI and CCTTI against reference maps (local)
+
+**Goal:** Turn "looks right" into a number for two demonstrated records, each beside its simpler rival.
+**Agent:** Claude Code
+**Status:** Run and verified locally. Not committed or published. Waiting for Daniel's review. No record or evidence level changed.
+
+- Rules written before scoring: `docs/evidence/reference-maps-rules.md`. One dated amendment: tiles of one pass are joined, because the Alaska frame lies across two tiles. Made after the Siberian score and before any new-site score.
+- Dynamic World (the original plan for CCTTI) needs Earth Engine, which is not set up. Used the USDA Cropland Data Layer instead (winter cereals against fields not yet planted). Water reference: JRC Global Surface Water occurrence (90%+ against never).
+- Results (`docs/evidence/reference-maps.csv`, AUC ours / rival): MEPSI loses at all 3 sites (0.688/0.978 Siberia, 0.614/0.993 Alaska, 0.511/1.000 North Dakota). CCTTI loses at 2 and ties at 1 (0.923/0.948, 0.955/0.968, 0.985/0.988).
+- Cause for MEPSI: the NDCI < 0.05 gate rejects dark tundra lakes (red and red-edge both near 0.007–0.008), and the NDVI gate rejects green prairie lakes. It shows nothing over 62–98% of permanent water. The published gallery overlay agrees: a few lakes lit, most dark. The gallery note "Ponds and lakes stand out" overstates it.
+- Neither record meets the scale-up bar (wins at 2 of 3 sites). By the pre-set rule, both stay demonstrated with a note that a standard index does the same job. Daniel decided to demote MEPSI (see the v4.8 entry above).
+- Checks: 7 new unit tests plus the rival tests pass; npm test passes; class previews checked over True Color at Siberia, Kansas and North Dakota.
+- Retained scratch: `.tmp/disposable/reference-maps/` (134 MB: band arrays, CDL clips, previews). Remove once Daniel has reviewed.
+
+S.D.G.: Serves Atlas readers and Daniel's public credibility. Two "demonstrated" records now have a measured answer against outside maps, and the answer is that the standard index does as well or better.
+Feynman gap: Both reference maps are 30 m and not made on the scene date (water is a 36-year summary; the crop map has no cover crops). The North Dakota target is only the few permanent lakes. Each site has one scene.
+
+## 2026-12-15 — Rival comparisons page (local)
+
+**Goal:** Show each scored or demonstrated index beside the simplest standard index for the same surface.
+**Agent:** Claude Code
+**Status:** Built and verified locally. Not committed or published. Waiting for Daniel's review.
+
+- `docs/rivals.html` reads `docs/rivals.json`, written by `execution/render_rival_comparisons.py`. Rules: `docs/evidence/rivals-rules.md`. Notes: `docs/evidence/rivals-notes.json`.
+- Same picture: BH-DFSI/NBR, CSRC/NDCI, PCEI/low NDVI, CCTTI/NDVI. Mostly: CD-UAI/red-green ratio, MEPSI/NDWI, EC-ACI/NDBI. Different: HSAI/BSI, TFIDI/NDWI, PCADI/brightness.
+- The BH-DFSI, CSRC and CD-UAI verdicts use rivals limited by the scene class (water removed or water only). Plain versions look very different.
+- The simpler rival wins both measured comparisons (5 of 6 fires, 5 of 7 gauges).
+- Checks: `npm test`, `npm run test:rivals-browser` (1280px and 390px) and the gallery browser test pass. Eight older Python tests skipped because Shapely is not in the environment used.
+- Retained scratch: `.tmp/disposable/rivals/` (34 MB, saved bands), removable once the page is approved. `.tmp/disposable/failed-page/` (33 MB) is from 2026-12-14.
+
+S.D.G.: Serves Atlas readers, who can see when a standard index already does the job.
+Feynman gap: Whether HSAI, TFIDI or PCADI is better than its rival, or only different, is unmeasured. Each match rests on one scene.
+
 ## 2026-12-15 — Codex review applied; evidence levels; GSIA v4.7
 
 **Goal:** Apply Codex's 2026-12-14 review of the 22 live records.
@@ -332,3 +381,4 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-14 20:44 — commit: feat: grow the gallery to 17 scene pairs and move seven bookmarks | README.md,docs/gallery.js,docs/gallery.json,docs/img/cctti-d053ad52a528e2d5-overlay.png,docs/img/cctti-d053ad52a528e2d5-truecolor.png
 - 2026-12-14 22:11 — commit: data: demote twelve unproven overlays and move three bookmarks for GSIA v4.5 | README.md,atlas.html,docs/gallery.json,docs/img/cduai-e14ecc4b6431bd56-overlay.png,docs/img/cduai-e14ecc4b6431bd56-truecolor.png
 - 2026-12-14 22:58 — commit: feat: add the What failed page and restore KCDSI for GSIA v4.6 | README.md,atlas.html,docs/failed.html,docs/failed.json,docs/gallery.js
+- 2026-12-15 08:27 — commit: data: withdraw four overlays and add evidence levels for GSIA v4.7 | README.md,atlas.html,docs/evidence/README.md,docs/evidence/bhdfsi-six-fires.csv,docs/evidence/cduai-morgan-city.csv

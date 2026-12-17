@@ -108,32 +108,6 @@
     ]
   },
   {
-    "key": "mepsi",
-    "acronym": "MEPSI",
-    "name": "Open Shallow-Water Pond Context",
-    "implementedFormula": "I[NDWI>0.1 and NDVI<0.15 and NDCI<0.05] × max(0, NDWI) × 3",
-    "inferenceLimit": "Shallow open water does not measure methane release from ponds.",
-    "bbox": [
-      75.6484391,
-      62.3376672,
-      76.3515609,
-      62.6623328
-    ],
-    "evidenceLevel": "demonstrated",
-    "evidenceNote": "Ponds and lakes stand out from the surrounding Siberian tundra.",
-    "evalscriptSha256": "8327311c23f1b6dc5f8207d88daf37fc8710b22a678a69f7db9fa57390f2e3ca",
-    "acquisitionTimestamp": "2021-09-27T06:41:43.665Z",
-    "sceneId": "S2A_MSIL2A_20210927T063631_N0500_R120_T43VEK_20230125T151743.SAFE",
-    "cloudCover": 0.0,
-    "catalogBboxCoveragePct": 100.0,
-    "trueColorValidPct": 100.0,
-    "renderDate": "2026-12-15",
-    "images": {
-      "overlay": "img/mepsi-58424418a7fb4628-overlay.png",
-      "trueColor": "img/mepsi-58424418a7fb4628-truecolor.png"
-    }
-  },
-  {
     "key": "pcei",
     "acronym": "PCEI",
     "name": "Low-Greenness Dry-Surface Contrast",

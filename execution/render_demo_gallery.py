@@ -43,13 +43,13 @@ LOGGER = logging.getLogger(__name__)
 # Ten come from the 2026-10-25 visual screen. The 2026-12-14 review of every live
 # Sentinel-2 record added ttapi and mhssp, then six more after their bookmarks moved
 # to a better date or site. The 2026-12-15 review withdrew mhssp, lrdvsi, lfgvi, and rrfi.
+# The 2026-12-17 reference-map test withdrew mepsi.
 # Order is by evidence level: cross-site tested, demonstrated, experimental.
 FEATURED = {
     "bhdfsi": "Hillside reflectance cannot establish debris-flow susceptibility.",
     "cduai": "Red-brown water colour does not measure sediment concentration or its source.",
     "csrc": "Scum, turbidity, and wind-driven patterns can produce similar water-surface contrast.",
     "hsai": "Low vegetation and bare surfaces do not measure access to shade.",
-    "mepsi": "Shallow open water does not measure methane release from ponds.",
     "pcei": "Bare milled peat and ploughed fields both respond; the overlay does not measure peat carbon.",
     "cctti": "Greenness on one date cannot identify cover crops; lawns respond too.",
     "tfidi": "One date cannot establish tidal stage, flat extent, or change.",
@@ -65,7 +65,7 @@ FEATURED = {
 }
 
 
-# Records demoted to context-only on 2026-12-14, then four more on 2026-12-15. Each frame shows what the
+# Records demoted to context-only on 2026-12-14, four more on 2026-12-15, and mepsi on 2026-12-17. Each frame shows what the
 # retained script lit in place of its target. The frame is not the registry bookmark.
 FAILED = {
     "tdrasi": {
@@ -142,6 +142,12 @@ FAILED = {
         "lat": 35.69, "lng": -105.95, "zoom": 11, "date": "2021-05-18",
         "frame": "Santa Fe, New Mexico",
         "reason": "The overlay lights dry open ground across the frame and does not single out the river corridor.",
+    },
+    # The gallery frame itself: most of its lakes stay dark.
+    "mepsi": {
+        "lat": 62.5, "lng": 76.0, "zoom": 10, "date": "2021-09-27",
+        "frame": "West Siberian Plain, thermokarst lakes",
+        "reason": "The overlay lights a few lakes and leaves most dark. Against a map of permanent water at three sites it missed 62% to 98% of it, and plain NDWI did far better. Its algae gate rejects dark tundra lakes.",
     },
 }
 

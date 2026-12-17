@@ -1192,7 +1192,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'mepsi', acronym:'MEPSI', domain:'permafrost',
   name:'CH₄ Ebullition Pond Spectral Proxy',
-  platform:'Sentinel-2 + Planet', platformShort:'S2', novelty:'T1', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T1', canRender:false,
   formula:'high_NDWI × low_NDVI × low_macrophyte_index',
   physics:'Active ebullition ponds are open sediment-covered shallow water: high NDWI (water), low NDVI (no aquatic vegetation), and low chlorophyll index (bare water surface).',
   benefit:'Maps active methane-ebullition ponds — the largest unmonitored non-CO₂ greenhouse gas source in Arctic.',
@@ -1200,7 +1200,7 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:62.5, lng:76.0, zoom:10, date:'2021-09-27', label:'West Siberian Plain — shallow thermokarst lakes'},
   source: 'High carbon emissions from thermokarst lakes of Western Siberia',
   sourceUrl: 'https://www.nature.com/articles/s41467-019-09592-1',
-  justification: 'The overlay marks the pale shallow lakes in the matched True Color frame and leaves the dark deep ponds unlit. This late-September search window illustrates open shallow water and cannot establish methane release.',
+  justification: 'Context target only. In the 2026-12-17 reference-map test the overlay showed nothing over 62% to 98% of permanent water at three sites (West Siberia, Yukon–Kuskokwim Delta, North Dakota prairie potholes), and plain NDWI separated water from land far better (AUC 0.98 to 1.00 against 0.51 to 0.69). The NDCI gate rejects dark tundra lakes and the NDVI gate rejects green prairie lakes.',
   evalscript: genEvalscript(['B03','B04','B05','B08','B11'],`
   let ndwi=(sample.B03-sample.B08)/(sample.B03+sample.B08+0.001);
   let ndvi=(sample.B08-sample.B04)/(sample.B08+sample.B04+0.001);
@@ -1709,6 +1709,7 @@ const EXECUTABLE_NONLIVE_KEYS = new Set([
   'tdrasi', 'cbsdi', 'fcli', 'ipvsi', 'wdptzi', 'epdi',
   'tperi', 'smpdi', 'sabsi', 'lisi', 'dlpehi',
   'mhssp', 'lrdvsi', 'lfgvi', 'rrfi',
+  'mepsi',
 ]);
 
 const CONTRIBUTION_FROM_LEGACY_TIER = {
@@ -2032,14 +2033,12 @@ const FORMULA_V2_OVERRIDES = {
   },
   mepsi: {
     name: 'Open Shallow-Water Pond Context',
-    platform: 'Sentinel-2',
-    platformShort: 'S2',
     requiredInputs: ['Sentinel-2 L2A'],
-    formula: 'PondGate × max(0, NDWI) × 3',
-    implementedFormula: 'I[NDWI>0.1 and NDVI<0.15 and NDCI<0.05] × max(0, NDWI) × 3',
+    formula: 'I[NDWI>0.1 and NDVI<0.15 and NDCI<0.05] × max(0, NDWI) × 3',
+    implementedFormula: null,
     proposedFormula: 'Ebullition-pond identification calibrated to measured methane flux, with higher-cadence imagery (e.g. Planet) for pond dynamics',
-    physics: 'The live layer gates on open water with low vegetation and low red-edge chlorophyll contrast. The third term is NDCI, a chlorophyll-a water index, used here as a bare-water proxy rather than a macrophyte measurement. Ebullition is not observed, and the live layer uses no Planet data.',
-    benefit: 'Selects open, low-productivity ponds as candidate sites for flux measurement.',
+    physics: 'The retained script gates on open water with low vegetation and low red-edge chlorophyll contrast. The third term is NDCI, a chlorophyll-a water index, used here as a bare-water proxy rather than a macrophyte measurement. On dark tundra lakes red and red-edge reflectance are both near 0.01, so NDCI sits at the 0.05 cutoff and most lakes are rejected. Ebullition is not observed, and the retained script uses no Planet data.',
+    benefit: 'Compare the retained pond gate with mapped surface water and measured pond methane flux before proposing a live proof target; plain NDWI already separates open water from land.',
   },
   tfidi: {
     name: 'Single-Date Tidal-Zone Wetness Context',
@@ -2182,7 +2181,7 @@ const ARTICLE_LEADS = {
 // Bookmarks moved on 2026-12-14. Their display QC comes from the scene-pinned
 // gallery render, not the 2026-12-08 WMS window. pcadi scored moderate.
 const SCENE_PINNED_QC_KEYS = new Set([
-  'mepsi', 'tfidi', 'cctti', 'pcadi', 'wdacsi',
+  'tfidi', 'cctti', 'pcadi', 'wdacsi',
   'hsai', 'pcei', 'cduai', 'kcdsi',
 ]);
 
@@ -2190,7 +2189,7 @@ const STRONG_ARTICLE_QC_KEYS = new Set([
   'ttapi',
   'bhdfsi', 'lfmpi', 'saci', 'peti', 'csrc', 'cduai', 'kcdsi',
   'npdefi', 'pdsdi', 'cctti', 'wdacsi', 'ecaci',
-  'hsai', 'pcei', 'mepsi', 'tfidi',
+  'hsai', 'pcei', 'tfidi',
 ]);
 
 // Evidence level of each live record, from the 2026-12-15 review. This is separate
@@ -2207,7 +2206,6 @@ const LIVE_EVIDENCE = {
   cduai: ['cross-site', 'It ranked measured turbidity well at three Louisiana river gauges (correlation 0.83 to 0.93) and poorly at four gauges in California, Missouri, and Virginia (0.19 to 0.41). A plain red-green ratio did better at five of the seven.'],
   csrc: ['demonstrated', 'The overlay follows fine surface streaks on Lake Taihu. No field sample has been compared.'],
   hsai: ['demonstrated', 'Roads, downtown, and bare ground in Houston stand out from tree cover.'],
-  mepsi: ['demonstrated', 'Ponds and lakes stand out from the surrounding Siberian tundra.'],
   pcei: ['demonstrated', 'Milled peat fields stand out from pasture. Ploughed fields respond too.'],
   cctti: ['demonstrated', 'Green fields stand out from bare ones on one spring date.'],
   tfidi: ['demonstrated', 'The wet coastal margin of the Yellow River Delta stands out.'],

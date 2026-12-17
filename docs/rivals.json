@@ -1,0 +1,369 @@
+[
+ {
+  "key": "bhdfsi",
+  "acronym": "BH-DFSI",
+  "name": "Burned Hillside Surface Context Score",
+  "evidenceLevel": "cross-site",
+  "implementedFormula": "min(1, 12 × max(0, 0.15 − NBR) × max(0, BSI + 0.1) × max(0, 0.35 − NDVI)); NBR = (B08−B12)/(B08+B12+0.001), NDVI = (B08−B04)/(B08+B04+0.001), BSI = [(B11+B04)−(B08+B02)]/[(B11+B04)+(B08+B02)+0.001]. Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6.",
+  "acquisitionTimestamp": "2018-01-22T18:54:47.679Z",
+  "scenes": [
+   "S2A_11SKU_20180122_3_L2A",
+   "S2A_11SKU_20180122_2_L2A",
+   "S2A_11SKU_20180122_0_L2A"
+  ],
+  "usedPixelPct": 97.5,
+  "publishedCorrelation": 0.998,
+  "trueColor": "img/bhdfsi-0bf611a8447e3e4a-truecolor.png",
+  "ours": "img/rivals/bhdfsi-ours.png",
+  "rivals": [
+   {
+    "label": "Burn ratio (NBR), low",
+    "formula": "(B08 − B12) / (B08 + B12)",
+    "image": "img/rivals/bhdfsi-rival1.png",
+    "litPct": 22.1,
+    "overlapPct": 55.0,
+    "matchPct": 42,
+    "verdict": "different",
+    "matchLowPct": 47
+   },
+   {
+    "label": "NBR, water removed",
+    "formula": "NBR where the scene class is not water",
+    "image": "img/rivals/bhdfsi-rival2.png",
+    "litPct": 22.1,
+    "overlapPct": 92.1,
+    "matchPct": 90,
+    "verdict": "same",
+    "matchLowPct": 90
+   }
+  ],
+  "scores": {
+   "unit": "Fire",
+   "rows": [
+    {
+     "place": "Corral",
+     "ours": 0.984,
+     "rival": 0.988
+    },
+    {
+     "place": "Rabbit",
+     "ours": 0.941,
+     "rival": 0.95
+    },
+    {
+     "place": "Post",
+     "ours": 0.916,
+     "rival": 0.938
+    },
+    {
+     "place": "Fairview",
+     "ours": 0.891,
+     "rival": 0.882
+    },
+    {
+     "place": "Electra",
+     "ours": 0.865,
+     "rival": 0.926
+    },
+    {
+     "place": "Oak",
+     "ours": 0.793,
+     "rival": 0.872
+    }
+   ],
+   "note": "Separation of burned from unburned ground within 250 m of the mapped edge. 1 is perfect and 0.5 is chance. The scores use plain NBR. The pictures show another fire."
+  },
+  "note": "Plain NBR also lights the ocean. With water pixels removed, it lights the same hillsides as ours, and it drops the strip of beach that ours still lights."
+ },
+ {
+  "key": "cduai",
+  "acronym": "CD-UAI",
+  "name": "Coastal Water Turbidity Context",
+  "evidenceLevel": "cross-site",
+  "implementedFormula": "max(0, RedGreenContrast + 0.05) × WaterGate × 6",
+  "acquisitionTimestamp": "2022-02-09T16:55:25.515Z",
+  "scenes": [
+   "S2B_15RXN_20220209_0_L2A",
+   "S2B_15RXP_20220209_0_L2A"
+  ],
+  "usedPixelPct": 98.7,
+  "publishedCorrelation": 0.996,
+  "trueColor": "img/cduai-e14ecc4b6431bd56-truecolor.png",
+  "ours": "img/rivals/cduai-ours.png",
+  "rivals": [
+   {
+    "label": "Red-green ratio",
+    "formula": "(B04 − B03) / (B04 + B03)",
+    "image": "img/rivals/cduai-rival1.png",
+    "litPct": 5.1,
+    "overlapPct": 0.0,
+    "matchPct": -5,
+    "verdict": "different",
+    "matchLowPct": -12
+   },
+   {
+    "label": "Red-green ratio, water only",
+    "formula": "the same, where the scene class is water",
+    "image": "img/rivals/cduai-rival2.png",
+    "litPct": 5.1,
+    "overlapPct": 72.4,
+    "matchPct": 71,
+    "verdict": "mostly",
+    "matchLowPct": 82
+   }
+  ],
+  "scores": {
+   "unit": "River gauge",
+   "rows": [
+    {
+     "place": "Baton Rouge, LA",
+     "ours": 0.931,
+     "rival": 0.922
+    },
+    {
+     "place": "Morgan City, LA",
+     "ours": 0.926,
+     "rival": 0.949
+    },
+    {
+     "place": "Belle Chasse, LA",
+     "ours": 0.827,
+     "rival": 0.879
+    },
+    {
+     "place": "San Joaquin River, CA",
+     "ours": 0.407,
+     "rival": 0.584
+    },
+    {
+     "place": "Hermann, MO",
+     "ours": 0.359,
+     "rival": 0.363
+    },
+    {
+     "place": "Sacramento River, CA",
+     "ours": 0.286,
+     "rival": 0.698
+    },
+    {
+     "place": "James River, VA",
+     "ours": 0.192,
+     "rival": 0.183
+    }
+   ],
+   "note": "Rank correlation with measured turbidity. 1 is the same order and 0 is none. The scores use the plain ratio."
+  },
+  "note": "The plain ratio lights marsh and soil instead of the plumes. Limited to water, it draws the same plumes and channels, with more speckle in the marsh on the right. Ours has the cleaner picture here, but the plain ratio follows the gauges better at most sites."
+ },
+ {
+  "key": "csrc",
+  "acronym": "CSRC",
+  "name": "Surface Scum Context Composite",
+  "evidenceLevel": "demonstrated",
+  "implementedFormula": "min(1, 3 × I[B03>B11] × max(0, NDCI + 3 × max(0, B08−0.15)) × (1−min(1, max(0, 5 × T)))); NDCI = (B05−B04)/(B05+B04+0.001), T = (B04−B03)/(B04+B03+0.001). Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6.",
+  "acquisitionTimestamp": "2020-08-01T02:49:14.527Z",
+  "scenes": [
+   "S2A_51RTQ_20200801_0_L2A"
+  ],
+  "usedPixelPct": 98.3,
+  "publishedCorrelation": 0.998,
+  "trueColor": "img/csrc-fc645580030c629e-truecolor.png",
+  "ours": "img/rivals/csrc-ours.png",
+  "rivals": [
+   {
+    "label": "NDCI",
+    "formula": "(B05 − B04) / (B05 + B04)",
+    "image": "img/rivals/csrc-rival1.png",
+    "litPct": 19.4,
+    "overlapPct": 9.3,
+    "matchPct": -12,
+    "verdict": "different",
+    "matchLowPct": -28
+   },
+   {
+    "label": "NDCI, water only",
+    "formula": "the same, where the scene class is water",
+    "image": "img/rivals/csrc-rival2.png",
+    "litPct": 19.4,
+    "overlapPct": 95.6,
+    "matchPct": 95,
+    "verdict": "same",
+    "matchLowPct": 96
+   }
+  ],
+  "note": "Plain NDCI lights the land around the lake. Limited to water, it draws the same streaks. The difference is in the thickest scum on the southwest shore, where the water filter cuts holes and ours stays filled."
+ },
+ {
+  "key": "hsai",
+  "acronym": "HSAI",
+  "name": "Low-Vegetation Bare-Surface Context",
+  "evidenceLevel": "demonstrated",
+  "implementedFormula": "max(0, 0.3−NDVI) × max(0, BSI+0.05) × 6",
+  "acquisitionTimestamp": "2023-08-19T17:15:27.32Z",
+  "scenes": [
+   "S2B_15RTN_20230819_0_L2A",
+   "S2B_15RTP_20230819_0_L2A"
+  ],
+  "usedPixelPct": 99.8,
+  "publishedCorrelation": 0.971,
+  "trueColor": "img/hsai-a1b98ff1f6ec3e11-truecolor.png",
+  "ours": "img/rivals/hsai-ours.png",
+  "rivals": [
+   {
+    "label": "Bare soil index (BSI)",
+    "formula": "((B11 + B04) − (B08 + B02)) / ((B11 + B04) + (B08 + B02))",
+    "image": "img/rivals/hsai-rival1.png",
+    "litPct": 1.2,
+    "overlapPct": 11.0,
+    "matchPct": 10,
+    "verdict": "different",
+    "matchLowPct": 35
+   }
+  ],
+  "note": "Ours follows the highways and downtown more clearly. BSI spreads into scattered lots and open ground. Both are faint: only 1.2% of the scene counts as lit, so the match rests on few pixels."
+ },
+ {
+  "key": "pcei",
+  "acronym": "PCEI",
+  "name": "Low-Greenness Dry-Surface Contrast",
+  "evidenceLevel": "demonstrated",
+  "implementedFormula": "min(1, 6 × max(0, 0.5−NDVI) × max(0, −NDWI) × I[B12>0.08]); NDVI = (B08−B04)/(B08+B04+0.001), NDWI = (B03−B08)/(B03+B08+0.001). Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6.",
+  "acquisitionTimestamp": "2018-06-28T11:56:28.666Z",
+  "scenes": [
+   "S2A_29UNV_20180628_1_L2A"
+  ],
+  "usedPixelPct": 99.6,
+  "publishedCorrelation": 0.997,
+  "trueColor": "img/pcei-48f365ef115ace3a-truecolor.png",
+  "ours": "img/rivals/pcei-ours.png",
+  "rivals": [
+   {
+    "label": "NDVI, low",
+    "formula": "(B08 − B04) / (B08 + B04)",
+    "image": "img/rivals/pcei-rival1.png",
+    "litPct": 12.7,
+    "overlapPct": 91.9,
+    "matchPct": 91,
+    "verdict": "same",
+    "matchLowPct": 97
+   }
+  ],
+  "note": "Both light the same peat fields and the same bare farm fields. Low NDVI also lights stretches of river, which ours leaves dark."
+ },
+ {
+  "key": "cctti",
+  "acronym": "CCTTI",
+  "name": "Single-Scene Cover Greenness and Bare-Soil Contrast",
+  "evidenceLevel": "demonstrated",
+  "implementedFormula": "min(1, 4 × max(0, NDVI−0.25) × [1−max(0, BSI)]); NDVI = (B08−B04)/(B08+B04+0.001), BSI = [(B11+B04)−(B08+B02)]/[(B11+B04)+(B08+B02)+0.001]. Evaluated only where dataMask is nonzero, CLM is 0, and SCL is 4, 5, or 6.",
+  "acquisitionTimestamp": "2022-03-09T17:02:19.066Z",
+  "scenes": [
+   "S2A_15TYF_20220309_0_L2A",
+   "S2A_15TYE_20220309_0_L2A"
+  ],
+  "usedPixelPct": 93.5,
+  "publishedCorrelation": 0.979,
+  "trueColor": "img/cctti-d053ad52a528e2d5-truecolor.png",
+  "ours": "img/rivals/cctti-ours.png",
+  "rivals": [
+   {
+    "label": "NDVI",
+    "formula": "(B08 − B04) / (B08 + B04)",
+    "image": "img/rivals/cctti-rival1.png",
+    "litPct": 23.2,
+    "overlapPct": 92.8,
+    "matchPct": 91,
+    "verdict": "same",
+    "matchLowPct": 98
+   }
+  ],
+  "note": "The two are hard to tell apart. The bare-soil term changes little on this scene."
+ },
+ {
+  "key": "tfidi",
+  "acronym": "TFIDI",
+  "name": "Single-Date Tidal-Zone Wetness Context",
+  "evidenceLevel": "demonstrated",
+  "implementedFormula": "I[−0.1<NDWI<0.4] × I[B11<0.1] × max(0,NDWI+0.15) × 2",
+  "acquisitionTimestamp": "2021-09-08T02:57:28.66Z",
+  "scenes": [
+   "S2A_50SPG_20210908_1_L2A"
+  ],
+  "usedPixelPct": 97.6,
+  "publishedCorrelation": 0.989,
+  "trueColor": "img/tfidi-41efd5f618a3fc98-truecolor.png",
+  "ours": "img/rivals/tfidi-ours.png",
+  "rivals": [
+   {
+    "label": "NDWI",
+    "formula": "(B03 − B08) / (B03 + B08)",
+    "image": "img/rivals/tfidi-rival1.png",
+    "litPct": 15.0,
+    "overlapPct": 0.0,
+    "matchPct": -18,
+    "verdict": "different",
+    "matchLowPct": -25
+   }
+  ],
+  "note": "NDWI lights the deeper bay and open sea. Ours lights the muddy edge, because it keeps only middling NDWI values and drops open water. Those cutoffs do the work, not a new measurement."
+ },
+ {
+  "key": "pcadi",
+  "acronym": "PCADI",
+  "name": "Dark Paved-Surface Context",
+  "evidenceLevel": "demonstrated",
+  "implementedFormula": "I[B02,B03,B04<0.15 and NDVI<0.05] × (1−8×mean(B02,B03,B04))",
+  "acquisitionTimestamp": "2021-07-11T18:24:49.481Z",
+  "scenes": [
+   "S2B_12SVC_20210711_1_L2A"
+  ],
+  "usedPixelPct": 100.0,
+  "publishedCorrelation": 0.972,
+  "trueColor": "img/pcadi-d8ce42254c54035d-truecolor.png",
+  "ours": "img/rivals/pcadi-ours.png",
+  "rivals": [
+   {
+    "label": "Visible brightness, low",
+    "formula": "mean of B02, B03, B04",
+    "image": "img/rivals/pcadi-rival1.png",
+    "litPct": 1.3,
+    "overlapPct": 31.6,
+    "matchPct": 31,
+    "verdict": "different",
+    "matchLowPct": 28
+   }
+  ],
+  "note": "Both light the runways. Ours also traces the freeway curving southeast, which plain darkness mostly misses. Plain darkness lights the dark river channel, which ours leaves out. Only 1.3% of the scene counts as lit, so the match rests on few pixels."
+ },
+ {
+  "key": "ecaci",
+  "acronym": "EC-ACI",
+  "name": "Urban Canopy-Loss & Dry-Surface Context Index",
+  "evidenceLevel": "demonstrated",
+  "implementedFormula": "max(0, 0.4 − NDVI) × max(0, MSI − 0.8) × 3",
+  "acquisitionTimestamp": "2021-06-21T18:24:50.89Z",
+  "scenes": [
+   "S2B_12SUB_20210621_1_L2A",
+   "S2B_12SVC_20210621_3_L2A",
+   "S2B_12SVB_20210621_1_L2A",
+   "S2B_12SUC_20210621_3_L2A"
+  ],
+  "usedPixelPct": 100.0,
+  "publishedCorrelation": 0.942,
+  "trueColor": "img/ecaci-6019fe22daedede2-truecolor.png",
+  "ours": "img/rivals/ecaci-ours.png",
+  "rivals": [
+   {
+    "label": "Built-up index (NDBI)",
+    "formula": "(B11 − B08) / (B11 + B08)",
+    "image": "img/rivals/ecaci-rival1.png",
+    "litPct": 32.5,
+    "overlapPct": 90.9,
+    "matchPct": 86,
+    "verdict": "mostly",
+    "matchLowPct": 83
+   }
+  ],
+  "note": "Both light the same desert hills, industrial blocks and streets, and leave the same leafy districts dark. The differences are scattered at the scale of single lots."
+ }
+]

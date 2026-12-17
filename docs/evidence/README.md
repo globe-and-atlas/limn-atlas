@@ -36,6 +36,23 @@ NBR is the standard burn ratio on one date. dNBR compares dates before and after
 
 The live formula clips low values to zero. At the Sacramento gauge that set 23 of 24 readings to the same score. Morgan City used a 3 × 3 pixel sample at the gauge. The other six used water pixels within 200 m, a method added after the first one lost too many riverbank gauges.
 
+## MEPSI and CCTTI against reference maps
+
+[`reference-maps.csv`](reference-maps.csv), rules in [`reference-maps-rules.md`](reference-maps-rules.md), written before scoring. Each score is an AUC against a map made by someone else: JRC Global Surface Water for MEPSI, the USDA Cropland Data Layer for CCTTI. Claude ran this on 17 December 2026.
+
+| Record | Site | Ours | Rival | Result |
+|---|---|---:|---:|---|
+| MEPSI | West Siberian tundra (gallery scene) | 0.688 | NDWI 0.978 | loses |
+| MEPSI | Yukon–Kuskokwim Delta, Alaska | 0.614 | NDWI 0.993 | loses |
+| MEPSI | Prairie Pothole Region, North Dakota | 0.511 | NDWI 1.000 | loses |
+| CCTTI | Peoria County, Illinois (gallery scene) | 0.923 | NDVI 0.948 | loses |
+| CCTTI | Sumner County, Kansas | 0.955 | NDVI 0.968 | loses |
+| CCTTI | Palouse, Washington | 0.985 | NDVI 0.988 | ties |
+
+MEPSI was withdrawn from the live set on 17 December 2026 because of this result. It shows nothing over 62% to 98% of permanent water, depending on the site. Its algae gate (NDCI below 0.05) rejects dark tundra lakes, where red and red-edge reflectance are both below 0.01 and the ratio sits at the cutoff. Its vegetation gate rejects green prairie lakes. The published gallery overlay shows the same thing: a few lakes lit, most left dark.
+
+CCTTI's clip at NDVI 0.25 turns most bare fields into ties at zero. That costs it a little against plain NDVI at every site.
+
 ## Single-scene checks
 
 - **KCDSI:** 53% of lit pixels fall inside the historical California kelp beds, which cover 6.4% of the frame. Shifting the map about 245 m cut that to 25–36%. The kelp maps predate the 2021 scene.

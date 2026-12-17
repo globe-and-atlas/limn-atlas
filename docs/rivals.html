@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nine Global Spectral Index Atlas formulas beside the simplest standard index for the same surface, on the same Sentinel-2 scenes.">
+  <title>Limn Atlas · Against the Simplest Rival</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./gallery.css">
+  <link rel="stylesheet" href="./rivals.css">
+  <script type="module" src="./rivals.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame masthead-content">
+      <div class="brand"><img src="./mark.svg" width="22" height="22" alt=""> Globe &amp; Atlas</div>
+      <nav aria-label="Resources">
+        <a href="https://github.com/globe-and-atlas/limn-atlas">Repository</a>
+        <a href="https://doi.org/10.22541/essoar.15004217/v3">Preprint</a>
+        <a href="./">Scene gallery</a>
+        <a href="./failed.html">What failed</a>
+      </nav>
+    </div>
+  </header>
+  <main class="frame">
+    <header class="intro">
+      <h1>Limn Atlas</h1>
+      <p class="subtitle">Against the simplest rival</p>
+      <div class="levels">
+        <p>Each formula here is shown beside one standard index or plain measurement for the same surface. If the simple one gives the same picture, use the simple one.</p>
+        <p>Both images use the same scene and colors, and light up the same amount of ground. Only the places can differ. The match is 100% when the two light the same places and 0% when they agree no better than chance.</p>
+        <p>A winner is named only where outside measurements exist. A different picture is not proof of a better one. <a href="https://github.com/globe-and-atlas/limn-atlas/blob/main/docs/evidence/rivals-rules.md">How the rivals were chosen</a></p>
+      </div>
+    </header>
+    <section aria-labelledby="summary-heading">
+      <div class="section-heading"><h2 id="summary-heading">At a glance</h2></div>
+      <div class="table-wrap"><table id="summary"></table></div>
+    </section>
+    <section aria-labelledby="selection-heading">
+      <div class="section-heading"><h2 id="selection-heading">The comparisons</h2></div>
+      <p id="status" role="status">Loading comparisons…</p>
+      <div id="rivals"></div>
+      <noscript>Enable JavaScript to open the comparisons.</noscript>
+    </section>
+  </main>
+  <footer class="frame" id="imagery-credit" hidden>Contains modified Copernicus Sentinel data <span id="imagery-years"></span>. Overlays computed from the public Earth Search archive. True Color processed by Sentinel Hub.</footer>
+</body>
+</html>

@@ -1,5 +1,50 @@
 # Tasks — Visual Alignment QC
 
+## 2026-12-17 — Withdraw MEPSI to the failed page (GSIA v4.8)
+
+Daniel approved the demotion on 2026-12-17 after the reference-map test.
+
+- [x] MEPSI is non-live with its evalscript unchanged.
+- [x] MEPSI has no evidence level.
+- [x] The gallery lists 16 pairs.
+- [x] The failed page lists sixteen records.
+- [x] The MEPSI failed card states the frame and what the overlay lit.
+- [x] The rivals page no longer lists MEPSI.
+- [x] The v4.8 supplement differs from v4.7 only in the MEPSI row.
+- [x] The registry reconciles with the v4.8 supplement with zero field differences.
+- [x] npm test passes.
+- [x] The Python tests pass (8 Shapely tests skipped).
+- [x] The gallery page loads with zero page errors at 1280px and 390px.
+- [x] The failed page loads with zero page errors at 1280px and 390px.
+- [ ] Daniel has approved commit and push.
+
+## 2026-12-17 — Reference-map test for MEPSI and CCTTI (local, not published)
+
+Scratch: `.tmp/disposable/reference-maps/` (downloaded bands and reference clips)
+Rules: `docs/evidence/reference-maps-rules.md` (written before scoring)
+
+- [x] Sites, scenes, classes and the winning margin were written down before any score was computed.
+- [x] MEPSI has an AUC beside NDWI at each of its 3 sites.
+- [x] CCTTI has an AUC beside NDVI at each of its 3 sites.
+- [x] Each site reports its target and background pixel counts.
+- [x] The scoring script has unit tests for the AUC and the edge rule.
+- [x] The result is recorded in `docs/evidence/`.
+- [x] Daniel has reviewed the result (2026-12-17: demote MEPSI).
+
+## 2026-12-15 — Rival comparisons (local, not published)
+
+Scratch: `.tmp/disposable/rivals/` (saved bands for quick reruns; remove once the page is approved)
+
+- [x] The rivals were written down before any rival image was rendered.
+- [x] Each of the 10 scored or demonstrated records has a rival image.
+- [x] Each recomputed overlay matches its published overlay at 0.93 or more in 4-pixel blocks.
+- [x] Each record has a note on what differs.
+- [x] A measured winner appears only on BH-DFSI and CD-UAI.
+- [x] The rivals page loads with zero page errors at 1280px.
+- [x] The rivals page loads with zero page errors at 390px.
+- [x] npm test passes.
+- [ ] Daniel has reviewed the page.
+
 ## 2026-12-15 — Apply the Codex review of the live records
 
 - [x] MHSSP is non-live with its evalscript unchanged.

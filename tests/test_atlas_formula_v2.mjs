@@ -53,11 +53,11 @@ for (const index of ATLAS_INDICES) {
   assert.ok(index.evidenceNote, `${index.acronym} states its evidence`);
   evidenceCounts[index.evidenceLevel]++;
 }
-assert.deepEqual(evidenceCounts, { 'cross-site': 2, demonstrated: 8, experimental: 8 });
+assert.deepEqual(evidenceCounts, { 'cross-site': 2, demonstrated: 7, experimental: 8 });
 
-assert.equal(ATLAS_INDICES.filter(index => index.canRender).length, 18, 'Only source-reviewed live candidates are enabled');
-assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M3').length, 18, 'M3 count matches live proxies');
-assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M2').length, 35, 'M2 count matches executable non-live formulas');
+assert.equal(ATLAS_INDICES.filter(index => index.canRender).length, 17, 'Only source-reviewed live candidates are enabled');
+assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M3').length, 17, 'M3 count matches live proxies');
+assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M2').length, 36, 'M2 count matches executable non-live formulas');
 assert.equal(ATLAS_INDICES.filter(index => index.maturity === 'M1').length, 38, 'M1 count includes concepts and two retired formulas');
 
 const byKey = key => {
@@ -72,6 +72,7 @@ for (const key of [
   'tdrasi', 'cbsdi', 'fcli', 'ipvsi', 'wdptzi', 'epdi',
   'tperi', 'smpdi', 'sabsi', 'lisi', 'dlpehi',
   'mhssp', 'lrdvsi', 'lfgvi', 'rrfi',
+  'mepsi',
 ]) {
   const index = byKey(key);
   for (const field of ['canRender', 'platform', 'platformShort', 'maturity', 'formulaStatus', 'implementedFormula']) {

@@ -1,0 +1,23 @@
+.rival { scroll-margin-top: 1rem; background: var(--panel); border: 1px solid var(--rule); border-radius: 5px; margin-bottom: 1.25rem; overflow: hidden; }
+.panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border-block: 1px solid var(--rule); }
+.panels.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.panels figure { min-width: 0; background: var(--well); display: flex; flex-direction: column; }
+.panels img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.panels figcaption { flex: 1; text-transform: none; letter-spacing: 0; font: .82rem/1.4 system-ui, sans-serif; }
+.panels figcaption strong { display: block; color: var(--text); font-weight: 600; }
+.verdict { font-weight: 600; font-size: 1.05rem; }
+.note { margin-top: .3rem; max-width: 75ch; }
+.formulas { margin-top: .9rem; color: var(--secondary); font-size: .86rem; }
+.formulas summary { cursor: pointer; }
+.formulas dl { margin-top: .6rem; }
+.table-wrap { overflow-x: auto; margin-bottom: 1.5rem; }
+.details .table-wrap { margin: .9rem 0 .4rem; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .45rem .9rem .45rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { color: var(--secondary); font-weight: 500; }
+td.number, th.number { text-align: right; }
+td.win { font-weight: 700; color: var(--cyan); }
+.scores { max-width: 34rem; }
+@media (max-width: 760px) {
+  .panels, .panels.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
