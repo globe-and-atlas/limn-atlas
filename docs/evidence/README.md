@@ -75,6 +75,21 @@ Same file, rules and margin as above, in the rules file's "Round 2" section, wri
 
 **PCADI** wins at all three only because its rival does worse than chance. Its own scores are close to chance (0.52 to 0.56), and it shows nothing over 87% to 96% of mapped pavement. The mapped lots and aprons are mostly brighter than the vegetation around them, and PCADI claims only dark asphalt. OpenStreetMap areas do not say which pavement is dark, so this test cannot judge PCADI's claim.
 
+## Round 3: PCADI on asphalt only
+
+Rules in the rules file's "Round 3" section, written before scoring. Only pavement that OpenStreetMap tags as asphalt counts as target. Sites were taken in a fixed order until three qualified with 500 or more target pixels.
+
+| Site | Asphalt pixels | Ours | Rival | Result |
+|---|---:|---:|---:|---|
+| Phoenix Sky Harbor (gallery scene) | 438 | | | too few |
+| Dallas Love Field | 66 | | | too few |
+| Las Vegas | 952 | 0.572 | low brightness 0.699 | loses |
+| Houston Hobby Airport | 10 | | | too few |
+| Denver | 57 | | | too few |
+| Atlanta | 12 | | | too few |
+
+Only one of six sites qualified, because few lots in these US cities carry a surface tag. By its own rules the test is inconclusive. At the one site that qualified, PCADI lost to plain low brightness and showed nothing over 85% of asphalt. The asphalt-against-concrete contrast never had enough concrete pixels to report.
+
 ## Single-scene checks
 
 - **KCDSI:** 53% of lit pixels fall inside the historical California kelp beds, which cover 6.4% of the frame. Shifting the map about 245 m cut that to 25–36%. The kelp maps predate the 2021 scene.

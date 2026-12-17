@@ -1,5 +1,19 @@
 # Tasks — Visual Alignment QC
 
+## 2026-12-17 — Reference-map test round 3: PCADI on asphalt only (local)
+
+Scratch: `.tmp/disposable/reference-maps-3/`
+Rules: `docs/evidence/reference-maps-rules.md`, "Round 3" (written before scoring)
+
+- [x] Target, background, secondary contrast and site order were written down before any round-3 score was computed.
+- [ ] PCADI has an AUC beside low brightness at three qualifying sites. (Only Las Vegas qualified; the test is inconclusive by its own rule.)
+- [x] Each skipped site is reported with its pixel counts.
+- [x] The secondary asphalt-against-concrete AUCs are reported. (None had 500 concrete pixels.)
+- [x] Each scored site's class preview was checked over True Color (Las Vegas).
+- [x] The surface filter has a unit test.
+- [x] The result is recorded in `docs/evidence/`.
+- [ ] Daniel has reviewed the result.
+
 ## 2026-12-17 — Withdraw TFIDI to the failed page (GSIA v4.9)
 
 Daniel approved the withdrawal, commit and push on 2026-12-17.

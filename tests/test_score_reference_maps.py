@@ -91,9 +91,27 @@ class ReferenceScoringTest(unittest.TestCase):
         self.assertFalse(background[:, 10:].any())
         self.assertTrue(background[0, 0])
 
+    def test_surface_filter(self):
+        self.assertTrue(ref.surface_matches({"surface": "Asphalt "}, "asphalt"))
+        self.assertFalse(ref.surface_matches({"surface": "concrete"}, "asphalt"))
+        self.assertFalse(ref.surface_matches({}, "asphalt"))
+        self.assertTrue(ref.surface_matches({}, None))
+
+    def test_asphalt_background_avoids_pavement_of_any_surface(self):
+        asphalt = np.zeros((12, 12), bool)
+        asphalt[2:7, 2:7] = True
+        paved = asphalt.copy()
+        paved[2:7, 9:11] = True  # concrete lot: not target, and background keeps clear of it
+        wc = np.full((12, 12), 30, "int16")
+        target, background = ref.asphalt_classes(asphalt, paved, wc, np.ones((12, 12), bool), edge_px=1)
+        self.assertTrue(target[3:6, 3:6].all())
+        self.assertFalse(target[:, 7:].any())
+        self.assertFalse(background[2:7, 8:12].any())
+        self.assertTrue(background[10, 0])
+
     def test_every_record_has_three_sites_and_a_rival(self):
-        self.assertEqual(set(ref.SITES), {"mepsi", "cctti", "hsai", "tfidi", "pcadi"})
-        for key in ref.SITES:
+        self.assertEqual(set(ref.SITES), {"mepsi", "cctti", "hsai", "tfidi", "pcadi", "pcadi-asphalt"})
+        for key in ("mepsi", "cctti", "hsai", "tfidi", "pcadi"):
             self.assertEqual(len(ref.SITES[key]), 3)
             self.assertIn(key, ref.RIVAL)
             self.assertIn(key, ref.OURS)

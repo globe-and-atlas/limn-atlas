@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Score records, beside their simplest rivals, against reference maps made by others.
 
-Round 1 (MEPSI, CCTTI) and round 2 (HSAI, TFIDI, PCADI).
+Round 1 (MEPSI, CCTTI), round 2 (HSAI, TFIDI, PCADI) and round 3 (PCADI on asphalt only, key pcadi-asphalt).
 
 Rules: docs/evidence/reference-maps-rules.md (fixed before any score was computed).
 Inputs: docs/gallery.json; public Sentinel-2 L2A COGs from Earth Search; JRC Global Surface
@@ -79,7 +79,17 @@ SITES = {
         ("Dallas Love Field, Texas", (32.85, -96.85), ("2021-06-01", "2021-08-31")),
         ("Las Vegas, Nevada", (36.08, -115.15), ("2021-06-01", "2021-08-31")),
     ],
+    # Round 3: taken in order until QUALIFYING sites have enough pixels.
+    "pcadi-asphalt": [
+        ("Phoenix Sky Harbor, Arizona (gallery)", None, None),
+        ("Dallas Love Field, Texas", (32.85, -96.85), ("2021-06-01", "2021-08-31")),
+        ("Las Vegas, Nevada", (36.08, -115.15), ("2021-06-01", "2021-08-31")),
+        ("Houston Hobby Airport, Texas", (29.65, -95.28), ("2021-06-01", "2021-08-31")),
+        ("Denver, Colorado", (39.75, -104.99), ("2021-06-01", "2021-08-31")),
+        ("Atlanta, Georgia", (33.75, -84.39), ("2021-06-01", "2021-08-31")),
+    ],
 }
+QUALIFYING = {"pcadi-asphalt": 3}
 RIVAL = {"mepsi": NDWI, "cctti": NDVI, "hsai": RIVALS["hsai"][0], "tfidi": NDWI, "pcadi": RIVALS["pcadi"][0]}
 EDGE_M = {"mepsi": 40.0, "cctti": 60.0, "hsai": 40.0, "tfidi": 40.0, "pcadi": 40.0}
 
@@ -141,6 +151,14 @@ def tidal_classes(occurrence: np.ndarray, valid: np.ndarray, edge_px: int) -> tu
 def paved_classes(paved: np.ndarray, worldcover: np.ndarray, valid: np.ndarray, edge_px: int) -> tuple[np.ndarray, np.ndarray]:
     """PCADI. Target: inside mapped paved areas. Background: unpaved land away from them and from built-up."""
     target = valid & paved & ~near(~paved, edge_px)
+    background = valid & np.isin(worldcover, UNPAVED_LAND) & ~near(paved, edge_px) & ~near(worldcover == 50, edge_px)
+    return target, background
+
+
+def asphalt_classes(asphalt: np.ndarray, paved: np.ndarray, worldcover: np.ndarray, valid: np.ndarray,
+                    edge_px: int) -> tuple[np.ndarray, np.ndarray]:
+    """PCADI round 3. Target: asphalt interiors. Background: as round 2, away from pavement of any surface."""
+    target = valid & asphalt & ~near(~asphalt, edge_px)
     background = valid & np.isin(worldcover, UNPAVED_LAND) & ~near(paved, edge_px) & ~near(worldcover == 50, edge_px)
     return target, background
 
@@ -351,7 +369,12 @@ def overpass(box: list[float], cache: Path, name: str) -> dict:
     raise RuntimeError("Overpass did not answer")
 
 
-def paved_map(crs: str, bounds: tuple, box: list[float], cache: Path, name: str) -> np.ndarray:
+def surface_matches(tags: dict, surface: str | None) -> bool:
+    """Every feature when surface is None; otherwise only features tagged with that surface."""
+    return surface is None or tags.get("surface", "").strip().lower() == surface
+
+
+def paved_map(crs: str, bounds: tuple, box: list[float], cache: Path, name: str, surface: str | None = None) -> np.ndarray:
     """Pixels inside mapped parking lots and aprons, or on runways and taxiways at their width."""
     from pyproj import Transformer
     from rasterio.features import rasterize
@@ -370,6 +393,8 @@ def paved_map(crs: str, bounds: tuple, box: list[float], cache: Path, name: str)
     areas, lines = [], {}
     for element in data.get("elements", []):
         tags = element.get("tags", {})
+        if not surface_matches(tags, surface):
+            continue
         if element["type"] == "way" and tags.get("aeroway") in RUNWAY_WIDTH_M:
             try:
                 metres = float(str(tags.get("width", "")).split()[0])
@@ -414,8 +439,12 @@ def main() -> int:
     gallery = {r["key"]: r for r in json.loads((DOCS / "gallery.json").read_text())}
     rows = []
     for key in args.only:
-        record = gallery[key]
+        base = key.split("-")[0]
+        record = gallery[base]
+        scored = 0
         for n, (site, centre, window) in enumerate(SITES[key]):
+            if scored >= QUALIFYING.get(key, len(SITES[key])):
+                break
             crs, bounds, box = frame_for(record, centre)
             saved = args.cache / f"{key}-{n}.npz"
             if saved.exists():
@@ -429,7 +458,8 @@ def main() -> int:
                     bands, used, rejected = pick_scene(window, crs, bounds, box)
                 np.savez_compressed(saved, used=used, **bands)
             valid = np.isin(bands["SCL"], KEEP_SCL) & np.all([bands[b] > 0 for b in ASSETS if b != "SCL"], axis=0)
-            edge = int(round(EDGE_M[key] / PIXEL))
+            edge = int(round(EDGE_M[base] / PIXEL))
+            extra = {}
             if key == "mepsi":
                 target, background = water_classes(water_map(crs, bounds, box), valid, edge)
             elif key == "tfidi":
@@ -439,29 +469,48 @@ def main() -> int:
             elif key == "pcadi":
                 target, background = paved_classes(paved_map(crs, bounds, box, args.cache, f"{key}-{n}"),
                                                    worldcover_map(crs, bounds, box), valid, edge)
+            elif key == "pcadi-asphalt":
+                name, worldcover = f"{key}-{n}", worldcover_map(crs, bounds, box)
+                paved = paved_map(crs, bounds, box, args.cache, name)
+                asphalt = paved_map(crs, bounds, box, args.cache, name, surface="asphalt")
+                concrete = paved_map(crs, bounds, box, args.cache, name, surface="concrete")
+                target, background = asphalt_classes(asphalt, paved, worldcover, valid, edge)
+                concrete_inside = valid & concrete & ~near(~concrete, edge)
+                extra = {"concrete_px": int(concrete_inside.sum())}
             else:
                 year = int(re.search(r"_(\d{4})\d{4}_", used[0]).group(1))  # Earth Search ids: S2A_15TYF_20220309_0_L2A
                 target, background = crop_classes(crop_map(crs, bounds, year, args.cache), valid, edge)
             preview(args.cache / f"{key}-{n}-classes.png", bands, target, background)
-            ours = np.clip(OURS[key](bands).astype("float64"), 0, 1)
-            rival = RIVAL[key][2](bands).astype("float64")
+            ours = np.clip(OURS[base](bands).astype("float64"), 0, 1)
+            rival = RIVAL[base][2](bands).astype("float64")
             n1, n0 = int(target.sum()), int(background.sum())
             row = {"record": key.upper(), "site": site, "scene": used[0], "tiles": len(used), "frame_km": f"{(bounds[2]-bounds[0])/1000:.1f} x {(bounds[3]-bounds[1])/1000:.1f}",
                    "used_pct": round(float(valid.mean()) * 100, 1), "target_px": n1, "background_px": n0}
             if n1 < MIN_PIXELS or n0 < MIN_PIXELS:
-                row.update(auc_ours="", auc_rival="", rival=RIVAL[key][0], gap="", result="too few pixels", ours_zero_target_pct="", ours_zero_background_pct="")
+                row.update(auc_ours="", auc_rival="", rival=RIVAL[base][0], gap="", result="too few pixels", ours_zero_target_pct="", ours_zero_background_pct="")
             else:
                 a, b = auc(ours[target], ours[background]), auc(rival[target], rival[background])
-                row.update(auc_ours=round(a, 3), auc_rival=round(b, 3), rival=RIVAL[key][0], gap=round(a - b, 3), result=result(a, b),
+                scored += 1
+                row.update(auc_ours=round(a, 3), auc_rival=round(b, 3), rival=RIVAL[base][0], gap=round(a - b, 3), result=result(a, b),
                            ours_zero_target_pct=round(float((ours[target] == 0).mean()) * 100, 1),
                            ours_zero_background_pct=round(float((ours[background] == 0).mean()) * 100, 1))
+            if extra:
+                # Secondary contrast: asphalt against concrete interiors. Reported, never sets the verdict.
+                c = extra["concrete_px"]
+                if n1 >= MIN_PIXELS and c >= MIN_PIXELS:
+                    concrete_px = concrete_inside
+                    extra.update(asphalt_vs_concrete_ours=round(auc(ours[target], ours[concrete_px]), 3),
+                                 asphalt_vs_concrete_rival=round(auc(rival[target], rival[concrete_px]), 3))
+                row.update(extra)
+            row["record"] = key.upper()
             rows.append(row)
             print(json.dumps(row, ensure_ascii=False), *(["  rejected first: " + r for r in rejected[:5]] if rejected else []), sep="\n", flush=True)
     out = DOCS / "evidence/reference-maps.csv"
     previous = [r for r in csv.DictReader(out.open())] if out.exists() else []
     keep = [r for r in previous if r["record"].lower() not in args.only]
+    fields = list(dict.fromkeys(f for r in keep + rows for f in r))
     with out.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
+        writer = csv.DictWriter(handle, fieldnames=fields, restval="", lineterminator="\n")
         writer.writeheader()
         writer.writerows(keep + rows)
     return 0

@@ -1,5 +1,19 @@
 # Session Log
 
+## 2026-12-17 — Reference-map test round 3: PCADI on asphalt only (local)
+
+**Agent:** Claude Code
+**Status:** Run locally. Not committed. Waiting for Daniel's review. No record changed.
+
+- Rules: "Round 3" in `docs/evidence/reference-maps-rules.md`, written before scoring. Target: OSM areas and runways tagged `surface=asphalt`. Sites were taken in a fixed order of six until three qualified.
+- Only Las Vegas qualified (952 asphalt pixels). PCADI lost there to low brightness (0.572/0.699). Phoenix had 438 pixels, Dallas 66, Houston Hobby 10, Denver 57, Atlanta 12. The test is inconclusive by its own rule.
+- Surface tags are sparse on US parking lots. A future pre-written round could use cities with denser surface tagging (much of Germany and the Netherlands), but that is untried.
+- Script: key `pcadi-asphalt`, `QUALIFYING`, `surface_matches`, `asphalt_classes`. The CSV writer now takes the union of fields, so round-3 columns sit beside older rows. 14 unit tests pass.
+- Scratch: `.tmp/disposable/reference-maps-3/`.
+
+S.D.G.: Serves Atlas readers. The last untested claim got a fair, pre-written test, and the write-up says plainly that it was mostly inconclusive.
+Feynman gap: PCADI's dark-asphalt claim has one site of evidence, and it lost there. Whether it would beat brightness where asphalt is well mapped is unknown.
+
 ## 2026-12-17 — TFIDI withdrawn; GSIA v4.9
 
 **Agent:** Claude Code
@@ -410,3 +424,4 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-14 22:58 — commit: feat: add the What failed page and restore KCDSI for GSIA v4.6 | README.md,atlas.html,docs/failed.html,docs/failed.json,docs/gallery.js
 - 2026-12-15 08:27 — commit: data: withdraw four overlays and add evidence levels for GSIA v4.7 | README.md,atlas.html,docs/evidence/README.md,docs/evidence/bhdfsi-six-fires.csv,docs/evidence/cduai-morgan-city.csv
 - 2026-12-17 11:49 — commit: feat: add rival comparisons, score two records on reference maps, withdraw MEPSI | README.md,atlas.html,docs/evidence/README.md,docs/evidence/reference-maps-rules.md,docs/evidence/reference-maps.csv
+- 2026-12-17 13:19 — commit: feat: score HSAI, TFIDI and PCADI on reference maps and withdraw TFIDI | README.md,atlas.html,docs/evidence/README.md,docs/evidence/reference-maps-rules.md,docs/evidence/reference-maps.csv

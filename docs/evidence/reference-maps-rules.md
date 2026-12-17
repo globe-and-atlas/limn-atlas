@@ -68,3 +68,28 @@ TFIDI's target leaves out permanent water, because TFIDI claims wet ground and g
 **Edges.** Each class drops pixels within 40 m of the other. PCADI's background also drops pixels within 40 m of WorldCover built-up, because streets and roofs are not in the target map.
 
 **What this cannot show.** WorldCover is an annual map from 2021, and the Houston scene is from 2023. The water map summarises 36 years, and the tide at each scene is unknown, so a flat under water at the scene time counts as target for both indices. Inland ponds that are sometimes dry also count as target. OpenStreetMap was read in 2026 and is not complete. Its parking lots include bright concrete, which PCADI does not claim, and both indices are scored on them.
+
+## Round 3: PCADI on asphalt only
+
+Written 17 December 2026, before any round-3 score was computed. Round 2 could not judge PCADI, because most mapped pavement was bright concrete and PCADI claims dark pavement. This round keeps only pavement that OpenStreetMap tags as asphalt. The OpenStreetMap answers for the first three sites were already downloaded in round 2, but their surface tags had not been counted or scored.
+
+**Target.** Inside parking lots and airport aprons tagged `surface=asphalt`, and on runways and taxiways tagged `surface=asphalt` at their width. The same 40 m interior rule applies.
+
+**Background.** Unchanged from round 2: unpaved WorldCover land, at least 40 m from any mapped pavement (any surface) and from WorldCover built-up.
+
+**Secondary contrast, reported but not setting the verdict.** Asphalt interiors against interiors of paved areas tagged `surface=concrete`. This asks whether PCADI picks dark pavement out of pavement.
+
+**Sites.** Taken in this order until three have at least 500 target and 500 background pixels. A site that falls short is reported with its counts and skipped.
+
+| Order | Site | Centre or frame | Scene window |
+|---|---|---|---|
+| 1 | Phoenix Sky Harbor, Arizona (gallery) | Gallery frame | Gallery scene, 11 Jul 2021 |
+| 2 | Dallas Love Field, Texas | 32.85, −96.85 | 1 Jun – 31 Aug 2021 |
+| 3 | Las Vegas, Nevada | 36.08, −115.15 | 1 Jun – 31 Aug 2021 |
+| 4 | Houston Hobby Airport, Texas | 29.65, −95.28 | 1 Jun – 31 Aug 2021 |
+| 5 | Denver, Colorado | 39.75, −104.99 | 1 Jun – 31 Aug 2021 |
+| 6 | Atlanta, Georgia | 33.75, −84.39 | 1 Jun – 31 Aug 2021 |
+
+Scene rule, grid, score, rival (low visible brightness), margin and the 2-of-3 bar are unchanged.
+
+**What this cannot show.** Surface tags are volunteered and incomplete. Asphalt ages from black to pale grey, so "asphalt" is not the same as "dark". The map was read in 2026 and the scenes are from 2021.
