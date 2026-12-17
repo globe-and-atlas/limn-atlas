@@ -66,7 +66,7 @@ try {
     }));
     assert.equal(view.width, width, 'Horizontal overflow');
     assert.doesNotMatch(view.text, /detect|heat island|spill|toxic|confirmed|pollution map/i);
-    assert.match(view.text, /91 records, 17 live, 0 independently validated\./);
+    assert.match(view.text, /91 records, 16 live, 0 independently validated\./);
     assert.ok(view.text.includes('1 live index is outside this gallery.'));
     assert.equal(view.cards.length, featured.length);
     if (featured.length) {
@@ -90,7 +90,7 @@ try {
     await page.close();
   }
   const failed = JSON.parse(await readFile(resolve(docs, 'failed.json'), 'utf8')).filter(record => record.images);
-  assert.equal(failed.length, 16, 'One frame for each withdrawn overlay');
+  assert.equal(failed.length, 17, 'One frame for each withdrawn overlay');
   for (const width of [1280, 390]) {
     const page = await browser.newPage();
     const requests = [];

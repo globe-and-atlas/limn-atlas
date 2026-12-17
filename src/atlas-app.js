@@ -10,7 +10,7 @@ import {
   ATLAS_CAPABILITIES,
   ATLAS_METHOD_ROLES,
   EVIDENCE_LEVELS,
-} from './atlas-indices.js?v=14';
+} from './atlas-indices.js?v=15';
 import { SAR_DEMO_INDICES, SAR_DEMO_DOMAIN } from './atlas-sar-demos.js?v=2';
 import { S5P_DEMO_INDICES, S5P_DEMO_DOMAIN } from './atlas-s5p-demos.js?v=2';
 import { countsAsAtlasCitation, getAtlasEvidence, getAtlasTrust } from './atlas-evidence.js?v=4';

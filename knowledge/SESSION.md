@@ -1,5 +1,32 @@
 # Session Log
 
+## 2026-12-17 — TFIDI withdrawn; GSIA v4.9
+
+**Agent:** Claude Code
+**Status:** Daniel approved the withdrawal, commit and push on 2026-12-17.
+
+- Same pattern as MEPSI. Counts: 16 live (15 Sentinel-2 plus SACI), M2 37, gallery 15 pairs, failed page 17, demonstrated 6, 15 of 16 strong. The failed card reuses the gallery pair (same bbox and script hash). The TFIDI rival card was removed.
+- The TFIDI override needed `requiredInputs: ['Sentinel-2']`. Without it, a demoted record inherits its "proof target pending" platform text as its input.
+- `reference-maps.csv` now uses plain newlines. Python's csv default (CRLF) failed `git diff --check`.
+- Checks: npm test exit 0; Python OK (8 skipped); audit 16, 0 flagged; strict reconciliation v4.9, 0 drift; browser tests clean on all three pages at both widths.
+
+## 2026-12-17 — Reference-map test round 2: HSAI, TFIDI, PCADI (local)
+
+**Goal:** Score the three records that drew a different picture from their rival, to see whether any formula adds something over a standard index.
+**Agent:** Claude Code
+**Status:** Reviewed by Daniel on 2026-12-17. TFIDI withdrawn (see the v4.9 entry). HSAI and PCADI unchanged.
+
+- Rules: "Round 2" section of `docs/evidence/reference-maps-rules.md`, written before scoring. References: ESA WorldCover 2021 (HSAI), JRC water occurrence 10–89% (TFIDI), OpenStreetMap parking, aprons and runways (PCADI). Results are appended to `docs/evidence/reference-maps.csv`, with a write-up in `docs/evidence/README.md`.
+- HSAI: beats BSI in Houston (0.954/0.761) and Fresno (0.727/0.531) and loses in Atlanta, so it meets the 2-of-3 bar. A post-hoc check shows plain low NDVI beats HSAI at all three sites (0.973, 0.998, 0.848). The win comes from HSAI's NDVI term.
+- TFIDI: loses at all three to NDWI (0.58–0.66 against 0.82–1.00). Its gates zero 69–84% of the target. In the Wadden Sea, JRC counts most mudflat as permanent water.
+- PCADI: "wins" at all three, but its own AUC is near chance (0.52–0.56) and the rival is worse than chance. The mapped pavement is mostly bright concrete, and the test cannot judge a dark-asphalt claim. Untried option: limit the target to OSM `surface=asphalt`. That would need a new pre-written rule.
+- Overpass was at capacity. The script retries across two mirrors, and the OSM answers are cached in scratch.
+- Checks: 10 unit tests plus the rival tests pass; npm test passes. All nine class previews were checked over True Color and line up. In the Yellow River Delta the target is mostly aquaculture ponds and river margin.
+- Scratch: `.tmp/disposable/reference-maps-2/` (166 MB). Keep it until Daniel has reviewed.
+
+S.D.G.: Serves Atlas readers. Across all five records scored against outside maps, no custom formula has beaten the best standard index, and the one formal win (HSAI) is explained by its NDVI term.
+Feynman gap: PCADI's dark-asphalt claim is still untested. TFIDI's gallery-site target is mostly ponds, not tidal flats; the two European bays are the cleaner test, and it lost there by the widest margin.
+
 ## 2026-12-17 — MEPSI withdrawn; GSIA v4.8
 
 **Goal:** Move MEPSI to the "What failed" page after it lost to NDWI at all three reference-map sites.
@@ -382,3 +409,4 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-14 22:11 — commit: data: demote twelve unproven overlays and move three bookmarks for GSIA v4.5 | README.md,atlas.html,docs/gallery.json,docs/img/cduai-e14ecc4b6431bd56-overlay.png,docs/img/cduai-e14ecc4b6431bd56-truecolor.png
 - 2026-12-14 22:58 — commit: feat: add the What failed page and restore KCDSI for GSIA v4.6 | README.md,atlas.html,docs/failed.html,docs/failed.json,docs/gallery.js
 - 2026-12-15 08:27 — commit: data: withdraw four overlays and add evidence levels for GSIA v4.7 | README.md,atlas.html,docs/evidence/README.md,docs/evidence/bhdfsi-six-fires.csv,docs/evidence/cduai-morgan-city.csv
+- 2026-12-17 11:49 — commit: feat: add rival comparisons, score two records on reference maps, withdraw MEPSI | README.md,atlas.html,docs/evidence/README.md,docs/evidence/reference-maps-rules.md,docs/evidence/reference-maps.csv

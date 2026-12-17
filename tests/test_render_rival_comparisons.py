@@ -30,6 +30,7 @@ class RivalRulesTest(unittest.TestCase):
     def test_every_compared_record_has_a_rival(self):
         self.assertLessEqual(set(rivals.RIVALS), set(rivals.OURS))
         self.assertNotIn("mepsi", rivals.RIVALS)  # withdrawn 2026-12-17
+        self.assertNotIn("tfidi", rivals.RIVALS)  # withdrawn 2026-12-17
 
     def test_published_scores_recompute(self):
         scores = rivals.scores()

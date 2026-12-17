@@ -46,8 +46,8 @@ def pos(x: np.ndarray) -> np.ndarray:
     return np.maximum(0, x)
 
 
-# Displayed value (0-1) of each evalscript in src/atlas-indices.js. MEPSI was withdrawn on 2026-12-17;
-# its formula stays here for execution/score_reference_maps.py, but it has no rival card.
+# Displayed value (0-1) of each evalscript in src/atlas-indices.js. MEPSI and TFIDI were withdrawn on 2026-12-17;
+# their formulas stay here for execution/score_reference_maps.py, but they have no rival card.
 OURS = {
     "bhdfsi": lambda b: 12 * pos(0.15 - nd(b["B08"], b["B12"])) * pos(bsi(b) + 0.1) * pos(0.35 - nd(b["B08"], b["B04"])),
     "cduai": lambda b: 6 * pos(nd(b["B04"], b["B03"]) + 0.05) * (b["B11"] < b["B04"]),
@@ -79,7 +79,6 @@ RIVALS = {
     "hsai": [("Bare soil index (BSI)", "((B11 + B04) − (B08 + B02)) / ((B11 + B04) + (B08 + B02))", bsi)],
     "pcei": [("NDVI, low", NDVI[1], lambda b: -NDVI[2](b))],
     "cctti": [NDVI],
-    "tfidi": [NDWI],
     "pcadi": [("Visible brightness, low", "mean of B02, B03, B04", lambda b: -(b["B02"] + b["B03"] + b["B04"]))],
     "ecaci": [("Built-up index (NDBI)", "(B11 − B08) / (B11 + B08)", lambda b: nd(b["B11"], b["B08"]))],
 }

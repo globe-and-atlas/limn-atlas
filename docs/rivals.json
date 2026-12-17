@@ -280,34 +280,6 @@
   "note": "The two are hard to tell apart. The bare-soil term changes little on this scene."
  },
  {
-  "key": "tfidi",
-  "acronym": "TFIDI",
-  "name": "Single-Date Tidal-Zone Wetness Context",
-  "evidenceLevel": "demonstrated",
-  "implementedFormula": "I[−0.1<NDWI<0.4] × I[B11<0.1] × max(0,NDWI+0.15) × 2",
-  "acquisitionTimestamp": "2021-09-08T02:57:28.66Z",
-  "scenes": [
-   "S2A_50SPG_20210908_1_L2A"
-  ],
-  "usedPixelPct": 97.6,
-  "publishedCorrelation": 0.989,
-  "trueColor": "img/tfidi-41efd5f618a3fc98-truecolor.png",
-  "ours": "img/rivals/tfidi-ours.png",
-  "rivals": [
-   {
-    "label": "NDWI",
-    "formula": "(B03 − B08) / (B03 + B08)",
-    "image": "img/rivals/tfidi-rival1.png",
-    "litPct": 15.0,
-    "overlapPct": 0.0,
-    "matchPct": -18,
-    "verdict": "different",
-    "matchLowPct": -25
-   }
-  ],
-  "note": "NDWI lights the deeper bay and open sea. Ours lights the muddy edge, because it keeps only middling NDWI values and drops open water. Those cutoffs do the work, not a new measurement."
- },
- {
   "key": "pcadi",
   "acronym": "PCADI",
   "name": "Dark Paved-Surface Context",

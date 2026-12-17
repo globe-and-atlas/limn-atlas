@@ -53,6 +53,28 @@ MEPSI was withdrawn from the live set on 17 December 2026 because of this result
 
 CCTTI's clip at NDVI 0.25 turns most bare fields into ties at zero. That costs it a little against plain NDVI at every site.
 
+## Round 2: HSAI, TFIDI and PCADI against reference maps
+
+Same file, rules and margin as above, in the rules file's "Round 2" section, written before scoring. These three drew a different picture from their rival, so they were the remaining candidates for a formula that adds something. Claude ran this on 17 December 2026.
+
+| Record | Site | Ours | Rival | Result |
+|---|---|---:|---:|---|
+| HSAI | Houston, Texas (gallery scene) | 0.954 | BSI 0.761 | wins |
+| HSAI | Atlanta, Georgia | 0.936 | BSI 0.991 | loses |
+| HSAI | Fresno, California | 0.727 | BSI 0.531 | wins |
+| TFIDI | Yellow River Delta (gallery scene) | 0.577 | NDWI 0.820 | loses |
+| TFIDI | Wadden Sea, Schiermonnikoog | 0.607 | NDWI 0.985 | loses |
+| TFIDI | Bay of Mont-Saint-Michel | 0.655 | NDWI 0.997 | loses |
+| PCADI | Phoenix Sky Harbor (gallery scene) | 0.562 | low brightness 0.257 | wins |
+| PCADI | Dallas Love Field | 0.522 | low brightness 0.045 | wins |
+| PCADI | Las Vegas | 0.536 | low brightness 0.452 | wins |
+
+**HSAI** beats BSI at two of three sites, so by the rule it earns more testing. A check added after scoring, which does not change that verdict, shows where the win comes from. Plain low NDVI scored 0.973, 0.998 and 0.848 at the same three sites, above HSAI each time. HSAI's advantage over BSI is its NDVI term. Its BSI term makes it slightly worse than NDVI alone.
+
+**TFIDI** loses at all three and was withdrawn from the live set on 17 December 2026. It shows nothing over 69% to 84% of the ground that is sometimes under water. In the Wadden Sea the water map counts most mudflat as permanent water, so the target there is mainly beach plain and salt-marsh edge.
+
+**PCADI** wins at all three only because its rival does worse than chance. Its own scores are close to chance (0.52 to 0.56), and it shows nothing over 87% to 96% of mapped pavement. The mapped lots and aprons are mostly brighter than the vegetation around them, and PCADI claims only dark asphalt. OpenStreetMap areas do not say which pavement is dark, so this test cannot judge PCADI's claim.
+
 ## Single-scene checks
 
 - **KCDSI:** 53% of lit pixels fall inside the historical California kelp beds, which cover 6.4% of the frame. Shifting the map about 245 m cut that to 25–36%. The kelp maps predate the 2021 scene.

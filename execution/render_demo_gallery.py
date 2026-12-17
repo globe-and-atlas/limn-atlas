@@ -43,7 +43,7 @@ LOGGER = logging.getLogger(__name__)
 # Ten come from the 2026-10-25 visual screen. The 2026-12-14 review of every live
 # Sentinel-2 record added ttapi and mhssp, then six more after their bookmarks moved
 # to a better date or site. The 2026-12-15 review withdrew mhssp, lrdvsi, lfgvi, and rrfi.
-# The 2026-12-17 reference-map test withdrew mepsi.
+# The 2026-12-17 reference-map tests withdrew mepsi and tfidi.
 # Order is by evidence level: cross-site tested, demonstrated, experimental.
 FEATURED = {
     "bhdfsi": "Hillside reflectance cannot establish debris-flow susceptibility.",
@@ -52,7 +52,6 @@ FEATURED = {
     "hsai": "Low vegetation and bare surfaces do not measure access to shade.",
     "pcei": "Bare milled peat and ploughed fields both respond; the overlay does not measure peat carbon.",
     "cctti": "Greenness on one date cannot identify cover crops; lawns respond too.",
-    "tfidi": "One date cannot establish tidal stage, flat extent, or change.",
     "pcadi": "Dark paved surfaces do not reveal pavement age or condition.",
     "ecaci": "Surface reflectance does not measure temperature or canopy loss over time.",
     "ttapi": "Exposed wet ground at a thaw slump does not establish thaw rate, peat chemistry, or emissions.",
@@ -65,7 +64,7 @@ FEATURED = {
 }
 
 
-# Records demoted to context-only on 2026-12-14, four more on 2026-12-15, and mepsi on 2026-12-17. Each frame shows what the
+# Records demoted to context-only on 2026-12-14, four more on 2026-12-15, and mepsi and tfidi on 2026-12-17. Each frame shows what the
 # retained script lit in place of its target. The frame is not the registry bookmark.
 FAILED = {
     "tdrasi": {
@@ -148,6 +147,12 @@ FAILED = {
         "lat": 62.5, "lng": 76.0, "zoom": 10, "date": "2021-09-27",
         "frame": "West Siberian Plain, thermokarst lakes",
         "reason": "The overlay lights a few lakes and leaves most dark. Against a map of permanent water at three sites it missed 62% to 98% of it, and plain NDWI did far better. Its algae gate rejects dark tundra lakes.",
+    },
+    # The gallery frame itself.
+    "tfidi": {
+        "lat": 37.76, "lng": 119.18, "zoom": 11, "date": "2021-09-08",
+        "frame": "Yellow River Delta, China",
+        "reason": "The overlay lights a thin fringe and leaves most intermittently flooded ground dark. Against a map of ground that is sometimes under water at three sites it missed 69% to 84% of it, and plain NDWI did far better.",
     },
 }
 

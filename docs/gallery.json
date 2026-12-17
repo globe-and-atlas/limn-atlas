@@ -160,32 +160,6 @@
     }
   },
   {
-    "key": "tfidi",
-    "acronym": "TFIDI",
-    "name": "Single-Date Tidal-Zone Wetness Context",
-    "implementedFormula": "I[−0.1<NDWI<0.4] × I[B11<0.1] × max(0,NDWI+0.15) × 2",
-    "inferenceLimit": "One date cannot establish tidal stage, flat extent, or change.",
-    "bbox": [
-      119.0042196,
-      37.621031,
-      119.3557804,
-      37.898969
-    ],
-    "evidenceLevel": "demonstrated",
-    "evidenceNote": "The wet coastal margin of the Yellow River Delta stands out.",
-    "evalscriptSha256": "912e0c1d83c2e5f203f6f398ea9eb23dcbad7b7568f80e4ede3026504b9f8d1d",
-    "acquisitionTimestamp": "2021-09-08T02:57:28.66Z",
-    "sceneId": "S2A_MSIL2A_20210908T024551_N0500_R132_T50SPG_20230122T204939.SAFE",
-    "cloudCover": 0.07,
-    "catalogBboxCoveragePct": 100.0,
-    "trueColorValidPct": 100.0,
-    "renderDate": "2026-12-15",
-    "images": {
-      "overlay": "img/tfidi-41efd5f618a3fc98-overlay.png",
-      "trueColor": "img/tfidi-41efd5f618a3fc98-truecolor.png"
-    }
-  },
-  {
     "key": "pcadi",
     "acronym": "PCADI",
     "name": "Dark Paved-Surface Context",

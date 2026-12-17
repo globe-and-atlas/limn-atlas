@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Score MEPSI and CCTTI, beside their simplest rivals, against reference maps of their targets.
+"""Score records, beside their simplest rivals, against reference maps made by others.
+
+Round 1 (MEPSI, CCTTI) and round 2 (HSAI, TFIDI, PCADI).
 
 Rules: docs/evidence/reference-maps-rules.md (fixed before any score was computed).
 Inputs: docs/gallery.json; public Sentinel-2 L2A COGs from Earth Search; JRC Global Surface
-Water occurrence from Microsoft Planetary Computer; USDA Cropland Data Layer from CropScape.
+Water occurrence and ESA WorldCover 2021 from Microsoft Planetary Computer; USDA Cropland Data
+Layer from CropScape; OpenStreetMap paved areas from the Overpass API.
 No account is needed for any of them.
 Writes docs/evidence/reference-maps.csv. Previews for checking alignment go to --cache.
 
@@ -26,7 +29,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from render_rival_comparisons import NDVI, NDWI, OURS, STAC  # noqa: E402  same formulas as the rivals page
+from render_rival_comparisons import NDVI, NDWI, OURS, RIVALS, STAC  # noqa: E402  same formulas as the rivals page
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -39,10 +42,16 @@ MIN_PIXELS = 500
 MARGIN = 0.01
 PC_STAC = "https://planetarycomputer.microsoft.com/api/stac/v1"
 CROPSCAPE = "https://nassgeodata.gmu.edu/axis2/services/CDLService/GetCDLFile"
+OVERPASS = ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter")
+USER_AGENT = "limn-atlas-evidence/1.0"
 ASSETS = {"B02": "blue", "B03": "green", "B04": "red", "B05": "rededge1", "B08": "nir", "B11": "swir16", "SCL": "scl"}
 
 WINTER_CEREALS = (24, 26, 225, 236, 238, 27)
 NOT_YET_PLANTED = (1, 4, 5, 23, 61)
+BUILT_OR_BARE = (50, 60)
+VEGETATED = (10, 20, 30, 40, 90, 95)
+UNPAVED_LAND = (10, 20, 30, 40, 60, 90, 95)
+RUNWAY_WIDTH_M = {"runway": 45.0, "taxiway": 23.0}
 
 SITES = {
     "mepsi": [
@@ -55,9 +64,24 @@ SITES = {
         ("Sumner County, Kansas", (37.25, -97.45), ("2022-03-01", "2022-04-15")),
         ("Palouse, Whitman County, Washington", (46.90, -117.30), ("2022-03-15", "2022-04-30")),
     ],
+    "hsai": [
+        ("Houston, Texas (gallery)", None, None),
+        ("Atlanta, Georgia", (33.75, -84.39), ("2021-06-01", "2021-08-31")),
+        ("Fresno, California", (36.75, -119.78), ("2021-06-01", "2021-08-31")),
+    ],
+    "tfidi": [
+        ("Yellow River Delta, China (gallery)", None, None),
+        ("Wadden Sea at Schiermonnikoog, Netherlands", (53.45, 6.15), ("2021-04-01", "2021-09-30")),
+        ("Bay of Mont-Saint-Michel, France", (48.66, -1.55), ("2021-04-01", "2021-09-30")),
+    ],
+    "pcadi": [
+        ("Phoenix Sky Harbor, Arizona (gallery)", None, None),
+        ("Dallas Love Field, Texas", (32.85, -96.85), ("2021-06-01", "2021-08-31")),
+        ("Las Vegas, Nevada", (36.08, -115.15), ("2021-06-01", "2021-08-31")),
+    ],
 }
-RIVAL = {"mepsi": NDWI, "cctti": NDVI}
-EDGE_M = {"mepsi": 40.0, "cctti": 60.0}
+RIVAL = {"mepsi": NDWI, "cctti": NDVI, "hsai": RIVALS["hsai"][0], "tfidi": NDWI, "pcadi": RIVALS["pcadi"][0]}
+EDGE_M = {"mepsi": 40.0, "cctti": 60.0, "hsai": 40.0, "tfidi": 40.0, "pcadi": 40.0}
 
 
 # ---------- scoring (pure, tested) ----------
@@ -99,6 +123,26 @@ def crop_classes(cdl: np.ndarray, valid: np.ndarray, edge_px: int) -> tuple[np.n
     foot = disk(edge_px)
     interior = (maximum_filter(cdl, footprint=foot, mode="nearest") == cdl) & (minimum_filter(cdl, footprint=foot, mode="nearest") == cdl)
     return valid & interior & np.isin(cdl, WINTER_CEREALS), valid & interior & np.isin(cdl, NOT_YET_PLANTED)
+
+
+def cover_classes(worldcover: np.ndarray, valid: np.ndarray, edge_px: int) -> tuple[np.ndarray, np.ndarray]:
+    """HSAI. Target: built-up or bare. Background: vegetated land. Drop each within edge_px of the other."""
+    target, background = valid & np.isin(worldcover, BUILT_OR_BARE), valid & np.isin(worldcover, VEGETATED)
+    return target & ~near(background, edge_px), background & ~near(target, edge_px)
+
+
+def tidal_classes(occurrence: np.ndarray, valid: np.ndarray, edge_px: int) -> tuple[np.ndarray, np.ndarray]:
+    """TFIDI. Target: sometimes water (10-89%). Background: never water. Permanent water is left out."""
+    target = valid & (occurrence >= 10) & (occurrence <= 89)
+    background = valid & (occurrence == 0)
+    return target & ~near(background, edge_px), background & ~near(target, edge_px)
+
+
+def paved_classes(paved: np.ndarray, worldcover: np.ndarray, valid: np.ndarray, edge_px: int) -> tuple[np.ndarray, np.ndarray]:
+    """PCADI. Target: inside mapped paved areas. Background: unpaved land away from them and from built-up."""
+    target = valid & paved & ~near(~paved, edge_px)
+    background = valid & np.isin(worldcover, UNPAVED_LAND) & ~near(paved, edge_px) & ~near(worldcover == 50, edge_px)
+    return target, background
 
 
 def result(ours: float, rival: float) -> str:
@@ -265,6 +309,90 @@ def crop_map(crs: str, bounds: tuple, year: int, cache: Path) -> np.ndarray:
     return warp(str(path), crs, bounds, nearest=True).astype("int16")
 
 
+def worldcover_map(crs: str, bounds: tuple, box: list[float]) -> np.ndarray:
+    """ESA WorldCover 2021 (v200) class codes on the grid; 0 where no tile."""
+    from pystac_client import Client
+
+    token = json.loads(fetch(f"{PC_STAC.replace('/stac/v1', '/sas/v1/token')}/esa-worldcover", 60))["token"]
+    items = Client.open(PC_STAC).search(collections=["esa-worldcover"], bbox=box,
+                                        query={"esa_worldcover:product_version": {"eq": "2.0.0"}}).items()
+    out = None
+    for item in items:
+        part = warp(f"{item.assets['map'].href}?{token}", crs, bounds, nearest=True).astype("int16")
+        out = part if out is None else np.where(out == 0, part, out)
+    if out is None:
+        raise RuntimeError("no WorldCover tile for this frame")
+    return out
+
+
+def overpass(box: list[float], cache: Path, name: str) -> dict:
+    """Paved areas and runway lines from OpenStreetMap, cached so a rerun reads the same map."""
+    import time
+
+    path = cache / f"osm-{name}.json"
+    if path.exists():
+        return json.loads(path.read_text())
+    s, w, n, e = box[1], box[0], box[3], box[2]
+    query = (f"[out:json][timeout:180];("
+             f'way["amenity"="parking"]({s},{w},{n},{e});relation["amenity"="parking"]({s},{w},{n},{e});'
+             f'way["aeroway"="apron"]({s},{w},{n},{e});relation["aeroway"="apron"]({s},{w},{n},{e});'
+             f'way["aeroway"~"^(runway|taxiway)$"]({s},{w},{n},{e}););out geom;')
+    body = urllib.parse.urlencode({"data": query}).encode()
+    for attempt in range(8):
+        url = OVERPASS[attempt % len(OVERPASS)]
+        try:
+            request = urllib.request.Request(url, data=body, headers={"User-Agent": USER_AGENT})
+            data = json.loads(urllib.request.urlopen(request, timeout=240).read())
+            path.write_text(json.dumps(data))
+            return data
+        except (OSError, ValueError) as exc:
+            print(f"  overpass retry after {type(exc).__name__}", flush=True)
+            time.sleep(15 * (attempt + 1))
+    raise RuntimeError("Overpass did not answer")
+
+
+def paved_map(crs: str, bounds: tuple, box: list[float], cache: Path, name: str) -> np.ndarray:
+    """Pixels inside mapped parking lots and aprons, or on runways and taxiways at their width."""
+    from pyproj import Transformer
+    from rasterio.features import rasterize
+    from rasterio.transform import from_bounds
+    from scipy.ndimage import binary_dilation
+
+    data = overpass(box, cache, name)
+    to = Transformer.from_crs("EPSG:4326", crs, always_xy=True)
+    width, height = int(round((bounds[2] - bounds[0]) / PIXEL)), int(round((bounds[3] - bounds[1]) / PIXEL))
+    grid = from_bounds(*bounds, width, height)
+
+    def ring(points: list[dict]) -> list[tuple[float, float]]:
+        xs, ys = to.transform([p["lon"] for p in points], [p["lat"] for p in points])
+        return list(zip(xs, ys))
+
+    areas, lines = [], {}
+    for element in data.get("elements", []):
+        tags = element.get("tags", {})
+        if element["type"] == "way" and tags.get("aeroway") in RUNWAY_WIDTH_M:
+            try:
+                metres = float(str(tags.get("width", "")).split()[0])
+            except (ValueError, IndexError):
+                metres = RUNWAY_WIDTH_M[tags["aeroway"]]
+            radius = max(0, int(round(metres / 2 / PIXEL)))
+            lines.setdefault(radius, []).append({"type": "LineString", "coordinates": ring(element["geometry"])})
+            continue
+        # Areas: closed ways, and the closed outer rings of multipolygon relations. Holes are ignored.
+        rings = [element["geometry"]] if element["type"] == "way" else [
+            m["geometry"] for m in element.get("members", []) if m.get("role") == "outer" and m.get("geometry")]
+        for points in rings:
+            if len(points) >= 4 and (points[0]["lat"], points[0]["lon"]) == (points[-1]["lat"], points[-1]["lon"]):
+                areas.append({"type": "Polygon", "coordinates": [ring(points)]})
+    mask = np.zeros((height, width), bool)
+    if areas:
+        mask |= rasterize(((g, 1) for g in areas), out_shape=(height, width), transform=grid, fill=0).astype(bool)
+    for radius, group in lines.items():
+        drawn = rasterize(((g, 1) for g in group), out_shape=(height, width), transform=grid, fill=0, all_touched=True).astype(bool)
+        mask |= binary_dilation(drawn, structure=disk(radius)) if radius else drawn
+    return mask
+
+
 def preview(path: Path, bands: dict, target: np.ndarray, background: np.ndarray) -> None:
     """True colour with target in cyan and background in magenta, to check the map sits on the image."""
     from PIL import Image
@@ -304,6 +432,13 @@ def main() -> int:
             edge = int(round(EDGE_M[key] / PIXEL))
             if key == "mepsi":
                 target, background = water_classes(water_map(crs, bounds, box), valid, edge)
+            elif key == "tfidi":
+                target, background = tidal_classes(water_map(crs, bounds, box), valid, edge)
+            elif key == "hsai":
+                target, background = cover_classes(worldcover_map(crs, bounds, box), valid, edge)
+            elif key == "pcadi":
+                target, background = paved_classes(paved_map(crs, bounds, box, args.cache, f"{key}-{n}"),
+                                                   worldcover_map(crs, bounds, box), valid, edge)
             else:
                 year = int(re.search(r"_(\d{4})\d{4}_", used[0]).group(1))  # Earth Search ids: S2A_15TYF_20220309_0_L2A
                 target, background = crop_classes(crop_map(crs, bounds, year, args.cache), valid, edge)
@@ -326,7 +461,7 @@ def main() -> int:
     previous = [r for r in csv.DictReader(out.open())] if out.exists() else []
     keep = [r for r in previous if r["record"].lower() not in args.only]
     with out.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(keep + rows)
     return 0

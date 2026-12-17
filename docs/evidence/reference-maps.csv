@@ -5,3 +5,12 @@ MEPSI,"Prairie Pothole Region, North Dakota",S2B_14TMT_20210808_1_L2A,1,20.0 x 2
 CCTTI,"Peoria County, Illinois (gallery)",S2A_15TYF_20220309_0_L2A,2,30.6 x 30.5,100.0,2178,370409,0.923,0.948,NDVI,-0.025,loses,11.3,89.8
 CCTTI,"Sumner County, Kansas",S2A_14SPG_20220315_0_L2A,1,20.0 x 20.0,99.9,173106,96133,0.955,0.968,NDVI,-0.013,loses,4.0,81.9
 CCTTI,"Palouse, Whitman County, Washington",S2B_11TMM_20220406_0_L2A,2,20.0 x 20.0,96.8,200655,117998,0.985,0.988,NDVI,-0.002,ties,1.0,84.5
+HSAI,"Houston, Texas (gallery)",S2B_15RTN_20230819_0_L2A,2,34.7 x 34.6,99.9,446984,638080,0.954,0.761,Bare soil index (BSI),0.193,wins,3.6,89.2
+HSAI,"Atlanta, Georgia",S2B_16SGC_20210728_0_L2A,2,20.0 x 20.0,96.8,73021,405634,0.936,0.991,Bare soil index (BSI),-0.055,loses,12.5,99.7
+HSAI,"Fresno, California",S2B_11SKA_20210829_1_L2A,1,20.0 x 20.0,100.0,268776,218340,0.727,0.531,Bare soil index (BSI),0.196,wins,11.9,63.1
+TFIDI,"Yellow River Delta, China (gallery)",S2A_50SPG_20210908_1_L2A,1,31.7 x 31.6,96.9,914173,176922,0.577,0.82,NDWI,-0.244,loses,84.3,99.6
+TFIDI,"Wadden Sea at Schiermonnikoog, Netherlands",S2B_31UFV_20210417_1_L2A,2,20.0 x 20.0,99.2,81520,285484,0.607,0.985,NDWI,-0.378,loses,78.5,99.9
+TFIDI,"Bay of Mont-Saint-Michel, France",S2B_30UXU_20210814_1_L2A,4,20.0 x 20.0,99.9,134353,543495,0.655,0.997,NDWI,-0.342,loses,68.9,99.8
+PCADI,"Phoenix Sky Harbor, Arizona (gallery)",S2B_12SVC_20210711_1_L2A,1,8.3 x 8.2,100.0,3265,15646,0.562,0.257,"Visible brightness, low",0.305,wins,87.4,99.7
+PCADI,"Dallas Love Field, Texas",S2A_14SPB_20210824_1_L2A,2,20.0 x 20.0,99.1,3139,161213,0.522,0.045,"Visible brightness, low",0.476,wins,95.7,100.0
+PCADI,"Las Vegas, Nevada",S2B_11SPV_20210823_1_L2A,2,20.0 x 20.0,99.3,5103,84791,0.536,0.452,"Visible brightness, low",0.084,wins,92.4,99.6

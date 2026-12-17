@@ -40,3 +40,31 @@ Pixels between the two classes (water in 1–89% of observations, or any other c
 **What would scale this up.** A record that wins at 2 or more of its 3 sites earns the same test on more sites and more records. A record that loses or ties at 2 or more stays demonstrated, with a note that a standard index does the same job.
 
 **What this cannot show.** The water map is a 36-year summary, not the scene date. The crop map does not record cover crops, so a green cover-cropped corn field counts as background for both indices. Both maps are 30 m. Pixel counts are large but neighbouring pixels are not independent, so no confidence interval is given.
+
+## Round 2: HSAI, TFIDI and PCADI
+
+Written 17 December 2026, before any round-2 score was computed. These three drew a different picture from their rival in the rival comparison, so they are the records where a custom formula might add something. Everything above (scene rule, 20 m grid, kept scene classes, AUC on the displayed value, 0.01 margin, 500-pixel minimum, 2-of-3 bar) applies unchanged, including the amendment that joins tiles of one pass.
+
+| Record | Rival | Reference map | Target class | Background class |
+|---|---|---|---|---|
+| HSAI | BSI ((B11 + B04) − (B08 + B02)) / ((B11 + B04) + (B08 + B02)) | ESA WorldCover 2021 (10 m) | Built-up (50) and bare or sparse (60) | Tree (10), shrub (20), grass (30), crop (40), herbaceous wetland (90), mangrove (95) |
+| TFIDI | NDWI (B03 − B08) / (B03 + B08) | JRC Global Surface Water occurrence, 1984–2020 | Sometimes water: 10% to 89% of observations | Never water (0%) |
+| PCADI | Visible brightness, low: −(B02 + B03 + B04) | OpenStreetMap paved areas, read on 17 December 2026 | Inside parking lots (amenity=parking) and airport aprons (aeroway=apron), mapped as areas, and runways and taxiways drawn at their tagged width (45 m and 23 m if untagged) | WorldCover tree, shrub, grass, crop, bare, wetland or mangrove that is not near a target area or a WorldCover built-up pixel |
+
+TFIDI's target leaves out permanent water, because TFIDI claims wet ground and gates out open water. Pixels in neither class are left out.
+
+| Record | Site | Centre or frame | Scene window |
+|---|---|---|---|
+| HSAI | Houston, Texas (gallery) | Gallery frame | Gallery scene, 19 Aug 2023 |
+| HSAI | Atlanta, Georgia | 33.75, −84.39 | 1 Jun – 31 Aug 2021 |
+| HSAI | Fresno, California | 36.75, −119.78 | 1 Jun – 31 Aug 2021 |
+| TFIDI | Yellow River Delta, China (gallery) | Gallery frame | Gallery scene, 8 Sep 2021 |
+| TFIDI | Wadden Sea at Schiermonnikoog, Netherlands | 53.45, 6.15 | 1 Apr – 30 Sep 2021 |
+| TFIDI | Bay of Mont-Saint-Michel, France | 48.66, −1.55 | 1 Apr – 30 Sep 2021 |
+| PCADI | Phoenix Sky Harbor, Arizona (gallery) | Gallery frame | Gallery scene, 11 Jul 2021 |
+| PCADI | Dallas Love Field, Texas | 32.85, −96.85 | 1 Jun – 31 Aug 2021 |
+| PCADI | Las Vegas, Nevada | 36.08, −115.15 | 1 Jun – 31 Aug 2021 |
+
+**Edges.** Each class drops pixels within 40 m of the other. PCADI's background also drops pixels within 40 m of WorldCover built-up, because streets and roofs are not in the target map.
+
+**What this cannot show.** WorldCover is an annual map from 2021, and the Houston scene is from 2023. The water map summarises 36 years, and the tide at each scene is unknown, so a flat under water at the scene time counts as target for both indices. Inland ponds that are sometimes dry also count as target. OpenStreetMap was read in 2026 and is not complete. Its parking lots include bright concrete, which PCADI does not claim, and both indices are scored on them.

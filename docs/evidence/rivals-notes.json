@@ -5,7 +5,6 @@
  "hsai": "Ours follows the highways and downtown more clearly. BSI spreads into scattered lots and open ground. Both are faint: only 1.2% of the scene counts as lit, so the match rests on few pixels.",
  "pcei": "Both light the same peat fields and the same bare farm fields. Low NDVI also lights stretches of river, which ours leaves dark.",
  "cctti": "The two are hard to tell apart. The bare-soil term changes little on this scene.",
- "tfidi": "NDWI lights the deeper bay and open sea. Ours lights the muddy edge, because it keeps only middling NDWI values and drops open water. Those cutoffs do the work, not a new measurement.",
  "pcadi": "Both light the runways. Ours also traces the freeway curving southeast, which plain darkness mostly misses. Plain darkness lights the dark river channel, which ours leaves out. Only 1.3% of the scene counts as lit, so the match rests on few pixels.",
  "ecaci": "Both light the same desert hills, industrial blocks and streets, and leave the same leafy districts dark. The differences are scattered at the scale of single lots."
 }

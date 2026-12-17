@@ -35,4 +35,4 @@ The data file also gives the match at a lower cutoff of 0.15. It was added after
 
 **Check on the frames.** Our overlay is recomputed from the public archive, not copied from the gallery. Averaged into 4 × 4 pixel blocks, its colors must correlate with the published overlay at 0.93 or more. All ten passed, from 0.942 to 0.998. The first version of this check compared single pixels at 0.8. It was changed after EC-ACI scored 0.759, because the two archives sample fine city texture differently. Shifting an overlay by 6 pixels drops the block check to 0.901 or less in all ten scenes.
 
-*17 December 2026.* MEPSI was withdrawn from the live set after the [reference-map test](reference-maps-rules.md), and its card was removed. The figures above describe the original ten.
+*17 December 2026.* MEPSI and TFIDI were withdrawn from the live set after the [reference-map tests](reference-maps-rules.md), and their cards were removed. The figures above describe the original ten.

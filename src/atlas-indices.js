@@ -1449,7 +1449,7 @@ const RAW_ATLAS_INDICES = [
 {
   key:'tfidi', acronym:'TFIDI', domain:'wetland',
   name:'Tidal Flat Inundation Dynamics Index',
-  platform:'Sentinel-2 monthly', platformShort:'S2', novelty:'T1', canRender:true,
+  platform:'Sentinel-2 context; proof target pending', platformShort:'validated proof target', novelty:'T1', canRender:false,
   formula:'NDWI_variability proxy — high NDWI in mid-range = active tidal flat',
   physics:'Tidal flats are periodically inundated. High NDWI percentile spread = full tidal habitat. Mid-range NDWI in single date captures the transition zone most sensitive to tidal dynamics.',
   benefit:'Maps tidal flat habitat dynamics — critical for migratory shorebird populations and blue carbon.',
@@ -1457,7 +1457,7 @@ const RAW_ATLAS_INDICES = [
   bookmark:{lat:37.76, lng:119.18, zoom:11, date:'2021-09-08', label:'Yellow River Delta China — tidal flat'},
   source: 'Frontiers study of Yellow River Delta tidal-flat dynamics',
   sourceUrl: 'https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2023.1259081/full',
-  justification: 'The overlay follows the shoreline fringe and the shallow turbid band around the delta in a cloud-free True Color frame. A single date cannot establish tidal stage, flat extent, or change.',
+  justification: 'Context target only. In the 2026-12-17 reference-map test the overlay showed nothing over 69% to 84% of ground that is sometimes under water (JRC occurrence 10–89%) at three sites (Yellow River Delta, Wadden Sea, Bay of Mont-Saint-Michel), and plain NDWI separated that ground from dry land far better (AUC 0.82 to 1.00 against 0.58 to 0.66).',
   evalscript: genEvalscript(['B03','B08','B11'],`
   let ndwi=(sample.B03-sample.B08)/(sample.B03+sample.B08+0.001);
   let tidalZone=ndwi>-0.1&&ndwi<0.4?1:0;
@@ -1709,7 +1709,7 @@ const EXECUTABLE_NONLIVE_KEYS = new Set([
   'tdrasi', 'cbsdi', 'fcli', 'ipvsi', 'wdptzi', 'epdi',
   'tperi', 'smpdi', 'sabsi', 'lisi', 'dlpehi',
   'mhssp', 'lrdvsi', 'lfgvi', 'rrfi',
-  'mepsi',
+  'mepsi', 'tfidi',
 ]);
 
 const CONTRIBUTION_FROM_LEGACY_TIER = {
@@ -2042,11 +2042,12 @@ const FORMULA_V2_OVERRIDES = {
   },
   tfidi: {
     name: 'Single-Date Tidal-Zone Wetness Context',
+    requiredInputs: ['Sentinel-2'],
     formula: 'I[−0.1<NDWI<0.4] × I[B11<0.1] × max(0,NDWI+0.15) × 2',
-    implementedFormula: 'I[−0.1<NDWI<0.4] × I[B11<0.1] × max(0,NDWI+0.15) × 2',
+    implementedFormula: null,
     proposedFormula: 'Clear-observation NDWI percentile spread across a tidal time series',
-    physics: 'The live layer contains no variability calculation. It displays a single-date intermediate wetness condition.',
-    benefit: 'Selects likely tidal-transition surfaces for a hydroperiod time-series analysis.',
+    physics: 'The retained script contains no variability calculation. It displays a single-date intermediate wetness condition, and its NDWI window and SWIR gate leave most intermittently flooded ground dark.',
+    benefit: 'Compare a hydroperiod time series with mapped intertidal extent before proposing a live proof target; single-date NDWI already separates wet margins from dry land.',
     bookmark: { date: '2021-09-08' },
   },
   dlpehi: {
@@ -2181,7 +2182,7 @@ const ARTICLE_LEADS = {
 // Bookmarks moved on 2026-12-14. Their display QC comes from the scene-pinned
 // gallery render, not the 2026-12-08 WMS window. pcadi scored moderate.
 const SCENE_PINNED_QC_KEYS = new Set([
-  'tfidi', 'cctti', 'pcadi', 'wdacsi',
+  'cctti', 'pcadi', 'wdacsi',
   'hsai', 'pcei', 'cduai', 'kcdsi',
 ]);
 
@@ -2189,7 +2190,7 @@ const STRONG_ARTICLE_QC_KEYS = new Set([
   'ttapi',
   'bhdfsi', 'lfmpi', 'saci', 'peti', 'csrc', 'cduai', 'kcdsi',
   'npdefi', 'pdsdi', 'cctti', 'wdacsi', 'ecaci',
-  'hsai', 'pcei', 'tfidi',
+  'hsai', 'pcei',
 ]);
 
 // Evidence level of each live record, from the 2026-12-15 review. This is separate
@@ -2208,7 +2209,6 @@ const LIVE_EVIDENCE = {
   hsai: ['demonstrated', 'Roads, downtown, and bare ground in Houston stand out from tree cover.'],
   pcei: ['demonstrated', 'Milled peat fields stand out from pasture. Ploughed fields respond too.'],
   cctti: ['demonstrated', 'Green fields stand out from bare ones on one spring date.'],
-  tfidi: ['demonstrated', 'The wet coastal margin of the Yellow River Delta stands out.'],
   pcadi: ['demonstrated', 'Phoenix airport runways and some roads stand out, although faintly.'],
   ecaci: ['demonstrated', 'Built-up and dry exposed ground stands out across Phoenix.'],
   ttapi: ['experimental', 'All six published survey points at the FM2 thaw slump lie within 100 m of lit pixels, but none do at a stricter cutoff. Other wet bare ground has not been ruled out.'],

@@ -1,5 +1,34 @@
 # Tasks — Visual Alignment QC
 
+## 2026-12-17 — Withdraw TFIDI to the failed page (GSIA v4.9)
+
+Daniel approved the withdrawal, commit and push on 2026-12-17.
+
+- [x] TFIDI is non-live with its evalscript unchanged.
+- [x] TFIDI has no evidence level.
+- [x] The gallery lists 15 pairs.
+- [x] The failed page lists seventeen records.
+- [x] The rivals page no longer lists TFIDI.
+- [x] The v4.9 supplement differs from v4.8 only in the TFIDI row.
+- [x] The registry reconciles with the v4.9 supplement with zero field differences.
+- [x] npm test passes.
+- [x] The Python tests pass (8 Shapely tests skipped).
+- [x] The gallery, failed and rivals pages load with zero page errors at 1280px and 390px.
+
+## 2026-12-17 — Reference-map test round 2: HSAI, TFIDI, PCADI (local)
+
+Scratch: `.tmp/disposable/reference-maps-2/`
+Rules: `docs/evidence/reference-maps-rules.md`, "Round 2" (written before scoring)
+
+- [x] Sites, scenes, classes and edges were written down before any round-2 score was computed.
+- [x] HSAI has an AUC beside BSI at each of its 3 sites.
+- [x] TFIDI has an AUC beside NDWI at each of its 3 sites.
+- [x] PCADI has an AUC beside low visible brightness at each of its 3 sites.
+- [x] Each site's class preview was checked over True Color. (All nine aligned. In the Yellow River Delta the target is mostly aquaculture ponds and river margin, not only tidal flats.)
+- [x] The new class rules have unit tests.
+- [x] The result is recorded in `docs/evidence/`.
+- [x] Daniel has reviewed the result (2026-12-17: withdraw TFIDI).
+
 ## 2026-12-17 — Withdraw MEPSI to the failed page (GSIA v4.8)
 
 Daniel approved the demotion on 2026-12-17 after the reference-map test.

@@ -55,8 +55,45 @@ class ReferenceScoringTest(unittest.TestCase):
     def test_margin(self):
         self.assertEqual([ref.result(0.95, r) for r in (0.93, 0.945, 0.955, 0.97)], ["wins", "ties", "ties", "loses"])
 
-    def test_both_records_have_three_sites_and_a_rival(self):
-        for key in ("mepsi", "cctti"):
+    def test_cover_classes_split_built_and_bare_from_vegetation(self):
+        wc = np.full((10, 10), 10, "int16")
+        wc[:, 5:] = 50
+        wc[0, 5:] = 60
+        wc[9, :] = 80  # water: in neither class
+        target, background = ref.cover_classes(wc, np.ones((10, 10), bool), edge_px=2)
+        self.assertTrue(target[:9, 7:].all())
+        self.assertFalse(target[:, :7].any())
+        self.assertTrue(background[:9, :3].all())
+        self.assertFalse(background[:, 3:].any())
+        self.assertFalse((target | background)[9].any())
+
+    def test_tidal_classes_leave_out_permanent_water(self):
+        occ = np.zeros((10, 12), "int16")
+        occ[:, 4:8] = 50
+        occ[:, 8:] = 100
+        target, background = ref.tidal_classes(occ, np.ones((10, 12), bool), edge_px=1)
+        self.assertTrue(target[:, 5:8].all())
+        self.assertFalse(target[:, 8:].any())
+        self.assertTrue(background[:, :3].all())
+        self.assertFalse(background[:, 3:].any())
+
+    def test_paved_classes_keep_interiors_and_avoid_built_up(self):
+        paved = np.zeros((12, 12), bool)
+        paved[2:10, 2:10] = True
+        wc = np.full((12, 12), 30, "int16")
+        wc[:, 11] = 50
+        target, background = ref.paved_classes(paved, wc, np.ones((12, 12), bool), edge_px=1)
+        self.assertTrue(target[3:9, 3:9].all())
+        self.assertFalse(target[2].any())
+        self.assertFalse(background[2:10, 2:10].any())
+        self.assertFalse(background[1, 2:10].any() or background[2:10, 1].any())
+        self.assertTrue(background[1, 1])  # diagonal corner is 1.4 pixels away, outside the 1-pixel disk
+        self.assertFalse(background[:, 10:].any())
+        self.assertTrue(background[0, 0])
+
+    def test_every_record_has_three_sites_and_a_rival(self):
+        self.assertEqual(set(ref.SITES), {"mepsi", "cctti", "hsai", "tfidi", "pcadi"})
+        for key in ref.SITES:
             self.assertEqual(len(ref.SITES[key]), 3)
             self.assertIn(key, ref.RIVAL)
             self.assertIn(key, ref.OURS)
