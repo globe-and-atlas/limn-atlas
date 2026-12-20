@@ -18,3 +18,5 @@ docs/evidence/cctti-predict/*.md -text
 docs/evidence/cctti-predict/*.json -text
 docs/evidence/cctti-predict/*.csv -text
 evidence/cctti-predict/**/*.npz binary
+docs/evidence/wheat-blind/* -text
+evidence/wheat-blind/*.npz binary
