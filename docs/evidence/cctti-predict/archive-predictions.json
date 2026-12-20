@@ -1,0 +1,644 @@
+{
+  "protocol": "b0ea63ae23a929e91f9173e1cc2c995eddea85f49d9109b7555be0b69f63afdd",
+  "frames": {
+    "2020-ALT": {
+      "site": "Altus OK",
+      "sample_sha256": "01f9425ed02f1ac286f7d1ec8336c23865863812556745137a46035257dd50d0",
+      "land": 39781,
+      "subset": 16025,
+      "q75": 0.6574394702911377,
+      "rho": -0.35268754683745934,
+      "flag": false
+    },
+    "2020-BEL": {
+      "site": "Belleville IL",
+      "sample_sha256": "c815879d8f5dc20e7a4bd06edb8eb1330f2138889bec9eabf59be73d6eca09e3",
+      "land": 38529,
+      "subset": 13787,
+      "q75": 0.5168282985687256,
+      "rho": -0.16678325245634734,
+      "flag": false
+    },
+    "2020-BOW": {
+      "site": "Bowling Green KY",
+      "sample_sha256": "dc155abc4d1f5434f3fac3730ac120192236af03af9d5f9785858f870b0b2055",
+      "land": 39584,
+      "subset": 9774,
+      "q75": 0.5431605577468872,
+      "rho": -0.41470108873538736,
+      "flag": false
+    },
+    "2020-DOV": {
+      "site": "Dover DE",
+      "sample_sha256": "ef2aa0c960dfb311dee5968c110a61377e6972a770b8b4d8e4cbbf0704fcacf9",
+      "land": 38793,
+      "subset": 3718,
+      "q75": 0.7084805965423584,
+      "rho": -0.10859924046024219,
+      "flag": false
+    },
+    "2020-DYE": {
+      "site": "Dyersburg TN",
+      "sample_sha256": "dff06720181113f4e2f86cee7d653aa16bb1ee9d3e3fa9cf3227ce815852769c",
+      "land": 37723,
+      "subset": 11417,
+      "q75": 0.724751353263855,
+      "rho": -0.09174219149845969,
+      "flag": false
+    },
+    "2020-FIN": {
+      "site": "Bucyrus OH",
+      "sample_sha256": "cb8f740ede6cc7faabd34497cea33eab5c6852f6b24c3f2f91e6880c9eebd942",
+      "land": 36078,
+      "subset": 26864,
+      "q75": 0.27891939878463745,
+      "rho": -0.7301223085896088,
+      "flag": true
+    },
+    "2020-FOR": {
+      "site": "Fort Wayne IN",
+      "sample_sha256": "bb5c47a6bba14796071f21dc45078eb6968057277e8080790f876415ae688fab",
+      "land": 35388,
+      "subset": 18663,
+      "q75": 0.4834790527820587,
+      "rho": -0.27984783142066516,
+      "flag": false
+    },
+    "2020-GAR": {
+      "site": "Garden City KS",
+      "sample_sha256": "17ef8b0c34befbc78d243b2d1b47f02a630cd06fa8966f96ea0a4559f58a466c",
+      "land": 39989,
+      "subset": 35086,
+      "q75": 0.20449203252792358,
+      "rho": -0.4532237262825983,
+      "flag": true
+    },
+    "2020-GTF": {
+      "site": "Great Falls MT",
+      "sample_sha256": "fee3548c722197b38a3a0f9f2e4a580c1bc383951fdd21b162d5da81a9eeb991",
+      "land": 39713,
+      "subset": 37012,
+      "q75": 0.27052488923072815,
+      "rho": -0.47125298449967484,
+      "flag": true
+    },
+    "2020-HAY": {
+      "site": "Hays KS",
+      "sample_sha256": "404b7f0f5718d8f1a32deb38cf1317b5709d917dad72c31eca596b989a272823",
+      "land": 39942,
+      "subset": 31453,
+      "q75": 0.3253924250602722,
+      "rho": -0.3722713665868161,
+      "flag": false
+    },
+    "2020-JON": {
+      "site": "Jonesboro AR",
+      "sample_sha256": "c3a060b66b1dada28b47f86eac64194b04ecedbb245f1079cf081a3151333475",
+      "land": 39619,
+      "subset": 28922,
+      "q75": 0.3670206367969513,
+      "rho": -0.0884843684143346,
+      "flag": false
+    },
+    "2020-KIN": {
+      "site": "Kinston NC",
+      "sample_sha256": "31826920db0a20aff75c886095b3cfea34a526e1650772b37679e0d7f1a32081",
+      "land": 38832,
+      "subset": 6540,
+      "q75": 0.6334053874015808,
+      "rho": -0.23380104945165237,
+      "flag": false
+    },
+    "2020-MCC": {
+      "site": "McCook NE",
+      "sample_sha256": "1aae993c006aa288f2bc7f41427dfe27ae23cfc90ff317b9854517a3bff328e7",
+      "land": 39377,
+      "subset": 35392,
+      "q75": 0.2198084592819214,
+      "rho": -0.6352890941646661,
+      "flag": true
+    },
+    "2020-MCP": {
+      "site": "McPherson KS",
+      "sample_sha256": "3bff685910de8ce2096f932876ee53c6320529c3373ffa865544717598b405bb",
+      "land": 39588,
+      "subset": 22843,
+      "q75": 0.49643048644065857,
+      "rho": -0.3495079940697361,
+      "flag": false
+    },
+    "2020-PER": {
+      "site": "Perryton TX",
+      "sample_sha256": "cc9c1abd9c4251ac32c1cbb752e6e9c6e5b6c07c39bdbd2608c887eae0a663ec",
+      "land": 40000,
+      "subset": 35975,
+      "q75": 0.22308941185474396,
+      "rho": -0.3737542215889644,
+      "flag": true
+    },
+    "2020-PIR": {
+      "site": "Onida SD",
+      "sample_sha256": "ada81ccd1efbea3d5193b7fd42091900cc4a639e7bab6ef0a7f23c4924ce37a8",
+      "land": 38761,
+      "subset": 31336,
+      "q75": 0.3051118552684784,
+      "rho": -0.4119194263034252,
+      "flag": false
+    },
+    "2020-SAG": {
+      "site": "Saginaw MI",
+      "sample_sha256": "1b1cd8e05b2e2b9717404823641fe08f22f40be7761c88043411d941176b2aa9",
+      "land": 37330,
+      "subset": 21289,
+      "q75": 0.39973190426826477,
+      "rho": -0.1476160785122733,
+      "flag": false
+    },
+    "2020-SAL": {
+      "site": "Salisbury MD",
+      "sample_sha256": "210a13efb942bedc6d749553b80f0f77faa10961e92dbcd7664012b90f29bb1d",
+      "land": 34685,
+      "subset": 2226,
+      "q75": 0.7063829898834229,
+      "rho": -0.08913289125674832,
+      "flag": false
+    },
+    "2020-SID": {
+      "site": "Sidney NE",
+      "sample_sha256": "b2e8213a79cf6e6985705bbedc06742d8755c4cc701732d805791fadfeb5e8be",
+      "land": 39998,
+      "subset": 38929,
+      "q75": 0.19258169829845428,
+      "rho": -0.5047983132472845,
+      "flag": true
+    },
+    "2020-VAN": {
+      "site": "Vandalia IL",
+      "sample_sha256": "4603a520dca7728dd7fcf33dec716c746e5141db794e0bfdf9e0c1e413b1177b",
+      "land": 38820,
+      "subset": 21329,
+      "q75": 0.5435865521430969,
+      "rho": -0.4783449869829909,
+      "flag": false
+    },
+    "2020-VER": {
+      "site": "Vernon TX",
+      "sample_sha256": "127a0edca9a823028cddc3d05a79dbbb51e467af4f56607ec6340775357130f6",
+      "land": 39773,
+      "subset": 15318,
+      "q75": 0.5915417671203613,
+      "rho": -0.48329359931081767,
+      "flag": false
+    },
+    "2020-VIN": {
+      "site": "Vincennes IN",
+      "sample_sha256": "071f54ad3c74ef93c117ca9684b897ddf362535b80c41c88b2bc47fc3747a501",
+      "land": 39020,
+      "subset": 20139,
+      "q75": 0.568345308303833,
+      "rho": -0.24525937346556925,
+      "flag": false
+    },
+    "2020-WIN": {
+      "site": "Winner SD",
+      "sample_sha256": "5b77fffc60a0e2343b095800777a4a486b4d965570513d66b14cf4f73ab20631",
+      "land": 39882,
+      "subset": 23018,
+      "q75": 0.4341470003128052,
+      "rho": -0.20484078772971753,
+      "flag": false
+    },
+    "2020-YUM": {
+      "site": "Yuma CO",
+      "sample_sha256": "b937c0cf96d1857127960fc3bcf89b27d35ecddf5010f39f58c3c662d1e718cd",
+      "land": 39982,
+      "subset": 36020,
+      "q75": 0.20269463956356049,
+      "rho": -0.17607905065636417,
+      "flag": false
+    },
+    "2021-ALT": {
+      "site": "Altus OK",
+      "sample_sha256": "003a6c9e0409db4b333853ac3b472a0731153701fb955841d78f813297c769c3",
+      "land": 39871,
+      "subset": 16903,
+      "q75": 0.5512439012527466,
+      "rho": -0.22058166420782935,
+      "flag": false
+    },
+    "2021-BEL": {
+      "site": "Belleville IL",
+      "sample_sha256": "5f62b9f1110dd9b1684e74fb602add0a04ee0c98839cfc496f18efc0c93e053c",
+      "land": 39541,
+      "subset": 17052,
+      "q75": 0.7446454167366028,
+      "rho": -0.25576795418668824,
+      "flag": false
+    },
+    "2021-BOW": {
+      "site": "Bowling Green KY",
+      "sample_sha256": "19c52b5fbf9851de00ed36e8470e1f283ae1e1b1853ef5480d6efc84bbac4af5",
+      "land": 39796,
+      "subset": 8455,
+      "q75": 0.7382363677024841,
+      "rho": -0.27910888218020047,
+      "flag": false
+    },
+    "2021-DOV": {
+      "site": "Dover DE",
+      "sample_sha256": "498d69199f6779e3c8a65b3e0d7a4c638936155e4dafc54e8433206fdcb4df6c",
+      "land": 39411,
+      "subset": 5936,
+      "q75": 0.5884242057800293,
+      "rho": -0.27141500455237855,
+      "flag": false
+    },
+    "2021-DYE": {
+      "site": "Dyersburg TN",
+      "sample_sha256": "190b7508dc84cbec21e51b5acde8cbe733491d76243007d469173fd685fa6d1f",
+      "land": 37204,
+      "subset": 15753,
+      "q75": 0.4137166440486908,
+      "rho": 0.09993998528549995,
+      "flag": false
+    },
+    "2021-FIN": {
+      "site": "Bucyrus OH",
+      "sample_sha256": "1625ca98a7d581c8190cf8e73891f08df9310ac748929d8c1242c281dacbc448",
+      "land": 39762,
+      "subset": 29556,
+      "q75": 0.35220515727996826,
+      "rho": -0.21143328800353925,
+      "flag": false
+    },
+    "2021-FOR": {
+      "site": "Fort Wayne IN",
+      "sample_sha256": "ca3d00c070d57a329f40a28f8a59bba51691b427541aabd1437d5ccc3900105c",
+      "land": 32972,
+      "subset": 15220,
+      "q75": 0.5438826084136963,
+      "rho": -0.34999190808580743,
+      "flag": false
+    },
+    "2021-GAR": {
+      "site": "Garden City KS",
+      "sample_sha256": "bc68bb6bcdf9ad2deebcbfaefd666f8f540d734f10ad191de511702df3a8284b",
+      "land": 39992,
+      "subset": 25238,
+      "q75": 0.6463617086410522,
+      "rho": -0.4974359757014904,
+      "flag": false
+    },
+    "2021-GTF": {
+      "site": "Great Falls MT",
+      "sample_sha256": "9063f9f330674741799261c2ed7078f527a367b2aa916a40d7493a135cd968bb",
+      "land": 37923,
+      "subset": 28923,
+      "q75": 0.34398481249809265,
+      "rho": -0.5752490968505632,
+      "flag": false
+    },
+    "2021-HAY": {
+      "site": "Hays KS",
+      "sample_sha256": "64060c673c527105cfe9eb293195f787769f6f50fd39866255727667e1438fea",
+      "land": 39965,
+      "subset": 34232,
+      "q75": 0.24187546968460083,
+      "rho": -0.35427682310727376,
+      "flag": true
+    },
+    "2021-JON": {
+      "site": "Jonesboro AR",
+      "sample_sha256": "33f4c89dfe842b395d3b3da66b5a831d876d325e7f5a4abdaafc0f9d4acffe53",
+      "land": 36434,
+      "subset": 22793,
+      "q75": 0.39497947692871094,
+      "rho": -0.15574698046307764,
+      "flag": false
+    },
+    "2021-KIN": {
+      "site": "Kinston NC",
+      "sample_sha256": "83ff29f283016816b037a555517fee81082efec32f4eed8848a4f079f3911249",
+      "land": 39483,
+      "subset": 11837,
+      "q75": 0.6569958925247192,
+      "rho": -0.3636231929480395,
+      "flag": false
+    },
+    "2021-MCC": {
+      "site": "McCook NE",
+      "sample_sha256": "c17b5ea47d0a73e0a3cc225b76901911eeace845b20ec9aa44363240ffd4aa49",
+      "land": 39584,
+      "subset": 32078,
+      "q75": 0.30125463008880615,
+      "rho": -0.5840720180528179,
+      "flag": false
+    },
+    "2021-MCP": {
+      "site": "McPherson KS",
+      "sample_sha256": "00a3aa961b67301bd891bd098ad31239d962a548e9aca84e330d4e8318c5dc6a",
+      "land": 39764,
+      "subset": 16646,
+      "q75": 0.8044087886810303,
+      "rho": -0.4050954975915931,
+      "flag": false
+    },
+    "2021-PER": {
+      "site": "Perryton TX",
+      "sample_sha256": "5a1f102af32ffb002e57b6a81ca9ea997cf08b32e5e54cf61af020c14a306352",
+      "land": 39969,
+      "subset": 30095,
+      "q75": 0.3472718298435211,
+      "rho": -0.16976460278527752,
+      "flag": false
+    },
+    "2021-PIR": {
+      "site": "Onida SD",
+      "sample_sha256": "4ca85f113fcdb2c306db2cc2d21cff15a68e040c0630240299185405187c4a00",
+      "land": 37484,
+      "subset": 34984,
+      "q75": 0.23622718453407288,
+      "rho": -0.5393886750807817,
+      "flag": true
+    },
+    "2021-SAG": {
+      "site": "Saginaw MI",
+      "sample_sha256": "235c673f9a08d4c3b26b475d600718482511bd39ad90601570eab98a9fde503b",
+      "land": 38977,
+      "subset": 16301,
+      "q75": 0.6941125988960266,
+      "rho": -0.24616517882410185,
+      "flag": false
+    },
+    "2021-SAL": {
+      "site": "Salisbury MD",
+      "sample_sha256": "919ab94880e908c52e7b2d19f7921a9b4a707d58f238d87b0adab02654aba573",
+      "land": 36808,
+      "subset": 3233,
+      "q75": 0.6807398796081543,
+      "rho": 0.018872391813998725,
+      "flag": false
+    },
+    "2021-SID": {
+      "site": "Sidney NE",
+      "sample_sha256": "0fecb87ab9945db9b158f69dfe50f77e14b985c889ad869c7595c8529820ab0a",
+      "land": 39997,
+      "subset": 39114,
+      "q75": 0.18114952743053436,
+      "rho": -0.33602988170893755,
+      "flag": true
+    },
+    "2021-VAN": {
+      "site": "Vandalia IL",
+      "sample_sha256": "cf576eef6f5ce21ce07fb9fb35f4bda44cccff8845ac7960a92f4eba67dd518d",
+      "land": 39642,
+      "subset": 19007,
+      "q75": 0.7268569469451904,
+      "rho": -0.2888760290793032,
+      "flag": false
+    },
+    "2021-VER": {
+      "site": "Vernon TX",
+      "sample_sha256": "bc6ded50c6aed10b72797dab22c28695630ca6be8fc22d4e27110087fde1312f",
+      "land": 39978,
+      "subset": 17421,
+      "q75": 0.5368483066558838,
+      "rho": -0.23164407480075108,
+      "flag": false
+    },
+    "2021-VIN": {
+      "site": "Vincennes IN",
+      "sample_sha256": "6731ac3ff4f58b94ed521ce822c499073d455dd8a8cf39ac7033ee413ff6eac8",
+      "land": 39216,
+      "subset": 20990,
+      "q75": 0.704958975315094,
+      "rho": -0.18891531482883966,
+      "flag": false
+    },
+    "2021-WIN": {
+      "site": "Winner SD",
+      "sample_sha256": "b0f01acdad1724c1d5dba30faac415de6d25fc4042585f64c4249aad9f45f0dd",
+      "land": 39668,
+      "subset": 27620,
+      "q75": 0.37386250495910645,
+      "rho": -0.415303756128397,
+      "flag": false
+    },
+    "2021-YUM": {
+      "site": "Yuma CO",
+      "sample_sha256": "6f8494ba0a338b03bb1a5362c9677c8c08428087b651b8c42b26046dc2bb417f",
+      "land": 39976,
+      "subset": 34146,
+      "q75": 0.2132052481174469,
+      "rho": -0.20998989082934438,
+      "flag": false
+    },
+    "2022-CO": {
+      "site": "Eastern Colorado CO",
+      "sample_sha256": "d16b5df6392f3861c5e91e9dd81e735befb4b60d9ea725506f2b199225275c8d",
+      "land": 39995,
+      "subset": 34913,
+      "q75": 0.16605165600776672,
+      "rho": -0.3211012242333051,
+      "flag": true
+    },
+    "2022-KY": {
+      "site": "Hopkinsville KY",
+      "sample_sha256": "2c78dbc8b984e82b2491e95e8c34f35bd6748cbb955dd53a8e467e28597149d4",
+      "land": 39863,
+      "subset": 17439,
+      "q75": 0.5208216309547424,
+      "rho": -0.3700726860514026,
+      "flag": false
+    },
+    "2022-MD": {
+      "site": "Eastern Shore MD",
+      "sample_sha256": "4359de9dc237ef063a1740baa0a8033c4e90a90da4a9b5a6bdec92157a24af04",
+      "land": 37448,
+      "subset": 6678,
+      "q75": 0.5992377996444702,
+      "rho": -0.21654487551416757,
+      "flag": false
+    },
+    "2022-MI": {
+      "site": "Thumb MI",
+      "sample_sha256": "7d5187beca5e4d546b4d896bc4bbf719a8578d40a94e80b21a15573d4ba2e30d",
+      "land": 39811,
+      "subset": 19497,
+      "q75": 0.5439427495002747,
+      "rho": -0.557845163528166,
+      "flag": false
+    },
+    "2022-MO": {
+      "site": "Missouri Bootheel MO",
+      "sample_sha256": "0b27c474bdf79dc9a00b52bce09bf80f0ffacb896cb68c1f0838a4eae91a9611",
+      "land": 38122,
+      "subset": 21828,
+      "q75": 0.39739346504211426,
+      "rho": 0.15406232230808617,
+      "flag": false
+    },
+    "2022-MT": {
+      "site": "North central Montana MT",
+      "sample_sha256": "ccead51a0b05d779f1f7d5b3af49da3f3d176e7e46c5d1a3a691d7a8926b85c5",
+      "land": 33896,
+      "subset": 33044,
+      "q75": 0.2282329797744751,
+      "rho": -0.27478103516741903,
+      "flag": true
+    },
+    "2022-NE": {
+      "site": "South central Nebraska NE",
+      "sample_sha256": "e7f458b64423a6f9fec03b512661620d3303876da6317a4f08975860e46d0bd7",
+      "land": 39795,
+      "subset": 38872,
+      "q75": 0.23754096031188965,
+      "rho": -0.5198408099054797,
+      "flag": true
+    },
+    "2022-OH": {
+      "site": "Northwest Ohio OH",
+      "sample_sha256": "2507ddf9712eccc4c3b16b07d014c0fb66dd3d884c8ec034e8063bbf067c4b35",
+      "land": 39611,
+      "subset": 31052,
+      "q75": 0.3238025903701782,
+      "rho": -0.3839324448328372,
+      "flag": false
+    },
+    "2022-OK": {
+      "site": "Enid OK",
+      "sample_sha256": "2a58508bb4708a5603338ae264a39a9ad86cc053aab8bf131709f158d4d6fb91",
+      "land": 39937,
+      "subset": 26219,
+      "q75": 0.3991255462169647,
+      "rho": -0.15059846205920543,
+      "flag": false
+    },
+    "2022-SD": {
+      "site": "Central South Dakota SD",
+      "sample_sha256": "530ac309bc6cecd425e29e86e947c30ee53093a01278c7d4b860c4d5314f220f",
+      "land": 36443,
+      "subset": 36012,
+      "q75": 0.2384188175201416,
+      "rho": 0.21405029285794977,
+      "flag": false
+    },
+    "2022-TX": {
+      "site": "Texas Panhandle TX",
+      "sample_sha256": "b7fea2ca96bd309ef192358c43744bb51e768e04ae8757784fb5327a1e675b29",
+      "land": 39952,
+      "subset": 39153,
+      "q75": 0.1769351363182068,
+      "rho": -0.3926031960551994,
+      "flag": true
+    },
+    "2023-CO": {
+      "site": "Eastern Colorado CO",
+      "sample_sha256": "8d60e1bfd7fc661a1a5a00316fd838b82d26624c5788170353c731875729ef46",
+      "land": 39997,
+      "subset": 37739,
+      "q75": 0.17171716690063477,
+      "rho": -0.08350179428311395,
+      "flag": false
+    },
+    "2023-KY": {
+      "site": "Hopkinsville KY",
+      "sample_sha256": "1062933bb4dcb22b8fd500b76a856aa696c53e8cd2ffae9a6e27fa790dee1e99",
+      "land": 39723,
+      "subset": 10718,
+      "q75": 0.7745091915130615,
+      "rho": -0.2289016029327484,
+      "flag": false
+    },
+    "2023-MD": {
+      "site": "Eastern Shore MD",
+      "sample_sha256": "60ae8b8984bd75a1e0277cb3b085f4213896a32dc9d021b172a355368605ea82",
+      "land": 36788,
+      "subset": 7667,
+      "q75": 0.7106624245643616,
+      "rho": -0.5108747427866335,
+      "flag": false
+    },
+    "2023-MI": {
+      "site": "Thumb MI",
+      "sample_sha256": "64d7d9a86b7ab7ac55fdba2e3a847ecbec8020f7cb45d56027202bf122830099",
+      "land": 39753,
+      "subset": 24538,
+      "q75": 0.41054850816726685,
+      "rho": -0.6455351217677111,
+      "flag": false
+    },
+    "2023-MO": {
+      "site": "Missouri Bootheel MO",
+      "sample_sha256": "f2a2cf7f728caee944781fe42b0589fe0a993857f91aa68860c480daaa0c1717",
+      "land": 35463,
+      "subset": 20590,
+      "q75": 0.41126328706741333,
+      "rho": 0.0826530107168233,
+      "flag": false
+    },
+    "2023-MT": {
+      "site": "North central Montana MT",
+      "sample_sha256": "f6a3b5bda7ef3403de8441c717c6a2d525fcfb123dc8e6b4a68588fd7acf04f4",
+      "land": 39508,
+      "subset": 19861,
+      "q75": 0.44218915700912476,
+      "rho": -0.5336428605956809,
+      "flag": false
+    },
+    "2023-NE": {
+      "site": "South central Nebraska NE",
+      "sample_sha256": "9abee3adcb6186fb0c985a3a26b3fbe4f66929d599f39693b62da5d14604dfa1",
+      "land": 39977,
+      "subset": 35073,
+      "q75": 0.28249886631965637,
+      "rho": -0.5887494277577329,
+      "flag": true
+    },
+    "2023-OH": {
+      "site": "Northwest Ohio OH",
+      "sample_sha256": "8b0ac1a4f81ba907e8ab9bae2cce4b6e158b78fe4ea496da253b01b046a4d5f2",
+      "land": 39825,
+      "subset": 27595,
+      "q75": 0.38986262679100037,
+      "rho": -0.5997156882735643,
+      "flag": false
+    },
+    "2023-OK": {
+      "site": "Enid OK",
+      "sample_sha256": "e7fa5cf9f5b63aa502c9b7f6793d95e47c8fa592e1554380abdbd320a15ffdf4",
+      "land": 39803,
+      "subset": 13025,
+      "q75": 0.6433088779449463,
+      "rho": -0.1678759256791001,
+      "flag": false
+    },
+    "2023-OR": {
+      "site": "Pendleton OR",
+      "sample_sha256": "6d7f8c1f7487bd7b71408ccfbee5be4653412e44d594e62ba3b779335c490dab",
+      "land": 39373,
+      "subset": 16162,
+      "q75": 0.4833379089832306,
+      "rho": -0.4625161490802648,
+      "flag": false
+    },
+    "2023-SD": {
+      "site": "Central South Dakota SD",
+      "sample_sha256": "44198bd1c0d795bc238ec4a85e3aad4ee34a2726673f7a373f9459de2b892852",
+      "land": 38560,
+      "subset": 15017,
+      "q75": 0.463372141122818,
+      "rho": -0.3340087354296554,
+      "flag": false
+    },
+    "2023-TX": {
+      "site": "Texas Panhandle TX",
+      "sample_sha256": "8acc6c1c5d211280b013b3c65966c8ed993ab9d7ed15952d40e70aabfe3ea91b",
+      "land": 39977,
+      "subset": 38600,
+      "q75": 0.17401963472366333,
+      "rho": -0.22379100422579007,
+      "flag": false
+    }
+  }
+}
