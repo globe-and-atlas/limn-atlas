@@ -2,6 +2,12 @@
 
 Record deterministic errors, root causes, and fixes here.
 
+## 2026-12-20 — Sentinel-2 reads and coastal grid checks
+
+- Earth Search range reads for some compressed blocks stalled or returned a RasterioIOError. An alternate archive held a different processing of the same scene. Keep the intended object, read smaller ranges with version and length checks, then use the original Rasterio warp. The 2020 Conrad scene matched all seven earlier arrays. See `execution/cctti_ranges.py` and `tests/test_cctti_ranges.py`.
+- The 95% nonzero mosaic check in `execution/cctti_cdl_mirror.py` rejected Cambridge where the map includes substantial unlabeled water. With a second delivery of the annual USDA map, verify grid alignment, nonzero labels and the entire native interior. CropScape supplied 1,386 extra zero cells in the outermost row or column each year. Verify the final projected study grid exactly. Without a cross-check keep the existing 95% requirement.
+- Subtracting 0.74 from 0.75 in float64 can put a true boundary tie narrowly above 0.01. `execution/cctti_rivals.py` uses one float64 epsilon of slack in the paired and annual classifications. Both signs are covered in `tests/test_cctti_rivals.py`.
+
 ## 2026-12-08 — Scene selection favored clear tile edges
 
 - **Error:** The first static gallery paired correctly matched scenes with severe no-data gaps inside the bookmark extent.

@@ -282,41 +282,41 @@ def frame_for(record: dict | None, centre: tuple[float, float] | None) -> tuple[
     return crs, bounds, [min(lons), min(lats), max(lons), max(lats)]
 
 
-def warp(href: str, crs: str, bounds: tuple, nearest: bool, nodata: float = 0) -> np.ndarray:
+def warp(href: str, crs: str, bounds: tuple, nearest: bool, nodata: float = 0, *, opener=None) -> np.ndarray:
     import rasterio
     from rasterio.enums import Resampling
     from rasterio.transform import from_bounds
     from rasterio.vrt import WarpedVRT
 
     width, height = int(round((bounds[2] - bounds[0]) / PIXEL)), int(round((bounds[3] - bounds[1]) / PIXEL))
-    with rasterio.open(href) as src, WarpedVRT(src, crs=crs, transform=from_bounds(*bounds, width, height), width=width, height=height,
+    with (opener or rasterio.open)(href) as src, WarpedVRT(src, crs=crs, transform=from_bounds(*bounds, width, height), width=width, height=height,
                                                nodata=nodata, resampling=Resampling.nearest if nearest else Resampling.average) as vrt:
         return vrt.read(1)
 
 
-def boa_offset(item) -> float:
+def boa_offset(item, *, opener=None) -> float:
     """Same rule as the rivals page: remove the 1000 offset unless the archive already did."""
     import rasterio
 
     if float(item.properties.get("s2:processing_baseline") or 0) < 4 or item.properties.get("earthsearch:boa_offset_applied"):
         return 0.0
-    with rasterio.open(item.assets["blue"].href) as src:
+    with (opener or rasterio.open)(item.assets["blue"].href) as src:
         sample = src.read(1, out_shape=(src.height // 32, src.width // 32))
     return 0.0 if (sample[sample > 0] < 1000).mean() > 0.001 else 1000.0
 
 
-def read_scene(items: list, crs: str, bounds: tuple) -> tuple[dict, list[str]]:
+def read_scene(items: list, crs: str, bounds: tuple, *, opener=None) -> tuple[dict, list[str]]:
     """Bands on the grid, filled from the items in order (tiles of one pass, or one tile)."""
     out: dict[str, np.ndarray] = {}
     used = []
     for item in items:
-        got = {b: warp(item.assets[a].href, crs, bounds, nearest=b == "SCL").astype("float32") for b, a in ASSETS.items()}
+        got = {b: warp(item.assets[a].href, crs, bounds, nearest=b == "SCL", opener=opener).astype("float32") for b, a in ASSETS.items()}
         if not out:
             out = {b: np.zeros_like(v) for b, v in got.items()}
         fill = (out["SCL"] == 0) & np.all([v > 0 for v in got.values()], axis=0)
         if not fill.any():
             continue
-        offset = boa_offset(item)
+        offset = boa_offset(item, opener=opener)
         for band, value in got.items():
             out[band][fill] = value[fill] if band == "SCL" else (value[fill] - offset) / 10000
         used.append(item.id)
@@ -343,7 +343,7 @@ def pass_of(item_id: str) -> tuple[str, str]:
 
 
 def pick_scene(window: tuple[str, str], crs: str, bounds: tuple, box: list[float],
-               *, audit: list[dict] | None = None) -> tuple[dict, list[str], list[str]]:
+               *, audit: list[dict] | None = None, opener=None) -> tuple[dict, list[str], list[str]]:
     """Lowest tile cloud first, earlier on a tie; first one covering the frame with 80%+ kept classes."""
     from pystac_client import Client
 
@@ -361,13 +361,13 @@ def pick_scene(window: tuple[str, str], crs: str, bounds: tuple, box: list[float
         group = [item, *others]
         scl = np.zeros(1)
         for tile in group:
-            part = warp(tile.assets["scl"].href, crs, bounds, nearest=True)
+            part = warp(tile.assets["scl"].href, crs, bounds, nearest=True, opener=opener)
             scl = part if scl.size == 1 else np.where(scl == 0, part, scl)
         cover, kept = float((scl > 0).mean()), float(np.isin(scl, KEEP_SCL).mean())
         if audit is not None:
             audit.append(dict(ids=[tile.id for tile in group], coverage=cover, kept=kept))
         if cover >= MIN_COVER and kept >= MIN_CLASS_SHARE:
-            bands, used = read_scene(group, crs, bounds)
+            bands, used = read_scene(group, crs, bounds, opener=opener)
             return bands, used, rejected
         rejected.append(f"{pass_key} cover {cover:.2f} kept {kept:.2f}")
     raise RuntimeError(f"no scene in {window} passes the frame rule")

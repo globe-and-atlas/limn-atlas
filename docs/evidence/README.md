@@ -24,6 +24,10 @@ These are exploratory tests, not independent validation. Every record stays belo
 
 These examples reproduce three distinct effects. A lower bound creates ties, a gate suppresses otherwise informative observations, and multiplication changes the ranking differently depending on other terms. They do not justify a universal explanation or a new winning formula. Means are unweighted across sites within each question. AUC and Spearman correlation measure different quantities. Differences are descriptive, with no generalization intervals. The original reference-map verdicts below retain their 0.01 margin.
 
+## Does simplified CCTTI beat soil-adjusted standards?
+
+[The SAVI and MSAVI2 comparison](cctti-rivals/README.md) tested 24 new locations over two springs. Simplified CCTTI scored 0.00429 AUC above SAVI and 0.00622 above MSAVI2 on average. Both uncertainty intervals included zero. Only 2 of 45 cases beat both standards by more than 0.01. The [earlier work search](cctti-rivals/novelty.md) found related formulas and left priority unresolved.
+
 ## Can soil and vegetation predict when the adjustment helps?
 
 [The condition study](cctti-conditions/README.md) froze 48 image-based decisions before scoring 24 new locations in 2020 and 2021. Of the 46 eligible pairs, the adjustment improved 37 scores. Five gains exceeded 0.01 AUC. Choosing by condition trailed always adjusting by 0.00122 AUC on average. The rule failed the planned test for consistently larger gains.

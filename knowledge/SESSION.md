@@ -1,5 +1,19 @@
 # Session Log
 
+## 2026-12-20 — Simplified CCTTI versus soil-adjusted standards
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: pending
+Goal: assess prior art and compare the threshold-free variant against SAVI and MSAVI2 at unseen locations.
+Status: verified locally, no push or live formula change. The protocol commit 550f1a9 preceded acquisition. See docs/evidence/cctti-rivals/README.md and novelty.md. Prior art includes NDVIc and positive BSI. No independent exact match located. Priority remains open.
+- 45 usable images across 24 new locations, 3 exclusions in 2020. Mean AUC differences +0.00429 vs SAVI and +0.00622 vs MSAVI2. Both 97.5% intervals included zero. Only Conrad 2020 and Lewistown 2021 beat both by more than 0.01. NDVI control +0.00265, descriptive. Retain experimental status.
+- All 48 planned Planetary Computer grids were used. Both Cambridge study grids matched CropScape. A bounded reader reproduced the seven Conrad arrays before resuming stalled Earth Search reads. A separate AI calculation reproduced 270 AUCs, intervals and the chart. 94 Python tests and 5 JavaScript tests passed. Offline replay matched all three outputs byte for byte.
+- Preserved 148 verified files (546 MiB) in ignored evidence/originals-rivals-20261220/. Removed 657,123,650 bytes of duplicates and checks from .tmp/disposable/cctti-rivals-20261220/, leaving the cleanup marker.
+
+S.D.G.: Atlas readers can see how much the soil adjustment earns against two established alternatives at new locations.
+Feynman gap: The two largest gains occurred in Montana in different springs. We cannot yet predict their return or confirm the actual crop cover on those dates.
+
 ## 2026-12-20 — CCTTI condition prediction
 Agent: OpenAI Codex
 Handoff-from: OpenAI Codex
@@ -481,3 +495,5 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-20 12:20 — commit: Freeze the CCTTI condition predictor and two-year holdout before acquisition | docs/evidence/cctti-conditions/protocol.md
 - 2026-12-20 12:25 — commit: Record 48 label-free decisions before evaluating crop separation | .gitattributes,docs/evidence/cctti-conditions/predictions.json,evidence/cctti-conditions/clay/manifest.json,evidence/cctti-conditions/clay/samples.npz,evidence/cctti-conditions/land/2020-ALT.npz
 - 2026-12-20 12:29 — commit: Record Bucyrus brightness concern before scoring and retain the frozen test | docs/evidence/cctti-conditions/quality-control.md
+- 2026-12-20 12:39 — commit: Evaluate the frozen soil and vegetation rule on 46 paired comparisons | docs/evidence/README.md,docs/evidence/cctti-conditions/README.md,docs/evidence/cctti-conditions/conditions.svg,docs/evidence/cctti-conditions/crop-sources.json,docs/evidence/cctti-conditions/inputs.json
+- 2026-12-20 13:18 — commit: Freeze simplified CCTTI versus SAVI and MSAVI2 on 24 new locations before acquisition | docs/evidence/cctti-rivals/protocol.md

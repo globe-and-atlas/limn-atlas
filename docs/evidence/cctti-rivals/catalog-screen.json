@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/awesome-spectral-indices/awesome-spectral-indices/0.12.0/output/spectral-indices-dict.json",
+    "sha256": "82876d1a8dfabb6d876d714aed499d2998fbd09a1e67fca448c43472729bf026",
+    "count": 280,
+    "band_supersets": [
+      "ANDWI",
+      "BI",
+      "CI1SWIR",
+      "CI2SWIR",
+      "NBSIMS"
+    ],
+    "named_references": [],
+    "exact_band_sets": [
+      "BI"
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/awesome-spectral-indices/awesome-spectral-indices/main/output/v1/spectral-indices-dict.json",
+    "sha256": "11720128980c7ecda8489a6d15d32596632b30513ec9281e11f4d202984acee8",
+    "count": 340,
+    "band_supersets": [
+      "ANDWI",
+      "BI",
+      "CI1SWIR",
+      "CI2SWIR",
+      "NBSIMS",
+      "TMTCbrightness",
+      "TMTCfifth",
+      "TMTCfourth",
+      "TMTCgreenness",
+      "TMTCsixth",
+      "TMTCwetness",
+      "VAWI",
+      "VAWIND",
+      "VAWIlog",
+      "VAWInorm",
+      "VAWIweighted"
+    ],
+    "named_references": [],
+    "exact_band_sets": [
+      "BI",
+      "VAWI",
+      "VAWIND",
+      "VAWIlog",
+      "VAWInorm",
+      "VAWIweighted"
+    ]
+  }
+]

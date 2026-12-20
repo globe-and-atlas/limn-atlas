@@ -47,7 +47,7 @@ def sites() -> dict[str, dict]:
     return dict(sorted(result.items()))
 
 
-def fetch_one(task: tuple) -> bool:
+def fetch_one(task: tuple, *, protocol: str = PROTOCOL, opener=None) -> bool:
     key, spec, cache, layer = task
     folder = cache / key
     folder.mkdir(exist_ok=True, parents=True)
@@ -55,7 +55,7 @@ def fetch_one(task: tuple) -> bool:
     failures = folder / f'{layer}-retry.txt'
     if path.exists():
         with np.load(path) as z:
-            if str(z['protocol']) != PROTOCOL or str(z['key']) != key:
+            if str(z['protocol']) != protocol or str(z['key']) != key:
                 raise ValueError(f'{key}: stale cache')
         return True
     crs, bounds, box = ref.frame_for(None, (spec['lat'], spec['lon']))
@@ -66,14 +66,14 @@ def fetch_one(task: tuple) -> bool:
             else:
                 audit = []
                 try:
-                    b, ids, _ = ref.pick_scene(tuple(spec['window']), crs, bounds, box, audit=audit)
+                    b, ids, _ = ref.pick_scene(tuple(spec['window']), crs, bounds, box, audit=audit, opener=opener)
                     values = dict(**b, ids=ids, audit=json.dumps(audit))
                 except RuntimeError as exc:
-                    if 'no scene in' not in str(exc):
+                    if 'no scene in' not in str(exc) or not audit:
                         raise
                     values = dict(exclusion='No qualifying scene', audit=json.dumps(audit))
             temp = path.with_suffix('.part.npz')
-            np.savez_compressed(temp, **values, protocol=PROTOCOL, key=key)
+            np.savez_compressed(temp, **values, protocol=protocol, key=key)
             temp.replace(path)
             print(key, layer, values.get('exclusion', 'OK'), flush=True)
             return True

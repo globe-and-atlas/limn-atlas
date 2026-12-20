@@ -1,0 +1,421 @@
+{
+  "eligible": 45,
+  "locations": 24,
+  "excluded": [
+    "2020-CAM",
+    "2020-FRE",
+    "2020-STU"
+  ],
+  "main": {
+    "savi": {
+      "annual": {
+        "2020": {
+          "n": 21,
+          "mean": 0.0034941634039463657,
+          "median": 0.0014562386889567236,
+          "positive": 14,
+          "negative": 7,
+          "wins": 1,
+          "losses": 1,
+          "ties": 19,
+          "candidate_auc": 0.9478806912573148,
+          "rival_auc": 0.9443865278533682
+        },
+        "2021": {
+          "n": 24,
+          "mean": 0.0050921524263217765,
+          "median": 0.00048408255641707587,
+          "positive": 17,
+          "negative": 7,
+          "wins": 1,
+          "losses": 0,
+          "ties": 23,
+          "candidate_auc": 0.9529312508242561,
+          "rival_auc": 0.9478390983979343
+        }
+      },
+      "locations": 24,
+      "paired_locations": 21,
+      "candidate_auc": 0.9504059710407855,
+      "rival_auc": 0.9461128131256513,
+      "mean": 0.0042931579151340715,
+      "confidence_pct": 97.5,
+      "interval": [
+        -0.0013892207734037007,
+        0.011343860612945332
+      ],
+      "replicates": 20000,
+      "leave_one_out": [
+        0.0021716806138519134,
+        0.0056370800850965245
+      ],
+      "direction": "unresolved",
+      "practical": "neither"
+    },
+    "msavi2": {
+      "annual": {
+        "2020": {
+          "n": 21,
+          "mean": 0.0053010484824576095,
+          "median": 0.00176218945064055,
+          "positive": 15,
+          "negative": 6,
+          "wins": 5,
+          "losses": 1,
+          "ties": 15,
+          "candidate_auc": 0.9478806912573148,
+          "rival_auc": 0.9425796427748571
+        },
+        "2021": {
+          "n": 24,
+          "mean": 0.0071345162291314755,
+          "median": 0.0005375244014749203,
+          "positive": 17,
+          "negative": 7,
+          "wins": 3,
+          "losses": 0,
+          "ties": 21,
+          "candidate_auc": 0.9529312508242561,
+          "rival_auc": 0.9457967345951247
+        }
+      },
+      "locations": 24,
+      "paired_locations": 21,
+      "candidate_auc": 0.9504059710407855,
+      "rival_auc": 0.9441881886849909,
+      "mean": 0.006217782355794543,
+      "confidence_pct": 97.5,
+      "interval": [
+        -0.001108208234130045,
+        0.015796643280255256
+      ],
+      "replicates": 20000,
+      "leave_one_out": [
+        0.00312733518650711,
+        0.007833116715903518
+      ],
+      "direction": "unresolved",
+      "practical": "neither"
+    },
+    "ndvi": {
+      "annual": {
+        "2020": {
+          "n": 21,
+          "mean": 0.004141388780686299,
+          "median": 0.0012126890549266633,
+          "positive": 19,
+          "negative": 2,
+          "wins": 2,
+          "losses": 0,
+          "ties": 19,
+          "candidate_auc": 0.9478806912573148,
+          "rival_auc": 0.9437393024766282
+        },
+        "2021": {
+          "n": 24,
+          "mean": 0.001160527253587354,
+          "median": 0.0001424359846310952,
+          "positive": 19,
+          "negative": 5,
+          "wins": 1,
+          "losses": 0,
+          "ties": 23,
+          "candidate_auc": 0.9529312508242561,
+          "rival_auc": 0.9517707235706689
+        }
+      },
+      "locations": 24,
+      "paired_locations": 21,
+      "candidate_auc": 0.9504059710407855,
+      "rival_auc": 0.9477550130236485,
+      "mean": 0.0026509580171368264,
+      "confidence_pct": 95.0,
+      "interval": [
+        0.0008952307119437625,
+        0.004785490600235913
+      ],
+      "replicates": 20000,
+      "leave_one_out": [
+        0.001999745891636062,
+        0.0028257181143991686
+      ],
+      "direction": "simple",
+      "practical": "neither"
+    }
+  },
+  "flagged": [],
+  "brightness_check": {
+    "savi": {
+      "annual": {
+        "2020": {
+          "n": 21,
+          "mean": 0.0034941634039463657,
+          "median": 0.0014562386889567236,
+          "positive": 14,
+          "negative": 7,
+          "wins": 1,
+          "losses": 1,
+          "ties": 19,
+          "candidate_auc": 0.9478806912573148,
+          "rival_auc": 0.9443865278533682
+        },
+        "2021": {
+          "n": 24,
+          "mean": 0.0050921524263217765,
+          "median": 0.00048408255641707587,
+          "positive": 17,
+          "negative": 7,
+          "wins": 1,
+          "losses": 0,
+          "ties": 23,
+          "candidate_auc": 0.9529312508242561,
+          "rival_auc": 0.9478390983979343
+        }
+      },
+      "locations": 24,
+      "paired_locations": 21,
+      "candidate_auc": 0.9504059710407855,
+      "rival_auc": 0.9461128131256513,
+      "mean": 0.0042931579151340715,
+      "confidence_pct": 97.5,
+      "interval": [
+        -0.0013892207734037007,
+        0.011343860612945332
+      ],
+      "replicates": 20000,
+      "leave_one_out": [
+        0.0021716806138519134,
+        0.0056370800850965245
+      ],
+      "direction": "unresolved",
+      "practical": "neither"
+    },
+    "msavi2": {
+      "annual": {
+        "2020": {
+          "n": 21,
+          "mean": 0.0053010484824576095,
+          "median": 0.00176218945064055,
+          "positive": 15,
+          "negative": 6,
+          "wins": 5,
+          "losses": 1,
+          "ties": 15,
+          "candidate_auc": 0.9478806912573148,
+          "rival_auc": 0.9425796427748571
+        },
+        "2021": {
+          "n": 24,
+          "mean": 0.0071345162291314755,
+          "median": 0.0005375244014749203,
+          "positive": 17,
+          "negative": 7,
+          "wins": 3,
+          "losses": 0,
+          "ties": 21,
+          "candidate_auc": 0.9529312508242561,
+          "rival_auc": 0.9457967345951247
+        }
+      },
+      "locations": 24,
+      "paired_locations": 21,
+      "candidate_auc": 0.9504059710407855,
+      "rival_auc": 0.9441881886849909,
+      "mean": 0.006217782355794543,
+      "confidence_pct": 97.5,
+      "interval": [
+        -0.001108208234130045,
+        0.015796643280255256
+      ],
+      "replicates": 20000,
+      "leave_one_out": [
+        0.00312733518650711,
+        0.007833116715903518
+      ],
+      "direction": "unresolved",
+      "practical": "neither"
+    },
+    "ndvi": {
+      "annual": {
+        "2020": {
+          "n": 21,
+          "mean": 0.004141388780686299,
+          "median": 0.0012126890549266633,
+          "positive": 19,
+          "negative": 2,
+          "wins": 2,
+          "losses": 0,
+          "ties": 19,
+          "candidate_auc": 0.9478806912573148,
+          "rival_auc": 0.9437393024766282
+        },
+        "2021": {
+          "n": 24,
+          "mean": 0.001160527253587354,
+          "median": 0.0001424359846310952,
+          "positive": 19,
+          "negative": 5,
+          "wins": 1,
+          "losses": 0,
+          "ties": 23,
+          "candidate_auc": 0.9529312508242561,
+          "rival_auc": 0.9517707235706689
+        }
+      },
+      "locations": 24,
+      "paired_locations": 21,
+      "candidate_auc": 0.9504059710407855,
+      "rival_auc": 0.9477550130236485,
+      "mean": 0.0026509580171368264,
+      "confidence_pct": 95.0,
+      "interval": [
+        0.0008952307119437625,
+        0.004785490600235913
+      ],
+      "replicates": 20000,
+      "leave_one_out": [
+        0.001999745891636062,
+        0.0028257181143991686
+      ],
+      "direction": "simple",
+      "practical": "neither"
+    }
+  },
+  "no_epsilon": {
+    "savi": {
+      "annual": {
+        "2020": {
+          "n": 21,
+          "mean": 0.0034859234129670778,
+          "median": 0.001461681930043035,
+          "positive": 14,
+          "negative": 7,
+          "wins": 1,
+          "losses": 1,
+          "ties": 19,
+          "candidate_auc": 0.9478724512663355,
+          "rival_auc": 0.9443865278533682
+        },
+        "2021": {
+          "n": 24,
+          "mean": 0.005101508102531964,
+          "median": 0.000488793684910116,
+          "positive": 17,
+          "negative": 7,
+          "wins": 1,
+          "losses": 0,
+          "ties": 23,
+          "candidate_auc": 0.9529406065004663,
+          "rival_auc": 0.9478390983979343
+        }
+      },
+      "locations": 24,
+      "paired_locations": 21,
+      "candidate_auc": 0.9504065288834009,
+      "rival_auc": 0.9461128131256513,
+      "mean": 0.004293715757749521,
+      "confidence_pct": 97.5,
+      "interval": [
+        -0.0014098149083802388,
+        0.011361600303707914
+      ],
+      "replicates": 20000,
+      "leave_one_out": [
+        0.0021675289973541846,
+        0.005645772033789581
+      ],
+      "direction": "unresolved",
+      "practical": "neither"
+    },
+    "msavi2": {
+      "annual": {
+        "2020": {
+          "n": 21,
+          "mean": 0.005292808491478322,
+          "median": 0.0017652236351243245,
+          "positive": 15,
+          "negative": 6,
+          "wins": 5,
+          "losses": 1,
+          "ties": 15,
+          "candidate_auc": 0.9478724512663355,
+          "rival_auc": 0.9425796427748571
+        },
+        "2021": {
+          "n": 24,
+          "mean": 0.007143871905341663,
+          "median": 0.0005422355299679604,
+          "positive": 17,
+          "negative": 7,
+          "wins": 3,
+          "losses": 0,
+          "ties": 21,
+          "candidate_auc": 0.9529406065004663,
+          "rival_auc": 0.9457967345951247
+        }
+      },
+      "locations": 24,
+      "paired_locations": 21,
+      "candidate_auc": 0.9504065288834009,
+      "rival_auc": 0.9441881886849909,
+      "mean": 0.006218340198409993,
+      "confidence_pct": 97.5,
+      "interval": [
+        -0.0011277017499234836,
+        0.015817907203377054
+      ],
+      "replicates": 20000,
+      "leave_one_out": [
+        0.003123183570009381,
+        0.007841808664596574
+      ],
+      "direction": "unresolved",
+      "practical": "neither"
+    },
+    "ndvi": {
+      "annual": {
+        "2020": {
+          "n": 21,
+          "mean": 0.004163469963368403,
+          "median": 0.001230628797873945,
+          "positive": 19,
+          "negative": 2,
+          "wins": 2,
+          "losses": 0,
+          "ties": 19,
+          "candidate_auc": 0.9478724512663355,
+          "rival_auc": 0.9437089813029667
+        },
+        "2021": {
+          "n": 24,
+          "mean": 0.0011704232333739583,
+          "median": 0.00014625572358029082,
+          "positive": 19,
+          "negative": 5,
+          "wins": 1,
+          "losses": 0,
+          "ties": 23,
+          "candidate_auc": 0.9529406065004663,
+          "rival_auc": 0.9517701832670924
+        }
+      },
+      "locations": 24,
+      "paired_locations": 21,
+      "candidate_auc": 0.9504065288834009,
+      "rival_auc": 0.9477395822850295,
+      "mean": 0.0026669465983711806,
+      "confidence_pct": 95.0,
+      "interval": [
+        0.0009030182933213722,
+        0.004810575111334247
+      ],
+      "replicates": 20000,
+      "leave_one_out": [
+        0.002013394416133846,
+        0.0028418818953998472
+      ],
+      "direction": "simple0",
+      "practical": "neither"
+    }
+  }
+}

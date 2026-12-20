@@ -1,3 +1,20 @@
+# Simplified CCTTI versus soil-adjusted standards · 2026-12-20
+Scope: knowledge/procedural/reference_map_scoring.md, execution/cctti_rivals.py, tests/test_cctti_rivals.py, docs/evidence/cctti-rivals/, evidence/cctti-rivals/. Scratch .tmp/disposable/cctti-rivals-20261220/. No publication. No credentials. No live formula change.
+
+- [x] Search the literature for exact formula precedents.
+- [x] Check index catalogs for equivalent formulas.
+- [x] Distinguish an undocumented match from a proof of novelty.
+- [x] A local protocol commit precedes acquisition.
+- [x] New frames avoid the 39 prior CCTTI locations.
+- [x] SAVI uses reflectance units with L fixed at 0.5.
+- [x] MSAVI2 uses the square-root formula.
+- [x] Paired AUCs use identical crop masks.
+- [x] The study retains an eligibility entry for each of the 48 frames.
+- [x] Uncertainty resamples locations with both years together.
+- [x] Compact measurements replay offline.
+- [x] Test suites pass.
+- [x] A fresh reviewer checks the conclusion.
+
 # CCTTI condition prediction · 2026-12-20
 Scope: knowledge/procedural/reference_map_scoring.md, execution/cctti_conditions.py, tests/test_cctti_conditions.py, docs/evidence/cctti-conditions/, evidence/cctti-conditions/. Scratch .tmp/disposable/cctti-conditions-20261220/. No publication. No live formula changes. No credential access.
 
