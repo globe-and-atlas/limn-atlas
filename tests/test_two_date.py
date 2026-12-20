@@ -32,6 +32,48 @@ def mock_row(i,gap,other=None):
 
 
 class TwoDateTest(unittest.TestCase):
+    def test_replay(self):
+        import xml.etree.ElementTree as ET
+        import plot_two_date
+        import two_date_influence
+        fields,table,summary = score.compute()
+        self.assertEqual(len(fields),16)
+        self.assertEqual(len(table),12)
+        self.assertEqual(sum(r['spring']+r['winter'] for r in table),1027)
+        self.assertEqual(sum(r['pixels'] for r in fields),80442)
+        self.assertEqual(json.loads((trial.OUT/'summary.json').read_text()),summary)
+        for name,group in [('fields',fields),('scores',table),('influence',two_date_influence.check())]:
+            with (trial.OUT/f'{name}.csv').open() as stream:
+                saved = list(csv.DictReader(stream))
+            self.assertEqual(saved,[{k:str(v) for k,v in r.items()} for r in group])
+        svg = plot_two_date.render(fields,table,summary)
+        self.assertEqual(svg,(trial.OUT/'comparisons.svg').read_text())
+        xml = ET.fromstring(svg)
+        for kind,count in [('gap',24),('missing',4),('auc',120)]:
+            self.assertEqual(len(xml.findall(".//*[@class='"+kind+"']")),count)
+        self.assertEqual(sum(r['simultaneous'] for r in table),1)
+        self.assertFalse(summary['switch'])
+
+    def test_changed_answers_rejected(self):
+        from unittest.mock import patch
+        real = trial.w.sha
+        with patch.object(trial.w,'sha',side_effect=lambda p:'x' if p.name=='answers.json' else real(p)):
+            with self.assertRaisesRegex(ValueError,'Answer key'):
+                score.compute()
+
+    def test_leave_one_field_reselects_best(self):
+        from two_date_influence import field_omissions
+        rng = np.random.default_rng(35)
+        rows = [dict(zip(trial.NAMES,rng.random(len(trial.NAMES)),strict=True)) for _ in range(12)]
+        winter = np.array([True]*7+[False]*5)
+        check = field_omissions(rows,winter)
+        direct = [score.score_site(rows[:i]+rows[i+1:],np.delete(winter,i)) for i in range(len(rows))]
+        self.assertGreater(len(set(r['leaders'] for r in direct)),1)
+        self.assertEqual(check['simultaneous'],sum(r['simultaneous'] for r in direct))
+        self.assertEqual(check['min_single'],min(r['vs_best_single'] for r in direct))
+        self.assertEqual(check['max_mean'],max(r['vs_mean_ndvi'] for r in direct))
+
+
     def test_disjoint_geometry(self):
         info = trial.roster()
         us,qc = trial.previous()

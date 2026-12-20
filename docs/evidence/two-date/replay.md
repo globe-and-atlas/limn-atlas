@@ -10,12 +10,15 @@ Use Python 3.13 with the [pinned replay packages](../../../requirements-replay.t
 ```sh
 python3 -B execution/two_date.py replay
 python3 -B execution/two_date_score.py --out .tmp/disposable/two-date-replay
+python3 -B execution/two_date_influence.py --out .tmp/disposable/two-date-replay
 python3 -B -m unittest discover -s tests -p 'test_two_date.py'
 ```
 
 The first command recomputes ten field scores from the sampled reflectances without reading the new crop codes. The second verifies the forecasts again, checks the answer digest and scores the same observations for each method. Compare `fields.csv`, `scores.csv`, `summary.json` and `comparisons.svg` in the output directory with the files here.
 
 ## Reading the records
+
+The third command checks [influence.csv](influence.csv), added after the scores were opened. Each row describes deleting one field at a time within that site and recalculating the leading single-date method for each deletion. The columns beginning with `remaining_` instead delete the entire site and summarize the others. This calculation does not alter the declared decision rule.
 
 - [Site roster](sites.json) records the study years, annual source URLs and digests, georeferencing, prior-site distances, sample counts and a commitment to the answer file. Each points file assigns row-major offsets on an 800 × 800 grid to zero-based indices into a list of pseudonymous fields. Coordinates still locate the parcels.
 - [Scene audit](scenes.json) records attempted pass identifiers in order, quality scores, selected item identifiers, sampled data digests and checksums of the full grid captures. The six optical bands are stored in units of 1/10,000 reflectance. SCL stores scene classification. Scene eligibility is separate from the common field mask.

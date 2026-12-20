@@ -1,5 +1,19 @@
 # Session Log
 
+## 2026-12-20 — Two-date blind trial
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: the earlier multiplier improved later NDVI on average but did not meet the switching rule.
+Goal: compare the earlier soil multiplier applied to later NDVI with eight single-date controls at new wheat sites.
+Status: complete locally. No live change, push or publication. See docs/evidence/two-date/README.md. Protocol 9b539eb preceded scene search, forecasts f049ed6 preceded the answer join. Independent reconstruction from eight FADQ releases matched all 16 sites and 120,123 original centers.
+- 1,027 retained fields across 12 new sites. Average AUC 0.92240 against early simplified CCTTI 0.93739, later NDVI 0.90829 and the mean of both NDVIs 0.93150. T06 alone cleared both margins. Leave-one-field check retained 93 of 116 joint wins there. Both planned comparison intervals included zero.
+- Independent archived-grid arithmetic matched 10,270 field values, 120 AUCs, bootstrap, chart and omission checks. Five saved outputs reproduced byte for byte. 135 Python tests and npm passed. Live catalog ordering and upstream raster warping were not independently repeated.
+- Archived 32 capture records (200.1 MiB) in ignored evidence/originals-two-date-20261220/. Reused previous FADQ originals. Removed 244,078,532 bytes of verified duplicates and diagnostics from .tmp/disposable/two-date-20261220/. Only its cleanup marker remains.
+
+S.D.G.: Atlas readers can compare a two-image calculation with the value of just using the early image.
+Feynman gap: Date choice and field condition remain entangled. Each location contributed one season and seven of twelve qualifying sites came from 2026.
+
 ## 2026-12-20 — Q06 repeated springs
 Agent: OpenAI Codex
 Handoff-from: OpenAI Codex
@@ -552,3 +566,6 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-20 16:12 — commit: Specify supplementary matched dates after April coverage gaps before new forecasts | docs/evidence/q06/paired.md
 - 2026-12-20 16:15 — commit: Fix a separate April field-coverage check for missing frames before optical scoring | docs/evidence/q06/april.md
 - 2026-12-20 16:24 — commit: Seal Q06 annual forecasts and separate April checks before crop labels are joined | docs/evidence/q06/april-predictions.csv,docs/evidence/q06/april.json,docs/evidence/q06/crop-calendar.md,docs/evidence/q06/fields.json,docs/evidence/q06/predictions.csv
+- 2026-12-20 16:28 — commit: Report eight Q06 springs and distinguish score changes from soil and emergence evidence | docs/evidence/README.md,docs/evidence/q06/README.md,docs/evidence/q06/april-coverage.csv,docs/evidence/q06/headroom.csv,docs/evidence/q06/overlap.csv
+- 2026-12-20 16:54 — commit: Freeze 16 new sites and the two-date wheat comparison before scene search | .gitattributes,docs/evidence/two-date/protocol.md,docs/evidence/two-date/sites.json,evidence/two-date/T01-points.npz,evidence/two-date/T02-points.npz
+- 2026-12-20 16:59 — commit: Seal masked paired wheat predictions before joining crop declarations | docs/evidence/two-date/predictions.csv,docs/evidence/two-date/replay.md,docs/evidence/two-date/scenes.json,evidence/two-date/T01-early.npz,evidence/two-date/T02-early.npz

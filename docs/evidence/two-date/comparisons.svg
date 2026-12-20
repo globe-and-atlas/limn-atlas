@@ -1,0 +1,281 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1330" height="1058" viewBox="0 0 1330 1058" fill="#173248" font-family="Arial,sans-serif" font-size="16">
+<title id="title">Two dates for ranking winter versus spring wheat in Québec</title>
+<desc id="desc">Scores for single-date NDVI, simplified CCTTI, SAVI and MSAVI2, then two-date mean NDVI and late NDVI multiplied by the early soil factor. Gaps subtract the best single-date score or the mean NDVI score from the proposed method.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="25" y="42" text-anchor="start" font-weight="bold" font-size="29">Does the first image improve the second?</text>
+<text x="25" y="74" text-anchor="start" font-size="18">Winter versus spring wheat   /   Field-level AUC   /   Higher scores rank more winter fields above spring fields.</text>
+<text x="25" y="104" text-anchor="start" fill="#3a596d">CCTTI uses the simplified formula. Blend applies the early soil multiplier to later NDVI. Mean averages NDVI across dates.</text>
+<text x="401" y="149" text-anchor="middle" font-weight="bold" font-size="18">Early image</text>
+<text x="719" y="149" text-anchor="middle" font-weight="bold" font-size="18">Later image</text>
+<text x="967" y="149" text-anchor="middle" font-weight="bold" font-size="18">Two dates</text>
+<text x="1178" y="149" text-anchor="middle" font-weight="bold" font-size="18">Blend minus</text>
+<path d="M250 160 H553" stroke="#829eac"/>
+<path d="M568 160 H871" stroke="#829eac"/>
+<path d="M886 160 H1048" stroke="#829eac"/>
+<path d="M1063 160 H1297" stroke="#829eac"/>
+<text x="44" y="185" text-anchor="middle" font-weight="bold" font-size="15">Site</text>
+<text x="114" y="185" text-anchor="middle" font-weight="bold" font-size="15">Year</text>
+<text x="191" y="185" text-anchor="middle" font-weight="bold" font-size="15">W / S</text>
+<text x="927" y="185" text-anchor="middle" font-weight="bold" font-size="15">Mean</text>
+<text x="1007" y="185" text-anchor="middle" font-weight="bold" font-size="15">Blend</text>
+<text x="1126" y="185" text-anchor="middle" font-weight="bold" font-size="15">Best single</text>
+<text x="1237" y="185" text-anchor="middle" font-weight="bold" font-size="15">Mean</text>
+<text x="287" y="185" text-anchor="middle" font-size="14" font-weight="bold">NDVI</text>
+<text x="363" y="185" text-anchor="middle" font-size="14" font-weight="bold">CCTTI</text>
+<text x="439" y="185" text-anchor="middle" font-size="14" font-weight="bold">SAVI</text>
+<text x="515" y="185" text-anchor="middle" font-size="14" font-weight="bold">MSAVI2</text>
+<text x="605" y="185" text-anchor="middle" font-size="14" font-weight="bold">NDVI</text>
+<text x="681" y="185" text-anchor="middle" font-size="14" font-weight="bold">CCTTI</text>
+<text x="757" y="185" text-anchor="middle" font-size="14" font-weight="bold">SAVI</text>
+<text x="833" y="185" text-anchor="middle" font-size="14" font-weight="bold">MSAVI2</text>
+<rect x="16" y="199" width="1298" height="42" rx="4" fill="#173248"/>
+<text x="26" y="226" text-anchor="start" font-weight="bold" fill="#fff">Mean of 12 sites</text>
+<text x="287" y="226" text-anchor="middle" font-weight="bold" fill="#fff">0.929</text>
+<text x="363" y="226" text-anchor="middle" font-weight="bold" fill="#fff">0.937</text>
+<text x="439" y="226" text-anchor="middle" font-weight="bold" fill="#fff">0.933</text>
+<text x="515" y="226" text-anchor="middle" font-weight="bold" fill="#fff">0.933</text>
+<text x="605" y="226" text-anchor="middle" font-weight="bold" fill="#fff">0.908</text>
+<text x="681" y="226" text-anchor="middle" font-weight="bold" fill="#fff">0.908</text>
+<text x="757" y="226" text-anchor="middle" font-weight="bold" fill="#fff">0.891</text>
+<text x="833" y="226" text-anchor="middle" font-weight="bold" fill="#fff">0.891</text>
+<text x="927" y="226" text-anchor="middle" font-weight="bold" fill="#fff">0.932</text>
+<text x="1007" y="226" text-anchor="middle" font-weight="bold" fill="#fff">0.922</text>
+<text x="1126" y="226" text-anchor="middle" font-weight="bold" fill="#fff">-0.0384</text>
+<text x="1237" y="226" text-anchor="middle" font-weight="bold" fill="#fff">-0.0091</text>
+<rect x="16" y="252" width="1298" height="42" fill="#f5f8fa"/>
+<text x="44" y="279" text-anchor="middle" font-weight="bold">T01</text>
+<text x="114" y="279" text-anchor="middle" >2026</text>
+<text x="191" y="279" text-anchor="middle" >–</text>
+<text x="254" y="279" text-anchor="start" class="missing" fill="#546f83">No qualifying later image</text>
+<text x="44" y="322" text-anchor="middle" font-weight="bold">T02</text>
+<text x="114" y="322" text-anchor="middle" >2026</text>
+<text x="191" y="322" text-anchor="middle" >49 / 49</text>
+<text x="287" y="322" text-anchor="middle" class="auc">0.843</text>
+<text x="363" y="322" text-anchor="middle" class="auc">0.884</text>
+<text x="439" y="322" text-anchor="middle" class="auc">0.853</text>
+<text x="515" y="322" text-anchor="middle" class="auc">0.848</text>
+<text x="605" y="322" text-anchor="middle" class="auc">0.988</text>
+<text x="681" y="322" text-anchor="middle" class="auc" font-weight="bold" text-decoration="underline">0.990</text>
+<text x="757" y="322" text-anchor="middle" class="auc">0.989</text>
+<text x="833" y="322" text-anchor="middle" class="auc">0.989</text>
+<text x="927" y="322" text-anchor="middle" class="auc">0.969</text>
+<text x="1007" y="322" text-anchor="middle" class="auc" font-weight="bold" fill="#174c82">0.992</text>
+<rect x="1075" y="297" width="102" height="38" rx="3" fill="#e7eef4"/>
+<text x="1126" y="322" text-anchor="middle" class="gap" fill="#354f66" font-weight="bold">+0.0017</text>
+<rect x="1186" y="297" width="102" height="38" rx="3" fill="#cfede2"/>
+<text x="1237" y="322" text-anchor="middle" class="gap" fill="#055844" font-weight="bold">+0.0225</text>
+<rect x="16" y="338" width="1298" height="42" fill="#f5f8fa"/>
+<text x="44" y="365" text-anchor="middle" font-weight="bold">T03</text>
+<text x="114" y="365" text-anchor="middle" >2026</text>
+<text x="191" y="365" text-anchor="middle" >47 / 157</text>
+<text x="287" y="365" text-anchor="middle" class="auc">0.903</text>
+<text x="363" y="365" text-anchor="middle" class="auc">0.919</text>
+<text x="439" y="365" text-anchor="middle" class="auc">0.918</text>
+<text x="515" y="365" text-anchor="middle" class="auc">0.921</text>
+<text x="605" y="365" text-anchor="middle" class="auc" font-weight="bold" text-decoration="underline">0.953</text>
+<text x="681" y="365" text-anchor="middle" class="auc" font-weight="bold" text-decoration="underline">0.953</text>
+<text x="757" y="365" text-anchor="middle" class="auc">0.925</text>
+<text x="833" y="365" text-anchor="middle" class="auc">0.924</text>
+<text x="927" y="365" text-anchor="middle" class="auc">0.963</text>
+<text x="1007" y="365" text-anchor="middle" class="auc" font-weight="bold" fill="#174c82">0.969</text>
+<rect x="1075" y="340" width="102" height="38" rx="3" fill="#cfede2"/>
+<text x="1126" y="365" text-anchor="middle" class="gap" fill="#055844" font-weight="bold">+0.0164</text>
+<rect x="1186" y="340" width="102" height="38" rx="3" fill="#e7eef4"/>
+<text x="1237" y="365" text-anchor="middle" class="gap" fill="#354f66" font-weight="bold">+0.0060</text>
+<text x="44" y="408" text-anchor="middle" font-weight="bold">T04</text>
+<text x="114" y="408" text-anchor="middle" >2026</text>
+<text x="191" y="408" text-anchor="middle" >43 / 58</text>
+<text x="287" y="408" text-anchor="middle" class="auc">0.939</text>
+<text x="363" y="408" text-anchor="middle" class="auc" font-weight="bold" text-decoration="underline">0.944</text>
+<text x="439" y="408" text-anchor="middle" class="auc">0.935</text>
+<text x="515" y="408" text-anchor="middle" class="auc">0.933</text>
+<text x="605" y="408" text-anchor="middle" class="auc">0.902</text>
+<text x="681" y="408" text-anchor="middle" class="auc">0.902</text>
+<text x="757" y="408" text-anchor="middle" class="auc">0.869</text>
+<text x="833" y="408" text-anchor="middle" class="auc">0.870</text>
+<text x="927" y="408" text-anchor="middle" class="auc">0.964</text>
+<text x="1007" y="408" text-anchor="middle" class="auc" font-weight="bold" fill="#174c82">0.938</text>
+<rect x="1075" y="383" width="102" height="38" rx="3" fill="#e7eef4"/>
+<text x="1126" y="408" text-anchor="middle" class="gap" fill="#354f66" font-weight="bold">-0.0064</text>
+<rect x="1186" y="383" width="102" height="38" rx="3" fill="#fae0ce"/>
+<text x="1237" y="408" text-anchor="middle" class="gap" fill="#833a1e" font-weight="bold">-0.0265</text>
+<rect x="16" y="424" width="1298" height="42" fill="#f5f8fa"/>
+<text x="44" y="451" text-anchor="middle" font-weight="bold">T05</text>
+<text x="114" y="451" text-anchor="middle" >2023</text>
+<text x="191" y="451" text-anchor="middle" >36 / 36</text>
+<text x="287" y="451" text-anchor="middle" class="auc">0.960</text>
+<text x="363" y="451" text-anchor="middle" class="auc">0.965</text>
+<text x="439" y="451" text-anchor="middle" class="auc">0.968</text>
+<text x="515" y="451" text-anchor="middle" class="auc" font-weight="bold" text-decoration="underline">0.970</text>
+<text x="605" y="451" text-anchor="middle" class="auc">0.799</text>
+<text x="681" y="451" text-anchor="middle" class="auc">0.796</text>
+<text x="757" y="451" text-anchor="middle" class="auc">0.790</text>
+<text x="833" y="451" text-anchor="middle" class="auc">0.790</text>
+<text x="927" y="451" text-anchor="middle" class="auc">0.826</text>
+<text x="1007" y="451" text-anchor="middle" class="auc" font-weight="bold" fill="#174c82">0.802</text>
+<rect x="1075" y="426" width="102" height="38" rx="3" fill="#fae0ce"/>
+<text x="1126" y="451" text-anchor="middle" class="gap" fill="#833a1e" font-weight="bold">-0.1682</text>
+<rect x="1186" y="426" width="102" height="38" rx="3" fill="#fae0ce"/>
+<text x="1237" y="451" text-anchor="middle" class="gap" fill="#833a1e" font-weight="bold">-0.0239</text>
+<text x="44" y="494" text-anchor="middle" font-weight="bold">T06</text>
+<text x="114" y="494" text-anchor="middle" >2026</text>
+<text x="191" y="494" text-anchor="middle" >25 / 91</text>
+<text x="287" y="494" text-anchor="middle" class="auc">0.824</text>
+<text x="363" y="494" text-anchor="middle" class="auc">0.836</text>
+<text x="439" y="494" text-anchor="middle" class="auc">0.824</text>
+<text x="515" y="494" text-anchor="middle" class="auc">0.821</text>
+<text x="605" y="494" text-anchor="middle" class="auc" font-weight="bold" text-decoration="underline">0.838</text>
+<text x="681" y="494" text-anchor="middle" class="auc">0.836</text>
+<text x="757" y="494" text-anchor="middle" class="auc">0.801</text>
+<text x="833" y="494" text-anchor="middle" class="auc">0.796</text>
+<text x="927" y="494" text-anchor="middle" class="auc">0.845</text>
+<text x="1007" y="494" text-anchor="middle" class="auc" font-weight="bold" fill="#174c82">0.855</text>
+<rect x="1075" y="469" width="102" height="38" rx="3" fill="#cfede2"/>
+<text x="1126" y="494" text-anchor="middle" class="gap" fill="#055844" font-weight="bold">+0.0171</text>
+<rect x="1186" y="469" width="102" height="38" rx="3" fill="#cfede2"/>
+<text x="1237" y="494" text-anchor="middle" class="gap" fill="#055844" font-weight="bold">+0.0101</text>
+<rect x="16" y="510" width="1298" height="42" fill="#f5f8fa"/>
+<text x="44" y="537" text-anchor="middle" font-weight="bold">T07</text>
+<text x="114" y="537" text-anchor="middle" >2025</text>
+<text x="191" y="537" text-anchor="middle" >–</text>
+<text x="254" y="537" text-anchor="start" class="missing" fill="#546f83">No qualifying early image</text>
+<text x="44" y="580" text-anchor="middle" font-weight="bold">T08</text>
+<text x="114" y="580" text-anchor="middle" >2026</text>
+<text x="191" y="580" text-anchor="middle" >30 / 35</text>
+<text x="287" y="580" text-anchor="middle" class="auc">0.957</text>
+<text x="363" y="580" text-anchor="middle" class="auc">0.967</text>
+<text x="439" y="580" text-anchor="middle" class="auc" font-weight="bold" text-decoration="underline">0.973</text>
+<text x="515" y="580" text-anchor="middle" class="auc" font-weight="bold" text-decoration="underline">0.973</text>
+<text x="605" y="580" text-anchor="middle" class="auc">0.903</text>
+<text x="681" y="580" text-anchor="middle" class="auc">0.903</text>
+<text x="757" y="580" text-anchor="middle" class="auc">0.911</text>
+<text x="833" y="580" text-anchor="middle" class="auc">0.911</text>
+<text x="927" y="580" text-anchor="middle" class="auc">0.966</text>
+<text x="1007" y="580" text-anchor="middle" class="auc" font-weight="bold" fill="#174c82">0.950</text>
+<rect x="1075" y="555" width="102" height="38" rx="3" fill="#fae0ce"/>
+<text x="1126" y="580" text-anchor="middle" class="gap" fill="#833a1e" font-weight="bold">-0.0229</text>
+<rect x="1186" y="555" width="102" height="38" rx="3" fill="#fae0ce"/>
+<text x="1237" y="580" text-anchor="middle" class="gap" fill="#833a1e" font-weight="bold">-0.0152</text>
+<rect x="16" y="596" width="1298" height="42" fill="#f5f8fa"/>
+<text x="44" y="623" text-anchor="middle" font-weight="bold">T09</text>
+<text x="114" y="623" text-anchor="middle" >2025</text>
+<text x="191" y="623" text-anchor="middle" >29 / 43</text>
+<text x="287" y="623" text-anchor="middle" class="auc" font-weight="bold" text-decoration="underline">0.990</text>
+<text x="363" y="623" text-anchor="middle" class="auc" font-weight="bold" text-decoration="underline">0.990</text>
+<text x="439" y="623" text-anchor="middle" class="auc">0.990</text>
+<text x="515" y="623" text-anchor="middle" class="auc">0.989</text>
+<text x="605" y="623" text-anchor="middle" class="auc">0.970</text>
+<text x="681" y="623" text-anchor="middle" class="auc">0.970</text>
+<text x="757" y="623" text-anchor="middle" class="auc">0.958</text>
+<text x="833" y="623" text-anchor="middle" class="auc">0.957</text>
+<text x="927" y="623" text-anchor="middle" class="auc">0.985</text>
+<text x="1007" y="623" text-anchor="middle" class="auc" font-weight="bold" fill="#174c82">0.979</text>
+<rect x="1075" y="598" width="102" height="38" rx="3" fill="#fae0ce"/>
+<text x="1126" y="623" text-anchor="middle" class="gap" fill="#833a1e" font-weight="bold">-0.0112</text>
+<rect x="1186" y="598" width="102" height="38" rx="3" fill="#e7eef4"/>
+<text x="1237" y="623" text-anchor="middle" class="gap" fill="#354f66" font-weight="bold">-0.0056</text>
+<text x="44" y="666" text-anchor="middle" font-weight="bold">T10</text>
+<text x="114" y="666" text-anchor="middle" >2025</text>
+<text x="191" y="666" text-anchor="middle" >–</text>
+<text x="254" y="666" text-anchor="start" class="missing" fill="#546f83">No qualifying early image</text>
+<rect x="16" y="682" width="1298" height="42" fill="#f5f8fa"/>
+<text x="44" y="709" text-anchor="middle" font-weight="bold">T11</text>
+<text x="114" y="709" text-anchor="middle" >2024</text>
+<text x="191" y="709" text-anchor="middle" >31 / 29</text>
+<text x="287" y="709" text-anchor="middle" class="auc" font-weight="bold" text-decoration="underline">1.000</text>
+<text x="363" y="709" text-anchor="middle" class="auc" font-weight="bold" text-decoration="underline">1.000</text>
+<text x="439" y="709" text-anchor="middle" class="auc" font-weight="bold" text-decoration="underline">1.000</text>
+<text x="515" y="709" text-anchor="middle" class="auc" font-weight="bold" text-decoration="underline">1.000</text>
+<text x="605" y="709" text-anchor="middle" class="auc">0.988</text>
+<text x="681" y="709" text-anchor="middle" class="auc">0.988</text>
+<text x="757" y="709" text-anchor="middle" class="auc">0.961</text>
+<text x="833" y="709" text-anchor="middle" class="auc">0.966</text>
+<text x="927" y="709" text-anchor="middle" class="auc">0.999</text>
+<text x="1007" y="709" text-anchor="middle" class="auc" font-weight="bold" fill="#174c82">0.999</text>
+<rect x="1075" y="684" width="102" height="38" rx="3" fill="#e7eef4"/>
+<text x="1126" y="709" text-anchor="middle" class="gap" fill="#354f66" font-weight="bold">-0.0011</text>
+<rect x="1186" y="684" width="102" height="38" rx="3" fill="#e7eef4"/>
+<text x="1237" y="709" text-anchor="middle" class="gap" fill="#354f66" font-weight="bold">+0.0000</text>
+<text x="44" y="752" text-anchor="middle" font-weight="bold">T12</text>
+<text x="114" y="752" text-anchor="middle" >2025</text>
+<text x="191" y="752" text-anchor="middle" >27 / 44</text>
+<text x="287" y="752" text-anchor="middle" class="auc">0.899</text>
+<text x="363" y="752" text-anchor="middle" class="auc">0.900</text>
+<text x="439" y="752" text-anchor="middle" class="auc">0.910</text>
+<text x="515" y="752" text-anchor="middle" class="auc" font-weight="bold" text-decoration="underline">0.912</text>
+<text x="605" y="752" text-anchor="middle" class="auc">0.875</text>
+<text x="681" y="752" text-anchor="middle" class="auc">0.875</text>
+<text x="757" y="752" text-anchor="middle" class="auc">0.844</text>
+<text x="833" y="752" text-anchor="middle" class="auc">0.852</text>
+<text x="927" y="752" text-anchor="middle" class="auc">0.919</text>
+<text x="1007" y="752" text-anchor="middle" class="auc" font-weight="bold" fill="#174c82">0.918</text>
+<rect x="1075" y="727" width="102" height="38" rx="3" fill="#e7eef4"/>
+<text x="1126" y="752" text-anchor="middle" class="gap" fill="#354f66" font-weight="bold">+0.0051</text>
+<rect x="1186" y="727" width="102" height="38" rx="3" fill="#e7eef4"/>
+<text x="1237" y="752" text-anchor="middle" class="gap" fill="#354f66" font-weight="bold">-0.0017</text>
+<rect x="16" y="768" width="1298" height="42" fill="#f5f8fa"/>
+<text x="44" y="795" text-anchor="middle" font-weight="bold">T13</text>
+<text x="114" y="795" text-anchor="middle" >2024</text>
+<text x="191" y="795" text-anchor="middle" >–</text>
+<text x="254" y="795" text-anchor="start" class="missing" fill="#546f83">No qualifying early image</text>
+<text x="44" y="838" text-anchor="middle" font-weight="bold">T14</text>
+<text x="114" y="838" text-anchor="middle" >2026</text>
+<text x="191" y="838" text-anchor="middle" >35 / 26</text>
+<text x="287" y="838" text-anchor="middle" class="auc" font-weight="bold" text-decoration="underline">0.984</text>
+<text x="363" y="838" text-anchor="middle" class="auc">0.975</text>
+<text x="439" y="838" text-anchor="middle" class="auc">0.976</text>
+<text x="515" y="838" text-anchor="middle" class="auc">0.973</text>
+<text x="605" y="838" text-anchor="middle" class="auc">0.716</text>
+<text x="681" y="838" text-anchor="middle" class="auc">0.716</text>
+<text x="757" y="838" text-anchor="middle" class="auc">0.671</text>
+<text x="833" y="838" text-anchor="middle" class="auc">0.669</text>
+<text x="927" y="838" text-anchor="middle" class="auc">0.820</text>
+<text x="1007" y="838" text-anchor="middle" class="auc" font-weight="bold" fill="#174c82">0.708</text>
+<rect x="1075" y="813" width="102" height="38" rx="3" fill="#fae0ce"/>
+<text x="1126" y="838" text-anchor="middle" class="gap" fill="#833a1e" font-weight="bold">-0.2758</text>
+<rect x="1186" y="813" width="102" height="38" rx="3" fill="#fae0ce"/>
+<text x="1237" y="838" text-anchor="middle" class="gap" fill="#833a1e" font-weight="bold">-0.1121</text>
+<rect x="16" y="854" width="1298" height="42" fill="#f5f8fa"/>
+<text x="44" y="881" text-anchor="middle" font-weight="bold">T15</text>
+<text x="114" y="881" text-anchor="middle" >2026</text>
+<text x="191" y="881" text-anchor="middle" >36 / 22</text>
+<text x="287" y="881" text-anchor="middle" class="auc">0.891</text>
+<text x="363" y="881" text-anchor="middle" class="auc">0.913</text>
+<text x="439" y="881" text-anchor="middle" class="auc">0.903</text>
+<text x="515" y="881" text-anchor="middle" class="auc">0.908</text>
+<text x="605" y="881" text-anchor="middle" class="auc">0.971</text>
+<text x="681" y="881" text-anchor="middle" class="auc">0.968</text>
+<text x="757" y="881" text-anchor="middle" class="auc" font-weight="bold" text-decoration="underline">0.975</text>
+<text x="833" y="881" text-anchor="middle" class="auc" font-weight="bold" text-decoration="underline">0.975</text>
+<text x="927" y="881" text-anchor="middle" class="auc">0.952</text>
+<text x="1007" y="881" text-anchor="middle" class="auc" font-weight="bold" fill="#174c82">0.971</text>
+<rect x="1075" y="856" width="102" height="38" rx="3" fill="#e7eef4"/>
+<text x="1126" y="881" text-anchor="middle" class="gap" fill="#354f66" font-weight="bold">-0.0038</text>
+<rect x="1186" y="856" width="102" height="38" rx="3" fill="#cfede2"/>
+<text x="1237" y="881" text-anchor="middle" class="gap" fill="#055844" font-weight="bold">+0.0189</text>
+<text x="44" y="924" text-anchor="middle" font-weight="bold">T16</text>
+<text x="114" y="924" text-anchor="middle" >2023</text>
+<text x="191" y="924" text-anchor="middle" >24 / 25</text>
+<text x="287" y="924" text-anchor="middle" class="auc">0.958</text>
+<text x="363" y="924" text-anchor="middle" class="auc">0.955</text>
+<text x="439" y="924" text-anchor="middle" class="auc">0.947</text>
+<text x="515" y="924" text-anchor="middle" class="auc">0.943</text>
+<text x="605" y="924" text-anchor="middle" class="auc">0.998</text>
+<text x="681" y="924" text-anchor="middle" class="auc" font-weight="bold" text-decoration="underline">1.000</text>
+<text x="757" y="924" text-anchor="middle" class="auc">0.995</text>
+<text x="833" y="924" text-anchor="middle" class="auc">0.993</text>
+<text x="927" y="924" text-anchor="middle" class="auc">0.970</text>
+<text x="1007" y="924" text-anchor="middle" class="auc" font-weight="bold" fill="#174c82">0.988</text>
+<rect x="1075" y="899" width="102" height="38" rx="3" fill="#fae0ce"/>
+<text x="1126" y="924" text-anchor="middle" class="gap" fill="#833a1e" font-weight="bold">-0.0117</text>
+<rect x="1186" y="899" width="102" height="38" rx="3" fill="#cfede2"/>
+<text x="1237" y="924" text-anchor="middle" class="gap" fill="#055844" font-weight="bold">+0.0183</text>
+<text x="25" y="966" text-anchor="start" >W / S counts winter and spring fields. Underlines mark the best single-date result at each site. Gaps use unrounded scores.</text>
+<rect x="25" y="986" width="20" height="16" fill="#cfede2"/>
+<text x="53" y="1000" text-anchor="start" fill="#055844">Gain above 0.01</text>
+<rect x="255" y="986" width="20" height="16" fill="#e7eef4"/>
+<text x="283" y="1000" text-anchor="start" fill="#354f66">Within ±0.01</text>
+<rect x="462" y="986" width="20" height="16" fill="#fae0ce"/>
+<text x="490" y="1000" text-anchor="start" fill="#833a1e">Loss beyond 0.01</text>
+<text x="25" y="1034" text-anchor="start" font-size="15" fill="#476478">La Financière agricole du Québec, BDPPAD   ·   Contains modified Copernicus Sentinel data (2023–2026)   ·   Limn Atlas</text>
+</svg>

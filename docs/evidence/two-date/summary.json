@@ -1,0 +1,106 @@
+{
+  "n": 12,
+  "simultaneous": 1,
+  "ceiling": 4,
+  "consistent": {
+    "best_single": false,
+    "mean_ndvi": false
+  },
+  "practical": false,
+  "switch": false,
+  "auc": {
+    "candidate": 0.922403967293393,
+    "mean_ndvi": 0.9315014783746337,
+    "early_ndvi": 0.929101098313986,
+    "early_simple": 0.9373900779939169,
+    "early_savi": 0.9329691365917882,
+    "early_msavi2": 0.9325119926907172,
+    "late_ndvi": 0.9082887673238264,
+    "late_simple": 0.9080217432735985,
+    "late_savi": 0.8908778069055189,
+    "late_msavi2": 0.890963051621631,
+    "best_single": 0.9608075680228955
+  },
+  "comparisons": {
+    "best_single": {
+      "gain": -0.03840360072950241,
+      "wins": 2,
+      "ties": 5,
+      "losses": 5,
+      "interval": [
+        -0.10165321576954436,
+        0.0023592171356697027
+      ],
+      "leave_one_out": [
+        -0.04345327871789873,
+        -0.01681991208453211
+      ]
+    },
+    "mean_ndvi": {
+      "gain": -0.009097511081240425,
+      "wins": 4,
+      "ties": 4,
+      "losses": 4,
+      "interval": [
+        -0.03477145398244182,
+        0.008548483489700807
+      ],
+      "leave_one_out": [
+        -0.011969160170864386,
+        0.00026525264663881183
+      ]
+    },
+    "early_ndvi": {
+      "gain": -0.006697131020592745,
+      "wins": 6,
+      "ties": 3,
+      "losses": 3
+    },
+    "early_simple": {
+      "gain": -0.014986110700523738,
+      "wins": 6,
+      "ties": 2,
+      "losses": 4
+    },
+    "early_savi": {
+      "gain": -0.010565169298394813,
+      "wins": 5,
+      "ties": 3,
+      "losses": 4
+    },
+    "early_msavi2": {
+      "gain": -0.010108025397324158,
+      "wins": 5,
+      "ties": 4,
+      "losses": 3
+    },
+    "late_ndvi": {
+      "gain": 0.014115199969566708,
+      "wins": 6,
+      "ties": 6,
+      "losses": 0
+    },
+    "late_simple": {
+      "gain": 0.014382224019794517,
+      "wins": 6,
+      "ties": 5,
+      "losses": 1
+    },
+    "late_savi": {
+      "gain": 0.03152616038787417,
+      "wins": 9,
+      "ties": 3,
+      "losses": 0
+    },
+    "late_msavi2": {
+      "gain": 0.03144091567176216,
+      "wins": 9,
+      "ties": 3,
+      "losses": 0
+    }
+  },
+  "best_fixed": [
+    "early_simple"
+  ],
+  "fixed_gap": -0.014986110700523914
+}

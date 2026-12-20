@@ -1,3 +1,22 @@
+# Two-date wheat trial · 2026-12-20
+Scope: knowledge/procedural/reference_map_scoring.md, execution/two_date*.py, tests/test_two_date.py, docs/evidence/two-date/, evidence/two-date/. Scratch .tmp/disposable/two-date-20261220/. No credentials, push, publication or live formula changes.
+
+- [x] Freeze deterministic site selection using the 2019–2026 declarations.
+- [x] Verify disjoint geography against the 74 earlier locations.
+- [x] Seal the protocol before retrieving imagery.
+- [x] Commit masked forecasts before joining the crop answer file.
+- [x] Compare against NDVI, SAVI, MSAVI2 and simplified CCTTI on each date.
+- [x] Compare against the mean of both NDVIs.
+- [x] Verify identical pixel membership on the two dates.
+- [x] Report site-level exclusions.
+- [x] Quantify uncertainty across sites.
+- [x] Reproduce saved results offline.
+- [x] Obtain a fresh numerical audit.
+- [x] Run Python tests.
+- [x] Run npm tests.
+- [x] Archive original captures privately.
+- [x] Remove verified disposable copies.
+
 # Q06 repeated springs · 2026-12-20
 Scope: knowledge/procedural/reference_map_scoring.md, execution/q06*.py, tests/test_q06.py, docs/evidence/q06/, evidence/q06/. Scratch .tmp/disposable/q06-years-20261220/. No credentials, push, publication or gallery change.
 
