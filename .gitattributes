@@ -21,3 +21,6 @@ evidence/cctti-predict/**/*.npz binary
 docs/evidence/wheat-blind/* -text
 evidence/wheat-blind/*.npz binary
 evidence/wheat-blind/labels.json -text
+docs/evidence/q06/* -text
+evidence/q06/*.npz binary
+evidence/q06/*.json -text
