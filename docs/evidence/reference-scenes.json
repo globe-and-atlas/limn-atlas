@@ -1,0 +1,437 @@
+{
+  "version": 1,
+  "source": "December 17, 2026 reference-map runs at e7e2649 (rules and outputs). Recovered frozen Earth Search inputs from the original NPZ files on December 20. OSM times denote server base snapshots. See execution/score_reference_maps.py for hash conventions.",
+  "pixel_m": 20.0,
+  "gallery": {
+    "mepsi": {
+      "sceneId": "S2A_MSIL2A_20210927T063631_N0500_R120_T43VEK_20230125T151743.SAFE",
+      "acquisitionTimestamp": "2021-09-27T06:41:43.665Z",
+      "bbox": [
+        75.6484391,
+        62.3376672,
+        76.3515609,
+        62.6623328
+      ]
+    },
+    "cctti": {
+      "sceneId": "S2A_MSIL2A_20220309T165131_N0510_R026_T15TYF_20240524T142536.SAFE",
+      "acquisitionTimestamp": "2022-03-09T17:02:19.066Z",
+      "bbox": [
+        -89.7657804,
+        40.4965949,
+        -89.4142196,
+        40.7634051
+      ]
+    },
+    "hsai": {
+      "sceneId": "S2B_MSIL2A_20230819T165849_N0510_R069_T15RTN_20241029T232441.SAFE",
+      "acquisitionTimestamp": "2023-08-19T17:15:27.32Z",
+      "bbox": [
+        -95.5457804,
+        29.6074029,
+        -95.1942196,
+        29.9125971
+      ]
+    },
+    "tfidi": {
+      "sceneId": "S2A_MSIL2A_20210908T024551_N0500_R132_T50SPG_20230122T204939.SAFE",
+      "acquisitionTimestamp": "2021-09-08T02:57:28.66Z",
+      "bbox": [
+        119.0042196,
+        37.621031,
+        119.3557804,
+        37.898969
+      ]
+    },
+    "pcadi": {
+      "sceneId": "S2B_MSIL2A_20210711T180919_N0500_R084_T12SVC_20230126T232855.SAFE",
+      "acquisitionTimestamp": "2021-07-11T18:24:49.481Z",
+      "bbox": [
+        -112.0539451,
+        33.3983273,
+        -111.9660549,
+        33.4716727
+      ]
+    }
+  },
+  "scenes": {
+    "mepsi-0": {
+      "site": "West Siberian tundra (gallery)",
+      "crs": "EPSG:32643",
+      "bounds": [
+        533220,
+        6911960,
+        570020,
+        6948700
+      ],
+      "ids": [
+        "S2A_43VEK_20210927_1_L2A"
+      ],
+      "bands_sha256": "f678175e2fd27dff07e1f4ba8c327a18d23d4c390d74bcf0adbe8d3a34f1851e",
+      "masks_sha256": "b8751810c44dc0968d7ced4509154e95d179177c1f607184cbf6a4d3305aba86"
+    },
+    "mepsi-1": {
+      "site": "Yukon–Kuskokwim Delta, Alaska",
+      "crs": "EPSG:32603",
+      "bounds": [
+        511460,
+        6780680,
+        531480,
+        6800700
+      ],
+      "ids": [
+        "S2B_3VWH_20210927_0_L2A",
+        "S2B_3VWJ_20210927_1_L2A"
+      ],
+      "bands_sha256": "4e9a9f6c548481de6d179d0fa62eda47195a0721840eaa3499d556d89096102a",
+      "masks_sha256": "2b1d7d28141ca0b54c7f0d734f0aaa145fc697f7dce6858d6f8b81a80eacf9d4"
+    },
+    "mepsi-2": {
+      "site": "Prairie Pothole Region, North Dakota",
+      "crs": "EPSG:32614",
+      "bounds": [
+        474820,
+        5206280,
+        494840,
+        5226300
+      ],
+      "ids": [
+        "S2B_14TMT_20210808_1_L2A"
+      ],
+      "bands_sha256": "e9ada25c05253e090e02a5f193ae91bb8ca3675779ca33411e8d81e9782a3a8e",
+      "masks_sha256": "454f13ef71d87cb33c31660ba1fe6e064153a4db7f3bbdcc2ce4559a49e42d27"
+    },
+    "cctti-0": {
+      "site": "Peoria County, Illinois (gallery)",
+      "crs": "EPSG:32616",
+      "bounds": [
+        265600,
+        4485660,
+        296240,
+        4516180
+      ],
+      "ids": [
+        "S2A_15TYF_20220309_0_L2A",
+        "S2A_15TYE_20220309_0_L2A"
+      ],
+      "bands_sha256": "4cd00de8dcf8fd29b910f6682aeff8e31faeb77a062ed9fc088ad452fdb189f7",
+      "masks_sha256": "b02414080aa068c6885aec787d78b49fde3ad478f8a1e36487ad19345bfb2d02"
+    },
+    "cctti-1": {
+      "site": "Sumner County, Kansas",
+      "crs": "EPSG:32614",
+      "bounds": [
+        627460,
+        4113720,
+        647480,
+        4133740
+      ],
+      "ids": [
+        "S2A_14SPG_20220315_0_L2A"
+      ],
+      "bands_sha256": "a63ed81c3884a8fb5d5105b158601063dce392d38f71a20c1bbb77abfa5cfd1d",
+      "masks_sha256": "095ccb716202750ad704ea3fdca4e83688709ee69705210c87df33e017caffc3"
+    },
+    "cctti-2": {
+      "site": "Palouse, Whitman County, Washington",
+      "crs": "EPSG:32611",
+      "bounds": [
+        467140,
+        5184080,
+        487160,
+        5204100
+      ],
+      "ids": [
+        "S2B_11TMM_20220406_0_L2A",
+        "S2B_11TMN_20220406_0_L2A"
+      ],
+      "bands_sha256": "22117335f413817ca839dfd890d7d3101c77beec37c3b87821c0e336b8c4eb6c",
+      "masks_sha256": "186b4bf62b0cc7da08652df33aa976efcf045b683684992e34110390c627715a"
+    },
+    "hsai-0": {
+      "site": "Houston, Texas (gallery)",
+      "crs": "EPSG:32615",
+      "bounds": [
+        253460,
+        3277280,
+        288180,
+        3311840
+      ],
+      "ids": [
+        "S2B_15RTN_20230819_0_L2A",
+        "S2B_15RTP_20230819_0_L2A"
+      ],
+      "bands_sha256": "fb38c86d985a1431b8bc63d6709e412bde3358663d188abc8bcebc0a67cb905b",
+      "masks_sha256": "6b18b671c74d5660f5fe202425e1cfad3b7beb3279ef2412c5e52e071813bf47"
+    },
+    "hsai-1": {
+      "site": "Atlanta, Georgia",
+      "crs": "EPSG:32616",
+      "bounds": [
+        731760,
+        3727480,
+        751780,
+        3747500
+      ],
+      "ids": [
+        "S2B_16SGC_20210728_0_L2A",
+        "S2B_16SGC_20210728_1_L2A"
+      ],
+      "bands_sha256": "af7f9a733551b1dbcec2b7274dd4940a1bbeb93e4da71ed1e52cadb2ccca9043",
+      "masks_sha256": "5846050ccf8a35beb66a8c04cc3e9d33582fe0e3243f24def667d92bc870bc14"
+    },
+    "hsai-2": {
+      "site": "Fresno, California",
+      "crs": "EPSG:32611",
+      "bounds": [
+        241800,
+        4060740,
+        261820,
+        4080760
+      ],
+      "ids": [
+        "S2B_11SKA_20210829_1_L2A"
+      ],
+      "bands_sha256": "75062095aff383b6f7d95670dcb58167ca6c91b41f11b589548379501952d78c",
+      "masks_sha256": "288bc29833997ca7a5a08258b0e06710c7a6a55423c8a9131e2042e74da9697b"
+    },
+    "tfidi-0": {
+      "site": "Yellow River Delta, China (gallery)",
+      "crs": "EPSG:32650",
+      "bounds": [
+        676200,
+        4165640,
+        707920,
+        4197240
+      ],
+      "ids": [
+        "S2A_50SPG_20210908_1_L2A"
+      ],
+      "bands_sha256": "d872c645d1e1d1ad3b2bbbb5049496b9f7c2e0888a3555a162f9103c12ab140e",
+      "masks_sha256": "6eae8eeef08c7144bc04c60c6be5e1dc0ab7f27ad155885d69dadca75bbfe1f7"
+    },
+    "tfidi-1": {
+      "site": "Wadden Sea at Schiermonnikoog, Netherlands",
+      "crs": "EPSG:32632",
+      "bounds": [
+        300740,
+        5916100,
+        320760,
+        5936120
+      ],
+      "ids": [
+        "S2B_31UFV_20210417_1_L2A",
+        "S2B_32ULE_20210417_1_L2A"
+      ],
+      "bands_sha256": "d3060983c4e9e6168b4bd09caa8da030fee5872af082ce9c0ccb6cbce5223398",
+      "masks_sha256": "69075d223d40f4cd2145ef847ea603a624455aec561f0d388d6e94df400ed668"
+    },
+    "tfidi-2": {
+      "site": "Bay of Mont-Saint-Michel, France",
+      "crs": "EPSG:32630",
+      "bounds": [
+        596760,
+        5380660,
+        616780,
+        5400680
+      ],
+      "ids": [
+        "S2B_30UXU_20210814_1_L2A",
+        "S2B_30UWU_20210814_1_L2A",
+        "S2B_30UXV_20210814_1_L2A",
+        "S2B_30UWV_20210814_1_L2A"
+      ],
+      "bands_sha256": "fd1f06d6a587bbf04ae96c1dc4965cfb5a3a9c7919f18f866e4cc719d33a4397",
+      "masks_sha256": "30a56ab3f4b154be8c7bf6ab59e1b47050ae77342d14b93cdccb7eea3ffd1a23"
+    },
+    "pcadi-0": {
+      "site": "Phoenix Sky Harbor, Arizona (gallery)",
+      "crs": "EPSG:32612",
+      "bounds": [
+        401980,
+        3695860,
+        410240,
+        3704080
+      ],
+      "ids": [
+        "S2B_12SVC_20210711_1_L2A"
+      ],
+      "bands_sha256": "bd737c4a8836ce8350310b55857009d3bd2d0384b18c6054f4ff95212de67f07",
+      "osm": {
+        "timestamp_osm_base": "2026-12-17T18:09:28Z",
+        "sha256": "8f6edd7ca5e13da9da11390934c52f81767bc45f767616e38c6898006ce93510",
+        "elements_sha256": "844071c5550debb28a4e7584677fefc00cb7df487a413e0a777939b450bcaed3"
+      },
+      "masks_sha256": "190e069af41470d867a8affa7b601e4a90e3a19359bc971c277bb34b1d996783"
+    },
+    "pcadi-1": {
+      "site": "Dallas Love Field, Texas",
+      "crs": "EPSG:32614",
+      "bounds": [
+        691200,
+        3626700,
+        711220,
+        3646720
+      ],
+      "ids": [
+        "S2A_14SPB_20210824_1_L2A",
+        "S2A_14SQB_20210824_1_L2A"
+      ],
+      "bands_sha256": "0c7caca763d60e6f9c317702f2fdaa87136292102c10cd252096b3bdbc0c81bf",
+      "osm": {
+        "timestamp_osm_base": "2026-12-17T18:12:30Z",
+        "sha256": "e27668e985bc9d386bc69ebc668ec6436d2dad3084d5054bf51dd7e2be654f43",
+        "elements_sha256": "3b8c1a085940cf6f5ceecf5f3185ad744757221b6427ca0965d0dd8bebf167ae"
+      },
+      "masks_sha256": "4fb1b247739bdd70ba173b6b52460cf5c396f150f5da907676d097b42da00cdb"
+    },
+    "pcadi-2": {
+      "site": "Las Vegas, Nevada",
+      "crs": "EPSG:32611",
+      "bounds": [
+        656560,
+        3984400,
+        676580,
+        4004420
+      ],
+      "ids": [
+        "S2B_11SPV_20210823_1_L2A",
+        "S2B_11SPA_20210823_1_L2A"
+      ],
+      "bands_sha256": "29183a03f0ab78738d416766ac29c908cc7465dcc53913731e9ffbe6c4b03734",
+      "osm": {
+        "timestamp_osm_base": "2026-07-28T02:16:18Z",
+        "sha256": "43e38015b94446d2da956316b99c9cf407581245341c130ab9a45e2236aef99b",
+        "elements_sha256": "db54f44af3176560a142a34e4bdb515a0708ba1e050d58bcb611ac7b2f79e6e1"
+      },
+      "masks_sha256": "793aad0ac4c60cac8d82ec7bf3d4fba60e85f67c5b3dbddaca6ebec2dffc71e5"
+    },
+    "pcadi-asphalt-0": {
+      "site": "Phoenix Sky Harbor, Arizona (gallery)",
+      "crs": "EPSG:32612",
+      "bounds": [
+        401980,
+        3695860,
+        410240,
+        3704080
+      ],
+      "ids": [
+        "S2B_12SVC_20210711_1_L2A"
+      ],
+      "bands_sha256": "bd737c4a8836ce8350310b55857009d3bd2d0384b18c6054f4ff95212de67f07",
+      "osm": {
+        "timestamp_osm_base": "2026-12-17T18:09:28Z",
+        "sha256": "8f6edd7ca5e13da9da11390934c52f81767bc45f767616e38c6898006ce93510",
+        "elements_sha256": "844071c5550debb28a4e7584677fefc00cb7df487a413e0a777939b450bcaed3"
+      },
+      "masks_sha256": "3fe2552ded98ad50c6a14801742a510dcae190983615b8543b7c71ce45b2926e"
+    },
+    "pcadi-asphalt-1": {
+      "site": "Dallas Love Field, Texas",
+      "crs": "EPSG:32614",
+      "bounds": [
+        691200,
+        3626700,
+        711220,
+        3646720
+      ],
+      "ids": [
+        "S2A_14SPB_20210824_1_L2A",
+        "S2A_14SQB_20210824_1_L2A"
+      ],
+      "bands_sha256": "0c7caca763d60e6f9c317702f2fdaa87136292102c10cd252096b3bdbc0c81bf",
+      "osm": {
+        "timestamp_osm_base": "2026-12-17T18:12:30Z",
+        "sha256": "e27668e985bc9d386bc69ebc668ec6436d2dad3084d5054bf51dd7e2be654f43",
+        "elements_sha256": "3b8c1a085940cf6f5ceecf5f3185ad744757221b6427ca0965d0dd8bebf167ae"
+      },
+      "masks_sha256": "6c7d546c9c8d41589b3f755f016fe7099651bf9c9037a6691d923d4b7cf874ee"
+    },
+    "pcadi-asphalt-2": {
+      "site": "Las Vegas, Nevada",
+      "crs": "EPSG:32611",
+      "bounds": [
+        656560,
+        3984400,
+        676580,
+        4004420
+      ],
+      "ids": [
+        "S2B_11SPV_20210823_1_L2A",
+        "S2B_11SPA_20210823_1_L2A"
+      ],
+      "bands_sha256": "29183a03f0ab78738d416766ac29c908cc7465dcc53913731e9ffbe6c4b03734",
+      "osm": {
+        "timestamp_osm_base": "2026-07-28T02:16:18Z",
+        "sha256": "43e38015b94446d2da956316b99c9cf407581245341c130ab9a45e2236aef99b",
+        "elements_sha256": "db54f44af3176560a142a34e4bdb515a0708ba1e050d58bcb611ac7b2f79e6e1"
+      },
+      "masks_sha256": "c84d708b4f3b7bcb83199067a5f27f0d0a6716c0c0cc1d309e62dd1c3c27a3f3"
+    },
+    "pcadi-asphalt-3": {
+      "site": "Houston Hobby Airport, Texas",
+      "crs": "EPSG:32615",
+      "bounds": [
+        269300,
+        3272160,
+        289320,
+        3292180
+      ],
+      "ids": [
+        "S2A_15RTP_20210725_2_L2A",
+        "S2A_15RTN_20210725_1_L2A"
+      ],
+      "bands_sha256": "ede677d8460395f4c374df2a8de9e79c29c5c731f614f40891425d0eae70b704",
+      "osm": {
+        "timestamp_osm_base": "2026-12-17T19:24:43Z",
+        "sha256": "eacaa9f5f5c29af50f0d3806db58e6fe79ab9eaccf1470cc7abea0d5a0145340",
+        "elements_sha256": "163c3af3cef2969e35c48ebe691a99d3d0e29f94e1603a05c79ef291bb9b041e"
+      },
+      "masks_sha256": "43a54b47ee7f4222ea194d2d8c7d9e9e3ec65bc8a90db7cf7bc16d91bc5ae535"
+    },
+    "pcadi-asphalt-4": {
+      "site": "Denver, Colorado",
+      "crs": "EPSG:32613",
+      "bounds": [
+        490840,
+        4390000,
+        510860,
+        4410020
+      ],
+      "ids": [
+        "S2B_13SDD_20210612_1_L2A",
+        "S2B_13TEE_20210612_1_L2A",
+        "S2B_13SED_20210612_1_L2A",
+        "S2B_13TDE_20210612_1_L2A"
+      ],
+      "bands_sha256": "bba08a581df07790b7cb3eb29d77d9bb412431ca66f75cd0cc6d1d08272be19f",
+      "osm": {
+        "timestamp_osm_base": "2026-12-17T19:27:43Z",
+        "sha256": "d846365cdd10d5d85c71c6972638b18301def319493ce9222f9d81bf4c490f47",
+        "elements_sha256": "1d3271d298c4eceaa80875ea6c7eb508473b29e022ebfc8b943d9fc035f4ebc4"
+      },
+      "masks_sha256": "14b85968b71d5c01f4dc9f52cb0d1c3b035f462f73359a307a19f6e5e3538b32"
+    },
+    "pcadi-asphalt-5": {
+      "site": "Atlanta, Georgia",
+      "crs": "EPSG:32616",
+      "bounds": [
+        731760,
+        3727480,
+        751780,
+        3747500
+      ],
+      "ids": [
+        "S2B_16SGC_20210728_0_L2A",
+        "S2B_16SGC_20210728_1_L2A"
+      ],
+      "bands_sha256": "af7f9a733551b1dbcec2b7274dd4940a1bbeb93e4da71ed1e52cadb2ccca9043",
+      "osm": {
+        "timestamp_osm_base": "2026-12-17T19:31:42Z",
+        "sha256": "149fcb3b77f6f43fde3cc4a710179854a2a3b2deebe810346d19a75db615b6e6",
+        "elements_sha256": "f532ab7e1ffe36bd7c5110dd2f7c32a07f79cae17bc99688b7355726403ef0e0"
+      },
+      "masks_sha256": "365b483934678ca2e09a3908d9e80b830b96491ed0c33e84db1834baeb93118a"
+    }
+  }
+}

@@ -42,6 +42,9 @@ try {
         width: document.documentElement.scrollWidth,
         cards: document.querySelectorAll('#rivals .rival').length,
         rows: document.querySelectorAll('#summary tr').length - 1,
+        hsai: document.querySelector('#hsai .details').innerText,
+        cctti: document.querySelector('#cctti .details').innerText,
+        pcadi: document.querySelector('#pcadi .details').innerText,
         images: images.length,
       };
     });
@@ -49,13 +52,27 @@ try {
     assert.equal(view.width, width, `no sideways scroll at ${width}px`);
     assert.equal(view.cards, records.length);
     assert.equal(view.rows, records.length);
+    assert.match(view.hsai, /HSAI ahead at 2/);
+    assert.match(view.hsai, /check added after scoring, low NDVI/);
+    assert.match(view.cctti, /NDVI ahead at 2 · 1 tied/);
+    assert.match(view.pcadi, /Asphalt inconclusive/);
+    assert.match(view.pcadi, /1 of 6 sites qualified/);
+    assert.match(view.pcadi, /Las Vegas, Nevada\s+952\s+0\.572\s+0\.699/);
     assert.equal(view.images, records.reduce((n, r) => n + 2 + r.rivals.length, 0));
     if (shots) {
       await page.screenshot({ path: resolve(shots, `rivals-${width}-top.png`), clip: { x: 0, y: 0, width, height: 2400 }, captureBeyondViewport: true });
     }
+    await page.goto(`http://127.0.0.1:${server.address().port}/evidence/components.html`, { waitUntil: 'load' });
+    const plots = await page.evaluate(() => {
+      const sites = document.querySelectorAll('details');
+      sites.forEach(d => { d.open = true; });
+      return [sites.length, document.querySelectorAll('output').length, document.documentElement.scrollWidth];
+    });
+    assert.deepEqual(plots, [29, 201, width]);
+    assert.deepEqual(errors, []);
     await page.close();
   }
-  console.log('rivals page passed at 1280px and 390px');
+  console.log('rivals and component plots passed at 1280px and 390px');
 } finally {
   await browser?.close();
   server.close();

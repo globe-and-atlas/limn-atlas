@@ -14,3 +14,6 @@ timestamp: "2026-10-25T08:12:04-05:00"
 
 - The static gallery renderer pins Shapely 2.1.2 in the README setup. Polygon intersections preserve Catalog footprint geometry, including slanted edges, instead of using the envelope around a tile. The calculation uses the CRS84 rectangle of the output raster.
 - The repository root Python test commands work in an environment with these README dependencies installed. No PYTHONPATH is needed.
+
+## 2026-12-20 — Offline evidence replay
+Python 3.13.7 clean environment verified numpy 2.5.3, scipy 1.17.1, pillow 12.3.0, rasterio 1.5.0 and pyproj 3.7.2. requirements-replay.txt pins the direct numerical, raster and preview dependencies to reproduce the measured runs. Pystac-client 0.9.0 is for network scene lookup only. Shapely 2.1.2, python-dotenv and requests remain separate gallery test dependencies. Keep float32 arithmetic for reference-map band recovery and the original float64 fire and station pathways. Treat byte differences as a prompt to check environment and upstream versions before changing controls.

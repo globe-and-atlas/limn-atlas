@@ -14,3 +14,9 @@ app-config.js
 venv/
 *.pyc
 __pycache__/
+
+# Keep original captures private. Derived replay inputs live under evidence/replay/.
+/evidence/originals-*/
+/evidence/codex-2026-12-15/
+/evidence/packages/
+/.venv/

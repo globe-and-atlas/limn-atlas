@@ -3,20 +3,26 @@
 
 Round 1 (MEPSI, CCTTI), round 2 (HSAI, TFIDI, PCADI) and round 3 (PCADI on asphalt only, key pcadi-asphalt).
 
-Rules: docs/evidence/reference-maps-rules.md (fixed before any score was computed).
-Inputs: docs/gallery.json; public Sentinel-2 L2A COGs from Earth Search; JRC Global Surface
+Rules: docs/evidence/reference-maps-rules.md. These exploratory studies were not publicly preregistered.
+Inputs: docs/evidence/reference-scenes.json; public Sentinel-2 L2A COGs from Earth Search; JRC Global Surface
 Water occurrence and ESA WorldCover 2021 from Microsoft Planetary Computer; USDA Cropland Data
 Layer from CropScape; OpenStreetMap paved areas from the Overpass API.
 No account is needed for any of them.
-Writes docs/evidence/reference-maps.csv. Previews for checking alignment go to --cache.
+Default: pin Earth Search item order and historical OSM elements. Check published CSV fields.
+--inputs reads the archived band cache and frozen class masks offline instead.
+--reselect runs an exploratory search with fresh OSM in an empty cache.
+CSV, input inventory and class previews go only to --cache.
 
-Needs numpy, Pillow, pyproj, pystac-client, rasterio, scipy.
-Usage: python3 execution/score_reference_maps.py --cache .tmp/disposable/reference-maps [--only mepsi]
+Needs requirements-replay.txt. Add pystac-client for network access.
+Pinned download: python3 execution/score_reference_maps.py --cache .tmp/disposable/map-fetch [--only mepsi]
+Local archive: python3 execution/score_reference_maps.py --inputs evidence/originals-20261217 --cache .tmp/disposable/map-replay
+Exploratory: python3 execution/score_reference_maps.py --reselect --cache .tmp/disposable/map-explore
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import os
 import re
@@ -33,6 +39,7 @@ from render_rival_comparisons import NDVI, NDWI, OURS, RIVALS, STAC  # noqa: E40
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
+EVIDENCE = DOCS / "evidence"
 PIXEL = 20.0  # metres
 HALF = 10_000.0  # new frames are 20 km square
 KEEP_SCL = (4, 5, 6)
@@ -169,6 +176,84 @@ def result(ours: float, rival: float) -> str:
 
 
 # ---------- data ----------
+
+def load_frozen() -> dict:
+    """Frames and historical tile order survive removal of cards from the gallery."""
+    manifest = json.loads((EVIDENCE / "reference-scenes.json").read_text())
+    if manifest["version"] != 1 or manifest["pixel_m"] != PIXEL:
+        raise ValueError("Unexpected reference scene version or grid resolution")
+    for key, sites in SITES.items():
+        for n, (site, _, _) in enumerate(sites):
+            item = manifest["scenes"][f"{key}-{n}"]
+            if item["site"] != site or len({pass_of(tile) for tile in item["ids"]}) != 1:
+                raise ValueError(f"Inconsistent historical site or pass for {key}-{n}")
+    return manifest
+
+
+def bands_hash(bands: dict) -> str:
+    """Hash decoded samples, independent of NPZ compression, in sorted band order."""
+    digest = hashlib.sha256()
+    for band in sorted(ASSETS):
+        digest.update(bands[band].astype("<f4", copy=False).tobytes(order="C"))
+    return digest.hexdigest()
+
+
+def check_bands(scene: dict, bands: dict, used: list[str]) -> None:
+    west, south, east, north = scene["bounds"]
+    shape = ((north - south) / PIXEL, (east - west) / PIXEL)
+    if used != scene["ids"]:
+        raise ValueError(f"{scene['site']}: expected tiles {scene['ids']} in order, got {used}")
+    if any(bands[b].shape != shape or bands[b].dtype != np.dtype("float32") for b in ASSETS):
+        raise ValueError(f"{scene['site']}: unexpected band shape or precision")
+    if bands_hash(bands) != scene["bands_sha256"]:
+        raise ValueError(f"{scene['site']}: band samples differ from the original. Check the archive or use --reselect.")
+
+
+def pinned_items(ids: list[str]) -> list:
+    """Never substitute a later processing version or use STAC return order as mosaic order."""
+    from pystac_client import Client
+
+    items = Client.open(STAC).search(collections=["sentinel-2-l2a"], ids=ids).items()
+    found = {item.id: item for item in items}
+    missing = set(ids) - found.keys()
+    if missing:
+        raise RuntimeError(f"Historical tiles unavailable: {sorted(missing)}. Use the archived --inputs.")
+    return [found[tile] for tile in ids]
+
+
+def masks_hash(target: np.ndarray, background: np.ndarray) -> str:
+    """Hash target then background as C-order boolean bytes on the pinned grid."""
+    digest = hashlib.sha256()
+    for mask in (target, background):
+        digest.update(mask.astype(bool, copy=False).tobytes(order="C"))
+    return digest.hexdigest()
+
+
+def archived_masks(path: Path, valid: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Use original class membership, including the fixed edge exclusions."""
+    with np.load(path, allow_pickle=False) as data:
+        target, background = data["target"], data["background"]
+    if any(mask.shape != valid.shape or mask.dtype != bool for mask in (target, background)):
+        raise ValueError(f"{path}: expected two boolean masks on the scene grid")
+    if (target & background).any() or ((target | background) & ~valid).any():
+        raise ValueError(f"{path}: class overlap or invalid samples in mask")
+    return target, background
+
+
+def check_published(rows: list[dict], only: list[str]) -> None:
+    """Compare at published precision, including sample counts and site eligibility."""
+    with (EVIDENCE / "reference-maps.csv").open(newline="") as handle:
+        expected = {(r["record"], r["site"]): r for r in csv.DictReader(handle)
+                    if r["record"].lower() in only}
+    for row in rows:
+        key = (row["record"], row["site"])
+        if key not in expected:
+            raise ValueError(f"Unexpected result for {key}")
+        for field, value in expected.pop(key).items():
+            if str(row.get(field, "")) != value:
+                raise ValueError(f"{key}: {field} differs (expected {value}, got {row.get(field)})")
+    if expected:
+        raise ValueError(f"Missing results for {list(expected)}")
 
 def utm_for(lat: float, lon: float) -> str:
     return f"EPSG:{(32600 if lat >= 0 else 32700) + int((lon + 180) // 6) + 1}"
@@ -343,15 +428,30 @@ def worldcover_map(crs: str, bounds: tuple, box: list[float]) -> np.ndarray:
     return out
 
 
-def overpass(box: list[float], cache: Path, name: str) -> dict:
-    """Paved areas and runway lines from OpenStreetMap, cached so a rerun reads the same map."""
+def osm_identity(data: dict, raw: bytes) -> dict:
+    """Ignore server headers and feature order for the geometry/content check."""
+    features = sorted(data["elements"], key=lambda e: (e["type"], e["id"]))
+    encoded = json.dumps(features, sort_keys=True, separators=(",", ":")).encode()
+    return {"timestamp_osm_base": data["osm3s"]["timestamp_osm_base"],
+            "sha256": hashlib.sha256(raw).hexdigest(), "elements_sha256": hashlib.sha256(encoded).hexdigest()}
+
+
+def overpass(box: list[float], cache: Path, name: str, snapshot: dict | None = None) -> dict:
+    """Fetch an optional historical OSM snapshot. Verify cached and downloaded geometries alike."""
     import time
+
+    def checked(data: dict, raw: bytes) -> dict:
+        if snapshot and osm_identity(data, raw)["elements_sha256"] != snapshot["elements_sha256"]:
+            raise RuntimeError(f"OSM features changed for {name}. Use the archived --inputs or --reselect.")
+        return data
 
     path = cache / f"osm-{name}.json"
     if path.exists():
-        return json.loads(path.read_text())
+        raw = path.read_bytes()
+        return checked(json.loads(raw), raw)
     s, w, n, e = box[1], box[0], box[3], box[2]
-    query = (f"[out:json][timeout:180];("
+    date = f'[date:"{snapshot["timestamp_osm_base"]}"]' if snapshot else ""
+    query = (f"[out:json][timeout:180]{date};("
              f'way["amenity"="parking"]({s},{w},{n},{e});relation["amenity"="parking"]({s},{w},{n},{e});'
              f'way["aeroway"="apron"]({s},{w},{n},{e});relation["aeroway"="apron"]({s},{w},{n},{e});'
              f'way["aeroway"~"^(runway|taxiway)$"]({s},{w},{n},{e}););out geom;')
@@ -361,7 +461,11 @@ def overpass(box: list[float], cache: Path, name: str) -> dict:
         try:
             request = urllib.request.Request(url, data=body, headers={"User-Agent": USER_AGENT})
             data = json.loads(urllib.request.urlopen(request, timeout=240).read())
-            path.write_text(json.dumps(data))
+            if data.get("remark") or "elements" not in data:
+                raise ValueError("incomplete Overpass response")
+            raw = json.dumps(data).encode()
+            checked(data, raw)
+            path.write_bytes(raw)
             return data
         except (OSError, ValueError) as exc:
             print(f"  overpass retry after {type(exc).__name__}", flush=True)
@@ -430,37 +534,75 @@ def preview(path: Path, bands: dict, target: np.ndarray, background: np.ndarray)
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--only", nargs="*", default=list(SITES))
-    parser.add_argument("--cache", type=Path, required=True, help="folder for reference clips, band arrays and previews")
+    parser.add_argument("--only", nargs="+", default=list(SITES), choices=list(SITES))
+    parser.add_argument("--cache", type=Path, required=True, help="working folder for downloads and outputs")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--reselect", action="store_true", help="search again using the original rules in an empty --cache")
+    mode.add_argument("--inputs", type=Path, help="offline directory of archived <run>.npz and osm-<run>.json inputs")
+    parser.add_argument("--masks", type=Path, help="offline class masks for --inputs (default evidence/replay/masks)")
     args = parser.parse_args()
+    if args.masks and not args.inputs:
+        parser.error("--masks requires --inputs")
+    if args.inputs:
+        args.masks = args.masks or ROOT / "evidence/replay/masks"
+        if args.cache.resolve() in {args.inputs.resolve(), args.masks.resolve()}:
+            parser.error("use a separate --cache to keep archived inputs read-only")
+    if args.reselect and args.cache.exists() and any(args.cache.iterdir()):
+        parser.error("--reselect requires an empty --cache")
+    out = args.cache / "reference-maps.csv"
+    if out.resolve() == (EVIDENCE / out.name).resolve():
+        parser.error("use a working directory outside the published evidence")
     os.environ.setdefault("GDAL_DISABLE_READDIR_ON_OPEN", "EMPTY_DIR")
     os.environ.setdefault("AWS_NO_SIGN_REQUEST", "YES")
     args.cache.mkdir(parents=True, exist_ok=True)
-    gallery = {r["key"]: r for r in json.loads((DOCS / "gallery.json").read_text())}
-    rows = []
+    manifest = load_frozen()
+    source = args.inputs or args.cache
+    rows, inventory = [], {}
     for key in args.only:
         base = key.split("-")[0]
-        record = gallery[base]
+        record = manifest["gallery"][base]
         scored = 0
         for n, (site, centre, window) in enumerate(SITES[key]):
             if scored >= QUALIFYING.get(key, len(SITES[key])):
                 break
+            name = f"{key}-{n}"
+            scene = manifest["scenes"][name]
             crs, bounds, box = frame_for(record, centre)
-            saved = args.cache / f"{key}-{n}.npz"
-            if saved.exists():
-                with np.load(saved) as data:
+            if not args.reselect and (scene["crs"] != crs or scene["bounds"] != list(bounds)):
+                raise ValueError(f"{name}: historical grid mismatch")
+            saved = source / f"{name}.npz"
+            if saved.exists() or args.inputs:
+                with np.load(saved, allow_pickle=False) as data:
                     bands, used, rejected = {b: data[b] for b in ASSETS}, [str(i) for i in data["used"]], []
+            elif not args.reselect:
+                bands, used = read_scene(pinned_items(scene["ids"]), crs, bounds)
+                rejected = []
+            elif centre is None:
+                bands, used = read_scene(gallery_items(record, box), crs, bounds)
+                rejected = []
             else:
-                if centre is None:
-                    bands, used = read_scene(gallery_items(record, box), crs, bounds)
-                    rejected = []
-                else:
-                    bands, used, rejected = pick_scene(window, crs, bounds, box)
+                bands, used, rejected = pick_scene(window, crs, bounds, box)
+            if not args.reselect:
+                check_bands(scene, bands, used)
+            if not saved.exists() and not args.inputs:
                 np.savez_compressed(saved, used=used, **bands)
+            inventory[name] = {"site": site, "crs": crs, "bounds": list(bounds), "ids": used,
+                               "bands_sha256": bands_hash(bands) if args.reselect else scene["bands_sha256"]}
+            if base == "pcadi":
+                path = source / f"osm-{name}.json"
+                if args.inputs:
+                    if hashlib.sha256(path.read_bytes()).hexdigest() != scene["osm"]["sha256"]:
+                        raise ValueError(f"{path}: archived OSM response checksum mismatch")
+                    inventory[name]["osm"] = scene["osm"]
+                else:
+                    data = overpass(box, source, name, None if args.reselect else scene["osm"])
+                    inventory[name]["osm"] = osm_identity(data, path.read_bytes())
             valid = np.isin(bands["SCL"], KEEP_SCL) & np.all([bands[b] > 0 for b in ASSETS if b != "SCL"], axis=0)
             edge = int(round(EDGE_M[base] / PIXEL))
             extra = {}
-            if key == "mepsi":
+            if args.inputs:
+                target, background = archived_masks(args.masks / f"{name}.npz", valid)
+            elif key == "mepsi":
                 target, background = water_classes(water_map(crs, bounds, box), valid, edge)
             elif key == "tfidi":
                 target, background = tidal_classes(water_map(crs, bounds, box), valid, edge)
@@ -470,16 +612,21 @@ def main() -> int:
                 target, background = paved_classes(paved_map(crs, bounds, box, args.cache, f"{key}-{n}"),
                                                    worldcover_map(crs, bounds, box), valid, edge)
             elif key == "pcadi-asphalt":
-                name, worldcover = f"{key}-{n}", worldcover_map(crs, bounds, box)
+                worldcover = worldcover_map(crs, bounds, box)
                 paved = paved_map(crs, bounds, box, args.cache, name)
                 asphalt = paved_map(crs, bounds, box, args.cache, name, surface="asphalt")
-                concrete = paved_map(crs, bounds, box, args.cache, name, surface="concrete")
                 target, background = asphalt_classes(asphalt, paved, worldcover, valid, edge)
-                concrete_inside = valid & concrete & ~near(~concrete, edge)
-                extra = {"concrete_px": int(concrete_inside.sum())}
             else:
                 year = int(re.search(r"_(\d{4})\d{4}_", used[0]).group(1))  # Earth Search ids: S2A_15TYF_20220309_0_L2A
                 target, background = crop_classes(crop_map(crs, bounds, year, args.cache), valid, edge)
+            digest = masks_hash(target, background)
+            if not args.reselect and digest != scene["masks_sha256"]:
+                raise ValueError(f"{name}: label membership differs from the published run")
+            inventory[name]["masks_sha256"] = digest
+            if key == "pcadi-asphalt":
+                concrete = paved_map(crs, bounds, box, source, name, surface="concrete")
+                concrete_inside = valid & concrete & ~near(~concrete, edge)
+                extra = {"concrete_px": int(concrete_inside.sum())}
             preview(args.cache / f"{key}-{n}-classes.png", bands, target, background)
             ours = np.clip(OURS[base](bands).astype("float64"), 0, 1)
             rival = RIVAL[base][2](bands).astype("float64")
@@ -502,17 +649,19 @@ def main() -> int:
                     extra.update(asphalt_vs_concrete_ours=round(auc(ours[target], ours[concrete_px]), 3),
                                  asphalt_vs_concrete_rival=round(auc(rival[target], rival[concrete_px]), 3))
                 row.update(extra)
-            row["record"] = key.upper()
             rows.append(row)
             print(json.dumps(row, ensure_ascii=False), *(["  rejected first: " + r for r in rejected[:5]] if rejected else []), sep="\n", flush=True)
-    out = DOCS / "evidence/reference-maps.csv"
-    previous = [r for r in csv.DictReader(out.open())] if out.exists() else []
-    keep = [r for r in previous if r["record"].lower() not in args.only]
-    fields = list(dict.fromkeys(f for r in keep + rows for f in r))
+    if not args.reselect:
+        check_published(rows, args.only)
+    fields = list(dict.fromkeys(f for r in rows for f in r))
     with out.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields, restval="", lineterminator="\n")
         writer.writeheader()
-        writer.writerows(keep + rows)
+        writer.writerows(rows)
+    method = "offline" if args.inputs else "reselected" if args.reselect else "pinned"
+    (args.cache / "input-scenes.json").write_text(json.dumps(
+        {"mode": method, "scenes": inventory}, ensure_ascii=False, indent=2) + "\n")
+    print(f"{method}: {len(rows)} rows written to {out}", file=sys.stderr)
     return 0
 
 

@@ -6,7 +6,7 @@ public Sentinel-2 L2A COGs from Earth Search (no account, no Sentinel Hub units)
 Writes docs/rivals.json and docs/img/rivals/. Notes live in docs/evidence/rivals-notes.json.
 
 Needs numpy, Pillow, pyproj, pystac-client, rasterio.
-Usage: python3 execution/render_rival_comparisons.py [--only bhdfsi cduai]
+Usage: python3 execution/render_rival_comparisons.py [--only bhdfsi cduai | --scores-only]
 """
 from __future__ import annotations
 
@@ -186,10 +186,41 @@ def read_bands(record: dict, bands: set[str]) -> tuple[dict, list[str]]:
     return out, used
 
 
+def _evidence_csv(name: str) -> list[dict[str, str]]:
+    with (DOCS / "evidence" / name).open(newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def _reference_scores() -> dict:
+    """Keep the CSV verdicts. Rounded display values cannot resolve a 0.01 margin."""
+    by_record: dict[str, list[dict]] = {}
+    for row in _evidence_csv("reference-maps.csv"):
+        key = row["record"].lower()
+        skipped = row["result"] == "too few pixels"
+        by_record.setdefault(key, []).append({
+            "place": row["site"], "result": row["result"],
+            "ours": None if skipped else float(row["auc_ours"]),
+            "rival": None if skipped else float(row["auc_rival"]),
+            "targetPixels": int(row["target_px"]),
+        })
+    notes = {
+        "hsai": "WorldCover 2021 groups built and bare ground together. Houston imagery dates from 2023. "
+                "In a check added after scoring, low NDVI outscored HSAI at all three sites. The original comparison used BSI.",
+        "cctti": "The 2022 Cropland Data Layer compares winter cereals with fields expected to be bare. "
+                 "It cannot confirm cover crops or termination dates.",
+        "pcadi": "The OpenStreetMap pavement test includes bright concrete. PCADI scored near chance "
+                 "even where it beat low brightness. The narrower test below keeps only tagged asphalt.",
+    }
+    result = {key: {"unit": "Site", "metric": "AUC", "rows": by_record[key], "note": note}
+              for key, note in notes.items()}
+    result["pcadi"]["asphalt"] = by_record["pcadi-asphalt"]
+    return result
+
+
 def scores() -> dict:
     """Outside measurements, from the published evidence tables."""
     fires = [{"place": r["fire"].title(), "ours": round(float(r["AUC_BH"]), 3), "rival": round(float(r["AUC_negative_NBR"]), 3)}
-             for r in csv.DictReader((DOCS / "evidence/bhdfsi-six-fires.csv").open()) if r["width_m"] == "250"]
+             for r in _evidence_csv("bhdfsi-six-fires.csv") if r["width_m"] == "250"]
 
     def spearman(rows: list[dict], truth: str, score: str) -> float:
         def ranks(values: list[float]) -> np.ndarray:
@@ -199,33 +230,38 @@ def scores() -> dict:
 
     names = {"07374000": "Baton Rouge, LA", "07374525": "Belle Chasse, LA", "11337190": "San Joaquin River, CA",
              "06934500": "Hermann, MO", "11455495": "Sacramento River, CA", "02035000": "James River, VA"}
-    six = list(csv.DictReader((DOCS / "evidence/cduai-six-gauges.csv").open()))
+    six = _evidence_csv("cduai-six-gauges.csv")
     gauges = [{"place": name, "ours": round(spearman(rows, "FNU", "CD_UAI"), 3), "rival": round(spearman(rows, "FNU", "ratio"), 3)}
               for station, name in names.items() for rows in [[r for r in six if r["station"] == station]]]
-    city = list(csv.DictReader((DOCS / "evidence/cduai-morgan-city.csv").open()))
+    city = _evidence_csv("cduai-morgan-city.csv")
     gauges.append({"place": "Morgan City, LA", "ours": round(spearman(city, "USGS_07381600_FNU", "CD_UAI"), 3),
                    "rival": round(spearman(city, "USGS_07381600_FNU", "raw_ratio"), 3)})
     order = lambda rows: sorted(rows, key=lambda r: -r["ours"])
-    return {"bhdfsi": {"unit": "Fire", "rows": order(fires),
-                       "note": "Separation of burned from unburned ground within 250 m of the mapped edge. 1 is perfect and 0.5 is chance. The scores use plain NBR. The pictures show another fire."},
-            "cduai": {"unit": "River gauge", "rows": order(gauges),
-                      "note": "Rank correlation with measured turbidity. 1 is the same order and 0 is none. The scores use the plain ratio."}}
+    return {"bhdfsi": {"unit": "Fire", "metric": "AUC", "rows": order(fires),
+                       "note": "The test compares pixels just inside and outside the mapped fire perimeter within 250 m. It uses low NBR. The pictures show another fire."},
+            "cduai": {"unit": "River gauge", "metric": "Spearman rank correlation", "rows": order(gauges),
+                      "note": "Correlation with gauge turbidity. The test uses the plain ratio. Morgan City used a 3 × 3 sample. The six other gauges used water pixels within 200 m."},
+            **_reference_scores()}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--only", nargs="*", default=list(RIVALS))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--only", nargs="+", choices=RIVALS, default=list(RIVALS))
+    mode.add_argument("--scores-only", action="store_true", help="Refresh the existing cards from the evidence tables offline.")
     parser.add_argument("--cache", type=Path, help="folder for downloaded bands, to make reruns quick")
     args = parser.parse_args()
     gallery = {r["key"]: r for r in json.loads((DOCS / "gallery.json").read_text())}
     target = DOCS / "rivals.json"
     previous = {r["key"]: r for r in json.loads(target.read_text())} if target.exists() else {}
+    if args.scores_only and previous.keys() != RIVALS.keys():
+        parser.error("--scores-only requires a complete matching set of rendered rivals in docs/rivals.json")
     notes_file = DOCS / "evidence/rivals-notes.json"
     notes = json.loads(notes_file.read_text()) if notes_file.exists() else {}
     measured = scores()
     folder = DOCS / "img/rivals"
     folder.mkdir(parents=True, exist_ok=True)
-    for key in args.only:
+    for key in ([] if args.scores_only else args.only):
         record = gallery[key]
         saved = args.cache / f"{key}.npz" if args.cache else None
         if saved and saved.exists():

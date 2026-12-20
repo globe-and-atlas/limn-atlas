@@ -1,0 +1,39 @@
+record,site,metric,stage,value,target_zero_pct,notes
+BH-DFSI,Corral,AUC,baseline,0.987796601,0.0071,
+BH-DFSI,Corral,AUC,full,0.984090450,0.3114,
+BH-DFSI,Corral,AUC,dNBR,0.971121871,0.0000,
+BH-DFSI,Rabbit,AUC,baseline,0.950319044,0.0000,
+BH-DFSI,Rabbit,AUC,full,0.941375389,0.5178,
+BH-DFSI,Rabbit,AUC,dNBR,0.942997603,0.0000,
+BH-DFSI,Post,AUC,baseline,0.937561098,0.0137,
+BH-DFSI,Post,AUC,full,0.915734594,1.9658,
+BH-DFSI,Post,AUC,dNBR,0.959803636,0.0000,
+BH-DFSI,Fairview,AUC,baseline,0.881854191,0.0000,
+BH-DFSI,Fairview,AUC,full,0.890823499,1.5605,
+BH-DFSI,Fairview,AUC,dNBR,0.890808188,0.0000,
+BH-DFSI,Electra,AUC,baseline,0.926446719,0.0710,
+BH-DFSI,Electra,AUC,full,0.864829261,16.3866,
+BH-DFSI,Electra,AUC,dNBR,0.968129971,0.0000,
+BH-DFSI,Oak,AUC,baseline,0.871631041,0.0240,
+BH-DFSI,Oak,AUC,full,0.792894752,29.1773,
+BH-DFSI,Oak,AUC,dNBR,0.914569069,0.0000,
+CD-UAI,Baton Rouge (07374000),Spearman,baseline,0.922044521,,200 m water pixel scores. 0 of 18 dates scored zero.
+CD-UAI,Baton Rouge (07374000),Spearman,full,0.930754159,,200 m water pixel scores. 7 of 18 dates scored zero.
+CD-UAI,Morgan City (07381600),Spearman,baseline,0.948616601,,3x3 native band medians. 0 of 23 dates scored zero.
+CD-UAI,Morgan City (07381600),Spearman,full,0.926094175,,3x3 native band medians. 9 of 23 dates scored zero.
+CD-UAI,Belle Chasse (07374525),Spearman,baseline,0.879130435,,200 m water pixel scores. 1 of 24 dates scored zero.
+CD-UAI,Belle Chasse (07374525),Spearman,full,0.826820930,,200 m water pixel scores. 16 of 24 dates scored zero.
+CD-UAI,San Joaquin River (11337190),Spearman,baseline,0.583678256,,200 m water pixel scores. 0 of 24 dates scored zero.
+CD-UAI,San Joaquin River (11337190),Spearman,full,0.407045789,,200 m water pixel scores. 22 of 24 dates scored zero.
+CD-UAI,Hermann (06934500),Spearman,baseline,0.363478261,,200 m water pixel scores. 0 of 24 dates scored zero.
+CD-UAI,Hermann (06934500),Spearman,full,0.358782701,,200 m water pixel scores. 12 of 24 dates scored zero.
+CD-UAI,Sacramento River (11455495),Spearman,baseline,0.697977838,,200 m water pixel scores. 0 of 24 dates scored zero.
+CD-UAI,Sacramento River (11455495),Spearman,full,0.286227146,,200 m water pixel scores. 23 of 24 dates scored zero.
+CD-UAI,James River (02035000),Spearman,baseline,0.183083283,,200 m water pixel scores. 0 of 24 dates scored zero.
+CD-UAI,James River (02035000),Spearman,full,0.191791530,,200 m water pixel scores. 14 of 24 dates scored zero.
+CCTTI,"Peoria County, Illinois (gallery)",AUC,baseline,0.947879676,0.0000,
+CCTTI,"Peoria County, Illinois (gallery)",AUC,full,0.923010222,11.3407,
+CCTTI,"Sumner County, Kansas",AUC,baseline,0.967775059,0.0000,
+CCTTI,"Sumner County, Kansas",AUC,full,0.954641065,3.9814,
+CCTTI,"Palouse, Whitman County, Washington",AUC,baseline,0.987885030,0.0000,
+CCTTI,"Palouse, Whitman County, Washington",AUC,full,0.985457748,0.9574,

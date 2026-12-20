@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { ATLAS_INDICES } from '../src/atlas-indices.js';
+import { ATLAS_DOMAINS, ATLAS_INDICES } from '../src/atlas-indices.js';
 
 test('README sensor counts match registry evalscript inputs', () => {
   const counts = { sentinel2: 0, sentinel5p: 0 };
@@ -18,4 +18,22 @@ test('README sensor counts match registry evalscript inputs', () => {
   assert.ok(stated, 'README must state its live overlay count for both sensors');
   assert.equal(Number(stated[1]), counts.sentinel2);
   assert.equal(Number(stated[2]), counts.sentinel5p);
+});
+
+test('public registry totals and domain counts agree with the live data', () => {
+  const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  const readme = read('README.md');
+  const gallery = read('docs/index.html');
+  const live = ATLAS_INDICES.filter(i => i.canRender);
+  const total = ATLAS_INDICES.length;
+  assert.ok(readme.includes(`${live.length} of the ${total} records`));
+  assert.ok(readme.includes(`| **Total** | **${total}** | **${live.length}** |`));
+  assert.ok(readme.includes(`Must report ${live.length} audited`));
+  for (const { id, label } of ATLAS_DOMAINS) {
+    const records = ATLAS_INDICES.filter(i => i.domain === id);
+    assert.ok(readme.includes(`| ${label} | ${records.length} | ${records.filter(i => i.canRender).length} |`), id);
+  }
+  assert.ok(gallery.includes(`data-live-records="${live.length}">${total} records, ${live.length} live`));
+  assert.doesNotMatch(gallery + readme, /nothing (has been )?measured/i);
+  assert.ok(read('docs/failed.html').includes(`${JSON.parse(read('docs/failed.json')).length} withdrawals`));
 });

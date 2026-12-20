@@ -23,3 +23,14 @@ jobs:
       # Keep the GEE smoke, Sentinel toggle smoke, and gallery browser test local (Chrome).
       # Keep authenticated Sentinel Hub rendering and credential-backed tile checks local.
       - run: python3 execution/audit_atlas_evalscripts.py
+      - run: python3 -m pip install -r requirements-replay.txt Shapely==2.1.2 python-dotenv requests
+      - run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Recompute published tables and matched component scores offline
+        run: |
+          python3 execution/replay_atlas.py --experiment 1 --out .tmp/ci
+          python3 execution/replay_atlas.py --experiment 2 --out .tmp/ci
+          diff -u docs/evidence/experiment-1.csv .tmp/ci/experiment-1.csv
+          diff -u docs/evidence/experiment-2.csv .tmp/ci/experiment-2.csv
+          diff -u docs/evidence/components.html .tmp/ci/components.html
+          python3 execution/render_rival_comparisons.py --scores-only
+          git diff --exit-code -- docs/rivals.json

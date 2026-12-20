@@ -71,3 +71,9 @@ Record deterministic errors, root causes, and fixes here.
 - **Cause:** The hash handler targeted the removed `atlas-date-select` element instead of the current `date-input` selector.
 - **Fix:** Target the live selector and exercise a date hash in the GEE browser smoke test.
 - **Graduated to:** `src/atlas-app.js` hash handling and `tests/test_atlas_gee_smoke.mjs`.
+
+## 2026-12-20 — Publishing a withdrawal broke historical scoring
+- Error: default scoring raised KeyError for MEPSI. TFIDI also failed in isolation.
+- Cause: the program required a live gallery card even for a withdrawn historical study. Summary CSVs also omitted adjacent tile IDs.
+- Fix: reference-scenes.json records immutable scene selection, grid, tile order and checksums. The scorer isolates new results from published controls. CI covers the withdrawn cases and replay tables.
+- Graduated to: procedural/reference_map_scoring.md.

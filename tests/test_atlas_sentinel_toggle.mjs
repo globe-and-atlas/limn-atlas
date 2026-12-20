@@ -178,7 +178,7 @@ try {
       hasPanel: !!document.getElementById('info-linkedin-ground-truth'),
       hasRule: !!Array.from(document.querySelectorAll('.gt-post-rule'))
         .some(el => el.textContent.includes('One image. One observation. One reason it matters. One interpretive prompt.')),
-      hasVisualAnchor: !!document.getElementById('gt-visual-anchor')?.textContent?.includes('method from the'),
+      hasVisualAnchor: /method from the .*bookmark search window ends \d{4}-\d{2}-\d{2}/.test(document.getElementById('gt-visual-anchor')?.textContent),
       hasFamilyBoundary: draft.includes('capability') && draft.includes('not as an independently validated invention'),
       hasObservation: !!document.getElementById('gt-observation')?.textContent?.trim(),
       hasWhy: !!document.getElementById('gt-why')?.textContent?.trim(),
@@ -232,7 +232,7 @@ try {
   if (!captureMode.layoutActive || !captureMode.sidebarHidden || !captureMode.hudHidden || !captureMode.infoHidden || !captureMode.cardVisible) {
     throw new Error(`Atlas capture mode did not simplify the screenshot frame: ${JSON.stringify(captureMode)}`);
   }
-  if (!captureMode.acronym || !captureMode.name || !captureMode.place || !captureMode.modeLabel || !captureMode.hook || !captureMode.prompt) {
+  if (!captureMode.acronym || !captureMode.name || !/^Search window ends \d{4}-\d{2}-\d{2}/.test(captureMode.place) || !captureMode.modeLabel || !captureMode.hook || !captureMode.prompt) {
     throw new Error(`Atlas capture overlay is missing selected-index context: ${JSON.stringify(captureMode)}`);
   }
   if (

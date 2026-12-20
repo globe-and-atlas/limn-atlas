@@ -20,7 +20,11 @@ test('each scored or demonstrated gallery record has one rival comparison', () =
     for (const r of record.rivals) {
       assert.equal(r.verdict, r.matchPct >= 90 ? 'same' : r.matchPct >= 70 ? 'mostly' : 'different', record.key);
     }
-    // A winner needs outside measurements; only the two cross-site records have them.
-    assert.equal(Boolean(record.scores), record.evidenceLevel === 'cross-site', record.key);
+    const reference = ['cctti', 'hsai', 'pcadi'].includes(record.key);
+    assert.equal(Boolean(record.scores), record.evidenceLevel === 'cross-site' || reference, record.key);
+    if (reference) {
+      assert.equal(record.scores.rows.length, 3);
+      assert.equal(record.scores.metric, 'AUC');
+    }
   }
 });

@@ -20,11 +20,9 @@ open-source credibility in remote sensing and GIS is a stated goal.
 Judge changes by three questions: would an expert trust it, can a preprint
 reader see the overlays in one click, and can a stranger clone and run it?
 
-Known gaps against that goal, as of 2026-12-08:
-- No static demo page exists yet; only 11 of 37 live bookmarks were usable in the 2026-10-25 visual QC.
-- `src/atlas-app.js:27` hardcodes Daniel's CDSE WMS instance as the default, so cloners spend his Processing Units.
-- Every bookmark opens below the default Sentinel Z14 credit gate.
-- `localhost:4185` runs the older July build from `~/Git/limn`, not this repo.
+## Current scope (2026-12-20)
+
+The public gallery now covers 15 optical scenes. The 16th live layer is SACI. WMS is operator-configured. The browser shows search windows separately from verified acquisition dates. The frozen evidence bundle supports offline empirical replay. Historical tests remain exploratory.
 
 ## Identity
 
@@ -37,8 +35,7 @@ Known gaps against that goal, as of 2026-12-08:
 
 Public-facing rendering surface for the Global Spectral Index Atlas (GSIA):
 91 proposed environmental remote-sensing index specifications across twelve
-domains. 37 of the 91 render as live Sentinel-2 evalscript overlays (M3
-maturity). Registry source of truth lives in the sibling repo
+domains. 16 of the 91 render live (15 Sentinel-2 and one Sentinel-5P). Registry source of truth lives in the sibling repo
 `globe-and-atlas/remote-sensing-research`; this repo is the live
 implementation and browsing surface, published as the reference
 implementation cited from the GSIA preprint.
@@ -54,8 +51,7 @@ implementation cited from the GSIA preprint.
 - Existing QC (`execution/qc_atlas_bookmarks.py`) measures overlay *signal
   strength* (colorful/non-blank pixels) only — it does not verify the
   overlay's pattern actually corresponds to a real, visually-confirmable
-  feature (e.g. a burn scar, a turbidity plume). That is a distinct,
-  unaddressed QC question.
+  feature (e.g. a burn scar, a turbidity plume). The gallery, visual reviews and reference comparisons address separate questions.
 - Each bookmark carries `{lat, lng, zoom, date, label}` plus a
   `justification` string; the True Color context evalscript is defined
   inline in `src/atlas-app.js` as `CONTEXT_TRUE_COLOR_EVALSCRIPT`.
@@ -63,8 +59,4 @@ implementation cited from the GSIA preprint.
 ## Out of Scope
 
 - No build pipeline, no server-side rendering.
-- Empirical/statistical accuracy validation (independent labels, hard
-  negatives, holdouts) is tracked separately in
-  `remote-sensing-research/task.md` under the Sentinel-2 Band-Algebra Audit
-  — this repo's QC work is visual/qualitative plausibility checking, not
-  that benchmark.
+- Independent validation requires new holdouts and appropriate observations. The reference-map tests and component comparisons in this repository do not confer V1 status.

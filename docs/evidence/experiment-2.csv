@@ -1,0 +1,202 @@
+record,site,metric,stage,value,target_zero_pct,notes
+BH-DFSI,Corral,AUC,baseline,0.987796601,0.0071,
+BH-DFSI,Corral,AUC,NBR floor,0.987746547,0.2335,
+BH-DFSI,Corral,AUC,floor + soil,0.987295160,0.2335,
+BH-DFSI,Corral,AUC,floor + vegetation,0.981322573,0.3114,
+BH-DFSI,Corral,AUC,floor + soil + vegetation,0.984090169,0.3114,
+BH-DFSI,Corral,AUC,full,0.984090450,0.3114,
+BH-DFSI,Corral,AUC,dNBR,0.971121871,0.0000,
+BH-DFSI,Rabbit,AUC,baseline,0.950319044,0.0000,
+BH-DFSI,Rabbit,AUC,NBR floor,0.950319051,0.0000,
+BH-DFSI,Rabbit,AUC,floor + soil,0.934417534,0.0000,
+BH-DFSI,Rabbit,AUC,floor + vegetation,0.930456136,0.5178,
+BH-DFSI,Rabbit,AUC,floor + soil + vegetation,0.941375389,0.5178,
+BH-DFSI,Rabbit,AUC,full,0.941375389,0.5178,
+BH-DFSI,Rabbit,AUC,dNBR,0.942997603,0.0000,
+BH-DFSI,Post,AUC,baseline,0.937561098,0.0137,
+BH-DFSI,Post,AUC,NBR floor,0.937543648,0.3749,
+BH-DFSI,Post,AUC,floor + soil,0.931415650,0.3749,
+BH-DFSI,Post,AUC,floor + vegetation,0.908508905,1.9658,
+BH-DFSI,Post,AUC,floor + soil + vegetation,0.915734594,1.9658,
+BH-DFSI,Post,AUC,full,0.915734594,1.9658,
+BH-DFSI,Post,AUC,dNBR,0.959803636,0.0000,
+BH-DFSI,Fairview,AUC,baseline,0.881854191,0.0000,
+BH-DFSI,Fairview,AUC,NBR floor,0.881740857,0.2480,
+BH-DFSI,Fairview,AUC,floor + soil,0.842754960,0.2480,
+BH-DFSI,Fairview,AUC,floor + vegetation,0.888628696,1.5605,
+BH-DFSI,Fairview,AUC,floor + soil + vegetation,0.890823499,1.5605,
+BH-DFSI,Fairview,AUC,full,0.890823499,1.5605,
+BH-DFSI,Fairview,AUC,dNBR,0.890808188,0.0000,
+BH-DFSI,Electra,AUC,baseline,0.926446719,0.0710,
+BH-DFSI,Electra,AUC,NBR floor,0.915626460,8.1607,
+BH-DFSI,Electra,AUC,floor + soil,0.910655887,8.1607,
+BH-DFSI,Electra,AUC,floor + vegetation,0.865439246,16.3866,
+BH-DFSI,Electra,AUC,floor + soil + vegetation,0.864829261,16.3866,
+BH-DFSI,Electra,AUC,full,0.864829261,16.3866,
+BH-DFSI,Electra,AUC,dNBR,0.968129971,0.0000,
+BH-DFSI,Oak,AUC,baseline,0.871631041,0.0240,
+BH-DFSI,Oak,AUC,NBR floor,0.857985631,13.8204,
+BH-DFSI,Oak,AUC,floor + soil,0.853048271,13.8204,
+BH-DFSI,Oak,AUC,floor + vegetation,0.793933963,29.1773,
+BH-DFSI,Oak,AUC,floor + soil + vegetation,0.792894752,29.1773,
+BH-DFSI,Oak,AUC,full,0.792894752,29.1773,
+BH-DFSI,Oak,AUC,dNBR,0.914569069,0.0000,
+CD-UAI,Baton Rouge (07374000),Spearman,baseline,0.922044521,,200 m water pixel scores. 0 of 18 dates scored zero.
+CD-UAI,Baton Rouge (07374000),Spearman,floor,0.944945943,,200 m water pixel scores. 6 of 18 dates scored zero.
+CD-UAI,Baton Rouge (07374000),Spearman,gate,0.929272194,,200 m water pixel scores. 1 of 18 dates scored zero.
+CD-UAI,Baton Rouge (07374000),Spearman,floor + gate,0.930754159,,200 m water pixel scores. 7 of 18 dates scored zero.
+CD-UAI,Baton Rouge (07374000),Spearman,floor + cap,0.944945943,,200 m water pixel scores. 6 of 18 dates scored zero.
+CD-UAI,Baton Rouge (07374000),Spearman,full,0.930754159,,200 m water pixel scores. 7 of 18 dates scored zero.
+CD-UAI,Morgan City (07381600),Spearman,baseline,0.948616601,,3x3 native band medians. 0 of 23 dates scored zero.
+CD-UAI,Morgan City (07381600),Spearman,floor,0.926094175,,3x3 native band medians. 9 of 23 dates scored zero.
+CD-UAI,Morgan City (07381600),Spearman,gate,0.948616601,,3x3 native band medians. 0 of 23 dates scored zero.
+CD-UAI,Morgan City (07381600),Spearman,floor + gate,0.926094175,,3x3 native band medians. 9 of 23 dates scored zero.
+CD-UAI,Morgan City (07381600),Spearman,floor + cap,0.926094175,,3x3 native band medians. 9 of 23 dates scored zero.
+CD-UAI,Morgan City (07381600),Spearman,full,0.926094175,,3x3 native band medians. 9 of 23 dates scored zero.
+CD-UAI,Belle Chasse (07374525),Spearman,baseline,0.879130435,,200 m water pixel scores. 1 of 24 dates scored zero.
+CD-UAI,Belle Chasse (07374525),Spearman,floor,0.751812070,,200 m water pixel scores. 15 of 24 dates scored zero.
+CD-UAI,Belle Chasse (07374525),Spearman,gate,0.901739130,,200 m water pixel scores. 1 of 24 dates scored zero.
+CD-UAI,Belle Chasse (07374525),Spearman,floor + gate,0.826820930,,200 m water pixel scores. 16 of 24 dates scored zero.
+CD-UAI,Belle Chasse (07374525),Spearman,floor + cap,0.751812070,,200 m water pixel scores. 15 of 24 dates scored zero.
+CD-UAI,Belle Chasse (07374525),Spearman,full,0.826820930,,200 m water pixel scores. 16 of 24 dates scored zero.
+CD-UAI,San Joaquin River (11337190),Spearman,baseline,0.583678256,,200 m water pixel scores. 0 of 24 dates scored zero.
+CD-UAI,San Joaquin River (11337190),Spearman,floor,0.407045789,,200 m water pixel scores. 22 of 24 dates scored zero.
+CD-UAI,San Joaquin River (11337190),Spearman,gate,0.583678256,,200 m water pixel scores. 0 of 24 dates scored zero.
+CD-UAI,San Joaquin River (11337190),Spearman,floor + gate,0.407045789,,200 m water pixel scores. 22 of 24 dates scored zero.
+CD-UAI,San Joaquin River (11337190),Spearman,floor + cap,0.407045789,,200 m water pixel scores. 22 of 24 dates scored zero.
+CD-UAI,San Joaquin River (11337190),Spearman,full,0.407045789,,200 m water pixel scores. 22 of 24 dates scored zero.
+CD-UAI,Hermann (06934500),Spearman,baseline,0.363478261,,200 m water pixel scores. 0 of 24 dates scored zero.
+CD-UAI,Hermann (06934500),Spearman,floor,0.357764360,,200 m water pixel scores. 12 of 24 dates scored zero.
+CD-UAI,Hermann (06934500),Spearman,gate,0.365217391,,200 m water pixel scores. 0 of 24 dates scored zero.
+CD-UAI,Hermann (06934500),Spearman,floor + gate,0.359622876,,200 m water pixel scores. 12 of 24 dates scored zero.
+CD-UAI,Hermann (06934500),Spearman,floor + cap,0.356923723,,200 m water pixel scores. 12 of 24 dates scored zero.
+CD-UAI,Hermann (06934500),Spearman,full,0.358782701,,200 m water pixel scores. 12 of 24 dates scored zero.
+CD-UAI,Sacramento River (11455495),Spearman,baseline,0.697977838,,200 m water pixel scores. 0 of 24 dates scored zero.
+CD-UAI,Sacramento River (11455495),Spearman,floor,0.286227146,,200 m water pixel scores. 23 of 24 dates scored zero.
+CD-UAI,Sacramento River (11455495),Spearman,gate,0.697977838,,200 m water pixel scores. 0 of 24 dates scored zero.
+CD-UAI,Sacramento River (11455495),Spearman,floor + gate,0.286227146,,200 m water pixel scores. 23 of 24 dates scored zero.
+CD-UAI,Sacramento River (11455495),Spearman,floor + cap,0.286227146,,200 m water pixel scores. 23 of 24 dates scored zero.
+CD-UAI,Sacramento River (11455495),Spearman,full,0.286227146,,200 m water pixel scores. 23 of 24 dates scored zero.
+CD-UAI,James River (02035000),Spearman,baseline,0.183083283,,200 m water pixel scores. 0 of 24 dates scored zero.
+CD-UAI,James River (02035000),Spearman,floor,0.128670267,,200 m water pixel scores. 14 of 24 dates scored zero.
+CD-UAI,James River (02035000),Spearman,gate,0.245270717,,200 m water pixel scores. 1 of 24 dates scored zero.
+CD-UAI,James River (02035000),Spearman,floor + gate,0.191791530,,200 m water pixel scores. 14 of 24 dates scored zero.
+CD-UAI,James River (02035000),Spearman,floor + cap,0.135018989,,200 m water pixel scores. 14 of 24 dates scored zero.
+CD-UAI,James River (02035000),Spearman,full,0.191791530,,200 m water pixel scores. 14 of 24 dates scored zero.
+MEPSI,West Siberian tundra (gallery),AUC,baseline,0.978039258,4.9785,
+MEPSI,West Siberian tundra (gallery),AUC,"scaled, no gates",0.858046185,28.3797,
+MEPSI,West Siberian tundra (gallery),AUC,water only,0.832385277,33.5150,
+MEPSI,West Siberian tundra (gallery),AUC,without water,0.692792341,61.4341,
+MEPSI,West Siberian tundra (gallery),AUC,vegetation only,0.856856410,28.6179,
+MEPSI,West Siberian tundra (gallery),AUC,without vegetation,0.687734470,62.4476,
+MEPSI,West Siberian tundra (gallery),AUC,red edge only,0.692924854,61.4076,
+MEPSI,West Siberian tundra (gallery),AUC,without red edge,0.831771747,33.6378,
+MEPSI,West Siberian tundra (gallery),AUC,before final clipping,0.687670851,62.4606,
+MEPSI,West Siberian tundra (gallery),AUC,full,0.687669145,62.4606,
+MEPSI,"Yukon–Kuskokwim Delta, Alaska",AUC,baseline,0.992990577,0.9798,
+MEPSI,"Yukon–Kuskokwim Delta, Alaska",AUC,"scaled, no gates",0.891446092,21.6928,
+MEPSI,"Yukon–Kuskokwim Delta, Alaska",AUC,water only,0.792887119,41.4129,
+MEPSI,"Yukon–Kuskokwim Delta, Alaska",AUC,without water,0.636641247,72.6638,
+MEPSI,"Yukon–Kuskokwim Delta, Alaska",AUC,vegetation only,0.891353257,21.7114,
+MEPSI,"Yukon–Kuskokwim Delta, Alaska",AUC,without vegetation,0.614081215,77.1788,
+MEPSI,"Yukon–Kuskokwim Delta, Alaska",AUC,red edge only,0.636641247,72.6638,
+MEPSI,"Yukon–Kuskokwim Delta, Alaska",AUC,without red edge,0.792878276,41.4147,
+MEPSI,"Yukon–Kuskokwim Delta, Alaska",AUC,before final clipping,0.614082132,77.1788,
+MEPSI,"Yukon–Kuskokwim Delta, Alaska",AUC,full,0.614081215,77.1788,
+MEPSI,"Prairie Pothole Region, North Dakota",AUC,baseline,0.999673126,0.0089,
+MEPSI,"Prairie Pothole Region, North Dakota",AUC,"scaled, no gates",0.997435203,0.4360,
+MEPSI,"Prairie Pothole Region, North Dakota",AUC,water only,0.981847719,3.5594,
+MEPSI,"Prairie Pothole Region, North Dakota",AUC,without water,0.511381263,97.7220,
+MEPSI,"Prairie Pothole Region, North Dakota",AUC,vegetation only,0.956599314,8.6136,
+MEPSI,"Prairie Pothole Region, North Dakota",AUC,without vegetation,0.511383535,97.7220,
+MEPSI,"Prairie Pothole Region, North Dakota",AUC,red edge only,0.511381263,97.7220,
+MEPSI,"Prairie Pothole Region, North Dakota",AUC,without red edge,0.956561949,8.6225,
+MEPSI,"Prairie Pothole Region, North Dakota",AUC,before final clipping,0.511383674,97.7220,
+MEPSI,"Prairie Pothole Region, North Dakota",AUC,full,0.511383535,97.7220,
+CCTTI,"Peoria County, Illinois (gallery)",AUC,baseline,0.947879676,0.0000,
+CCTTI,"Peoria County, Illinois (gallery)",AUC,NDVI floor,0.923021478,11.3407,
+CCTTI,"Peoria County, Illinois (gallery)",AUC,soil adjustment alone,0.957006618,0.0000,
+CCTTI,"Peoria County, Illinois (gallery)",AUC,before final clipping,0.923211242,11.3407,
+CCTTI,"Peoria County, Illinois (gallery)",AUC,full,0.923010222,11.3407,
+CCTTI,"Sumner County, Kansas",AUC,baseline,0.967775059,0.0000,
+CCTTI,"Sumner County, Kansas",AUC,NDVI floor,0.955204330,3.9814,
+CCTTI,"Sumner County, Kansas",AUC,soil adjustment alone,0.963458513,0.0000,
+CCTTI,"Sumner County, Kansas",AUC,before final clipping,0.954688601,3.9814,
+CCTTI,"Sumner County, Kansas",AUC,full,0.954641065,3.9814,
+CCTTI,"Palouse, Whitman County, Washington",AUC,baseline,0.987885030,0.0000,
+CCTTI,"Palouse, Whitman County, Washington",AUC,NDVI floor,0.985691761,0.9574,
+CCTTI,"Palouse, Whitman County, Washington",AUC,soil adjustment alone,0.990245603,0.0000,
+CCTTI,"Palouse, Whitman County, Washington",AUC,before final clipping,0.985979056,0.9574,
+CCTTI,"Palouse, Whitman County, Washington",AUC,full,0.985457748,0.9574,
+HSAI,"Houston, Texas (gallery)",AUC,baseline,0.761053250,0.0112,
+HSAI,"Houston, Texas (gallery)",AUC,BSI floor,0.760698481,0.2047,
+HSAI,"Houston, Texas (gallery)",AUC,low NDVI (post hoc),0.972744073,0.0506,
+HSAI,"Houston, Texas (gallery)",AUC,low NDVI floor,0.960143509,3.4970,
+HSAI,"Houston, Texas (gallery)",AUC,before final clipping,0.953815729,3.5706,
+HSAI,"Houston, Texas (gallery)",AUC,full,0.953815728,3.5706,
+HSAI,"Atlanta, Georgia",AUC,baseline,0.991438903,0.0356,
+HSAI,"Atlanta, Georgia",AUC,BSI floor,0.974846547,3.5675,
+HSAI,"Atlanta, Georgia",AUC,low NDVI (post hoc),0.998396272,0.0589,
+HSAI,"Atlanta, Georgia",AUC,low NDVI floor,0.941605315,11.5474,
+HSAI,"Atlanta, Georgia",AUC,before final clipping,0.936178339,12.5498,
+HSAI,"Atlanta, Georgia",AUC,full,0.936178339,12.5498,
+HSAI,"Fresno, California",AUC,baseline,0.531246218,0.0342,
+HSAI,"Fresno, California",AUC,BSI floor,0.529489556,1.4812,
+HSAI,"Fresno, California",AUC,low NDVI (post hoc),0.847604317,0.0175,
+HSAI,"Fresno, California",AUC,low NDVI floor,0.820470917,11.7503,
+HSAI,"Fresno, California",AUC,before final clipping,0.726750170,11.8597,
+HSAI,"Fresno, California",AUC,full,0.726750170,11.8597,
+TFIDI,"Yellow River Delta, China (gallery)",AUC,baseline,0.820224826,0.0296,
+TFIDI,"Yellow River Delta, China (gallery)",AUC,"scaled, no gates",0.666412515,65.5507,
+TFIDI,"Yellow River Delta, China (gallery)",AUC,lower only,0.624223668,74.3015,
+TFIDI,"Yellow River Delta, China (gallery)",AUC,without lower,0.612846098,76.9364,
+TFIDI,"Yellow River Delta, China (gallery)",AUC,upper only,0.623242400,74.4924,
+TFIDI,"Yellow River Delta, China (gallery)",AUC,without upper,0.619650321,75.3357,
+TFIDI,"Yellow River Delta, China (gallery)",AUC,SWIR only,0.655874139,67.9948,
+TFIDI,"Yellow River Delta, China (gallery)",AUC,without SWIR,0.581063020,83.2431,
+TFIDI,"Yellow River Delta, China (gallery)",AUC,before final clipping,0.576537181,84.2774,
+TFIDI,"Yellow River Delta, China (gallery)",AUC,full,0.576536901,84.2774,
+TFIDI,"Wadden Sea at Schiermonnikoog, Netherlands",AUC,baseline,0.984568655,0.0086,
+TFIDI,"Wadden Sea at Schiermonnikoog, Netherlands",AUC,"scaled, no gates",0.947145445,9.6762,
+TFIDI,"Wadden Sea at Schiermonnikoog, Netherlands",AUC,lower only,0.849726389,29.6982,
+TFIDI,"Wadden Sea at Schiermonnikoog, Netherlands",AUC,without lower,0.618442094,76.2304,
+TFIDI,"Wadden Sea at Schiermonnikoog, Netherlands",AUC,upper only,0.738456075,50.4514,
+TFIDI,"Wadden Sea at Schiermonnikoog, Netherlands",AUC,without upper,0.810990669,37.7502,
+TFIDI,"Wadden Sea at Schiermonnikoog, Netherlands",AUC,SWIR only,0.822437001,35.4551,
+TFIDI,"Wadden Sea at Schiermonnikoog, Netherlands",AUC,without SWIR,0.644207979,70.4735,
+TFIDI,"Wadden Sea at Schiermonnikoog, Netherlands",AUC,before final clipping,0.607015699,78.5255,
+TFIDI,"Wadden Sea at Schiermonnikoog, Netherlands",AUC,full,0.607015426,78.5255,
+TFIDI,"Bay of Mont-Saint-Michel, France",AUC,baseline,0.996546222,0.0194,
+TFIDI,"Bay of Mont-Saint-Michel, France",AUC,"scaled, no gates",0.977648102,4.2009,
+TFIDI,"Bay of Mont-Saint-Michel, France",AUC,lower only,0.952531392,9.2994,
+TFIDI,"Bay of Mont-Saint-Michel, France",AUC,without lower,0.670427375,65.7514,
+TFIDI,"Bay of Mont-Saint-Michel, France",AUC,upper only,0.702301603,58.8212,
+TFIDI,"Bay of Mont-Saint-Michel, France",AUC,without upper,0.928001640,14.2542,
+TFIDI,"Bay of Mont-Saint-Michel, France",AUC,SWIR only,0.943567208,11.1311,
+TFIDI,"Bay of Mont-Saint-Michel, France",AUC,without SWIR,0.678782559,63.9197,
+TFIDI,"Bay of Mont-Saint-Michel, France",AUC,before final clipping,0.654906927,68.8745,
+TFIDI,"Bay of Mont-Saint-Michel, France",AUC,full,0.654906766,68.8745,
+PCADI,"Phoenix Sky Harbor, Arizona (gallery)",AUC,baseline,0.257066717,0.0000,
+PCADI,"Phoenix Sky Harbor, Arizona (gallery)",AUC,brightness floor,0.524656983,81.1945,
+PCADI,"Phoenix Sky Harbor, Arizona (gallery)",AUC,visible gate + floor,0.536404952,81.3476,
+PCADI,"Phoenix Sky Harbor, Arizona (gallery)",AUC,NDVI gate + floor,0.561670901,87.2894,
+PCADI,"Phoenix Sky Harbor, Arizona (gallery)",AUC,before final clipping,0.558527775,86.6462,
+PCADI,"Phoenix Sky Harbor, Arizona (gallery)",AUC,full,0.562040751,87.3507,
+PCADI,"Dallas Love Field, Texas",AUC,baseline,0.045402962,0.0000,
+PCADI,"Dallas Love Field, Texas",AUC,brightness floor,0.055409846,88.0217,
+PCADI,"Dallas Love Field, Texas",AUC,visible gate + floor,0.056886034,88.0535,
+PCADI,"Dallas Love Field, Texas",AUC,NDVI gate + floor,0.521527684,95.6674,
+PCADI,"Dallas Love Field, Texas",AUC,before final clipping,0.519469413,95.2533,
+PCADI,"Dallas Love Field, Texas",AUC,full,0.521527684,95.6674,
+PCADI,"Las Vegas, Nevada",AUC,baseline,0.452415030,0.0000,
+PCADI,"Las Vegas, Nevada",AUC,brightness floor,0.505197862,83.3431,
+PCADI,"Las Vegas, Nevada",AUC,visible gate + floor,0.508936505,83.3431,
+PCADI,"Las Vegas, Nevada",AUC,NDVI gate + floor,0.536292024,92.3574,
+PCADI,"Las Vegas, Nevada",AUC,before final clipping,0.529118356,90.8681,
+PCADI,"Las Vegas, Nevada",AUC,full,0.536303029,92.3574,
+PCADI-ASPHALT,"Las Vegas, Nevada",AUC,baseline,0.698604733,0.0000,
+PCADI-ASPHALT,"Las Vegas, Nevada",AUC,brightness floor,0.602795000,63.1303,
+PCADI-ASPHALT,"Las Vegas, Nevada",AUC,visible gate + floor,0.605759915,63.1303,
+PCADI-ASPHALT,"Las Vegas, Nevada",AUC,NDVI gate + floor,0.572191954,85.1891,
+PCADI-ASPHALT,"Las Vegas, Nevada",AUC,before final clipping,0.556721382,82.0378,
+PCADI-ASPHALT,"Las Vegas, Nevada",AUC,full,0.572202180,85.1891,

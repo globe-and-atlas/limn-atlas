@@ -2203,7 +2203,7 @@ export const EVIDENCE_LEVELS = {
 };
 
 const LIVE_EVIDENCE = {
-  bhdfsi: ['cross-site', 'At six California fires it separated burned from unburned ground within 250 m of the mapped perimeter (mean AUC 0.90). The standard burn ratio scored slightly higher (0.93). Debris flow was not tested.'],
+  bhdfsi: ['cross-site', 'At six California fires we compared pixels up to 250 m inside the mapped perimeter with pixels up to 250 m outside (mean AUC 0.90). The standard burn ratio scored slightly higher (0.93). Debris flow was not tested.'],
   cduai: ['cross-site', 'It ranked measured turbidity well at three Louisiana river gauges (correlation 0.83 to 0.93) and poorly at four gauges in California, Missouri, and Virginia (0.19 to 0.41). A plain red-green ratio did better at five of the seven.'],
   csrc: ['demonstrated', 'The overlay follows fine surface streaks on Lake Taihu. No field sample has been compared.'],
   hsai: ['demonstrated', 'Roads, downtown, and bare ground in Houston stand out from tree cover.'],

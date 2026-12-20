@@ -1,12 +1,84 @@
-"""Offline checks for the reference-map scoring rules. Needs numpy and scipy."""
+"""Offline checks for the reference-map scoring rules and pinned scene inputs."""
+import csv
+import io
+import json
 import sys
 import unittest
+from contextlib import redirect_stderr
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "execution"))
 import score_reference_maps as ref
+
+
+class FrozenReplayTest(unittest.TestCase):
+    def test_scene_manifest_matches_published_sites_including_withdrawals(self):
+        manifest = ref.load_frozen()
+        self.assertEqual(set(manifest["gallery"]), set(ref.RIVAL))
+        with (ref.EVIDENCE / "reference-maps.csv").open() as handle:
+            published = list(csv.DictReader(handle))
+        self.assertEqual(len(manifest["scenes"]), len(published))
+        cases = {(r["record"].lower(), r["site"]): r for r in published}
+        for key, sites in ref.SITES.items():
+            base = key.split("-")[0]
+            for n, (site, centre, _) in enumerate(sites):
+                row = cases[key, site]
+                scene = manifest["scenes"][f"{key}-{n}"]
+                self.assertEqual(scene["ids"][0], row["scene"])
+                self.assertEqual(len(scene["ids"]), int(row["tiles"]))
+                self.assertEqual(len(set(scene["ids"])), len(scene["ids"]))
+                for field in ("masks_sha256", "bands_sha256"):
+                    self.assertRegex(scene[field], r"^[a-f0-9]{64}$")
+                crs, bounds, _ = ref.frame_for(manifest["gallery"][base], centre)
+                self.assertEqual((crs, list(bounds)), (scene["crs"], scene["bounds"]))
+                if base == "pcadi":
+                    self.assertIn("timestamp_osm_base", scene["osm"])
+
+    def test_tile_search_honors_mosaic_order_and_missing_is_fatal(self):
+        client = Mock()
+        search = client.open.return_value.search
+        items = [SimpleNamespace(id="b"), SimpleNamespace(id="a")]
+        search.return_value.items.return_value = items
+        with patch.dict(sys.modules, {"pystac_client": SimpleNamespace(Client=client)}):
+            self.assertEqual(ref.pinned_items(["a", "b"]), items[::-1])
+            search.assert_called_once_with(collections=["sentinel-2-l2a"], ids=["a", "b"])
+            with self.assertRaisesRegex(RuntimeError, "unavailable"):
+                ref.pinned_items(["a", "b", "missing"])
+
+    def test_cache_validation_rejects_reordered_tiles_shifted_grid_or_changed_pixels(self):
+        bands = {key: np.zeros((1, 2), dtype="float32") for key in ref.ASSETS}
+        scene = dict(site="sample", ids=["a", "b"], bounds=[0, 0, 40, 20], bands_sha256=ref.bands_hash(bands))
+        ref.check_bands(scene, bands, ["a", "b"])
+        with self.assertRaisesRegex(ValueError, "in order"):
+            ref.check_bands(scene, bands, ["b", "a"])
+        with self.assertRaisesRegex(ValueError, "shape"):
+            ref.check_bands({**scene, "bounds": [0, 0, 60, 20]}, bands, ["a", "b"])
+        bands["B04"][0, 1] = 0.01
+        with self.assertRaisesRegex(ValueError, "samples"):
+            ref.check_bands(scene, bands, ["a", "b"])
+
+    def test_mask_digest_changes_when_identical_counts_move(self):
+        mask = np.array([[True, False, False]])
+        background = np.array([[False, False, True]])
+        self.assertNotEqual(ref.masks_hash(mask, background), ref.masks_hash(np.roll(mask, 1), background))
+
+    def test_cached_osm_features_cannot_drift_silently(self):
+        data = {"osm3s": {"timestamp_osm_base": "2026-07-28T02:16:18Z"},
+                "elements": [{"type": "way", "id": 4, "tags": {"surface": "asphalt"}}]}
+        frozen = ref.osm_identity(data, json.dumps(data).encode())
+        data["elements"][0]["tags"]["surface"] = "concrete"
+        with patch.object(Path, "exists", return_value=True), patch.object(Path, "read_bytes", return_value=json.dumps(data).encode()):
+            with self.assertRaisesRegex(RuntimeError, "OSM features changed"):
+                ref.overpass([], Path("."), "pcadi-0", frozen)
+
+    def test_cli_refuses_publication_directory_and_nonempty_reselection(self):
+        for options in (["--cache", str(ref.EVIDENCE)], ["--reselect", "--cache", str(ref.DOCS)]):
+            with patch.object(sys, "argv", ["score", *options]), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                ref.main()
 
 
 class ReferenceScoringTest(unittest.TestCase):

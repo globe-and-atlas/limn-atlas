@@ -4,11 +4,26 @@ A browser-based registry and rendering surface for **91 proposed environmental r
 
 Atlas is not a detector catalogue. It is a **hypothesis registry**: every record states what it actually computes, what it cannot establish, how mature the implementation is, and what evidence would be required to promote it. Records that fail, get superseded, or are retired stay visible rather than disappearing.
 
-Atlas is published as a preprint — *The Global Spectral Index Atlas (GSIA)*, [current version 3](https://doi.org/10.22541/essoar.15004217/v3). This repository includes the [static gallery](docs/index.html) and a viewer you can run locally. Registry source and the machine-readable supplement live at [globe-and-atlas/remote-sensing-research](https://github.com/globe-and-atlas/remote-sensing-research).
+The [GSIA v3 preprint](https://doi.org/10.22541/essoar.15004217/v3) describes the original 37 live implementations. The v4.9 registry supplement records 21 withdrawals since v3. Explore the [scene gallery](https://globe-and-atlas.github.io/limn-atlas/), [comparisons](https://globe-and-atlas.github.io/limn-atlas/rivals.html) and [withdrawn examples](https://globe-and-atlas.github.io/limn-atlas/failed.html) without an account, or run the viewer locally.
 
-**Live formula overlays require the Sentinel WMS switch.** The default Earth Engine view shows True Color context for every entry. When Sentinel WMS is armed, 18 of the 91 records can execute a per-index evalscript; the remaining 73 are documented as non-live or specified concepts. CI runs the static band-declaration and output-shape audit on pushes and pull requests and fails if the audit flags a script.
+**Live formula overlays require the Sentinel WMS switch.** The default Earth Engine view shows True Color context. With Sentinel WMS enabled, 16 of the 91 records can render a live overlay. The remaining 75 are non-live. CI checks the scripts for undeclared bands and incorrect output shape.
 
 ---
+
+## Reproduce the measurements
+
+[Explore the component plots](https://globe-and-atlas.github.io/limn-atlas/evidence/components.html) · [Read the experiments](docs/evidence/README.md) · [Offline data and credits](evidence/replay/README.md)
+
+The replay uses a frozen set of derived observations included in this checkout. Start at the repository root with Python 3.13. Only dependency installation needs internet access.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python3 -m pip install -r requirements-replay.txt
+.venv/bin/python3 execution/replay_atlas.py --experiment 1 --out .tmp/disposable/atlas-replay
+.venv/bin/python3 execution/replay_atlas.py --experiment 2 --out .tmp/disposable/atlas-replay
+```
+
+Experiment 1 checks three published comparisons. Experiment 2 isolates changes to seven formulas on the same observations. Both reproduce selected cases. Neither demonstrates independent validation. To make a standalone offline scoring ZIP from a verified checkout, run `python3 execution/package_replay.py .tmp/disposable/atlas-replay/bundle.zip`.
 
 ## What an Atlas output means
 
@@ -53,15 +68,18 @@ The info panel pairs **Observable**, which includes the limits of inference, wit
 
 ### Evidence level
 
-Each live record also carries an evidence level from the 2026-12-15 review. MEPSI and TFIDI were withdrawn on 2026-12-17 after reference-map tests. It is separate from display QC, which only says whether an overlay is easy to see.
+The evidence labels describe the December 15 review. The implementation code M3 means the viewer can render a layer. The evidence label “Demonstrated” describes six of those layers. Later reference-map tests led to the withdrawal of MEPSI and TFIDI on December 17.
 
 | Level | Count | Meaning |
 |---|---:|---|
 | Cross-site tested | 2 | Compared with outside measurements at several places: BH-DFSI and CD-UAI |
-| Demonstrated | 6 | Follows a surface visible in True Color; nothing measured |
+| Demonstrated | 6 | Follows a surface visible in True Color. Three also have exploratory reference-map scores. |
 | Experimental | 8 | Responds, but what it responds to is unresolved |
 
-No level reaches V1. Simpler standard methods did as well or better overall on both cross-site records. The tables are in [`docs/evidence/`](docs/evidence/README.md).
+No level reaches V1. Simpler methods did as well or better overall on both cross-site records. The [reference-map tests](docs/evidence/README.md) provide a separate check on CCTTI, HSAI, PCADI and the withdrawn MEPSI and TFIDI. These maps can differ from the scene date and target.
+
+- HSAI beat the original bare-soil comparator at two of three sites, then trailed low NDVI at three in a later check.
+- PCADI beat low brightness at three sites on mixed pavement but scored near chance. Only one of six sites qualified for the asphalt comparison. The test required three, leaving it inconclusive.
 
 ### Method roles
 
@@ -92,13 +110,13 @@ Targeted prior-art review found related earlier work in several domains, so cata
 | Agriculture & Food | 7 | 4 |
 | Mining & Industrial | 8 | 0 |
 | Urban & Infrastructure | 8 | 3 |
-| Permafrost & Arctic | 7 | 3 |
+| Permafrost & Arctic | 7 | 2 |
 | Tropical Forest | 6 | 0 |
 | Dryland & Arid | 6 | 0 |
-| Wetland & Peatland | 6 | 1 |
+| Wetland & Peatland | 6 | 0 |
 | Hyperspectral-Enabled | 8 | 0 |
 | Cross-Sensor Fusion | 7 | 0 |
-| **Total** | **91** | **18** |
+| **Total** | **91** | **16** |
 
 Hyperspectral and fusion domains have no live layers by design — they specify workflows requiring EMIT, EnMAP, PACE, InSAR, or NISAR that a single-scene Sentinel-2 evalscript cannot perform.
 
@@ -155,7 +173,9 @@ python3 execution/render_demo_gallery.py
 python3 execution/render_demo_gallery.py --failed
 ```
 
-The `--failed` run writes `docs/failed.json` for the [What failed](https://globe-and-atlas.github.io/limn-atlas/failed.html) page. It renders one frame for each of the seventeen records withdrawn from the live set, using the retained script, to show what the script lit in place of its target.
+The `--failed` run writes `docs/failed.json` for the [What failed](https://globe-and-atlas.github.io/limn-atlas/failed.html) page. It renders the 17 withdrawals from December 14–17, 2026. Four earlier withdrawals (OWSI, MP-PDI, PDCSI and WVTDI) bring the total to 21.
+
+To refresh [Rivals](https://globe-and-atlas.github.io/limn-atlas/rivals.html) from the published evidence CSVs without fetching scenes, install NumPy and Pillow, then run `python3 execution/render_rival_comparisons.py --scores-only`. This updates the score tables and notes while preserving the existing images.
 
 Run from the repository root with Node installed. Dry-run lists the selected extents without Shapely or CDSE credentials. Full renders use Shapely for footprint intersections and CDSE OAuth values from `.env`. Catalog supplies the product ID and acquisition time. The renderer requires both Process API responses to report the same Sentinel-2 L2A tiles before saving the pair. When no single tile covers 90% of a frame, it joins adjacent tiles from one satellite pass and the card lists every product. It never mixes passes. Process sometimes returns no tiles for a scene Catalog has just listed, so each request is retried. `--only key,key` renders the named records and keeps the others. `--candidates DIR` renders every live Sentinel-2 record into a scratch directory for visual review and leaves `docs/` alone. The search uses each bookmark's 15-day window, with a 30% tile cloud-cover ceiling. Among scenes that cover 90% of the frame, the one with the lowest tile cloud cover is used. An overlay is saved only when a second request returns identical bytes. Per-card limits are part of the gallery selection, and the manifest records the SHA-256 of the unmodified registry evalscript.
 
@@ -167,7 +187,7 @@ Serve `docs/` with `python3 -m http.server --directory docs 8080` to preview the
 
 ## Bookmarks and evidence
 
-Each record links to reviewed incident or domain sources. Two things are deliberately **not** conflated:
+For records with reviewed event references, distinguish the following dates.
 
 - **`eventDate`** — when the documented incident occurred
 - **`date`** — the end of the Sentinel-2 **search window**, never an acquisition timestamp
@@ -222,7 +242,7 @@ node tests/test_verified_bookmark_dates.mjs     # No bookmark offers a pre-Senti
 node tests/test_atlas_catalog_service.mjs       # Server-side token and catalog pagination
 node tests/test_atlas_cloud_mask.mjs            # Optical cloud rejection and S5P isolation
 
-python3 execution/audit_atlas_evalscripts.py    # Must report 18 audited, 0 flagged
+python3 execution/audit_atlas_evalscripts.py    # Must report 16 audited, 0 flagged
 ```
 
 The static audit flags Sentinel-2 band references such as `sample.Bxx` when the script omits the band from `setup()`. An undeclared input can silently corrupt the calculation.
@@ -233,8 +253,8 @@ The static audit flags Sentinel-2 band references such as `sample.Bxx` when the 
 
 - **Preprint:** *The Global Spectral Index Atlas*, version 3 — [ESS Open Archive](https://doi.org/10.22541/essoar.15004217/v3)
 - **Registry source and supplement:** [globe-and-atlas/remote-sensing-research](https://github.com/globe-and-atlas/remote-sensing-research)
-- **Current viewer supplement:** GSIA v4.7 dated 2026-12-15. It withdraws MHSSP, LRD-VSI, LFGVI and RRFI from the live set and corrects the SACI wording. Eleven v4.5 demotions stand (TDR-ASI, CBSDI, FCLI, IPVSI, WDPTZI, EPDI, TPERI, SMPDI, SABSI, LISI and DLPEHI). KCDSI stays live, classed as experimental. Renamed records retain their exact preprint v3 names as aliases.
-- **Current implementation snapshot:** this repository, at the latest `demo-v*` tag; cite the tag and its commit hash.
+- Cite the [GSIA v4.9 registry supplement](https://github.com/globe-and-atlas/remote-sensing-research/blob/6c2ad03120ae2708b5d31be7effa17f8fdda0a36/preprint/gsia_preprint_v4.9_status_supplement_2026-12-17.csv) dated December 17, 2026 for the 16 live records. MEPSI left the live set in v4.8 and TFIDI in v4.9.
+- Cite the exact Atlas commit used (`git rev-parse HEAD`). [e7e2649](https://github.com/globe-and-atlas/limn-atlas/commit/e7e264917080a9d7c127a2aa4f948cf7be9e4077) contains the original three reference-map rounds. Earlier demo tags describe older selections.
 - **Historical audit snapshot:** tag `gsia-v3-audit` (`dd12f3c`, 2026-07-25) predates the 2026-10-25 scientific QC and server-side credential security fix.
 
 Counts are properties of a versioned snapshot, not permanent properties of the project. Check drift with `reconcile_preprint_supplement.py` (needs a sibling checkout of `remote-sensing-research`) before citing a specific figure.
@@ -249,4 +269,4 @@ Corrections are recorded, not quietly applied — see the preprint's version his
 
 ## License
 
-MIT — see `LICENSE`.
+Code is MIT licensed. See `LICENSE`. The [data sources and terms](evidence/replay/README.md) apply separately to the derived observations.

@@ -594,9 +594,9 @@ function eventReferencesFor(index) {
       if (row.sentinelObservable === false) {
         type = `${String(row.eventDate || '').slice(0, 4)} · pre-Sentinel-2`;
       } else if (row.sentinelObservable === 'sparse') {
-        type = `${row.date} · sparse archive`;
+        type = `Search ends ${row.date} · sparse archive`;
       } else {
-        type = row.date;
+        type = `Search ends ${row.date}`;
       }
       const note = row.sentinelObservable === false
         ? `${row.note || ''} Event predates Sentinel-2 (launched 2015-06-23), so no scene of it exists; the site remains inspectable at a later date.`.trim()
@@ -624,7 +624,7 @@ function linkedinGroundTruthForIndex(idx) {
   const capability = capabilityFor(idx);
   const role = methodRoleMeta(idx);
   const familyLabel = capability?.label || 'Operational sensor demonstration';
-  const visualAnchor = `One ${role.label.toLowerCase()} method from the ${familyLabel} family: ${idx.acronym} over ${bm.label || 'the selected bookmark'} on ${bm.date || state.date}.`;
+  const visualAnchor = `One ${role.label.toLowerCase()} method from the ${familyLabel} family is ${idx.acronym} over ${bm.label || 'the selected bookmark'}. The bookmark search window ends ${bm.date || state.date}. Confirm the acquisition date before sharing.`;
   const observation = `${idx.acronym} uses ${bands}. ${firstSentence(idx.physics, idx.name)}`;
   const why = firstSentence(idx.benefit, 'It turns an otherwise subtle landscape condition into a visible inspection target.');
   const question = `What does ${idx.acronym} add beyond sibling methods in ${familyLabel}, and what nearby look-alikes could make it lie?`;
@@ -667,7 +667,7 @@ function captureFrameForIndex(idx) {
   const bm = idx.bookmark || {};
   const capability = capabilityFor(idx);
   const role = methodRoleMeta(idx);
-  const place = `${bm.label || 'Selected Atlas bookmark'} · ${bm.date || state.date}`;
+  const place = `Search window ends ${state.date} · ${bm.label || 'Selected Atlas bookmark'}`;
   const modeLabel = captureModeLabel(idx);
   const hook = trimWords(
     `${idx.acronym} is the ${role.label.toLowerCase()} method in ${capability?.label || 'this sensor demonstration'}; compare its result with true color to see what it makes easier to inspect.`,
@@ -968,7 +968,7 @@ function updateCaptureInfoBox() {
   }
 
   const dateEl = document.getElementById('capture-info-date');
-  if (dateEl) dateEl.textContent = `${state.date}`;
+  if (dateEl) dateEl.textContent = `Search window ends ${state.date}`;
 
   const locEl = document.getElementById('capture-info-location');
   if (locEl) locEl.textContent = `${placeName} (${lat}, ${lng})`;
@@ -1255,7 +1255,7 @@ async function saveCapturePng() {
     const slug = (currentCaptureFrame?.acronym || 'atlas').toLowerCase().replace(/[^a-z0-9]+/g, '-');
     const date = state.date || new Date().toISOString().slice(0, 10);
     const a = document.createElement('a');
-    a.download = `limn-${slug}-${date}.png`;
+    a.download = `limn-${slug}-window-end-${date}.png`;
     a.href = out.toDataURL('image/png');
     a.click();
 
@@ -1889,7 +1889,7 @@ function selectIndex(key) {
   renderLinkedInGroundTruth(idx);
   renderCaptureOverlay(idx);
   document.getElementById('info-bookmark').textContent =
-    `📍 ${bm.label} · ${bm.date}`;
+    `📍 ${bm.label} · Search window ends ${bm.date}`;
 
   const eventEvidenceStatus = idx.eventEvidenceStatus || 'Reviewed display context; not performance evidence';
   document.getElementById('info-justification').textContent = idx.canRender

@@ -1,4 +1,5 @@
 """Offline checks for the rival comparison rules. Needs numpy and Pillow."""
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -37,6 +38,19 @@ class RivalRulesTest(unittest.TestCase):
         self.assertEqual(sum(r["rival"] > r["ours"] for r in scores["bhdfsi"]["rows"]), 5)
         self.assertEqual(sum(r["rival"] > r["ours"] for r in scores["cduai"]["rows"]), 5)
         self.assertIn({"place": "Morgan City, LA", "ours": 0.926, "rival": 0.949}, scores["cduai"]["rows"])
+
+    def test_published_comparisons_match_evidence_tables(self):
+        shown = json.loads((rivals.DOCS / "rivals.json").read_text())
+        self.assertEqual({row["key"]: row["scores"] for row in shown if "scores" in row}, rivals.scores())
+
+    def test_reference_map_results_keep_ties_and_asphalt_eligibility(self):
+        scores = rivals.scores()
+        self.assertEqual([r["result"] for r in scores["cctti"]["rows"]], ["loses", "loses", "ties"])
+        self.assertEqual([r["result"] for r in scores["hsai"]["rows"]], ["wins", "loses", "wins"])
+        asphalt = scores["pcadi"]["asphalt"]
+        self.assertEqual(len(asphalt), 6)
+        self.assertEqual([r["ours"] for r in asphalt if r["ours"] is not None], [0.572])
+        self.assertEqual([r["rival"] for r in asphalt if r["rival"] is not None], [0.699])
 
 
 if __name__ == "__main__":

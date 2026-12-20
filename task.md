@@ -1,3 +1,25 @@
+# Evidence preservation and replication · 2026-12-20
+
+Scope: knowledge/procedural/reference_map_scoring.md, execution/score_reference_maps.py, experiment scripts, gallery, viewer captures, citations. Outputs in evidence/ and docs/evidence/. Scratch .tmp/disposable/atlas-evidence-20261220/. Retain originals outside scheduled cleanup. No credential reads or raw archive publication. Daniel approved pushing verified corrections, replay materials and GitHub description changes.
+
+- [ ] GitHub’s live repository description reports 16 live records.
+- [ ] Published Pages serves the verified experiment plots.
+
+- [x] Original cached inputs survive removal of disposable directories.
+- [x] The archived study checksum list verifies.
+- [x] MEPSI resolves without live gallery membership.
+- [x] TFIDI resolves without live gallery membership.
+- [x] The frozen manifest includes every tile used in the 21 published rows.
+- [x] Current public-facing source labels agree with v4.9 counts.
+- [x] Viewer capture dates distinguish search windows from acquisition.
+- [x] A fresh environment replays published CCTTI scores at published precision.
+- [x] A fresh environment replays published BH-DFSI scores at published precision.
+- [x] A fresh environment replays published CD-UAI scores at published precision.
+- [x] Component comparisons cover BH-DFSI, CD-UAI, CCTTI, HSAI, MEPSI, TFIDI, PCADI.
+- [x] The report evaluates whether three distinct mechanisms reproduced.
+- [x] Browser checks pass at 390 px and 1280 px.
+- [x] A fresh verifier checks the delivered artifacts.
+
 # Tasks — Visual Alignment QC
 
 ## 2026-12-17 — Reference-map test round 3: PCADI on asphalt only (local)

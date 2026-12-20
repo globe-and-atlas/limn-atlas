@@ -39,6 +39,7 @@
   ],
   "scores": {
    "unit": "Fire",
+   "metric": "AUC",
    "rows": [
     {
      "place": "Corral",
@@ -71,7 +72,7 @@
      "rival": 0.872
     }
    ],
-   "note": "Separation of burned from unburned ground within 250 m of the mapped edge. 1 is perfect and 0.5 is chance. The scores use plain NBR. The pictures show another fire."
+   "note": "The test compares pixels just inside and outside the mapped fire perimeter within 250 m. It uses low NBR. The pictures show another fire."
   },
   "note": "Plain NBR also lights the ocean. With water pixels removed, it lights the same hillsides as ours, and it drops the strip of beach that ours still lights."
  },
@@ -114,6 +115,7 @@
   ],
   "scores": {
    "unit": "River gauge",
+   "metric": "Spearman rank correlation",
    "rows": [
     {
      "place": "Baton Rouge, LA",
@@ -151,7 +153,7 @@
      "rival": 0.183
     }
    ],
-   "note": "Rank correlation with measured turbidity. 1 is the same order and 0 is none. The scores use the plain ratio."
+   "note": "Correlation with gauge turbidity. The test uses the plain ratio. Morgan City used a 3 × 3 sample. The six other gauges used water pixels within 200 m."
   },
   "note": "The plain ratio lights marsh and soil instead of the plumes. Limited to water, it draws the same plumes and channels, with more speckle in the marsh on the right. Ours has the cleaner picture here, but the plain ratio follows the gauges better at most sites."
  },
@@ -220,6 +222,34 @@
     "matchLowPct": 35
    }
   ],
+  "scores": {
+   "unit": "Site",
+   "metric": "AUC",
+   "rows": [
+    {
+     "place": "Houston, Texas (gallery)",
+     "result": "wins",
+     "ours": 0.954,
+     "rival": 0.761,
+     "targetPixels": 446984
+    },
+    {
+     "place": "Atlanta, Georgia",
+     "result": "loses",
+     "ours": 0.936,
+     "rival": 0.991,
+     "targetPixels": 73021
+    },
+    {
+     "place": "Fresno, California",
+     "result": "wins",
+     "ours": 0.727,
+     "rival": 0.531,
+     "targetPixels": 268776
+    }
+   ],
+   "note": "WorldCover 2021 groups built and bare ground together. Houston imagery dates from 2023. In a check added after scoring, low NDVI outscored HSAI at all three sites. The original comparison used BSI."
+  },
   "note": "Ours follows the highways and downtown more clearly. BSI spreads into scattered lots and open ground. Both are faint: only 1.2% of the scene counts as lit, so the match rests on few pixels."
  },
  {
@@ -277,6 +307,34 @@
     "matchLowPct": 98
    }
   ],
+  "scores": {
+   "unit": "Site",
+   "metric": "AUC",
+   "rows": [
+    {
+     "place": "Peoria County, Illinois (gallery)",
+     "result": "loses",
+     "ours": 0.923,
+     "rival": 0.948,
+     "targetPixels": 2178
+    },
+    {
+     "place": "Sumner County, Kansas",
+     "result": "loses",
+     "ours": 0.955,
+     "rival": 0.968,
+     "targetPixels": 173106
+    },
+    {
+     "place": "Palouse, Whitman County, Washington",
+     "result": "ties",
+     "ours": 0.985,
+     "rival": 0.988,
+     "targetPixels": 200655
+    }
+   ],
+   "note": "The 2022 Cropland Data Layer compares winter cereals with fields expected to be bare. It cannot confirm cover crops or termination dates."
+  },
   "note": "The two are hard to tell apart. The bare-soil term changes little on this scene."
  },
  {
@@ -305,6 +363,78 @@
     "matchLowPct": 28
    }
   ],
+  "scores": {
+   "unit": "Site",
+   "metric": "AUC",
+   "rows": [
+    {
+     "place": "Phoenix Sky Harbor, Arizona (gallery)",
+     "result": "wins",
+     "ours": 0.562,
+     "rival": 0.257,
+     "targetPixels": 3265
+    },
+    {
+     "place": "Dallas Love Field, Texas",
+     "result": "wins",
+     "ours": 0.522,
+     "rival": 0.045,
+     "targetPixels": 3139
+    },
+    {
+     "place": "Las Vegas, Nevada",
+     "result": "wins",
+     "ours": 0.536,
+     "rival": 0.452,
+     "targetPixels": 5103
+    }
+   ],
+   "note": "The OpenStreetMap pavement test includes bright concrete. PCADI scored near chance even where it beat low brightness. The narrower test below keeps only tagged asphalt.",
+   "asphalt": [
+    {
+     "place": "Phoenix Sky Harbor, Arizona (gallery)",
+     "result": "too few pixels",
+     "ours": null,
+     "rival": null,
+     "targetPixels": 438
+    },
+    {
+     "place": "Dallas Love Field, Texas",
+     "result": "too few pixels",
+     "ours": null,
+     "rival": null,
+     "targetPixels": 66
+    },
+    {
+     "place": "Las Vegas, Nevada",
+     "result": "loses",
+     "ours": 0.572,
+     "rival": 0.699,
+     "targetPixels": 952
+    },
+    {
+     "place": "Houston Hobby Airport, Texas",
+     "result": "too few pixels",
+     "ours": null,
+     "rival": null,
+     "targetPixels": 10
+    },
+    {
+     "place": "Denver, Colorado",
+     "result": "too few pixels",
+     "ours": null,
+     "rival": null,
+     "targetPixels": 57
+    },
+    {
+     "place": "Atlanta, Georgia",
+     "result": "too few pixels",
+     "ours": null,
+     "rival": null,
+     "targetPixels": 12
+    }
+   ]
+  },
   "note": "Both light the runways. Ours also traces the freeway curving southeast, which plain darkness mostly misses. Plain darkness lights the dark river channel, which ours leaves out. Only 1.3% of the scene counts as lit, so the match rests on few pixels."
  },
  {

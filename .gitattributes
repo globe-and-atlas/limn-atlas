@@ -1,0 +1,6 @@
+# Preserve historical CSV and data bytes for SHA-256 replay on checkout.
+docs/evidence/*.csv -text
+docs/evidence/reference-scenes.json -text
+evidence/replay/cross/*.json -text
+evidence/replay/cross/*.geojson -text
+evidence/replay/**/*.npz binary

@@ -1,8 +1,28 @@
 # Evidence tables
 
-Measurements behind the evidence levels on the gallery page. An AI agent (Codex) collected them on 14 December 2026. A second agent (Claude) recomputed the station correlations and the fire averages from these files on 15 December and got the same values. The kelp, thaw-slump, and bloom figures were not recomputed, because their source maps are not stored here.
+The registry has 16 live records. The scene gallery shows the 15 Sentinel-2 overlays. Seven formulas in the original study have quantitative head-to-head comparisons, including two subsequently withdrawn. An AI agent (Codex) collected the initial fire and river measurements on 14 December 2026. A second agent (Claude) recomputed the station correlations and the fire averages from these files on 15 December and got the same values. The kelp, thaw-slump, and bloom figures were not recomputed, because their source maps are not stored here.
 
 These are exploratory tests, not independent validation. Every record stays below V1.
+
+## December 20 replication and component study
+
+[Explore 29 site comparisons](https://globe-and-atlas.github.io/limn-atlas/evidence/components.html) · [Offline replay instructions and input credits](../../evidence/replay/README.md) · [Original scene inventory](reference-scenes.json)
+
+**Experiment 1.** A fresh Python 3.13 environment running the extracted replay package reproduced the [38 main values](experiment-1.csv) at published precision. These comprise 18 fire AUCs at 250 m, 14 river correlations and six crop AUCs. The program also checked 18 fire AUCs at 1,000 m. We reconstructed 138 river neighborhoods from Sentinel-2 and verified the original sample counts and medians. Morgan City starts from the 23 published band medians. The three crop masks matched the original USDA rasters after applying the study exclusions. The original full reference-map replay reproduced the 21-row CSV byte for byte, including five asphalt sites with insufficient pixels.
+
+**Experiment 2.** [201 scores](experiment-2.csv) cover seven formulas. Each comparison keeps the same observations and labels across variants. PCADI appears twice because the asphalt-only question has different labels. A zero stays in the rankings. The target zero percentage describes pixels for fire and map cases. Gauge notes count dates. Intermediate rows are alternative branches, so subtract only the variants that isolate the change in question. The rules and initial results were committed together. This analysis was retrospective and AI-assisted. It is neither a public preregistration nor an independent field validation.
+
+| Case | Change on the same observations |
+|---|---|
+| CCTTI | Mean AUC across the three sites was 0.96785 for NDVI, 0.95464 after the 0.25 floor, and 0.95437 for the full product. The floor alone reproduces most of the decrease at each site. |
+| CD-UAI | At Sacramento, the floor ties 23 of 24 dates at zero. Rank correlation falls from 0.698 to 0.286. The water gate alone leaves 0.698 unchanged. The floor improves Baton Rouge from 0.922 to 0.945, so the effect varies. |
+| MEPSI | Removing the red-edge gate lifts mean AUC from 0.604 to 0.860. NDWI still averages 0.990. |
+| TFIDI | Removing the upper NDWI gate lifts mean AUC from 0.613 to 0.786. The water-occurrence map cannot establish tide at acquisition. |
+| BH-DFSI | Mean AUC after the burn-ratio floor is 0.92183. Adding soil first lowers it to 0.90993. Adding soil after vegetation raises it from 0.89471 to 0.89829. The cap changes mean AUC by less than one millionth. The apparent contribution depends on which terms are already present. |
+| HSAI | The full product beats the original BSI baseline twice. The later low-NDVI check beats the full product three times. WorldCover also uses Sentinel-2 observations and vegetation features. |
+| PCADI | In the only eligible asphalt scene, brightness scores 0.699, the brightness floor 0.603 and the full product 0.572. The broad pavement result answers a different question. |
+
+These examples reproduce three distinct effects. A lower bound creates ties, a gate suppresses otherwise informative observations, and multiplication changes the ranking differently depending on other terms. They do not justify a universal explanation or a new winning formula. Means are unweighted across sites within each question. AUC and Spearman correlation measure different quantities. Differences are descriptive, with no generalization intervals. The original reference-map verdicts below retain their 0.01 margin.
 
 ## BH-DFSI at six California fires
 
@@ -49,7 +69,7 @@ The live formula clips low values to zero. At the Sacramento gauge that set 23 o
 | CCTTI | Sumner County, Kansas | 0.955 | NDVI 0.968 | loses |
 | CCTTI | Palouse, Washington | 0.985 | NDVI 0.988 | ties |
 
-MEPSI was withdrawn from the live set on 17 December 2026 because of this result. It shows nothing over 62% to 98% of permanent water, depending on the site. Its algae gate (NDCI below 0.05) rejects dark tundra lakes, where red and red-edge reflectance are both below 0.01 and the ratio sits at the cutoff. Its vegetation gate rejects green prairie lakes. The published gallery overlay shows the same thing: a few lakes lit, most left dark.
+MEPSI was withdrawn from the live set on 17 December 2026 because of this result. It shows nothing over 62% to 98% of permanent water, depending on the site. Its algae gate (NDCI below 0.05) rejects dark tundra lakes, where red and red-edge reflectance are both below 0.01 and the ratio sits at the cutoff. In the Prairie Pothole frame the December 20 ablation found that the red-edge gate alone zeros 97.7% of mapped target pixels. Removing the vegetation gate alone barely changes the result. The published gallery overlay shows the same thing: a few lakes lit, most left dark.
 
 CCTTI's clip at NDVI 0.25 turns most bare fields into ties at zero. That costs it a little against plain NDVI at every site.
 
@@ -88,7 +108,7 @@ Rules in the rules file's "Round 3" section, written before scoring. Only paveme
 | Denver | 57 | | | too few |
 | Atlanta | 12 | | | too few |
 
-Only one of six sites qualified, because few lots in these US cities carry a surface tag. By its own rules the test is inconclusive. At the one site that qualified, PCADI lost to plain low brightness and showed nothing over 85% of asphalt. The asphalt-against-concrete contrast never had enough concrete pixels to report.
+Only one of six sites qualified. Surface tags were incomplete, and the 40 m edge exclusion reduced valid asphalt pixels from 11,590 to 1,535 across the six sites. The rule preferentially excludes narrow objects. We retained the original rule. By its own rules the test is inconclusive. At the one site that qualified, PCADI lost to plain low brightness and showed nothing over 85% of asphalt. The asphalt-against-concrete contrast never had enough concrete pixels to report.
 
 ## Single-scene checks
 

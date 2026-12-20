@@ -67,3 +67,6 @@
 - Renames limited to 7 records whose names overclaim: PCSII, SLSDI, AFCDI, APRI, PDCSI, CCTTI, PCEI. v3 names kept in a `v3_name` alias column. The other 22 draft renames are dropped; those records keep their v3 names.
 - Viewer label "Intended use & inference limit" becomes "Intended use"; limits live in Observable.
 - Apply order: v4 supplement CSV in remote-sensing-research, regenerate catalog, sync limn-atlas, strict 0-drift reconciliation (extended to physics, intended use and v3_name), tests, audit. Codex applies; Claude reviews; Daniel pushes and submits the v4 supplement to ESS Open Archive.
+
+## 2026-12-20 — Separate publication state from experiment identity
+Keep frozen projected grids, ordered tile IDs, masks and selected observations independent of live-gallery membership. Re-querying mutable archives and retaining only the first tile could change historical cases. Publishing complete original archives would expose unnecessary data. The repository therefore distributes an allowlisted derived subset with source credit, checksums, executable controls and component plots. Retain the private full captures locally outside temporary cleanup. The 2026-12-20 comparisons reuse earlier observations and confer no new validation level.

@@ -11,15 +11,26 @@ const PICTURES = { same: 'Same picture', mostly: 'Mostly the same picture', diff
 // The last rival is the fairest one: where there are two, the second is limited to the right surface.
 const main = record => record.rivals.at(-1);
 
-function tally(record) {
-  const rows = record.scores.rows;
-  return { rival: rows.filter(r => r.rival > r.ours).length, total: rows.length };
+function result(row) {
+  // Reference-map calls include a margin and are made before rounding.
+  if (row.result) return row.result;
+  return row.ours === row.rival ? 'ties' : row.ours > row.rival ? 'wins' : 'loses';
 }
 
-function winner(record) {
-  if (!record.scores) return 'Not measured';
-  const { rival, total } = tally(record);
-  return rival * 2 > total ? `Rival, ${rival} of ${total}` : `Ours, ${total - rival} of ${total}`;
+function evidence(record) {
+  if (!record.scores) return 'Visual comparison only';
+  const outcomes = record.scores.rows.map(result);
+  const ours = outcomes.filter(r => r === 'wins').length;
+  const rival = outcomes.filter(r => r === 'loses').length;
+  const ties = outcomes.filter(r => r === 'ties').length;
+  const label = record.rivals[0].label;
+  if (record.scores.asphalt) return `PCADI ahead at ${ours} on mixed pavement, near chance. Asphalt inconclusive.`;
+  const comparison = [
+    ours ? `${record.acronym} ahead at ${ours}` : '',
+    rival ? `${label} ahead at ${rival}` : '',
+    ties ? `${ties} tied` : '',
+  ].filter(Boolean).join(' · ');
+  return record.key === 'hsai' ? `${comparison}. Later check favored low NDVI.` : comparison;
 }
 
 function panel(source, title, detail, alt) {
@@ -41,12 +52,27 @@ function row(cells, tag = 'td') {
 function scoreTable(scores, label) {
   const wrap = element('div', undefined, 'table-wrap');
   const table = element('table', undefined, 'scores');
+  table.append(element('caption', scores.metric === 'AUC' ? 'AUC · 0.5 is chance, 1 is perfect separation' : scores.metric));
   table.append(row([[scores.unit], ['Ours', 'number'], [label, 'number']], 'th'));
   for (const r of scores.rows) {
-    table.append(row([[r.place], [r.ours.toFixed(3), r.ours > r.rival ? 'number win' : 'number'], [r.rival.toFixed(3), r.rival > r.ours ? 'number win' : 'number']]));
+    const outcome = result(r);
+    table.append(row([[r.place + (outcome === 'ties' ? ' · tie' : '')], [r.ours.toFixed(3), outcome === 'wins' ? 'number win' : 'number'], [r.rival.toFixed(3), outcome === 'loses' ? 'number win' : 'number']]));
   }
   wrap.append(table);
   return [wrap, element('p', scores.note, 'limit')];
+}
+
+function asphaltTable(rows) {
+  const wrap = element('div', undefined, 'table-wrap');
+  const table = element('table', undefined, 'scores');
+  const eligible = rows.filter(r => r.ours !== null).length;
+  table.append(element('caption', `Asphalt only · ${eligible} of ${rows.length} sites qualified`));
+  table.append(row([['Site'], ['Asphalt pixels', 'number'], ['PCADI AUC', 'number'], ['Low brightness AUC', 'number']], 'th'));
+  for (const r of rows) {
+    table.append(row([[r.place], [r.targetPixels, 'number'], [r.ours?.toFixed(3) ?? '—', 'number'], [r.rival?.toFixed(3) ?? '—', 'number']]));
+  }
+  wrap.append(table);
+  return [wrap, element('p', 'The rule required three sites with at least 500 pixels per class. Dashes mark ineligible sites. Surface tags identify material, but asphalt can be pale.', 'limit')];
 }
 
 function card(record) {
@@ -61,10 +87,11 @@ function card(record) {
     ...record.rivals.map(r => panel(r.image, `Rival: ${r.label}`, `${r.matchPct <= 0 ? 'No match beyond chance' : `${r.matchPct}% match`}`, `${r.label} overlay of the same scene`)),
   );
   const details = element('div', undefined, 'details');
-  const measured = record.scores ? `${winner(record).replace(',', ' wins at')} ${record.scores.unit.toLowerCase()}s. ` : '';
-  details.append(element('p', `${measured}${PICTURES[main(record).verdict]}${record.scores ? ' on this scene' : ', no winner measured'}.`, 'verdict'));
+  details.append(element('p', `${PICTURES[main(record).verdict]} on this scene`, 'verdict'));
   if (record.note) details.append(element('p', record.note, 'note'));
-  if (record.scores) details.append(...scoreTable(record.scores, record.rivals[0].label.replace(', low', '')));
+  details.append(element('p', evidence(record), 'finding'));
+  if (record.scores) details.append(...scoreTable(record.scores, record.rivals[0].label));
+  if (record.scores?.asphalt) details.append(...asphaltTable(record.scores.asphalt));
   const formulas = element('details', undefined, 'formulas');
   const list = element('dl');
   for (const [term, text] of [['Ours', record.implementedFormula], ...record.rivals.map(r => [r.label, r.formula]), ['Scenes', record.scenes.join(', ')]]) {
@@ -72,7 +99,8 @@ function card(record) {
     group.append(element('dt', term), element('dd', text));
     list.append(group);
   }
-  formulas.append(element('summary', 'Formulas and scene IDs'), list);
+  formulas.append(element('summary', 'Formulas and scene IDs'), list,
+    element('p', 'For these pictures the renderer adds 0.001 to normalized-difference denominators and clips the Atlas score to [0, 1]. For rivals labeled “low”, lower values rank first.', 'limit'));
   details.append(formulas);
   article.append(heading, panels, details);
   return article;
@@ -83,9 +111,9 @@ try {
   if (!response.ok) throw new Error(`Rivals HTTP ${response.status}`);
   const records = await response.json();
   const summary = document.querySelector('#summary');
-  summary.append(row([['Index'], ['Rival'], ['Match', 'number'], ['Picture'], ['Measured winner']], 'th'));
+  summary.append(row([['Index'], ['Picture rival'], ['Match', 'number'], ['Picture'], ['Evidence']], 'th'));
   for (const record of records) {
-    const line = row([[''], [main(record).label], [`${Math.max(0, main(record).matchPct)}%`, 'number'], [PICTURES[main(record).verdict]], [winner(record)]]);
+    const line = row([[''], [main(record).label], [`${Math.max(0, main(record).matchPct)}%`, 'number'], [PICTURES[main(record).verdict]], [evidence(record)]]);
     const link = element('a', record.acronym);
     link.href = `#${record.key}`;
     line.firstChild.append(link);
