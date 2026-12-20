@@ -14,3 +14,7 @@ evidence/cctti-conditions/**/*.npz binary
 docs/evidence/cctti-rivals/protocol.md -text
 docs/evidence/cctti-rivals/scores.csv -text
 evidence/cctti-rivals/*.npz binary
+docs/evidence/cctti-predict/*.md -text
+docs/evidence/cctti-predict/*.json -text
+docs/evidence/cctti-predict/*.csv -text
+evidence/cctti-predict/**/*.npz binary

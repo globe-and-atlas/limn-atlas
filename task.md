@@ -1,3 +1,22 @@
+# Predicting the CCTTI advantage · 2026-12-20
+Scope: knowledge/procedural/reference_map_scoring.md, execution/cctti_predict.py, tests/test_cctti_predict.py, docs/evidence/cctti-predict/, evidence/cctti-predict/. Scratch .tmp/disposable/cctti-predict-20261220/. No credentials, push, publication or operational change.
+
+- [x] Separate the contribution of the soil term in each of the six focal cases.
+- [x] Report observations of crop class composition for the focal cases.
+- [x] Distinguish spectral proxies from direct observations.
+- [x] Commit a location-disjoint evaluation rule before scoring held-out SAVI or MSAVI2.
+- [x] Freeze each prediction without using evaluation labels.
+- [x] Test repeatability at the three original sites in 2022 and 2023.
+- [x] Evaluate the separate frozen site-history pilot on four matched pairs.
+- [x] Evaluate gains over both standards on the same pixels.
+- [x] Estimate uncertainty by resampling whole locations.
+- [x] Compare the choice policy with always using simplified CCTTI.
+- [x] Compare the choice policy with each constant reference strategy.
+- [x] Identify winter versus spring wheat comparisons as exploratory.
+- [x] Verify offline reproduction of the saved tables.
+- [x] Run regression tests.
+- [x] Get an independent check of the conclusion.
+
 # Simplified CCTTI versus soil-adjusted standards · 2026-12-20
 Scope: knowledge/procedural/reference_map_scoring.md, execution/cctti_rivals.py, tests/test_cctti_rivals.py, docs/evidence/cctti-rivals/, evidence/cctti-rivals/. Scratch .tmp/disposable/cctti-rivals-20261220/. No publication. No credentials. No live formula change.
 

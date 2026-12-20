@@ -1,0 +1,519 @@
+{
+  "archive": {
+    "n": 69,
+    "flagged": 14,
+    "hits": 0,
+    "wins": 13,
+    "flagged_locations": 12,
+    "false_alarms": 14,
+    "misses": 13,
+    "precision": 0.0,
+    "recall": 0.0,
+    "unflagged_rate": 0.23636363636363636,
+    "rate_gap": -0.23636363636363636,
+    "flagged_stats": {
+      "gain": -0.009706355679132857,
+      "vs_savi": -0.00628624043914914,
+      "vs_msavi2": -0.008666443318949307,
+      "vs_ndvi": 0.010024849548919313,
+      "ndvi_wins": 5,
+      "beats_three": 0
+    },
+    "other_stats": {
+      "gain": 0.007280908478989219,
+      "vs_savi": 0.0076721595670660725,
+      "vs_msavi2": 0.009336583962231542,
+      "vs_ndvi": 0.001189113215497413,
+      "ndvi_wins": 2,
+      "beats_three": 1
+    },
+    "cohorts": {
+      "conditions": {
+        "n": 46,
+        "flagged": 9,
+        "hits": 0,
+        "wins": 9,
+        "flagged_locations": 8,
+        "false_alarms": 9,
+        "misses": 9,
+        "precision": 0.0,
+        "recall": 0.0,
+        "unflagged_rate": 0.24324324324324326,
+        "rate_gap": -0.24324324324324326,
+        "flagged_stats": {
+          "gain": -0.008953840038346551,
+          "vs_savi": -0.00593866381020315,
+          "vs_msavi2": -0.008561646811234565,
+          "vs_ndvi": 0.009227991115488098,
+          "ndvi_wins": 3,
+          "beats_three": 0
+        },
+        "other_stats": {
+          "gain": 0.007820623603016321,
+          "vs_savi": 0.008267846028594924,
+          "vs_msavi2": 0.009692279730695598,
+          "vs_ndvi": 0.0013744794863409665,
+          "ndvi_wins": 2,
+          "beats_three": 1
+        }
+      },
+      "transfer": {
+        "n": 23,
+        "flagged": 5,
+        "hits": 0,
+        "wins": 4,
+        "flagged_locations": 4,
+        "false_alarms": 5,
+        "misses": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "unflagged_rate": 0.2222222222222222,
+        "rate_gap": -0.2222222222222222,
+        "flagged_stats": {
+          "gain": -0.011060883832548208,
+          "vs_savi": -0.006911878371251923,
+          "vs_msavi2": -0.008855077032835845,
+          "vs_ndvi": 0.011459194729095502,
+          "ndvi_wins": 2,
+          "beats_three": 0
+        },
+        "other_stats": {
+          "gain": 0.0061714940573779535,
+          "vs_savi": 0.0064476929517012106,
+          "vs_msavi2": 0.008605431549277651,
+          "vs_ndvi": 0.0008080825476523309,
+          "ndvi_wins": 0,
+          "beats_three": 0
+        }
+      }
+    },
+    "discarded_draws": 0,
+    "rate_gap_95": [
+      -0.38181818181818183,
+      -0.10714285714285714
+    ],
+    "result": "failed",
+    "policies": {
+      "savi": {
+        "auc": 0.9240582089477108,
+        "recommend": false,
+        "vs": {
+          "simple": {
+            "gap": -0.006115489509980203,
+            "interval": [
+              -0.011808256069050975,
+              -0.0016148569181947106
+            ]
+          },
+          "savi": {
+            "gap": -0.0012754690746099705,
+            "interval": [
+              -0.003928835579234182,
+              0.0005023512496805444
+            ]
+          },
+          "msavi2": {
+            "gap": -0.00043169369175636907,
+            "interval": [
+              -0.004311208937082055,
+              0.0027520838347497387
+            ]
+          },
+          "ndvi": {
+            "gap": -0.003133618197846462,
+            "interval": [
+              -0.009178287083444332,
+              0.001843464448399149
+            ]
+          }
+        }
+      },
+      "msavi2": {
+        "auc": 0.9227314938501152,
+        "recommend": false,
+        "vs": {
+          "simple": {
+            "gap": -0.007442204607575866,
+            "interval": [
+              -0.014198000937493708,
+              -0.00210766637440404
+            ]
+          },
+          "savi": {
+            "gap": -0.0026021841722056347,
+            "interval": [
+              -0.00579215377473113,
+              -0.00011588921425200968
+            ]
+          },
+          "msavi2": {
+            "gap": -0.0017584087893520333,
+            "interval": [
+              -0.005430139982331639,
+              0.0007389221523937838
+            ]
+          },
+          "ndvi": {
+            "gap": -0.004460333295442126,
+            "interval": [
+              -0.011319734391958037,
+              0.0011819116007307918
+            ]
+          }
+        }
+      }
+    },
+    "constant_means": {
+      "simple": 0.9301736984576909,
+      "savi": 0.9253336780223208,
+      "msavi2": 0.9244899026394671,
+      "ndvi": 0.9271918271455573
+    }
+  },
+  "without_bucyrus": {
+    "n": 68,
+    "flagged": 13,
+    "hits": 0,
+    "wins": 13,
+    "flagged_locations": 11,
+    "false_alarms": 13,
+    "misses": 13,
+    "precision": 0.0,
+    "recall": 0.0,
+    "unflagged_rate": 0.23636363636363636,
+    "rate_gap": -0.23636363636363636,
+    "flagged_stats": {
+      "gain": -0.006415366201302312,
+      "vs_savi": -0.004364967469639713,
+      "vs_msavi2": -0.005295460582643104,
+      "vs_ndvi": 0.008286435610310765,
+      "ndvi_wins": 4,
+      "beats_three": 0
+    },
+    "other_stats": {
+      "gain": 0.007280908478989219,
+      "vs_savi": 0.0076721595670660725,
+      "vs_msavi2": 0.009336583962231542,
+      "vs_ndvi": 0.001189113215497413,
+      "ndvi_wins": 2,
+      "beats_three": 1
+    },
+    "cohorts": {
+      "conditions": {
+        "n": 45,
+        "flagged": 8,
+        "hits": 0,
+        "wins": 9,
+        "flagged_locations": 7,
+        "false_alarms": 8,
+        "misses": 9,
+        "precision": 0.0,
+        "recall": 0.0,
+        "unflagged_rate": 0.24324324324324326,
+        "rate_gap": -0.24324324324324326,
+        "flagged_stats": {
+          "gain": -0.003511917681773627,
+          "vs_savi": -0.0027731481561320825,
+          "vs_msavi2": -0.0030707003012726414,
+          "vs_ndvi": 0.006303461161070306,
+          "ndvi_wins": 2,
+          "beats_three": 0
+        },
+        "other_stats": {
+          "gain": 0.007820623603016321,
+          "vs_savi": 0.008267846028594924,
+          "vs_msavi2": 0.009692279730695598,
+          "vs_ndvi": 0.0013744794863409665,
+          "ndvi_wins": 2,
+          "beats_three": 1
+        }
+      },
+      "transfer": {
+        "n": 23,
+        "flagged": 5,
+        "hits": 0,
+        "wins": 4,
+        "flagged_locations": 4,
+        "false_alarms": 5,
+        "misses": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "unflagged_rate": 0.2222222222222222,
+        "rate_gap": -0.2222222222222222,
+        "flagged_stats": {
+          "gain": -0.011060883832548208,
+          "vs_savi": -0.006911878371251923,
+          "vs_msavi2": -0.008855077032835845,
+          "vs_ndvi": 0.011459194729095502,
+          "ndvi_wins": 2,
+          "beats_three": 0
+        },
+        "other_stats": {
+          "gain": 0.0061714940573779535,
+          "vs_savi": 0.0064476929517012106,
+          "vs_msavi2": 0.008605431549277651,
+          "vs_ndvi": 0.0008080825476523309,
+          "ndvi_wins": 0,
+          "beats_three": 0
+        }
+      }
+    },
+    "discarded_draws": 0,
+    "rate_gap_95": [
+      -0.38181818181818183,
+      -0.10714285714285714
+    ],
+    "result": "failed",
+    "policies": {
+      "savi": {
+        "auc": 0.9262987317141507,
+        "recommend": false,
+        "vs": {
+          "simple": {
+            "gap": -0.006205423179244617,
+            "interval": [
+              -0.011950090366447388,
+              -0.0016390640953710114
+            ]
+          },
+          "savi": {
+            "gap": -0.0008344790750781805,
+            "interval": [
+              -0.0033384982451999503,
+              0.0006924061647053205
+            ]
+          },
+          "msavi2": {
+            "gap": 0.0003338581494079482,
+            "interval": [
+              -0.00320836494412092,
+              0.0031893937287790605
+            ]
+          },
+          "ndvi": {
+            "gap": -0.003659468917679946,
+            "interval": [
+              -0.009647804569990653,
+              0.0012120465318623986
+            ]
+          }
+        }
+      },
+      "msavi2": {
+        "auc": 0.9249525061004137,
+        "recommend": false,
+        "vs": {
+          "simple": {
+            "gap": -0.007551648792981395,
+            "interval": [
+              -0.014342979082389736,
+              -0.0021396639719791885
+            ]
+          },
+          "savi": {
+            "gap": -0.0021807046888149577,
+            "interval": [
+              -0.005294901862558117,
+              0.00015965443566994322
+            ]
+          },
+          "msavi2": {
+            "gap": -0.0010123674643288288,
+            "interval": [
+              -0.004271048746005075,
+              0.0010227515231415907
+            ]
+          },
+          "ndvi": {
+            "gap": -0.005005694531416723,
+            "interval": [
+              -0.011814672641459086,
+              0.0006318220128929216
+            ]
+          }
+        }
+      }
+    },
+    "constant_means": {
+      "simple": 0.9325041548933952,
+      "savi": 0.9271332107892287,
+      "msavi2": 0.9259648735647426,
+      "ndvi": 0.9299582006318305
+    }
+  },
+  "returns": {
+    "n": 6,
+    "flagged": 3,
+    "hits": 0,
+    "wins": 2,
+    "flagged_locations": 2,
+    "false_alarms": 3,
+    "misses": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "unflagged_rate": 0.6666666666666666,
+    "rate_gap": -0.6666666666666666,
+    "flagged_stats": {
+      "gain": 0.0008811939768184432,
+      "vs_savi": 0.0008811939768184432,
+      "vs_msavi2": 0.006275146298925153,
+      "vs_ndvi": -0.004059387073865069,
+      "ndvi_wins": 1,
+      "beats_three": 0
+    },
+    "other_stats": {
+      "gain": 0.026104811652125044,
+      "vs_savi": 0.02931410031288199,
+      "vs_msavi2": 0.03347771459998594,
+      "vs_ndvi": 0.00963278155410289,
+      "ndvi_wins": 1,
+      "beats_three": 0
+    }
+  },
+  "history": {
+    "all_eligible": {
+      "n": 16,
+      "flagged": 8,
+      "hits": 5,
+      "wins": 7,
+      "flagged_locations": 4,
+      "false_alarms": 3,
+      "misses": 2,
+      "precision": 0.625,
+      "recall": 0.7142857142857143,
+      "unflagged_rate": 0.25,
+      "rate_gap": 0.375,
+      "flagged_stats": {
+        "gain": 0.031603127156389535,
+        "vs_savi": 0.031929655119103645,
+        "vs_msavi2": 0.03655857309273931,
+        "vs_ndvi": 0.007431153938647933,
+        "ndvi_wins": 1,
+        "beats_three": 1
+      },
+      "other_stats": {
+        "gain": 0.001969087214594295,
+        "vs_savi": 0.0026755948893405906,
+        "vs_msavi2": 0.003992808171414425,
+        "vs_ndvi": 0.001033125526955489,
+        "ndvi_wins": 0,
+        "beats_three": 0
+      }
+    },
+    "pairs": {
+      "ALT-VER": {
+        "years": 2,
+        "rate_gap": 0.0
+      },
+      "DOV-FIN": {
+        "years": 2,
+        "rate_gap": 1.0
+      },
+      "SAL-CAM": {
+        "years": 2,
+        "rate_gap": 0.0
+      },
+      "WIN-PIR": {
+        "years": 2,
+        "rate_gap": 0.5
+      }
+    },
+    "years": {
+      "2022": {
+        "n": 8,
+        "flagged": 4,
+        "hits": 2,
+        "wins": 3,
+        "flagged_locations": 4,
+        "false_alarms": 2,
+        "misses": 1,
+        "precision": 0.5,
+        "recall": 0.6666666666666666,
+        "unflagged_rate": 0.25,
+        "rate_gap": 0.25,
+        "flagged_stats": {
+          "gain": 0.009118313103066766,
+          "vs_savi": 0.009220676485204776,
+          "vs_msavi2": 0.011638056169408495,
+          "vs_ndvi": 0.0042493923522493315,
+          "ndvi_wins": 0,
+          "beats_three": 0
+        },
+        "other_stats": {
+          "gain": 0.0012690924697197348,
+          "vs_savi": 0.0021982791973756965,
+          "vs_msavi2": 0.002404357253962791,
+          "vs_ndvi": 0.00010109625550308587,
+          "ndvi_wins": 0,
+          "beats_three": 0
+        }
+      },
+      "2023": {
+        "n": 8,
+        "flagged": 4,
+        "hits": 3,
+        "wins": 4,
+        "flagged_locations": 4,
+        "false_alarms": 1,
+        "misses": 1,
+        "precision": 0.75,
+        "recall": 0.75,
+        "unflagged_rate": 0.25,
+        "rate_gap": 0.5,
+        "flagged_stats": {
+          "gain": 0.054087941209712304,
+          "vs_savi": 0.05463863375300251,
+          "vs_msavi2": 0.06147909001607013,
+          "vs_ndvi": 0.010612915525046535,
+          "ndvi_wins": 1,
+          "beats_three": 1
+        },
+        "other_stats": {
+          "gain": 0.0026690819594688553,
+          "vs_savi": 0.0031529105813054847,
+          "vs_msavi2": 0.0055812590888660585,
+          "vs_ndvi": 0.001965154798407892,
+          "ndvi_wins": 0,
+          "beats_three": 0
+        }
+      }
+    },
+    "paired": {
+      "n": 16,
+      "flagged": 8,
+      "hits": 5,
+      "wins": 7,
+      "flagged_locations": 4,
+      "false_alarms": 3,
+      "misses": 2,
+      "precision": 0.625,
+      "recall": 0.7142857142857143,
+      "unflagged_rate": 0.25,
+      "rate_gap": 0.375,
+      "flagged_stats": {
+        "gain": 0.031603127156389535,
+        "vs_savi": 0.031929655119103645,
+        "vs_msavi2": 0.03655857309273931,
+        "vs_ndvi": 0.007431153938647933,
+        "ndvi_wins": 1,
+        "beats_three": 1
+      },
+      "other_stats": {
+        "gain": 0.001969087214594295,
+        "vs_savi": 0.0026755948893405906,
+        "vs_msavi2": 0.003992808171414425,
+        "vs_ndvi": 0.001033125526955489,
+        "ndvi_wins": 0,
+        "beats_three": 0
+      }
+    },
+    "pair_average": 0.375,
+    "result": "encouraging"
+  },
+  "distances_km": {
+    "ALT-VER": 60.07828032999772,
+    "DOV-FIN": 653.3960755048034,
+    "SAL-CAM": 52.638140319609974,
+    "WIN-PIR": 140.44478128141571
+  }
+}

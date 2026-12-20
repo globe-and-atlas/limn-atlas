@@ -1,5 +1,19 @@
 # Session Log
 
+## 2026-12-20 — Can we predict the CCTTI advantage?
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: pending
+Goal: explain Conrad, Lewistown and Limon and evaluate a rule that could be used without crop labels.
+Status: complete locally. No publication or live change. See docs/evidence/cctti-predict/README.md. The image rule c3e0a0c missed 13 wins in 69 archive cases and both wins on six returns. Frozen decisions 9495abc and ea56868 preceded their scores. Switching underperformed always using simplified CCTTI.
+- Site history c39c100 predicted 5 wins in 8 vs 2 in 8 across 16 new images. The 653 km match explains two of the three extra wins. Among these seven wins over SAVI and MSAVI2 only Winner SD 2023 also beat NDVI by more than 0.01.
+- Exploratory winter vs spring wheat result 4/29 over all three, confined to Conrad 2020 and Lewistown 2021–23. Independent AI calculations checked masks, scores and the main intervals. 102 Python and 5 JS tests passed. All five offline replay artifacts matched byte for byte.
+- Kept 66 checksummed originals (261.5 MiB) in ignored evidence/originals-predict-20261220/. Removed 315,755,599 bytes of duplicates and diagnostics from .tmp/disposable/cctti-predict-20261220/, leaving the cleanup marker.
+
+S.D.G.: Atlas readers can distinguish a gain from the soil term from a weak showing by the competing reference.
+Feynman gap: Independently labeled wheat fields at new locations are needed to tell whether Lewistown's repeated advantage transfers.
+
 ## 2026-12-20 — Simplified CCTTI versus soil-adjusted standards
 Agent: OpenAI Codex
 Handoff-from: OpenAI Codex
@@ -497,3 +511,8 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-20 12:29 — commit: Record Bucyrus brightness concern before scoring and retain the frozen test | docs/evidence/cctti-conditions/quality-control.md
 - 2026-12-20 12:39 — commit: Evaluate the frozen soil and vegetation rule on 46 paired comparisons | docs/evidence/README.md,docs/evidence/cctti-conditions/README.md,docs/evidence/cctti-conditions/conditions.svg,docs/evidence/cctti-conditions/crop-sources.json,docs/evidence/cctti-conditions/inputs.json
 - 2026-12-20 13:18 — commit: Freeze simplified CCTTI versus SAVI and MSAVI2 on 24 new locations before acquisition | docs/evidence/cctti-rivals/protocol.md
+- 2026-12-20 13:59 — commit: Compare simplified CCTTI with SAVI and MSAVI2 on 24 new sites | .gitattributes,docs/evidence/README.md,docs/evidence/cctti-rivals/README.md,docs/evidence/cctti-rivals/catalog-screen.json,docs/evidence/cctti-rivals/differences.svg
+- 2026-12-20 14:03 — commit: Freeze a label-free CCTTI brightness test before scoring and return visits | docs/evidence/cctti-predict/protocol.md
+- 2026-12-20 14:04 — commit: Record 71 image-only predictions before testing the archived comparisons | docs/evidence/cctti-predict/archive-predictions.json,execution/cctti_predict.py
+- 2026-12-20 14:07 — commit: Freeze the six 2022 and 2023 return predictions before testing the new images | docs/evidence/cctti-predict/return-predictions.json,evidence/cctti-predict/land/2022-CON.npz,evidence/cctti-predict/land/2022-LEW.npz,evidence/cctti-predict/land/2022-LIM.npz,evidence/cctti-predict/land/2023-CON.npz
+- 2026-12-20 14:08 — commit: Freeze predictions from 2021 site history for a separate eight-site pilot | docs/evidence/cctti-predict/history-plan.md

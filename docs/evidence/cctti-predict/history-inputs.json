@@ -1,0 +1,515 @@
+{
+  "frames": {
+    "2022-ALT": {
+      "crs": "EPSG:32614",
+      "bounds": [
+        459760.0,
+        3828700.0,
+        479780.0,
+        3848720.0
+      ],
+      "crop_source": "cdl_2022_-313128_1286712_-292031_1308124.tif",
+      "passes": [
+        {
+          "ids": [
+            "S2A_14SMD_20220315_0_L2A"
+          ],
+          "coverage": 0.07408475640243872,
+          "kept": 0.07408375839944271
+        },
+        {
+          "ids": [
+            "S2A_14SMD_20220305_0_L2A"
+          ],
+          "coverage": 0.07804782629957455,
+          "kept": 0.07804782629957455
+        },
+        {
+          "ids": [
+            "S2A_14SMD_20220325_0_L2A"
+          ],
+          "coverage": 0.06490113283320076,
+          "kept": 0.06489813882421275
+        },
+        {
+          "ids": [
+            "S2B_14SMD_20220409_0_L2A"
+          ],
+          "coverage": 0.05042210536716031,
+          "kept": 0.05042210536716031
+        },
+        {
+          "ids": [
+            "S2A_14SMD_20220407_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9989461088362187
+        }
+      ],
+      "ids": [
+        "S2A_14SMD_20220407_0_L2A"
+      ],
+      "bands_sha256": "e89d966681110eb17a2b441a13d56e875abba10714e5088b37f125ee04c8ac03",
+      "sha256": "f140243b301c1ac7a922fc8dca0dee2f6fa29c57f56246d50b99c8941ad06bb1",
+      "target": 48449,
+      "background": 4071,
+      "masks_sha256": "978444e90e45813038b8e8591a73ae6827f781065bb754907143ddbfd25a38cd"
+    },
+    "2022-VER": {
+      "crs": "EPSG:32614",
+      "bounds": [
+        454960.0,
+        3768840.0,
+        474980.0,
+        3788860.0
+      ],
+      "crop_source": "cdl_2022_-319818_1226538_-298710_1247941.tif",
+      "passes": [
+        {
+          "ids": [
+            "S2A_14SMC_20220414_0_L2A"
+          ],
+          "coverage": 0.48116319245190375,
+          "kept": 0.48112427033505956
+        },
+        {
+          "ids": [
+            "S2A_14SMC_20220305_0_L2A"
+          ],
+          "coverage": 0.5184216383017581,
+          "kept": 0.51837373415795
+        },
+        {
+          "ids": [
+            "S2B_14SMC_20220310_0_L2A"
+          ],
+          "coverage": 0.4891312483720076,
+          "kept": 0.4890753602042313
+        },
+        {
+          "ids": [
+            "S2A_14SMC_20220325_0_L2A"
+          ],
+          "coverage": 0.5019705569156119,
+          "kept": 0.5019336308047597
+        },
+        {
+          "ids": [
+            "S2B_14SMC_20220409_0_L2A"
+          ],
+          "coverage": 0.479812894398309,
+          "kept": 0.4792799607984423
+        },
+        {
+          "ids": [
+            "S2A_14SMC_20220315_0_L2A"
+          ],
+          "coverage": 0.5120154570704021,
+          "kept": 0.511981524968538
+        },
+        {
+          "ids": [
+            "S2A_14SMC_20220407_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9999401198202397
+        }
+      ],
+      "ids": [
+        "S2A_14SMC_20220407_0_L2A"
+      ],
+      "bands_sha256": "7dc3277217fdd851b1cc19b57b08db2bee779453fe4fb11ddc1e2d6c9999bbe9",
+      "sha256": "112d51e4a76d1b6edad731e177b465404f7affcfa7c4e760e4a057536502a50d",
+      "target": 111339,
+      "background": 10612,
+      "masks_sha256": "e058a52eb388fe2888844f1b53bd16654fc7a3d8055a2259319cbdd14aeeb8f9"
+    },
+    "2022-DOV": {
+      "crs": "EPSG:32618",
+      "bounds": [
+        435500.0,
+        4315840.0,
+        455520.0,
+        4335860.0
+      ],
+      "crop_source": "cdl_2022_1720330_1957935_1744718_1982619.tif",
+      "passes": [
+        {
+          "ids": [
+            "S2A_18SVJ_20220321_1_L2A",
+            "S2A_18SVJ_20220321_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9952994058888165
+        }
+      ],
+      "ids": [
+        "S2A_18SVJ_20220321_1_L2A"
+      ],
+      "bands_sha256": "093f882a38606c0d5d9f89c675a14cbd00fab22f6888616051275b42a4d1391a",
+      "sha256": "f287ca89dbe16ad0525241da5ab174aaec744fed4ac82a4b186664c0c72b1862",
+      "target": 13952,
+      "background": 92075,
+      "masks_sha256": "c33cfee8f70d7d760b6c8ace3a68f99f2949e835f42e90e8c5e2dbc7021ffef2"
+    },
+    "2022-FIN": {
+      "crs": "EPSG:32617",
+      "bounds": [
+        327280.0,
+        4512780.0,
+        347300.0,
+        4532800.0
+      ],
+      "crop_source": "cdl_2022_1077934_2044274_1101336_2067971.tif",
+      "passes": [
+        {
+          "ids": [
+            "S2B_17TLF_20220414_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9907704682929458
+        }
+      ],
+      "ids": [
+        "S2B_17TLF_20220414_0_L2A"
+      ],
+      "bands_sha256": "2e4126fe157baa03e22035859a488dc9e0bfbc6ec87c78a272c33b7cbc6de559",
+      "sha256": "1ddb1b667c04dc323a5703e8c29a10b20553b42929925daebcb72ef528010d73",
+      "target": 15576,
+      "background": 351006,
+      "masks_sha256": "00475373f7a39416bc45d6c46e11efce3b64ee7f49ccb714c417f9d25aeceb43"
+    },
+    "2022-SAL": {
+      "crs": "EPSG:32618",
+      "bounds": [
+        448900.0,
+        4231420.0,
+        468920.0,
+        4251440.0
+      ],
+      "crop_source": "cdl_2022_1751982_1877656_1776366_1902339.tif",
+      "passes": [
+        {
+          "ids": [
+            "S2A_18SVH_20220321_1_L2A",
+            "S2A_18SVH_20220321_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9931916235612539
+        }
+      ],
+      "ids": [
+        "S2A_18SVH_20220321_1_L2A"
+      ],
+      "bands_sha256": "9ff8ade9399caa4c827fd5a64a2938fe3e151e09d4e246d25b1085736a7c67f4",
+      "sha256": "a964e768c13f3f9f3945009bc1292cc6d0c920ced07ada0f8665cb0f134b7c68",
+      "target": 987,
+      "background": 61516,
+      "masks_sha256": "f2da7cc358f1df880a6fc2e79dd23eded077616835c4f7c95ad5a642e32f451e"
+    },
+    "2022-CAM": {
+      "crs": "EPSG:32618",
+      "bounds": [
+        403740.0,
+        4258400.0,
+        423760.0,
+        4278420.0
+      ],
+      "crop_source": "cdl_2022_1702359_1894420_1726742_1919106.tif",
+      "passes": [
+        {
+          "ids": [
+            "S2A_18SVH_20220321_1_L2A",
+            "S2A_18SUH_20220321_1_L2A",
+            "S2A_18SUH_20220321_0_L2A",
+            "S2A_18SVH_20220321_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9829630908551987
+        }
+      ],
+      "ids": [
+        "S2A_18SVH_20220321_1_L2A"
+      ],
+      "bands_sha256": "cc0ef6b093c8ebc06a89133d946e0ce36e1eb8abd43be8fc21ad01d9c97cbe62",
+      "sha256": "bb1d6a0040c5ae051d22f8cf71b1f39002edb077f0ef8bb41dcf12a2c39c9c5e",
+      "target": 26828,
+      "background": 233878,
+      "masks_sha256": "758face139f1f8d0b76071d4cb89cffe7ed754a2bef3ff3dfb19f9c6ea9e53c6"
+    },
+    "2022-WIN": {
+      "crs": "EPSG:32614",
+      "bounds": [
+        423640.0,
+        4801100.0,
+        443660.0,
+        4821120.0
+      ],
+      "crop_source": "cdl_2022_-318229_2268473_-297094_2289789.tif",
+      "passes": [
+        {
+          "ids": [
+            "S2A_14TMP_20220420_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9995728547177098
+        }
+      ],
+      "ids": [
+        "S2A_14TMP_20220420_0_L2A"
+      ],
+      "bands_sha256": "a03f215e63ee3b258be7c45632f5c906710531352e34a108f2ada353f02a136b",
+      "sha256": "e8b253a881a880f97e008cb1507b6bd1d1fdce37aa97b7933d9853b03286a858",
+      "target": 34021,
+      "background": 133284,
+      "masks_sha256": "8840b6112c70e53ef0eaa6b537d70315974e2c98c5ce6b3dc72c9b7016808762"
+    },
+    "2022-PIR": {
+      "crs": "EPSG:32614",
+      "bounds": [
+        404420.0,
+        4940180.0,
+        424440.0,
+        4960200.0
+      ],
+      "crop_source": "cdl_2022_-333197_2408622_-312024_2429872.tif",
+      "passes": [
+        {
+          "ids": [
+            "S2B_14TMQ_20220418_0_L2A",
+            "S2B_14TLQ_20220418_0_L2A"
+          ],
+          "coverage": 0.9969091847213726,
+          "kept": 0.992404199197406
+        }
+      ],
+      "ids": [
+        "S2B_14TMQ_20220418_0_L2A"
+      ],
+      "bands_sha256": "2edb0d2e50c7d41021581745ee19192d01cc00089b7f4b40090b483c3985fb67",
+      "sha256": "d17b6a3db21eeaf82d78f4adfb57e8e5bb49dc0205b3cbbf5c3ed2a592649eb3",
+      "target": 95996,
+      "background": 327093,
+      "masks_sha256": "3b95c8b25b0291401cad0cf39e4857a89ef14d41ce31936a8af196c514d49ab8"
+    },
+    "2023-ALT": {
+      "crs": "EPSG:32614",
+      "bounds": [
+        459760.0,
+        3828700.0,
+        479780.0,
+        3848720.0
+      ],
+      "crop_source": "cdl_2023_-313128_1286712_-292031_1308124.tif",
+      "passes": [
+        {
+          "ids": [
+            "S2A_14SMD_20230303_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.999999001997004
+        }
+      ],
+      "ids": [
+        "S2A_14SMD_20230303_0_L2A"
+      ],
+      "bands_sha256": "94eee6d8efab9c519e5c1e9771a8d85db1e04e20aff6307340b3d767a85c301e",
+      "sha256": "0ff1383fcac47c145e5a873cbf7e0451d5b2f8102ae8f940cc3255717bd446e2",
+      "target": 84753,
+      "background": 5875,
+      "masks_sha256": "d8c1d63f48daf6500a4d05782adb8ee4696e8091633b434b80881c5bc11d9073"
+    },
+    "2023-VER": {
+      "crs": "EPSG:32614",
+      "bounds": [
+        454960.0,
+        3768840.0,
+        474980.0,
+        3788860.0
+      ],
+      "crop_source": "cdl_2023_-319818_1226538_-298710_1247941.tif",
+      "passes": [
+        {
+          "ids": [
+            "S2A_14SMC_20230303_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9998313374936751
+        }
+      ],
+      "ids": [
+        "S2A_14SMC_20230303_0_L2A"
+      ],
+      "bands_sha256": "851b7dbfd3cedc40b643e52417333eb4ff14fdccb2fe28f4502c932869e912d2",
+      "sha256": "d138601cdfb4310d0527c7e9575367a36e8c7037da526c44ed1a11da896c4526",
+      "target": 136195,
+      "background": 4853,
+      "masks_sha256": "bb6572c9d073149e521ace73645d6adcd1835af79fa15a35e3dd50113ff4986a"
+    },
+    "2023-DOV": {
+      "crs": "EPSG:32618",
+      "bounds": [
+        435500.0,
+        4315840.0,
+        455520.0,
+        4335860.0
+      ],
+      "crop_source": "cdl_2023_1720330_1957935_1744718_1982619.tif",
+      "passes": [
+        {
+          "ids": [
+            "S2B_18SVJ_20230410_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9869900329440789
+        }
+      ],
+      "ids": [
+        "S2B_18SVJ_20230410_0_L2A"
+      ],
+      "bands_sha256": "c0475ad3e11f31f24e90d336ce163f6d3a4b9ea9658c9ce9fd34de19831669a8",
+      "sha256": "acf3c57417a6f3f9c3d275ec733a5201b410f4af308c2b92a19d93df829b20d1",
+      "target": 15150,
+      "background": 84820,
+      "masks_sha256": "0b75c50be2014d5b6de46e4a48d2307f7c699d0d16cdc9f0e5003d0235504c4d"
+    },
+    "2023-FIN": {
+      "crs": "EPSG:32617",
+      "bounds": [
+        327280.0,
+        4512780.0,
+        347300.0,
+        4532800.0
+      ],
+      "crop_source": "cdl_2023_1077934_2044274_1101336_2067971.tif",
+      "passes": [
+        {
+          "ids": [
+            "S2B_17TLF_20230409_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9975628766837558
+        }
+      ],
+      "ids": [
+        "S2B_17TLF_20230409_0_L2A"
+      ],
+      "bands_sha256": "fd825a003f2d3d2523cd06b785ad0c73aa207f4fa0bbe2da38d716c72b747d5f",
+      "sha256": "c2cb94c78cb027438c8126985d445e97fd7285d320b898156da6057909baa601",
+      "target": 17410,
+      "background": 352288,
+      "masks_sha256": "82ddb109858f99cdbf8403a94f33599f1b9c2acd5a0c0ea57b8c261d22b8a31f"
+    },
+    "2023-SAL": {
+      "crs": "EPSG:32618",
+      "bounds": [
+        448900.0,
+        4231420.0,
+        468920.0,
+        4251440.0
+      ],
+      "crop_source": "cdl_2023_1751982_1877656_1776366_1902339.tif",
+      "passes": [
+        {
+          "ids": [
+            "S2A_18SVH_20230316_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9952445157240362
+        }
+      ],
+      "ids": [
+        "S2A_18SVH_20230316_0_L2A"
+      ],
+      "bands_sha256": "463798397804bab9ed56c3fafcec6e14e7a91a31b6b6ed7ee472633f7683fed2",
+      "sha256": "6bf8c6a9f2452e919a38f63123268907889016fc3821741f2c5469f866c03f38",
+      "target": 1489,
+      "background": 61785,
+      "masks_sha256": "76ba5eccd03cdf3290f8753628ca6b3ab17389f0ff87e9f728b044468d1867fd"
+    },
+    "2023-CAM": {
+      "crs": "EPSG:32618",
+      "bounds": [
+        403740.0,
+        4258400.0,
+        423760.0,
+        4278420.0
+      ],
+      "crop_source": "cdl_2023_1702359_1894420_1726742_1919106.tif",
+      "passes": [
+        {
+          "ids": [
+            "S2A_18SVH_20230316_0_L2A",
+            "S2A_18SUH_20230316_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9860758621997383
+        }
+      ],
+      "ids": [
+        "S2A_18SVH_20230316_0_L2A"
+      ],
+      "bands_sha256": "2ce86188cdea7bf82e1a62bd8b474ad559d842b334cce7dc36e49d5f237aa78c",
+      "sha256": "db02cc27293586888dae5d2960d2272e9bd72512dc253483a1206ef2568aa147",
+      "target": 29853,
+      "background": 230229,
+      "masks_sha256": "15e6da347eeb00cb80528b7f8e39fb8211d95f4275830c3271a818551af38fca"
+    },
+    "2023-WIN": {
+      "crs": "EPSG:32614",
+      "bounds": [
+        423640.0,
+        4801100.0,
+        443660.0,
+        4821120.0
+      ],
+      "crop_source": "cdl_2023_-318229_2268473_-297094_2289789.tif",
+      "passes": [
+        {
+          "ids": [
+            "S2B_14TMP_20230410_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9747984283448818
+        }
+      ],
+      "ids": [
+        "S2B_14TMP_20230410_0_L2A"
+      ],
+      "bands_sha256": "d438941b28d3ba684f687ac127c3d7956a5af94e10a605887d67f1c61c96438b",
+      "sha256": "02e146c2bfccd1ad57efdd8df60e497f7d28cd26414988b6a07f5cf5a87747b1",
+      "target": 50774,
+      "background": 133183,
+      "masks_sha256": "0462d32366269a643dc9cb4c8568a74290d1ef23b24664b1756007e61d6eff99"
+    },
+    "2023-PIR": {
+      "crs": "EPSG:32614",
+      "bounds": [
+        404420.0,
+        4940180.0,
+        424440.0,
+        4960200.0
+      ],
+      "crop_source": "cdl_2023_-333197_2408622_-312024_2429872.tif",
+      "passes": [
+        {
+          "ids": [
+            "S2B_14TMQ_20230503_0_L2A",
+            "S2B_14TLQ_20230503_0_L2A"
+          ],
+          "coverage": 0.9939331397872856,
+          "kept": 0.9829421327922826
+        }
+      ],
+      "ids": [
+        "S2B_14TMQ_20230503_0_L2A"
+      ],
+      "bands_sha256": "ddf4161aae0f9cd5cba5039910585463156a76c699663d560b9b67e2e6bea6c4",
+      "sha256": "76a6a5fafd01db8fb473470ba274ff404bcbb72882715f9326f6b6e0576e211d",
+      "target": 104198,
+      "background": 273859,
+      "masks_sha256": "b1ee7ff25925c759295ed3f32bb0a0026e426da4af5331d1158822a26c9e67c0"
+    }
+  },
+  "predictions_sha256": "9e25025dab41927c2e323ed564f04e44c7189612fc72ba47048923c38dd016e4"
+}

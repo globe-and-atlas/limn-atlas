@@ -1,0 +1,89 @@
+{
+  "frames": {
+    "2022-CON": {
+      "crs": "EPSG:32612",
+      "bounds": [
+        418580.0,
+        5323400.0,
+        438600.0,
+        5343420.0
+      ],
+      "crop_source": "cdl_2022_-1204328_2883388_-1180698_2906733.tif",
+      "sha256": "d5b39f0df837541f21031834710b5ea0528e0800aa6681026d344726583ccea0",
+      "target": 63546,
+      "background": 50236,
+      "masks_sha256": "690436fe9537e0eff0232c74a9231c68f0c1a21db3d3f1bd5e2e25d8237e071d"
+    },
+    "2022-LEW": {
+      "crs": "EPSG:32612",
+      "bounds": [
+        602180.0,
+        5214000.0,
+        622200.0,
+        5234020.0
+      ],
+      "crop_source": "cdl_2022_-1038860_2746825_-1015190_2770315.tif",
+      "sha256": "4ad0e474018f80aeb141dfc91c754704eb860607157c9ad0856fac96e1e005af",
+      "target": 20773,
+      "background": 5550,
+      "masks_sha256": "619188eabffd18755217035ae2d2c8a463baf9541914e64eacfdddf200da84da"
+    },
+    "2022-LIM": {
+      "crs": "EPSG:32613",
+      "bounds": [
+        616000.0,
+        4333300.0,
+        636020.0,
+        4353320.0
+      ],
+      "crop_source": "cdl_2022_-655363_1814942_-633098_1837562.tif",
+      "sha256": "21b15bf2605d7258dbb71726b484806156f09e23ad2b72ceb47252ffa392f4fb",
+      "target": 18599,
+      "background": 43845,
+      "masks_sha256": "c6bc13de4a46eac1fe914fb5a2b493ce355d8eea90a650afbcbaa2c5d2863ce3"
+    },
+    "2023-CON": {
+      "crs": "EPSG:32612",
+      "bounds": [
+        418580.0,
+        5323400.0,
+        438600.0,
+        5343420.0
+      ],
+      "crop_source": "cdl_2023_-1204328_2883388_-1180698_2906733.tif",
+      "sha256": "16f55fe672c464a91d8e7aaa72f32309f5af426ebfb1f05f4a93161cccc898a3",
+      "target": 68189,
+      "background": 22128,
+      "masks_sha256": "9c684e794dfc52f844732471929cd410bba6028813bd8fd9bfcf98818ef86348"
+    },
+    "2023-LEW": {
+      "crs": "EPSG:32612",
+      "bounds": [
+        602180.0,
+        5214000.0,
+        622200.0,
+        5234020.0
+      ],
+      "crop_source": "cdl_2023_-1038860_2746825_-1015190_2770315.tif",
+      "sha256": "7f7a5f5d5e909b0f17cec80836343a55136a70ae6add195619ef48ff663df3b9",
+      "target": 30145,
+      "background": 7387,
+      "masks_sha256": "6113162815c7671bc741cd079a57dafa7d45f9da7d7cc3ab505e1d4ec7577519"
+    },
+    "2023-LIM": {
+      "crs": "EPSG:32613",
+      "bounds": [
+        616000.0,
+        4333300.0,
+        636020.0,
+        4353320.0
+      ],
+      "crop_source": "cdl_2023_-655363_1814942_-633098_1837562.tif",
+      "sha256": "1812254688e140ac62f674326348b2af4c749230c22e39922699bc2ad933e3b3",
+      "target": 25677,
+      "background": 53599,
+      "masks_sha256": "2e0968c6f831f23aaa61b8f919a01a9af04c0adc453d5d070e882655b4d0fdfe"
+    }
+  },
+  "predictions_sha256": "0f659ef53cb99c7d8559e6588bd9552a801a8f11da76a4dd48b056ccd85c3269"
+}

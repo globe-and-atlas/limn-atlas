@@ -20,6 +20,9 @@ PLAN = 'b0ea63ae23a929e91f9173e1cc2c995eddea85f49d9109b7555be0b69f63afdd'
 CASES = ('CON', 'LEW', 'LIM')
 NAMES = ('simple', 'ndvi', 'savi', 'msavi2')
 ARCHIVE = '225812b19f401162dba6b59908cf25133e16719f64cf87ec8e98068bb3cf9e17'
+RETURNS = '0f659ef53cb99c7d8559e6588bd9552a801a8f11da76a4dd48b056ccd85c3269'
+HISTORY = '9e25025dab41927c2e323ed564f04e44c7189612fc72ba47048923c38dd016e4'
+PAIRS = (('ALT', 'VER'), ('DOV', 'FIN'), ('SAL', 'CAM'), ('WIN', 'PIR'))
 
 
 def visits(years=(2022, 2023)) -> dict:
@@ -34,12 +37,27 @@ def visits(years=(2022, 2023)) -> dict:
     return frames
 
 
-def download(cache: Path, layer: str) -> None:
+def history_visits():
+    if prior.digest(OUT / 'history-plan.md') != HISTORY:
+        raise ValueError('History plan changed')
+    sources = {**prior.sites(), **rivals.frames()}
+    frames = {}
+    for year in (2022, 2023):
+        for pair in PAIRS:
+            for code in pair:
+                s = sources[f'2021-{code}']
+                frames[f'{year}-{code}'] = dict(s, year=year, flag=code == pair[0],
+                    window=[str(year) + d[4:] for d in s['window']])
+    return frames
+
+
+def download(cache: Path, layer: str, history=False) -> None:
     from cctti_ranges import open_band
     transfer.configure_remote()
     with ThreadPoolExecutor(max_workers=6 if layer == 'scene' else 2) as pool:
-        work = [(k, s, cache, layer) for k, s in visits().items()]
-        done = list(pool.map(partial(prior.fetch_one, protocol=PLAN, opener=open_band), work))
+        work = [(k, s, cache, layer) for k, s in (history_visits() if history else visits()).items()]
+        done = list(pool.map(partial(prior.fetch_one, protocol=HISTORY if history else PLAN,
+                                     opener=open_band), work))
     if not all(done):
         raise RuntimeError(f'{done.count(False)} unresolved retrievals. Resume in the same cache.')
 
@@ -151,12 +169,20 @@ def close_pairs(nd, power, target):
 
 
 def diagnose():
-    """Post hoc checks on the six development scenes, separate from prediction."""
+    """Post hoc checks on development and return scenes, separate from prediction."""
     inventory = prior.read_json(rivals.OUT / 'scenes.json')
+    returns = locked('return')
+    fields = prior.read_json(OUT / 'inputs.json')['frames']
     out = []
-    for key, spec in visits((2020, 2021)).items():
-        m = inventory[key]
-        b, t, crop, valid, keep = load_fields(rivals.DATA / f'{key}.npz', m)
+    for key, spec in visits((2020, 2021, 2022, 2023)).items():
+        if key in returns:
+            m = dict(returns[key], **fields[key])
+            folder = DATA / 'fields'
+        else:
+            m, folder = inventory[key], rivals.DATA
+        if m.get('reason'):
+            continue
+        b, t, crop, valid, keep = load_fields(folder / f'{key}.npz', m)
         c = crop[keep]
         scores = rivals.formulas(b)
         a = aucs(scores, t, ~t)
@@ -174,10 +200,10 @@ def diagnose():
             label = f'vs_{code}'
             row[label + '_n'] = int((c == code).sum())
             row[label + '_share'] = float((c[~t] == code).mean())
-            row[label + '_savi'] = row[label + '_msavi2'] = None
+            row[label + '_savi'] = row[label + '_msavi2'] = row[label + '_ndvi'] = None
             if min((c == code).sum(), (c == 24).sum()) >= 500:
                 sub = aucs(scores, c == 24, c == code)
-                for rival in ('savi', 'msavi2'):
+                for rival in ('savi', 'msavi2', 'ndvi'):
                     row[label + '_' + rival] = sub['simple'] - sub[rival]
         x, y = ref.crop_classes(crop, valid, 5)
         if ((x | y) & ~keep).any() or min(x.sum(), y.sum()) < 500:
@@ -189,10 +215,44 @@ def diagnose():
     return out
 
 
+def wheat_diagnostic():
+    """Exploratory screen of winter wheat versus spring wheat, never used to choose a formula."""
+    sources = [
+        ('conditions', prior.DATA / 'fields', prior.read_json(prior.OUT / 'inputs.json')['frames'],
+         prior.sites()),
+        ('transfer', transfer.DATA, prior.read_json(transfer.OUT / 'scenes.json'), transfer.sites()),
+        ('rivals', rivals.DATA, prior.read_json(rivals.OUT / 'scenes.json'), rivals.frames()),
+        ('return', DATA / 'fields', prior.read_json(OUT / 'inputs.json')['frames'], visits()),
+        ('history', DATA / 'fields', prior.read_json(OUT / 'history-inputs.json')['frames'], history_visits()),
+    ]
+    rows = []
+    for group, folder, inventory, sites in sources:
+        for key, m in sorted(inventory.items()):
+            if m.get('reason'):
+                continue
+            path = folder / (key + '.npz')
+            if prior.digest(path) != m['sha256']:
+                raise ValueError('Input changed')
+            with np.load(path) as z:
+                c = z['crop']
+                if min((c == 24).sum(), (c == 23).sum()) < 500:
+                    continue
+            b, _, crop, _, keep = load_fields(path, m)
+            t, bg = crop[keep] == 24, crop[keep] == 23
+            if min(t.sum(), bg.sum()) < 500:
+                continue
+            a = aucs(rivals.formulas(b), t, bg)
+            diffs = {'vs_' + k: a['simple'] - a[k] for k in ('ndvi', 'savi', 'msavi2')}
+            rows.append(dict(group=group, key=key, site=sites[key]['site'], winter=int(t.sum()),
+                             spring=int(bg.sum()), **a, **diffs,
+                             clears_three=rivals.practical_result(min(diffs.values())) == 'wins'))
+    return rows
+
+
 def locked(group):
     path = OUT / f'{group}-predictions.json'
     data = prior.read_json(path)
-    if data['protocol'] != PLAN:
+    if data['protocol'] != PLAN or (group == 'return' and prior.digest(path) != RETURNS):
         raise ValueError('Prediction protocol mismatch')
     records = data['frames']
     if group == 'archive':
@@ -213,20 +273,33 @@ def locked(group):
     return records
 
 
-def prepare(cache):
-    frames = locked('return')
+def prepare(cache, history=False):
+    frames = history_visits() if history else locked('return')
+    protocol = HISTORY if history else PLAN
     fields = {}
     (DATA / 'fields').mkdir(parents=True, exist_ok=True)
     for key, m in frames.items():
         folder = cache / key
         crs, bounds, _ = ref.frame_for(None, (m['lat'], m['lon']))
         item = dict(crs=crs, bounds=bounds, crop_source=next(folder.glob('cdl_*.tif')).name)
+        if history:
+            with np.load(folder / 'scene.npz') as obs:
+                if str(obs['protocol']) != HISTORY or str(obs['key']) != key:
+                    raise ValueError('Wrong history source')
+                item.update(passes=json.loads(str(obs['audit'])))
+                if 'exclusion' in obs:
+                    item['reason'] = str(obs['exclusion'])
+                else:
+                    item.update(ids=obs['ids'].tolist(),
+                                bands_sha256=ref.bands_hash({k: obs[k] for k in ref.ASSETS}))
+            m = {**m, **item}
+            rivals.check_passes(key, m)
         fields[key] = item
         if m.get('reason'):
             item['reason'] = m['reason']
             continue
         with np.load(folder / 'scene.npz') as obs, np.load(folder / 'cdl.npz') as labels:
-            if any(str(z['protocol']) != PLAN or str(z['key']) != key for z in (obs, labels)):
+            if any(str(z['protocol']) != protocol or str(z['key']) != key for z in (obs, labels)):
                 raise ValueError(f'{key}: inconsistent sources')
             b = {k: obs[k] for k in ref.ASSETS}
             crop = labels['cdl']
@@ -242,8 +315,8 @@ def prepare(cache):
                     masks_sha256=ref.masks_hash(t, bg))
         if min(t.sum(), bg.sum()) < 500:
             item['reason'] = 'Too few class pixels'
-    prior.write_json(OUT / 'inputs.json', dict(frames=fields, predictions_sha256=prior.digest(
-        OUT / 'return-predictions.json')))
+    name = 'history-inputs.json' if history else 'inputs.json'
+    prior.write_json(OUT / name, dict(frames=fields, predictions_sha256=HISTORY if history else RETURNS))
 
 
 def one_score(key, group, meta, decision, path, old=None):
@@ -255,7 +328,7 @@ def one_score(key, group, meta, decision, path, old=None):
                simple=None, ndvi=None, savi=None, msavi2=None, vs_savi=None, vs_msavi2=None,
                vs_ndvi=None, gain=None, win=None)
     if row['exclusion'] == 'No qualifying scene':
-        if row['flag'] is not None:
+        if group != 'history' and row['flag'] is not None:
             raise ValueError('No scene should have no prediction')
         return row
     b, t, *_ = load_fields(path, meta)
@@ -308,19 +381,99 @@ def return_rows():
                       DATA / 'fields' / f'{key}.npz') for key, r in records.items()]
 
 
+def history_rows():
+    frames = history_visits()
+    inputs = prior.read_json(OUT / 'history-inputs.json')
+    if inputs['predictions_sha256'] != HISTORY or set(inputs['frames']) != set(frames):
+        raise ValueError('History input roster mismatch')
+    rows = []
+    for key, spec in frames.items():
+        m = {**spec, **inputs['frames'][key]}
+        rivals.check_passes(key, m)
+        rows.append(one_score(key, 'history', m, spec, DATA / 'fields' / f'{key}.npz'))
+    return rows
+
+
+def check_history(archive):
+    """Rebuild the prior-year comparison pool and verify the paired assignments."""
+    from pyproj import Geod
+    from scipy.optimize import linear_sum_assignment
+
+    baseline = {r['code']: r['win'] for r in archive if r['year'] == 2021}
+    with (rivals.OUT / 'scores.csv').open() as f:
+        for r in csv.DictReader(f):
+            if r['year'] != '2021' or r['code'] in CASES:
+                continue
+            if r['code'] in baseline:
+                raise ValueError('Code collision')
+            baseline[r['code']] = r['result_savi'] == r['result_msavi2'] == 'wins'
+    yes = sorted(k for k, win in baseline.items() if win)
+    no = sorted(k for k, win in baseline.items() if not win)
+    sources = {**prior.sites(), **rivals.frames()}
+    geod = Geod(ellps='WGS84')
+
+    def km(a, b):
+        x, y = sources['2021-' + a], sources['2021-' + b]
+        if x['window'] != y['window']:
+            return np.inf
+        return geod.inv(x['lon'], x['lat'], y['lon'], y['lat'])[2] / 1000
+
+    distances = np.array([[km(a, b) for b in no] for a in yes])
+    i, j = linear_sum_assignment(distances)
+    if tuple((yes[x], no[y]) for x, y in zip(i, j)) != PAIRS:
+        raise ValueError('Frozen history assignment differs from the earlier results')
+    return {a + '-' + b: km(a, b) for a, b in PAIRS}
+
+
+def compute():
+    import cctti_prediction_stats as stats
+
+    transfer.controls()
+    archive = archive_rows()
+    first = [r for r in archive if not r['exclusion']]
+    returns = return_rows()
+    pilot = history_rows()
+    summary = dict(archive=stats.evaluate(first),
+                   without_bucyrus=stats.evaluate([r for r in first if r['key'] != '2020-FIN']),
+                   returns=stats.counts([r for r in returns if not r['exclusion']]),
+                   history=stats.history(pilot, PAIRS), distances_km=check_history(first))
+    return archive + returns + pilot, summary, diagnose()
+
+
+def report(folder: Path):
+    from plot_cctti_prediction import render
+
+    rows, summary, cases = compute()
+    folder.mkdir(parents=True, exist_ok=True)
+    prior.csv_table(folder / 'scores.csv', rows)
+    prior.csv_table(folder / 'cases.csv', cases)
+    prior.csv_table(folder / 'wheat.csv', wheat_diagnostic())
+    prior.write_json(folder / 'summary.json', summary)
+    (folder / 'cases.svg').write_text(render(cases))
+    for key in ('archive', 'returns'):
+        d = summary[key]
+        print(key, 'n', d['n'], 'hits', d['hits'], 'misses', d['misses'], 'false alarms', d['false_alarms'])
+    print('History:', summary['history']['result'], summary['history']['pairs'])
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('action', choices=['scene', 'cdl', 'lock-archive', 'lock-return', 'prepare'])
+    ap.add_argument('action', choices=['scene', 'cdl', 'lock-archive', 'lock-return', 'prepare',
+                                       'history-scene', 'history-cdl', 'history-prepare', 'score'])
     ap.add_argument('--cache', type=Path)
+    ap.add_argument('--out', type=Path, default=OUT)
     args = ap.parse_args()
+    if args.action == 'score':
+        report(args.out)
+        return
     if args.action != 'lock-archive' and not args.cache:
         ap.error('Specify --cache')
-    if args.action == 'prepare':
-        prepare(args.cache)
+    if args.action in ('prepare', 'history-prepare'):
+        prepare(args.cache, args.action.startswith('history-'))
     elif args.action.startswith('lock-'):
         freeze(args.action[5:], args.cache)
     else:
-        download(args.cache, args.action)
+        download(args.cache, args.action.removeprefix('history-'), args.action.startswith('history-'))
 
 
 if __name__ == '__main__':
