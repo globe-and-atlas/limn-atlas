@@ -6,7 +6,7 @@ Handoff-from: Claude Code CLI
 Handoff-type: pickup
 Verdict: pending
 Goal: preserve original inputs, fix replay and public statements, reproduce the published comparisons, then analyze formula components.
-Status: local verification complete, publication pending. Scratch .tmp/disposable/atlas-evidence-20261220/. Starting from e7e2649. Round 3 was committed there, superseding the local-only status below.
+Status: 556b0a8 pushed. GitHub description and Pages verified. CI 50659924101 reproduced both experiments on Linux. Pages deployment 50659922477 succeeded. Seven files fetched from Pages matched the verified gallery, failed page, input manifests for the gallery and rivals, experiment CSVs and plot. Starting from e7e2649. Round 3 was committed there, superseding the local-only status below.
 - 54 original files are verified under evidence/originals-20261217/ outside cleanup. 13 archived study artifacts verify separately. Neither directory goes to GitHub.
 - Recovered class labels by losslessly reversing the preview tint. The three CDL rasters reproduced identical masks. 21 class counts match. Frozen scenes resolve both withdrawn records.
 - User approved GitHub corrections and replay materials. Public input scope is cropped or derived observations, no originals or credentials.
@@ -14,6 +14,9 @@ Status: local verification complete, publication pending. Scratch .tmp/disposabl
 
 - Experiment 1 reproduced 38 main values in a fresh Python environment. The full offline historical replay also matched 21 CSV rows byte for byte. Experiment 2 produced 201 scores across 29 site comparisons. Three mechanisms are visible in the data: ties, gate suppression and context-dependent multiplication. No formula or validation level changed.
 - Independent verification reproduced the tables and plots. Corrected gallery coverage, perimeter language and the offline gallery link. The originally published rules were self-attested, not independently registered. Network regeneration is separate from successful offline replay.
+
+- The portable offline ZIP is evidence/packages/limn-atlas-v4.9-replay.zip (78.4 MB local). Its derived inputs and packaging command are in Git. The original research archives remain private. The task-specific SSD scratch was removed except for its cleanup marker. No credentials needed for replay.
+- Tests passed on 51 Python cases with Shapely, npm test, 16 evalscripts, 91-record reconciliation, local mock-provider toggle and desktop and phone-width gallery, failed, rivals and plot checks. The first viewer runner remained open after passing and was stopped. A second run exited successfully.
 
 S.D.G.: Researchers can inspect the actual samples and reproduce what changed the scores.
 Feynman gap: No prospective site test or independent human lab replication has taken place.
@@ -444,3 +447,4 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-17 11:49 — commit: feat: add rival comparisons, score two records on reference maps, withdraw MEPSI | README.md,atlas.html,docs/evidence/README.md,docs/evidence/reference-maps-rules.md,docs/evidence/reference-maps.csv
 - 2026-12-17 13:19 — commit: feat: score HSAI, TFIDI and PCADI on reference maps and withdraw TFIDI | README.md,atlas.html,docs/evidence/README.md,docs/evidence/reference-maps-rules.md,docs/evidence/reference-maps.csv
 - 2026-12-17 13:44 — commit: data: score PCADI on asphalt-only pavement (round 3, inconclusive) | docs/evidence/README.md,docs/evidence/reference-maps-rules.md,docs/evidence/reference-maps.csv,execution/score_reference_maps.py,knowledge/SESSION.md
+- 2026-12-20 11:57 — commit: Reproduce Atlas results offline and publish seven matched component studies | .gitattributes,.github/workflows/ci.yml,.gitignore,README.md,docs/evidence/README.md

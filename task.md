@@ -2,8 +2,8 @@
 
 Scope: knowledge/procedural/reference_map_scoring.md, execution/score_reference_maps.py, experiment scripts, gallery, viewer captures, citations. Outputs in evidence/ and docs/evidence/. Scratch .tmp/disposable/atlas-evidence-20261220/. Retain originals outside scheduled cleanup. No credential reads or raw archive publication. Daniel approved pushing verified corrections, replay materials and GitHub description changes.
 
-- [ ] GitHub’s live repository description reports 16 live records.
-- [ ] Published Pages serves the verified experiment plots.
+- [x] GitHub’s live repository description reports 16 live records.
+- [x] Published Pages serves the verified experiment plots.
 
 - [x] Original cached inputs survive removal of disposable directories.
 - [x] The archived study checksum list verifies.
@@ -19,6 +19,8 @@ Scope: knowledge/procedural/reference_map_scoring.md, execution/score_reference_
 - [x] The report evaluates whether three distinct mechanisms reproduced.
 - [x] Browser checks pass at 390 px and 1280 px.
 - [x] A fresh verifier checks the delivered artifacts.
+
+Verified publication at 556b0a8. CI 50659924101 reproduced both experiments. Pages 50659922477 completed. Seven deployed files matched the local copies.
 
 # Tasks — Visual Alignment QC
 
