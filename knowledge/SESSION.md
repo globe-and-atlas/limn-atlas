@@ -1,5 +1,19 @@
 # Session Log
 
+## 2026-12-20 — Predicting the observation date
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: use mid-May as the next benchmark. Local spring temperature failed the predeclared switch test.
+Goal: predict the best observation date for simplified CCTTI on new terrain.
+Status: complete locally. No publication or gallery change.
+- d0d6794 froze the 18-site roster, 22-site fit and forecast before retrieval. 99911a3 froze choices and field rankings before opening crop codes. Independent checks reproduced site selection, temperature targets and the archived-grid arithmetic for 4,914 scores and 86 AUCs.
+- 989 fields across 17 eligible sites. Weather picked a best date at 9 (0.90274 mean AUC), earliest at 8 (0.89369), May 12 at 12 (0.91839). Only three disagreements between May 12 and weather. The hazy early image at D16 merits caution. The effect of removing D16 is documented in docs/evidence/wheat-timing/README.md.
+- Reproduced four files byte for byte. 147 Python tests and five npm tests passed. Reused previous declaration ZIPs. Private evidence/originals-wheat-timing-20261220/ holds 88 verified captures (318.2 MiB). Removed 387,724,758 scratch bytes from .tmp/disposable/wheat-timing-20261220/. Only the cleanup marker remains.
+
+S.D.G.: Atlas readers can choose a simple spring schedule and see where it fails.
+Feynman gap: May 10–15 produced the same images. More clear dates in a future season are needed to resolve the peak or separate residual haze from emergence.
+
 ## 2026-12-20 — Two-date blind trial
 Agent: OpenAI Codex
 Handoff-from: OpenAI Codex
@@ -569,3 +583,6 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-20 16:28 — commit: Report eight Q06 springs and distinguish score changes from soil and emergence evidence | docs/evidence/README.md,docs/evidence/q06/README.md,docs/evidence/q06/april-coverage.csv,docs/evidence/q06/headroom.csv,docs/evidence/q06/overlap.csv
 - 2026-12-20 16:54 — commit: Freeze 16 new sites and the two-date wheat comparison before scene search | .gitattributes,docs/evidence/two-date/protocol.md,docs/evidence/two-date/sites.json,evidence/two-date/T01-points.npz,evidence/two-date/T02-points.npz
 - 2026-12-20 16:59 — commit: Seal masked paired wheat predictions before joining crop declarations | docs/evidence/two-date/predictions.csv,docs/evidence/two-date/replay.md,docs/evidence/two-date/scenes.json,evidence/two-date/T01-early.npz,evidence/two-date/T02-early.npz
+- 2026-12-20 17:03 — commit: Report blind two-date wheat trial against both images and mean NDVI | docs/evidence/README.md,docs/evidence/two-date/README.md,docs/evidence/two-date/comparisons.svg,docs/evidence/two-date/fields.csv,docs/evidence/two-date/influence.csv
+- 2026-12-20 17:13 — commit: Freeze site-specific spring targets, controls and masked roster before optical search | .gitattributes,docs/evidence/wheat-timing/forecast.json,docs/evidence/wheat-timing/protocol.md,docs/evidence/wheat-timing/sites.json,evidence/wheat-timing/D01-points.npz
+- 2026-12-20 17:21 — commit: Seal date selections and common-field CCTTI scores before reading wheat declarations | docs/evidence/wheat-timing/choices.csv,docs/evidence/wheat-timing/predictions.csv,docs/evidence/wheat-timing/replay.md,docs/evidence/wheat-timing/scenes.json,evidence/wheat-timing/D01-early.npz

@@ -121,6 +121,17 @@ class Timing(unittest.TestCase):
         self.assertEqual(check['omit_max_gap'],max(gaps))
         self.assertEqual(check['omit_min_gap'],min(gaps))
 
+    def test_fixed_schedule_resolution(self):
+        # Post-score diagnostic using only availability at the 17 eligible sites.
+        with (trial.OUT/'scores.csv').open() as handle:
+            table = list(csv.DictReader(handle))
+        matching = []
+        for offset in model.DAYS:
+            if all(model.nearest(model.calendar(int(r['year']),offset),
+                                 [r[s] for s in trial.DATES if r[s]])==r['may12'] for r in table):
+                matching.append(model.calendar(2024,offset)[4:])
+        self.assertEqual(matching,[f'05{d}' for d in range(10,16)])
+
     def test_held_out_sites(self):
         roster = trial.roster()['sites']
         us,qc = fields.previous()
@@ -133,6 +144,36 @@ class Timing(unittest.TestCase):
             self.assertTrue(all(fields.clear_of(pt,s['crs'],s['bounds'],t) for t in others))
             others.append(s)
             qc.append(pt)
+
+    def test_replay(self):
+        import xml.etree.ElementTree as ET
+        import plot_wheat_timing as plot
+        groups,table,summary = score.compute()
+        self.assertEqual(len(groups),18)
+        self.assertEqual(len(table),17)
+        self.assertEqual(summary['complete']['n'],9)
+        self.assertEqual([summary[k]['exact'] for k in score.POLICIES],[9,8,12])
+        self.assertFalse(summary['switch'])
+        self.assertEqual(summary,json.loads((trial.OUT/'summary.json').read_text()))
+        self.assertEqual(sum(f['start_winter']+f['start_spring'] for f in groups),1166)
+        self.assertTrue(all(f['first']==f['fixed'] for f in groups))
+        for name,values in [('fields',groups),('scores',table)]:
+            with (trial.OUT/(name+'.csv')).open() as handle:
+                self.assertEqual(list(csv.DictReader(handle)),
+                                 [{k:'' if v is None else str(v) for k,v in r.items()} for r in values])
+        svg = plot.render(groups,table)
+        self.assertEqual(svg,(trial.OUT/'dates.svg').read_text())
+        xml = ET.fromstring(svg)
+        self.assertEqual(len(xml.findall(".//*[@class='gap']")),len(table))
+        self.assertEqual(len(xml.findall(".//*[@class='image']")),sum(r['n_dates'] for r in groups))
+
+    def test_tamper(self):
+        real = trial.w.sha
+        for file in ('scenes.json','choices.csv','predictions.csv','answers.json'):
+            with self.subTest(file=file):
+                with patch.object(trial.w,'sha',side_effect=lambda p:'x' if p.name==file else real(p)):
+                    with self.assertRaises(ValueError):
+                        score.compute()
 
     def test_locked_forecasts(self):
         f = model.forecast()

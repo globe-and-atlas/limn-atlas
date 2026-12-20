@@ -24,6 +24,10 @@ These are exploratory tests, not independent validation. Every record stays belo
 
 These examples reproduce three distinct effects. A lower bound creates ties, a gate suppresses otherwise informative observations, and multiplication changes the ranking differently depending on other terms. They do not justify a universal explanation or a new winning formula. Means are unweighted across sites within each question. AUC and Spearman correlation measure different quantities. Differences are descriptive, with no generalization intervals. The original reference-map verdicts below retain their 0.01 margin.
 
+## Can we predict the best date for simplified CCTTI?
+
+In the [observation-date trial](wheat-timing/README.md), local temperature selected a best image at 9 of 17 new Québec wheat sites. A fixed May 12 target did so at 12. The rules picked the same image at 14 sites. Targets from May 10 through 15 were indistinguishable at this sampling frequency.
+
 ## Does carrying the earlier soil adjustment forward help?
 
 The [two-date trial](two-date/README.md) compared 1,027 fields across 12 new sites. The earlier soil multiplier applied to later NDVI averaged 0.92240 AUC, ahead of later NDVI (0.90829) but behind early simplified CCTTI (0.93739) and the average of the two NDVIs (0.93150). Only one site cleared both planned margins.

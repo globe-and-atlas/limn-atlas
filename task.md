@@ -1,3 +1,22 @@
+# Predicting the observation date · 2026-12-20
+Scope: knowledge/procedural/reference_map_scoring.md, execution/wheat_timing*.py, execution/plot_wheat_timing.py, tests/test_wheat_timing.py, docs/evidence/wheat-timing/, evidence/wheat-timing/. Scratch .tmp/disposable/wheat-timing-20261220/. No credentials, live formula changes, publication or push.
+
+- [x] Exclude the 90 previous site footprints.
+- [x] Freeze target dates before new imagery.
+- [x] Freeze scoring rules before new imagery.
+- [x] Keep site-specific declarations separate from forecasts.
+- [x] Seal image choices before the crop-code join.
+- [x] Verify the common field samples.
+- [x] Evaluate date choice against a fixed schedule.
+- [x] Measure the gap to the best observed date.
+- [x] Account for missing dates.
+- [x] Reproduce the saved outputs offline.
+- [x] Obtain a fresh calculation.
+- [x] Run Python tests.
+- [x] Run npm tests.
+- [x] Preserve capture files privately.
+- [x] Clean disposable duplicates.
+
 # Two-date wheat trial · 2026-12-20
 Scope: knowledge/procedural/reference_map_scoring.md, execution/two_date*.py, tests/test_two_date.py, docs/evidence/two-date/, evidence/two-date/. Scratch .tmp/disposable/two-date-20261220/. No credentials, push, publication or live formula changes.
 

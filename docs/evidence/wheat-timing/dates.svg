@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1270" height="1061" viewBox="0 0 1270 1061" fill="#163041" font-family="Arial,sans-serif" font-size="16">
+<title id="title">Selecting a spring image for simplified CCTTI</title>
+<desc id="desc">The triangle is the predicted target day. A ring marks the nearest representative. The best score is underlined. The gap is the difference between that best score and the ringed date score.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="26" y="46" text-anchor="start" font-weight="bold" font-size="31">How close did the spring forecast get?</text>
+<text x="27" y="78" text-anchor="start" font-size="18">Simplified CCTTI  /  Winter versus spring wheat in Québec  /  A higher AUC means better separation of declared fields.</text>
+<path d="M30 115h12l-6 9z" fill="#18344a"/>
+<text x="54" y="124" text-anchor="start" >Weather target</text>
+<circle cx="223" cy="119" r="8" fill="none" stroke="#006c62" stroke-width="2"/>
+<text x="241" y="124" text-anchor="start" >Chosen image</text>
+<circle cx="405" cy="119" r="4" fill="#49647b"/>
+<text x="422" y="124" text-anchor="start" >Other image</text>
+<text x="604" y="124" text-anchor="middle" font-weight="bold" text-decoration="underline">Best AUC</text>
+<text x="706" y="124" text-anchor="start" fill="#486475">Gap = best observed AUC minus chosen AUC</text>
+<text x="42" y="178" text-anchor="middle" font-weight="bold">Site</text>
+<text x="111" y="178" text-anchor="middle" font-weight="bold">Year</text>
+<text x="813" y="178" text-anchor="middle" font-weight="bold">Pick</text>
+<text x="926" y="178" text-anchor="middle" font-weight="bold">Early</text>
+<text x="1016" y="178" text-anchor="middle" font-weight="bold">Middle</text>
+<text x="1106" y="178" text-anchor="middle" font-weight="bold">Late</text>
+<text x="1210" y="178" text-anchor="middle" font-weight="bold">Gap</text>
+<text x="172" y="178" text-anchor="middle" fill="#486475">Apr 10</text>
+<text x="340" y="178" text-anchor="middle" fill="#486475">May 1</text>
+<text x="452" y="178" text-anchor="middle" fill="#486475">May 15</text>
+<text x="588" y="178" text-anchor="middle" fill="#486475">Jun 1</text>
+<text x="732" y="178" text-anchor="middle" fill="#486475">Jun 19</text>
+<path d="M24 191 H1249" stroke="#82a0ab"/>
+<text x="42" y="219" text-anchor="middle" font-weight="bold">D01</text>
+<text x="111" y="219" text-anchor="middle" >2024</text>
+<path d="M172 214 H732" stroke="#b1c5cf"/>
+<path d="M430 199h12l-6 9z" fill="#18344a"/>
+<circle class="image" cx="300" cy="214" r="4" fill="#49647b"/>
+<text x="926" y="219" text-anchor="middle" >0.993</text>
+<circle class="image" cx="500" cy="214" r="4" fill="#006c62"/>
+<circle cx="500" cy="214" r="8" fill="none" stroke="#006c62" stroke-width="2"/>
+<text x="1016" y="219" text-anchor="middle" font-weight="bold" fill="#006c62" text-decoration="underline">0.998</text>
+<circle class="image" cx="620" cy="214" r="4" fill="#49647b"/>
+<text x="1106" y="219" text-anchor="middle" >0.926</text>
+<text x="813" y="219" text-anchor="middle" font-weight="bold" fill="#006c62">May 21</text>
+<text x="1210" y="219" text-anchor="middle" class="gap" fill="#006c62" font-weight="bold">0.000</text>
+<rect x="20" y="235" width="1230" height="42" fill="#f1f6f7"/>
+<text x="42" y="261" text-anchor="middle" font-weight="bold">D02</text>
+<text x="111" y="261" text-anchor="middle" >2019</text>
+<path d="M172 256 H732" stroke="#b1c5cf"/>
+<path d="M390 241h12l-6 9z" fill="#18344a"/>
+<text x="926" y="261" text-anchor="middle" >—</text>
+<circle class="image" cx="380" cy="256" r="4" fill="#006c62"/>
+<circle cx="380" cy="256" r="8" fill="none" stroke="#006c62" stroke-width="2"/>
+<text x="1016" y="261" text-anchor="middle" font-weight="bold" fill="#006c62">0.895</text>
+<circle class="image" cx="620" cy="256" r="4" fill="#49647b"/>
+<text x="1106" y="261" text-anchor="middle"  text-decoration="underline" font-weight="700">0.965</text>
+<text x="813" y="261" text-anchor="middle" font-weight="bold" fill="#006c62">May 6</text>
+<text x="1210" y="261" text-anchor="middle" class="gap" fill="#8e3a1d" font-weight="bold">0.070</text>
+<text x="42" y="303" text-anchor="middle" font-weight="bold">D03</text>
+<text x="111" y="303" text-anchor="middle" >2026</text>
+<path d="M172 298 H732" stroke="#b1c5cf"/>
+<path d="M446 283h12l-6 9z" fill="#18344a"/>
+<circle class="image" cx="300" cy="298" r="4" fill="#49647b"/>
+<text x="926" y="303" text-anchor="middle"  text-decoration="underline" font-weight="700">0.985</text>
+<circle class="image" cx="460" cy="298" r="4" fill="#006c62"/>
+<circle cx="460" cy="298" r="8" fill="none" stroke="#006c62" stroke-width="2"/>
+<text x="1016" y="303" text-anchor="middle" font-weight="bold" fill="#006c62">0.978</text>
+<text x="1106" y="303" text-anchor="middle" >—</text>
+<text x="813" y="303" text-anchor="middle" font-weight="bold" fill="#006c62">May 16</text>
+<text x="1210" y="303" text-anchor="middle" class="gap" fill="#006c62" font-weight="bold">0.007</text>
+<rect x="20" y="319" width="1230" height="42" fill="#f1f6f7"/>
+<text x="42" y="345" text-anchor="middle" font-weight="bold">D04</text>
+<text x="111" y="345" text-anchor="middle" >2022</text>
+<path d="M172 340 H732" stroke="#b1c5cf"/>
+<path d="M350 325h12l-6 9z" fill="#18344a"/>
+<circle class="image" cx="372" cy="340" r="4" fill="#006c62"/>
+<circle cx="372" cy="340" r="8" fill="none" stroke="#006c62" stroke-width="2"/>
+<text x="926" y="345" text-anchor="middle" font-weight="bold" fill="#006c62" text-decoration="underline">0.988</text>
+<circle class="image" cx="532" cy="340" r="4" fill="#49647b"/>
+<text x="1016" y="345" text-anchor="middle" >0.834</text>
+<circle class="image" cx="732" cy="340" r="4" fill="#49647b"/>
+<text x="1106" y="345" text-anchor="middle" >0.124</text>
+<text x="813" y="345" text-anchor="middle" font-weight="bold" fill="#006c62">May 5</text>
+<text x="1210" y="345" text-anchor="middle" class="gap" fill="#006c62" font-weight="bold">0.000</text>
+<text x="42" y="387" text-anchor="middle" font-weight="bold">D05</text>
+<text x="111" y="387" text-anchor="middle" >2026</text>
+<path d="M172 382 H732" stroke="#b1c5cf"/>
+<path d="M374 367h12l-6 9z" fill="#18344a"/>
+<circle class="image" cx="260" cy="382" r="4" fill="#006c62"/>
+<circle cx="260" cy="382" r="8" fill="none" stroke="#006c62" stroke-width="2"/>
+<text x="926" y="387" text-anchor="middle" font-weight="bold" fill="#006c62">0.972</text>
+<circle class="image" cx="500" cy="382" r="4" fill="#49647b"/>
+<text x="1016" y="387" text-anchor="middle"  text-decoration="underline" font-weight="700">0.992</text>
+<circle class="image" cx="604" cy="382" r="4" fill="#49647b"/>
+<text x="1106" y="387" text-anchor="middle" >0.952</text>
+<text x="813" y="387" text-anchor="middle" font-weight="bold" fill="#006c62">Apr 21</text>
+<text x="1210" y="387" text-anchor="middle" class="gap" fill="#8e3a1d" font-weight="bold">0.020</text>
+<rect x="20" y="403" width="1230" height="42" fill="#f1f6f7"/>
+<text x="42" y="429" text-anchor="middle" font-weight="bold">D06</text>
+<text x="111" y="429" text-anchor="middle" >2026</text>
+<path d="M172 424 H732" stroke="#b1c5cf"/>
+<path d="M422 409h12l-6 9z" fill="#18344a"/>
+<text x="926" y="429" text-anchor="middle" >—</text>
+<circle class="image" cx="500" cy="424" r="4" fill="#006c62"/>
+<circle cx="500" cy="424" r="8" fill="none" stroke="#006c62" stroke-width="2"/>
+<text x="1016" y="429" text-anchor="middle" font-weight="bold" fill="#006c62">0.889</text>
+<circle class="image" cx="540" cy="424" r="4" fill="#49647b"/>
+<text x="1106" y="429" text-anchor="middle"  text-decoration="underline" font-weight="700">0.983</text>
+<text x="813" y="429" text-anchor="middle" font-weight="bold" fill="#006c62">May 21</text>
+<text x="1210" y="429" text-anchor="middle" class="gap" fill="#8e3a1d" font-weight="bold">0.094</text>
+<text x="42" y="471" text-anchor="middle" font-weight="bold">D07</text>
+<text x="111" y="471" text-anchor="middle" >2019</text>
+<path d="M172 466 H732" stroke="#b1c5cf"/>
+<path d="M422 451h12l-6 9z" fill="#18344a"/>
+<text x="926" y="471" text-anchor="middle" >—</text>
+<circle class="image" cx="380" cy="466" r="4" fill="#006c62"/>
+<circle cx="380" cy="466" r="8" fill="none" stroke="#006c62" stroke-width="2"/>
+<text x="1016" y="471" text-anchor="middle" font-weight="bold" fill="#006c62" text-decoration="underline">0.882</text>
+<circle class="image" cx="676" cy="466" r="4" fill="#49647b"/>
+<text x="1106" y="471" text-anchor="middle" >0.860</text>
+<text x="813" y="471" text-anchor="middle" font-weight="bold" fill="#006c62">May 6</text>
+<text x="1210" y="471" text-anchor="middle" class="gap" fill="#006c62" font-weight="bold">0.000</text>
+<rect x="20" y="487" width="1230" height="42" fill="#f1f6f7"/>
+<text x="42" y="513" text-anchor="middle" font-weight="bold">D08</text>
+<text x="111" y="513" text-anchor="middle" >2023</text>
+<path d="M172 508 H732" stroke="#b1c5cf"/>
+<path d="M358 493h12l-6 9z" fill="#18344a"/>
+<circle class="image" cx="212" cy="508" r="4" fill="#49647b"/>
+<text x="926" y="513" text-anchor="middle"  text-decoration="underline" font-weight="700">1.000</text>
+<circle class="image" cx="412" cy="508" r="4" fill="#006c62"/>
+<circle cx="412" cy="508" r="8" fill="none" stroke="#006c62" stroke-width="2"/>
+<text x="1016" y="513" text-anchor="middle" font-weight="bold" fill="#006c62" text-decoration="underline">1.000</text>
+<circle class="image" cx="572" cy="508" r="4" fill="#49647b"/>
+<text x="1106" y="513" text-anchor="middle" >0.925</text>
+<text x="813" y="513" text-anchor="middle" font-weight="bold" fill="#006c62">May 10</text>
+<text x="1210" y="513" text-anchor="middle" class="gap" fill="#006c62" font-weight="bold">0.000</text>
+<text x="42" y="555" text-anchor="middle" font-weight="bold">D09</text>
+<text x="111" y="555" text-anchor="middle" >2023</text>
+<path d="M172 550 H732" stroke="#b1c5cf"/>
+<path d="M470 535h12l-6 9z" fill="#18344a"/>
+<circle class="image" cx="308" cy="550" r="4" fill="#49647b"/>
+<text x="926" y="555" text-anchor="middle"  text-decoration="underline" font-weight="700">0.930</text>
+<circle class="image" cx="508" cy="550" r="4" fill="#006c62"/>
+<circle cx="508" cy="550" r="8" fill="none" stroke="#006c62" stroke-width="2"/>
+<text x="1016" y="555" text-anchor="middle" font-weight="bold" fill="#006c62">0.907</text>
+<circle class="image" cx="564" cy="550" r="4" fill="#49647b"/>
+<text x="1106" y="555" text-anchor="middle" >0.896</text>
+<text x="813" y="555" text-anchor="middle" font-weight="bold" fill="#006c62">May 22</text>
+<text x="1210" y="555" text-anchor="middle" class="gap" fill="#8e3a1d" font-weight="bold">0.022</text>
+<rect x="20" y="571" width="1230" height="42" fill="#f1f6f7"/>
+<text x="42" y="597" text-anchor="middle" font-weight="bold">D10</text>
+<text x="111" y="597" text-anchor="middle" >2024</text>
+<path d="M172 592 H732" stroke="#b1c5cf"/>
+<path d="M350 577h12l-6 9z" fill="#18344a"/>
+<circle class="image" cx="300" cy="592" r="4" fill="#006c62"/>
+<circle cx="300" cy="592" r="8" fill="none" stroke="#006c62" stroke-width="2"/>
+<text x="926" y="597" text-anchor="middle" font-weight="bold" fill="#006c62" text-decoration="underline">0.659</text>
+<text x="1016" y="597" text-anchor="middle" >—</text>
+<circle class="image" cx="604" cy="592" r="4" fill="#49647b"/>
+<text x="1106" y="597" text-anchor="middle" >0.615</text>
+<text x="813" y="597" text-anchor="middle" font-weight="bold" fill="#006c62">Apr 26</text>
+<text x="1210" y="597" text-anchor="middle" class="gap" fill="#006c62" font-weight="bold">0.000</text>
+<text x="42" y="639" text-anchor="middle" font-weight="bold">D11</text>
+<text x="111" y="639" text-anchor="middle" >2026</text>
+<path d="M172 634 H732" stroke="#b1c5cf"/>
+<path d="M462 619h12l-6 9z" fill="#18344a"/>
+<text x="926" y="639" text-anchor="middle" >—</text>
+<circle class="image" cx="516" cy="634" r="4" fill="#006c62"/>
+<circle cx="516" cy="634" r="8" fill="none" stroke="#006c62" stroke-width="2"/>
+<text x="1016" y="639" text-anchor="middle" font-weight="bold" fill="#006c62" text-decoration="underline">0.909</text>
+<circle class="image" cx="596" cy="634" r="4" fill="#49647b"/>
+<text x="1106" y="639" text-anchor="middle" >0.896</text>
+<text x="813" y="639" text-anchor="middle" font-weight="bold" fill="#006c62">May 23</text>
+<text x="1210" y="639" text-anchor="middle" class="gap" fill="#006c62" font-weight="bold">0.000</text>
+<rect x="20" y="655" width="1230" height="42" fill="#f1f6f7"/>
+<text x="42" y="681" text-anchor="middle" font-weight="bold">D12</text>
+<text x="111" y="681" text-anchor="middle" >2026</text>
+<path d="M172 676 H732" stroke="#b1c5cf"/>
+<path d="M366 661h12l-6 9z" fill="#18344a"/>
+<text x="926" y="681" text-anchor="middle" >—</text>
+<circle class="image" cx="500" cy="676" r="4" fill="#006c62"/>
+<circle cx="500" cy="676" r="8" fill="none" stroke="#006c62" stroke-width="2"/>
+<text x="1016" y="681" text-anchor="middle" font-weight="bold" fill="#006c62" text-decoration="underline">0.946</text>
+<circle class="image" cx="604" cy="676" r="4" fill="#49647b"/>
+<text x="1106" y="681" text-anchor="middle" >0.928</text>
+<text x="813" y="681" text-anchor="middle" font-weight="bold" fill="#006c62">May 21</text>
+<text x="1210" y="681" text-anchor="middle" class="gap" fill="#006c62" font-weight="bold">0.000</text>
+<text x="42" y="723" text-anchor="middle" font-weight="bold">D13</text>
+<text x="111" y="723" text-anchor="middle" >2023</text>
+<path d="M172 718 H732" stroke="#b1c5cf"/>
+<path d="M430 703h12l-6 9z" fill="#18344a"/>
+<text x="926" y="723" text-anchor="middle" >—</text>
+<circle class="image" cx="388" cy="718" r="4" fill="#006c62"/>
+<circle cx="388" cy="718" r="8" fill="none" stroke="#006c62" stroke-width="2"/>
+<text x="1016" y="723" text-anchor="middle" font-weight="bold" fill="#006c62">0.744</text>
+<circle class="image" cx="668" cy="718" r="4" fill="#49647b"/>
+<text x="1106" y="723" text-anchor="middle"  text-decoration="underline" font-weight="700">0.812</text>
+<text x="813" y="723" text-anchor="middle" font-weight="bold" fill="#006c62">May 7</text>
+<text x="1210" y="723" text-anchor="middle" class="gap" fill="#8e3a1d" font-weight="bold">0.069</text>
+<rect x="20" y="739" width="1230" height="42" fill="#f1f6f7"/>
+<text x="42" y="765" text-anchor="middle" font-weight="bold">D14</text>
+<text x="111" y="765" text-anchor="middle" >2025</text>
+<path d="M172 760 H732" stroke="#b1c5cf"/>
+<path d="M494 745h12l-6 9z" fill="#18344a"/>
+<circle class="image" cx="572" cy="760" r="4" fill="#006c62"/>
+<circle cx="572" cy="760" r="8" fill="none" stroke="#006c62" stroke-width="2"/>
+<text x="813" y="765" text-anchor="middle" font-weight="bold" fill="#006c62">May 30</text>
+<text x="1045" y="765" text-anchor="middle" fill="#486475">too few dates</text>
+<text x="42" y="807" text-anchor="middle" font-weight="bold">D15</text>
+<text x="111" y="807" text-anchor="middle" >2026</text>
+<path d="M172 802 H732" stroke="#b1c5cf"/>
+<path d="M454 787h12l-6 9z" fill="#18344a"/>
+<circle class="image" cx="300" cy="802" r="4" fill="#49647b"/>
+<text x="926" y="807" text-anchor="middle" >0.852</text>
+<circle class="image" cx="500" cy="802" r="4" fill="#006c62"/>
+<circle cx="500" cy="802" r="8" fill="none" stroke="#006c62" stroke-width="2"/>
+<text x="1016" y="807" text-anchor="middle" font-weight="bold" fill="#006c62" text-decoration="underline">1.000</text>
+<circle class="image" cx="540" cy="802" r="4" fill="#49647b"/>
+<text x="1106" y="807" text-anchor="middle"  text-decoration="underline" font-weight="700">1.000</text>
+<text x="813" y="807" text-anchor="middle" font-weight="bold" fill="#006c62">May 21</text>
+<text x="1210" y="807" text-anchor="middle" class="gap" fill="#006c62" font-weight="bold">0.000</text>
+<rect x="20" y="823" width="1230" height="42" fill="#f1f6f7"/>
+<text x="42" y="849" text-anchor="middle" font-weight="bold">D16</text>
+<text x="111" y="849" text-anchor="middle" >2026</text>
+<path d="M172 844 H732" stroke="#b1c5cf"/>
+<path d="M358 829h12l-6 9z" fill="#18344a"/>
+<circle class="image" cx="260" cy="844" r="4" fill="#006c62"/>
+<circle cx="260" cy="844" r="8" fill="none" stroke="#006c62" stroke-width="2"/>
+<text x="926" y="849" text-anchor="middle" font-weight="bold" fill="#006c62">0.727</text>
+<circle class="image" cx="500" cy="844" r="4" fill="#49647b"/>
+<text x="1016" y="849" text-anchor="middle"  text-decoration="underline" font-weight="700">0.970</text>
+<circle class="image" cx="604" cy="844" r="4" fill="#49647b"/>
+<text x="1106" y="849" text-anchor="middle" >0.960</text>
+<text x="813" y="849" text-anchor="middle" font-weight="bold" fill="#006c62">Apr 21</text>
+<text x="1210" y="849" text-anchor="middle" class="gap" fill="#8e3a1d" font-weight="bold">0.242</text>
+<text x="42" y="891" text-anchor="middle" font-weight="bold">D17</text>
+<text x="111" y="891" text-anchor="middle" >2024</text>
+<path d="M172 886 H732" stroke="#b1c5cf"/>
+<path d="M334 871h12l-6 9z" fill="#18344a"/>
+<circle class="image" cx="204" cy="886" r="4" fill="#006c62"/>
+<circle cx="204" cy="886" r="8" fill="none" stroke="#006c62" stroke-width="2"/>
+<text x="926" y="891" text-anchor="middle" font-weight="bold" fill="#006c62">0.964</text>
+<circle class="image" cx="484" cy="886" r="4" fill="#49647b"/>
+<text x="1016" y="891" text-anchor="middle"  text-decoration="underline" font-weight="700">0.968</text>
+<circle class="image" cx="604" cy="886" r="4" fill="#49647b"/>
+<text x="1106" y="891" text-anchor="middle" >0.871</text>
+<text x="813" y="891" text-anchor="middle" font-weight="bold" fill="#006c62">Apr 14</text>
+<text x="1210" y="891" text-anchor="middle" class="gap" fill="#006c62" font-weight="bold">0.004</text>
+<rect x="20" y="907" width="1230" height="42" fill="#f1f6f7"/>
+<text x="42" y="933" text-anchor="middle" font-weight="bold">D18</text>
+<text x="111" y="933" text-anchor="middle" >2022</text>
+<path d="M172 928 H732" stroke="#b1c5cf"/>
+<path d="M430 913h12l-6 9z" fill="#18344a"/>
+<circle class="image" cx="348" cy="928" r="4" fill="#49647b"/>
+<text x="926" y="933" text-anchor="middle" >0.857</text>
+<circle class="image" cx="412" cy="928" r="4" fill="#006c62"/>
+<circle cx="412" cy="928" r="8" fill="none" stroke="#006c62" stroke-width="2"/>
+<text x="1016" y="933" text-anchor="middle" font-weight="bold" fill="#006c62" text-decoration="underline">0.887</text>
+<circle class="image" cx="732" cy="928" r="4" fill="#49647b"/>
+<text x="1106" y="933" text-anchor="middle" >0.278</text>
+<text x="813" y="933" text-anchor="middle" font-weight="bold" fill="#006c62">May 10</text>
+<text x="1210" y="933" text-anchor="middle" class="gap" fill="#006c62" font-weight="bold">0.000</text>
+<text x="26" y="1009" text-anchor="start" fill="#486475">A dash marks a missing observation. Scores use the same fields and pixel centers across available dates at a site.</text>
+<text x="26" y="1037" text-anchor="start" fill="#486475">Gaps use unrounded scores. A gap up to 0.01 counts as near best. The forecast cannot identify the peak between images.</text>
+</svg>
