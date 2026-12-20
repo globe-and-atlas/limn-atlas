@@ -55,6 +55,58 @@ class Q06Test(unittest.TestCase):
         self.assertIsNone(missing['simple'])
         self.assertIsNone(missing['beats_three'])
 
+    def test_study_artifacts(self):
+        import csv,json
+        import xml.etree.ElementTree as ET
+        import plot_q06
+        retention,table,soils,pairs,extra,summary = score.compute()
+        folder = fields.OUT
+        self.assertEqual([r['year'] for r in retention], list(map(str,fields.YEARS)))
+        self.assertEqual(len(table),24)
+        self.assertEqual(sum(bool(r['date']) for r in table),19)
+        self.assertEqual(len(extra),5)
+        self.assertEqual(summary,json.loads((folder/'summary.json').read_text()))
+        for label,group in [('retention',retention),('series',soils),('scores',table),('pairs',pairs),
+                            ('april-coverage',extra)]:
+            with (folder/(label+'.csv')).open() as stream:
+                stored = list(csv.DictReader(stream))
+            self.assertEqual(stored,[{k:'' if v is None else str(v) for k,v in r.items()} for r in group])
+        for r in table:
+            if r['simple'] is None:
+                continue
+            groups = [g for g in soils if g['year']==r['year'] and g['stage']==r['stage']
+                      and g['group'] in ('same','different','unknown')]
+            self.assertEqual(sum(g['pairs'] for g in groups),r['winter']*r['spring'])
+            self.assertAlmostEqual(sum(g['pairs']*(g['gain'] or 0) for g in groups)/(r['winter']*r['spring']),
+                                   r['vs_ndvi'])
+        svg = plot_q06.render(retention,table)
+        self.assertEqual(svg,(folder/'timeline.svg').read_text())
+        self.assertEqual(len(ET.fromstring(svg).findall(".//*[@class='gain']")),
+                         sum(r['simple'] is not None for r in table))
+
+    def test_inputs_locked(self):
+        from unittest.mock import patch
+        real = w.sha
+        with patch.object(w,'sha',side_effect=lambda p:'x' if p.name=='2019-key.json' else real(p)):
+            with self.assertRaisesRegex(ValueError,'Crop key'):
+                score.compute()
+
+    def test_win_footprints(self):
+        import csv
+        from q06_wins import diagnose
+        headroom, overlap = diagnose()
+        for name,rows in [('headroom',headroom), ('overlap',overlap)]:
+            with (fields.OUT/(name+'.csv')).open() as stream:
+                self.assertEqual(list(csv.DictReader(stream)),[{k:str(v) for k,v in r.items()} for r in rows])
+        self.assertEqual(len(headroom),12)
+        self.assertEqual(len(overlap),6)
+        for row in overlap:
+            self.assertLessEqual(row['involved_overlap'],row['interior_overlap'])
+        for row in headroom:
+            if row['room_pairs']==0:
+                self.assertEqual(row['improved'],0)
+
+
     def test_source_and_window(self):
         self.assertTrue(fields.source(2022).endswith('BDPPAD_v03_2022.zip'))
         self.assertTrue(fields.source(2021).endswith('BDPPAD_V03_2021.zip'))

@@ -10,10 +10,13 @@ This is a local, noncommercial research analysis. Start at the repository root w
 ```sh
 python3 -B execution/q06_predict.py replay
 python3 -B execution/q06_score.py --out .tmp/disposable/q06-replay
+python3 -B execution/q06_wins.py --out .tmp/disposable/q06-replay
 python3 -B -m unittest discover -s tests -p 'test_q06.py'
 ```
 
 The first command checks the [masked forecasts](predictions.csv) against the packed band arrays without opening the annual answers. The scoring command verifies these forecasts and the separate April predictions, checks the answer digests and compares the three 2021 observations with the earlier results. Compare `scores.csv`, `retention.csv`, `series.csv`, `pairs.csv`, `april-coverage.csv`, `summary.json` and `timeline.svg` with the copies here.
+
+The third command reproduces two exploratory tables added after seeing the scores. Compare `headroom.csv` and `overlap.csv` with their copies here. The first counts how many additional correct pairs NDVI could have gained, allowing half credit for ties. The second intersects original parcel interior grids on winning dates. A parcel is involved if it belongs to a pair where the simplified score improves on NDVI. This is a spatial check using the original interior of each eligible parcel, independent of subsequent date-specific center loss.
 
 ## What to check
 

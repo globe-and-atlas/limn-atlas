@@ -1,3 +1,22 @@
+# Q06 repeated springs · 2026-12-20
+Scope: knowledge/procedural/reference_map_scoring.md, execution/q06*.py, tests/test_q06.py, docs/evidence/q06/, evidence/q06/. Scratch .tmp/disposable/q06-years-20261220/. No credentials, push, publication or gallery change.
+
+- [x] Freeze the repeat design before searching for new images.
+- [x] Use the fixed Q06 geographic frame.
+- [x] Verify parcel selection against the 2021 roster.
+- [x] Record exclusions for 2019–2026.
+- [x] Save blinded predictions before joining new labels.
+- [x] Evaluate gains over Atlas NDVI on identical field pairs.
+- [x] Check practical wins over NDVI, SAVI and MSAVI2.
+- [x] Separate static soil evidence from within-season changes.
+- [x] Identify limitations of emergence evidence.
+- [x] Reproduce the results offline.
+- [x] Obtain a fresh numerical review.
+- [x] Run Python tests.
+- [x] Run npm tests.
+- [x] Preserve source files privately.
+- [x] Clean verified scratch duplicates.
+
 # Independent wheat comparison · 2026-12-20
 Scope: knowledge/procedural/reference_map_scoring.md, execution/wheat_fields.py, execution/wheat_blind.py, execution/wheat_score.py, tests/test_wheat_blind.py, docs/evidence/wheat-blind/, evidence/wheat-blind/. Scratch .tmp/disposable/wheat-blind-20261220/. No private credentials, push, publication or live formula changes.
 

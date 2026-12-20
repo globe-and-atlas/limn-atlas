@@ -1,0 +1,9 @@
+year,status,winter,spring,winter_start,spring_start,excluded,pixels,mapped,dates,missing,mean_gain
+2019,sparse,8,38,8,49,11,3127,43,2,early,
+2020,partial,15,33,15,39,6,3330,46,2,early,
+2021,control,21,30,21,30,0,3373,48,3,,0.01851851851851849
+2022,sparse,4,21,4,21,0,2965,25,2,early,
+2023,partial,27,18,27,18,0,2734,43,2,early,
+2024,sparse,6,12,6,12,0,1437,16,3,,0.0
+2025,sparse,7,4,8,4,1,478,11,2,early,
+2026,complete,21,14,21,14,0,1484,35,3,,-0.003401360544217691

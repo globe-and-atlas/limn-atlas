@@ -1,5 +1,19 @@
 # Session Log
 
+## 2026-12-20 — Q06 repeated springs
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: inconclusive for recurrence and attribution. Keep NDVI as the default.
+Goal: test repeatability of the 2021 Q06 signal and distinguish stable soil from changing crop conditions.
+Status: complete locally, no push or live change. See docs/evidence/q06/README.md. The primary plan b2ff560 preceded the satellite search. Coverage gaps motivated paired windows 7308e38 and field-only April diagnostics 0f2bea8. Commit f5153ac sealed 698 main plus 66 supplementary field dates before joining the annual keys.
+- The 2021 control matched. In seven other years only 2026 met the three-date and field-count criteria. No practical gains there. The May 7, 2020 gain over NDVI was +0.01212. A separate April 25, 2020 field screen gave +0.02796. Soil series comparisons had little room to improve and the implicated ground could not be followed across both years. A fixed earlier multiplier helped in 2020 and hurt in 2026. Keep the field-linked emergence question open.
+- Independent computation from stored frames and rosters verified the predictions, 24 rows, matched dates, series, chart and winning-pair diagnostics. Nine replay outputs identical. 126 Python tests and npm passed. The independent calculation did not re-import source polygons.
+- The 40 original inputs (1.23 GiB) are in ignored evidence/originals-q06-20261220/. Reused 2021 files in evidence/originals-wheat-20261220/. IRDA soil derivatives carry CC BY-NC 4.0. Removed 1,341,848,645 bytes of verified duplicates and diagnostics from .tmp/disposable/q06-years-20261220/, leaving the cleanup marker. The soil lookup also removed 1,099,675 bytes of interim source files.
+
+S.D.G.: Atlas readers can see which spring observations add information beyond NDVI and how missing dates limit a practical claim.
+Feynman gap: No dated emergence observations or repeated eligible winning parcels separate crop development from moisture, soil or management.
+
 ## 2026-12-20 — Independent wheat labels
 Agent: OpenAI Codex
 Handoff-from: OpenAI Codex
@@ -533,3 +547,8 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-20 14:19 — commit: Test CCTTI predictions and explain Montana and Colorado results | .gitattributes,docs/evidence/README.md,docs/evidence/cctti-predict/README.md,docs/evidence/cctti-predict/cases.csv,docs/evidence/cctti-predict/cases.svg
 - 2026-12-20 15:44 — commit: Freeze the Québec declared wheat test and anonymous field locations before scene search | .gitattributes,docs/evidence/wheat-blind/protocol.md,docs/evidence/wheat-blind/sites.json,evidence/wheat-blind/Q01-points.npz,evidence/wheat-blind/Q02-points.npz
 - 2026-12-20 15:57 — commit: Seal unlabeled parcel forecasts before joining the Quebec crop key | docs/evidence/wheat-blind/predictions.csv,docs/evidence/wheat-blind/replay.md,docs/evidence/wheat-blind/scenes.json,evidence/wheat-blind/Q01-early.npz,evidence/wheat-blind/Q01-late.npz
+- 2026-12-20 16:02 — commit: Compare three spring observations with Québec wheat declarations and audit the two local wins | .gitattributes,docs/evidence/README.md,docs/evidence/wheat-blind/README.md,docs/evidence/wheat-blind/comparisons.svg,docs/evidence/wheat-blind/fields.csv
+- 2026-12-20 16:09 — commit: Freeze the Q06 multi-year repeat and soil versus timing checks before scene search | .gitattributes,docs/evidence/q06/protocol.md
+- 2026-12-20 16:12 — commit: Specify supplementary matched dates after April coverage gaps before new forecasts | docs/evidence/q06/paired.md
+- 2026-12-20 16:15 — commit: Fix a separate April field-coverage check for missing frames before optical scoring | docs/evidence/q06/april.md
+- 2026-12-20 16:24 — commit: Seal Q06 annual forecasts and separate April checks before crop labels are joined | docs/evidence/q06/april-predictions.csv,docs/evidence/q06/april.json,docs/evidence/q06/crop-calendar.md,docs/evidence/q06/fields.json,docs/evidence/q06/predictions.csv

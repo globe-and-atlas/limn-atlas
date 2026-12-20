@@ -1,0 +1,233 @@
+{
+  "complete": [
+    "2026"
+  ],
+  "primary": {
+    "n": 3,
+    "simultaneous": 0,
+    "ndvi": {
+      "mean": -0.003401360544217691,
+      "wins": 0,
+      "ties": 3,
+      "losses": 0
+    },
+    "savi": {
+      "mean": -0.003401360544217691,
+      "wins": 0,
+      "ties": 2,
+      "losses": 1
+    },
+    "msavi2": {
+      "mean": -0.003401360544217691,
+      "wins": 0,
+      "ties": 2,
+      "losses": 1
+    }
+  },
+  "windows": {
+    "early": {
+      "n": 1,
+      "simultaneous": 0,
+      "ndvi": {
+        "mean": 0.0,
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      "savi": {
+        "mean": 0.0,
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      "msavi2": {
+        "mean": 0.0,
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      }
+    },
+    "middle": {
+      "n": 1,
+      "simultaneous": 0,
+      "ndvi": {
+        "mean": -0.003401360544217691,
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      "savi": {
+        "mean": 0.003401360544217691,
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      "msavi2": {
+        "mean": 0.003401360544217691,
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      }
+    },
+    "late": {
+      "n": 1,
+      "simultaneous": 0,
+      "ndvi": {
+        "mean": -0.006802721088435382,
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      "savi": {
+        "mean": -0.013605442176870763,
+        "wins": 0,
+        "ties": 0,
+        "losses": 1
+      },
+      "msavi2": {
+        "mean": -0.013605442176870763,
+        "wins": 0,
+        "ties": 0,
+        "losses": 1
+      }
+    }
+  },
+  "recurring": null,
+  "leave_one_out": {},
+  "timing": [
+    {
+      "year": "2026",
+      "low": "early",
+      "high": "late",
+      "low_minus_high": 0.006802721088435382
+    }
+  ],
+  "supplementary": {
+    "n": 7,
+    "simultaneous": 1,
+    "ndvi": {
+      "mean": 0.0005731649722579478,
+      "wins": 1,
+      "ties": 6,
+      "losses": 0
+    },
+    "savi": {
+      "mean": 0.006649804382230705,
+      "wins": 3,
+      "ties": 3,
+      "losses": 1
+    },
+    "msavi2": {
+      "mean": 0.008386750563621339,
+      "wins": 3,
+      "ties": 3,
+      "losses": 1
+    }
+  },
+  "available": {
+    "early": {
+      "n": 1,
+      "simultaneous": 0,
+      "ndvi": {
+        "mean": 0.0,
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      "savi": {
+        "mean": 0.0,
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      "msavi2": {
+        "mean": 0.0,
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      }
+    },
+    "middle": {
+      "n": 3,
+      "simultaneous": 1,
+      "ndvi": {
+        "mean": 0.003592488248572908,
+        "wins": 1,
+        "ties": 2,
+        "losses": 0
+      },
+      "savi": {
+        "mean": 0.011983019919527882,
+        "wins": 2,
+        "ties": 1,
+        "losses": 0
+      },
+      "msavi2": {
+        "mean": 0.014689092995971357,
+        "wins": 2,
+        "ties": 1,
+        "losses": 0
+      }
+    },
+    "late": {
+      "n": 3,
+      "simultaneous": 0,
+      "ndvi": {
+        "mean": -0.002255103313304363,
+        "wins": 0,
+        "ties": 3,
+        "losses": 0
+      },
+      "savi": {
+        "mean": 0.0035331903056770955,
+        "wins": 1,
+        "ties": 1,
+        "losses": 1
+      },
+      "msavi2": {
+        "mean": 0.004879991652478433,
+        "wins": 1,
+        "ties": 1,
+        "losses": 1
+      }
+    }
+  },
+  "pairs": {
+    "early_middle": {
+      "n": 1,
+      "green_rises": 0,
+      "gain_falls": 1,
+      "both": 0,
+      "gain_first": 0.0,
+      "gain_second": -0.003401360544217691,
+      "fixed_gain": 0.0,
+      "changing_penalty": -0.003401360544217691,
+      "vegetation_change": 0.0,
+      "penalty_change": -0.061703501535313454
+    },
+    "early_late": {
+      "n": 1,
+      "green_rises": 1,
+      "gain_falls": 1,
+      "both": 1,
+      "gain_first": 0.0,
+      "gain_second": -0.006802721088435382,
+      "fixed_gain": -0.027210884353741416,
+      "changing_penalty": 0.020408163265306034,
+      "vegetation_change": 0.5714285714285714,
+      "penalty_change": -0.11978398369891302
+    },
+    "middle_late": {
+      "n": 3,
+      "green_rises": 2,
+      "gain_falls": 2,
+      "both": 2,
+      "gain_first": 0.003592488248572908,
+      "gain_second": -0.002255103313304363,
+      "fixed_gain": 0.0031102152795274654,
+      "changing_penalty": -0.005365318592831829,
+      "vegetation_change": 0.37357784527734683,
+      "penalty_change": -0.06717286964859906
+    }
+  }
+}
