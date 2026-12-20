@@ -44,16 +44,16 @@ def distance(pt, points):
     return min(GEOD.inv(*pt, *p)[2] / 1000 for p in points) if points else None
 
 
-def eligible(r):
-    return (r.AN == 2021 and r.TYPPAR == 'PAC' and r.CODPRO1 in CODES and
+def eligible(r, year=2021):
+    return (r.AN == year and r.TYPPAR == 'PAC' and r.CODPRO1 in CODES and
             r.NBPRO == 1 and r.PRCSUPPR1 == 100 and r.GRAMEL in ('', 'N'))
 
 
-def gather(source):
+def gather(source, *, year=2021, expected_sha=SOURCE_SHA):
     import shapefile
     import shapely as sh
     from shapely.ops import transform
-    if sha(source) != SOURCE_SHA:
+    if sha(source) != expected_sha:
         raise ValueError('Different FADQ release')
     cells = defaultdict(list)
     counts = Counter()
@@ -69,7 +69,7 @@ def gather(source):
         fields = ['AN', 'TYPPAR', 'IDANPAR', 'CODPRO1', 'DESCODPR1', 'NBPRO', 'PRCSUPPR1', 'GRAMEL']
         for r in table.iterRecords(fields=fields):
             counts['records'] += 1
-            if not eligible(r):
+            if not eligible(r, year):
                 continue
             if ('automne' if r.CODPRO1 in ('BAA', 'BAH') else 'printemps') not in r.DESCODPR1:
                 raise ValueError('Crop code mismatch')
@@ -95,7 +95,7 @@ def gather(source):
                 counts['too_small'] += 1
                 continue
             pix = ((WIDTH-1-(gy[inside]-bottom)//20)*WIDTH + (gx[inside]-left)//20).astype('int32')
-            label = hashlib.sha256(f'FADQ-2021-{r.IDANPAR}'.encode()).hexdigest()[:16]
+            label = hashlib.sha256(f'FADQ-{year}-{r.IDANPAR}'.encode()).hexdigest()[:16]
             cells[cell].append((label, r.CODPRO1, np.sort(pix)))
     return cells, dict(counts)
 
