@@ -1,0 +1,2359 @@
+{
+  "frozen_at": "2026-12-20T12:24:59.249266-06:00",
+  "protocol": "088eabfb9e7c1c6dbdc95194e6716a999f0b579a98fa6546b3876d5e7d60e292",
+  "cutoff": 0.7098001154189182,
+  "development": {
+    "2022-CO": {
+      "sample_sha256": "d16b5df6392f3861c5e91e9dd81e735befb4b60d9ea725506f2b199225275c8d",
+      "sample": 39995,
+      "joint": 35578,
+      "fraction": 0.8895611951493937,
+      "positive_bsi": 0.9310163770471309,
+      "green_share": 0.10901362670333792,
+      "high": true
+    },
+    "2022-KY": {
+      "sample_sha256": "2c78dbc8b984e82b2491e95e8c34f35bd6748cbb955dd53a8e467e28597149d4",
+      "sample": 39863,
+      "joint": 21781,
+      "fraction": 0.54639640769636,
+      "positive_bsi": 0.7540325615232171,
+      "green_share": 0.4321551313247874,
+      "high": false
+    },
+    "2022-MD": {
+      "sample_sha256": "4359de9dc237ef063a1740baa0a8033c4e90a90da4a9b5a6bdec92157a24af04",
+      "sample": 37448,
+      "joint": 11304,
+      "fraction": 0.30185857722708825,
+      "positive_bsi": 0.6195524460585345,
+      "green_share": 0.68919568468276,
+      "high": false
+    },
+    "2022-MI": {
+      "sample_sha256": "7d5187beca5e4d546b4d896bc4bbf719a8578d40a94e80b21a15573d4ba2e30d",
+      "sample": 39811,
+      "joint": 21945,
+      "fraction": 0.5512295596694381,
+      "positive_bsi": 0.7388159051518425,
+      "green_share": 0.4380447614980784,
+      "high": false
+    },
+    "2022-MO": {
+      "sample_sha256": "0b27c474bdf79dc9a00b52bce09bf80f0ffacb896cb68c1f0838a4eae91a9611",
+      "sample": 38122,
+      "joint": 27059,
+      "fraction": 0.7098001154189182,
+      "positive_bsi": 0.9364671318398825,
+      "green_share": 0.24085829704632494,
+      "high": true
+    },
+    "2022-MT": {
+      "sample_sha256": "ccead51a0b05d779f1f7d5b3af49da3f3d176e7e46c5d1a3a691d7a8926b85c5",
+      "sample": 33896,
+      "joint": 33422,
+      "fraction": 0.9860160490913382,
+      "positive_bsi": 0.9982888836440877,
+      "green_share": 0.007168987491149398,
+      "high": true
+    },
+    "2022-NE": {
+      "sample_sha256": "e7f458b64423a6f9fec03b512661620d3303876da6317a4f08975860e46d0bd7",
+      "sample": 39795,
+      "joint": 39270,
+      "fraction": 0.9868073878627969,
+      "positive_bsi": 0.9982661138333961,
+      "green_share": 0.009674582233948988,
+      "high": true
+    },
+    "2022-OH": {
+      "sample_sha256": "2507ddf9712eccc4c3b16b07d014c0fb66dd3d884c8ec034e8063bbf067c4b35",
+      "sample": 39611,
+      "joint": 33633,
+      "fraction": 0.8490823256166217,
+      "positive_bsi": 0.9455959203251622,
+      "green_share": 0.13329630658150513,
+      "high": true
+    },
+    "2022-OK": {
+      "sample_sha256": "2a58508bb4708a5603338ae264a39a9ad86cc053aab8bf131709f158d4d6fb91",
+      "sample": 39937,
+      "joint": 29545,
+      "fraction": 0.7397901695169893,
+      "positive_bsi": 0.9143400856348749,
+      "green_share": 0.24889200490772967,
+      "high": true
+    },
+    "2022-SD": {
+      "sample_sha256": "530ac309bc6cecd425e29e86e947c30ee53093a01278c7d4b860c4d5314f220f",
+      "sample": 36443,
+      "joint": 36026,
+      "fraction": 0.9885574733144912,
+      "positive_bsi": 0.999917679664133,
+      "green_share": 0.0031007326509892162,
+      "high": true
+    },
+    "2022-TX": {
+      "sample_sha256": "b7fea2ca96bd309ef192358c43744bb51e768e04ae8757784fb5327a1e675b29",
+      "sample": 39952,
+      "joint": 38265,
+      "fraction": 0.957774329195034,
+      "positive_bsi": 0.9938926712054466,
+      "green_share": 0.006432719263115739,
+      "high": true
+    },
+    "2023-CO": {
+      "sample_sha256": "8d60e1bfd7fc661a1a5a00316fd838b82d26624c5788170353c731875729ef46",
+      "sample": 39997,
+      "joint": 38904,
+      "fraction": 0.9726729504712853,
+      "positive_bsi": 0.9978498387379053,
+      "green_share": 0.022151661374603095,
+      "high": true
+    },
+    "2023-KY": {
+      "sample_sha256": "1062933bb4dcb22b8fd500b76a856aa696c53e8cd2ffae9a6e27fa790dee1e99",
+      "sample": 39723,
+      "joint": 11991,
+      "fraction": 0.301865418019787,
+      "positive_bsi": 0.49319034312614857,
+      "green_share": 0.6792286584598344,
+      "high": false
+    },
+    "2023-MD": {
+      "sample_sha256": "60ae8b8984bd75a1e0277cb3b085f4213896a32dc9d021b172a355368605ea82",
+      "sample": 36788,
+      "joint": 8671,
+      "fraction": 0.2357018593019463,
+      "positive_bsi": 0.4319343264107861,
+      "green_share": 0.7536696748939872,
+      "high": false
+    },
+    "2023-MI": {
+      "sample_sha256": "64d7d9a86b7ab7ac55fdba2e3a847ecbec8020f7cb45d56027202bf122830099",
+      "sample": 39753,
+      "joint": 28070,
+      "fraction": 0.7061102306744145,
+      "positive_bsi": 0.8901718109325082,
+      "green_share": 0.2713757452267753,
+      "high": false
+    },
+    "2023-MO": {
+      "sample_sha256": "f2a2cf7f728caee944781fe42b0589fe0a993857f91aa68860c480daaa0c1717",
+      "sample": 35463,
+      "joint": 24152,
+      "fraction": 0.6810478526915377,
+      "positive_bsi": 0.8846685277613288,
+      "green_share": 0.27600597806164173,
+      "high": false
+    },
+    "2023-MT": {
+      "sample_sha256": "f6a3b5bda7ef3403de8441c717c6a2d525fcfb123dc8e6b4a68588fd7acf04f4",
+      "sample": 39508,
+      "joint": 25025,
+      "fraction": 0.6334160170092134,
+      "positive_bsi": 0.9235597853599271,
+      "green_share": 0.3448162397489116,
+      "high": false
+    },
+    "2023-NE": {
+      "sample_sha256": "9abee3adcb6186fb0c985a3a26b3fbe4f66929d599f39693b62da5d14604dfa1",
+      "sample": 39977,
+      "joint": 37332,
+      "fraction": 0.9338369562498436,
+      "positive_bsi": 0.9949721089626535,
+      "green_share": 0.06373664857292943,
+      "high": true
+    },
+    "2023-OH": {
+      "sample_sha256": "8b0ac1a4f81ba907e8ab9bae2cce4b6e158b78fe4ea496da253b01b046a4d5f2",
+      "sample": 39825,
+      "joint": 29773,
+      "fraction": 0.7475957313245449,
+      "positive_bsi": 0.8907470182046453,
+      "green_share": 0.23485247959824232,
+      "high": true
+    },
+    "2023-OK": {
+      "sample_sha256": "e7fa5cf9f5b63aa502c9b7f6793d95e47c8fa592e1554380abdbd320a15ffdf4",
+      "sample": 39803,
+      "joint": 15653,
+      "fraction": 0.39326181443609776,
+      "positive_bsi": 0.6737934326558299,
+      "green_share": 0.5961610933849207,
+      "high": false
+    },
+    "2023-OR": {
+      "sample_sha256": "6d7f8c1f7487bd7b71408ccfbee5be4653412e44d594e62ba3b779335c490dab",
+      "sample": 39373,
+      "joint": 21357,
+      "fraction": 0.5424275518756508,
+      "positive_bsi": 0.8197749726970259,
+      "green_share": 0.43138699108526146,
+      "high": false
+    },
+    "2023-SD": {
+      "sample_sha256": "44198bd1c0d795bc238ec4a85e3aad4ee34a2726673f7a373f9459de2b892852",
+      "sample": 38560,
+      "joint": 21301,
+      "fraction": 0.5524118257261411,
+      "positive_bsi": 0.9507520746887966,
+      "green_share": 0.4426607883817427,
+      "high": false
+    },
+    "2023-TX": {
+      "sample_sha256": "8acc6c1c5d211280b013b3c65966c8ed993ab9d7ed15952d40e70aabfe3ea91b",
+      "sample": 39977,
+      "joint": 37992,
+      "fraction": 0.9503464492082948,
+      "positive_bsi": 0.9831903344423043,
+      "green_share": 0.01821047102083698,
+      "high": true
+    }
+  },
+  "test": {
+    "2020-ALT": {
+      "code": "ALT",
+      "site": "Altus OK",
+      "year": 2020,
+      "lat": 34.69,
+      "lon": -99.33,
+      "window": [
+        "2020-03-01",
+        "2020-04-15"
+      ],
+      "crs": "EPSG:32614",
+      "bounds": [
+        459760.0,
+        3828700.0,
+        479780.0,
+        3848720.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_14SMD_20200305_1_L2A",
+            "S2A_14SMD_20200305_0_L2A"
+          ],
+          "coverage": 0.02955186671470388,
+          "kept": 0.029550868711707874
+        },
+        {
+          "ids": [
+            "S2B_14SMD_20200310_1_L2A",
+            "S2B_14SMD_20200310_0_L2A"
+          ],
+          "coverage": 0.03606782827562048,
+          "kept": 0.03606383626363646
+        },
+        {
+          "ids": [
+            "S2A_14SMD_20200328_1_L2A",
+            "S2A_14SMD_20200328_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9973123779317585
+        }
+      ],
+      "ids": [
+        "S2A_14SMD_20200328_1_L2A"
+      ],
+      "bands_sha256": "99324524bd88ef5453e32e1069a19ef792c15997f1655952a1237bd019015b7b",
+      "sample_sha256": "01f9425ed02f1ac286f7d1ec8336c23865863812556745137a46035257dd50d0",
+      "sample": 39781,
+      "joint": 19107,
+      "fraction": 0.48030466805761546,
+      "positive_bsi": 0.682461476584299,
+      "green_share": 0.5058193610014832,
+      "high": false
+    },
+    "2020-BEL": {
+      "code": "BEL",
+      "site": "Belleville IL",
+      "year": 2020,
+      "lat": 38.46,
+      "lon": -89.84,
+      "window": [
+        "2020-03-15",
+        "2020-04-30"
+      ],
+      "crs": "EPSG:32616",
+      "bounds": [
+        242180.0,
+        4250660.0,
+        262200.0,
+        4270680.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_15SYC_20200329_1_L2A",
+            "S2A_16SBH_20200329_1_L2A",
+            "S2A_15SYC_20200329_0_L2A",
+            "S2A_16SBH_20200329_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9703054188568674
+        }
+      ],
+      "ids": [
+        "S2A_15SYC_20200329_1_L2A"
+      ],
+      "bands_sha256": "42e911ece5764dbaf2c7fbe0bb7602bf632096a48b03f1f7928dbd8d9992bc6f",
+      "sample_sha256": "c815879d8f5dc20e7a4bd06edb8eb1330f2138889bec9eabf59be73d6eca09e3",
+      "sample": 38529,
+      "joint": 17471,
+      "fraction": 0.4534506475641724,
+      "positive_bsi": 0.796023774299878,
+      "green_share": 0.5300423057956345,
+      "high": false
+    },
+    "2020-BOW": {
+      "code": "BOW",
+      "site": "Bowling Green KY",
+      "year": 2020,
+      "lat": 36.89,
+      "lon": -86.57,
+      "window": [
+        "2020-03-01",
+        "2020-04-15"
+      ],
+      "crs": "EPSG:32616",
+      "bounds": [
+        528300.0,
+        4072740.0,
+        548320.0,
+        4092760.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_16SEG_20200303_0_L2A",
+            "S2A_16SEF_20200303_1_L2A",
+            "S2A_16SEG_20200303_1_L2A",
+            "S2A_16SEF_20200303_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.209237316130423
+        },
+        {
+          "ids": [
+            "S2B_16SEG_20200308_0_L2A",
+            "S2B_16SEF_20200308_1_L2A",
+            "S2B_16SEG_20200308_1_L2A",
+            "S2B_16SEF_20200308_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9939121817243696
+        }
+      ],
+      "ids": [
+        "S2B_16SEG_20200308_0_L2A",
+        "S2B_16SEF_20200308_1_L2A"
+      ],
+      "bands_sha256": "4f23084b0955caad4c877eb4b539b87b04479be16ed703bf74a2145062efc893",
+      "sample_sha256": "dc155abc4d1f5434f3fac3730ac120192236af03af9d5f9785858f870b0b2055",
+      "sample": 39584,
+      "joint": 14756,
+      "fraction": 0.37277687954729183,
+      "positive_bsi": 0.7818310428455941,
+      "green_share": 0.6152233225545675,
+      "high": false
+    },
+    "2020-DOV": {
+      "code": "DOV",
+      "site": "Dover DE",
+      "year": 2020,
+      "lat": 39.08,
+      "lon": -75.63,
+      "window": [
+        "2020-03-15",
+        "2020-04-30"
+      ],
+      "crs": "EPSG:32618",
+      "bounds": [
+        435500.0,
+        4315840.0,
+        455520.0,
+        4335860.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_18SVJ_20200415_0_L2A",
+            "S2B_18SVJ_20200415_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.971407214164457
+        }
+      ],
+      "ids": [
+        "S2B_18SVJ_20200415_0_L2A"
+      ],
+      "bands_sha256": "43bb86d5a72dbd5063b6ecafb234b78faa4159ce6ddafd7fdde643682b9ace11",
+      "sample_sha256": "ef2aa0c960dfb311dee5968c110a61377e6972a770b8b4d8e4cbbf0704fcacf9",
+      "sample": 38793,
+      "joint": 4201,
+      "fraction": 0.10829273322506638,
+      "positive_bsi": 0.23460418116670534,
+      "green_share": 0.8752352228494832,
+      "high": false
+    },
+    "2020-DYE": {
+      "code": "DYE",
+      "site": "Dyersburg TN",
+      "year": 2020,
+      "lat": 36.08,
+      "lon": -89.47,
+      "window": [
+        "2020-03-01",
+        "2020-04-15"
+      ],
+      "crs": "EPSG:32616",
+      "bounds": [
+        267580.0,
+        3985640.0,
+        287600.0,
+        4005660.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_16SBF_20200415_1_L2A",
+            "S2A_15SYV_20200415_1_L2A",
+            "S2A_16SBE_20200415_1_L2A",
+            "S2A_15SYA_20200415_1_L2A",
+            "S2A_15SYA_20200415_0_L2A",
+            "S2A_15SYV_20200415_0_L2A",
+            "S2A_16SBF_20200415_0_L2A",
+            "S2A_16SBE_20200415_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9659311717253776
+        }
+      ],
+      "ids": [
+        "S2A_16SBF_20200415_1_L2A",
+        "S2A_15SYV_20200415_1_L2A",
+        "S2A_16SBE_20200415_1_L2A"
+      ],
+      "bands_sha256": "4773e6b9cd6740dad62744abb65b7cccc61c8624496eee4f1d99407b555750ea",
+      "sample_sha256": "dff06720181113f4e2f86cee7d653aa16bb1ee9d3e3fa9cf3227ce815852769c",
+      "sample": 37723,
+      "joint": 14653,
+      "fraction": 0.3884367627177054,
+      "positive_bsi": 0.5461389603159876,
+      "green_share": 0.5951541499880709,
+      "high": false
+    },
+    "2020-FIN": {
+      "code": "FIN",
+      "site": "Bucyrus OH",
+      "year": 2020,
+      "lat": 40.84,
+      "lon": -82.93,
+      "window": [
+        "2020-03-15",
+        "2020-04-30"
+      ],
+      "crs": "EPSG:32617",
+      "bounds": [
+        327280.0,
+        4512780.0,
+        347300.0,
+        4532800.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_17TLF_20200424_1_L2A",
+            "S2B_17TLF_20200424_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.904676741839579
+        }
+      ],
+      "ids": [
+        "S2B_17TLF_20200424_1_L2A"
+      ],
+      "bands_sha256": "46144b3b04948df778b6b87207d783abc0f602e7a83546f23150c45d5f3f6c2d",
+      "sample_sha256": "cb8f740ede6cc7faabd34497cea33eab5c6852f6b24c3f2f91e6880c9eebd942",
+      "sample": 36078,
+      "joint": 18988,
+      "fraction": 0.526304118853595,
+      "positive_bsi": 0.7839680691834359,
+      "green_share": 0.15233660402461333,
+      "high": false
+    },
+    "2020-FOR": {
+      "code": "FOR",
+      "site": "Fort Wayne IN",
+      "year": 2020,
+      "lat": 41.15,
+      "lon": -84.94,
+      "window": [
+        "2020-03-15",
+        "2020-04-30"
+      ],
+      "crs": "EPSG:32616",
+      "bounds": [
+        662860.0,
+        4547440.0,
+        682880.0,
+        4567460.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_16TFL_20200402_0_L2A",
+            "S2A_16TFL_20200402_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.893895315473737
+        }
+      ],
+      "ids": [
+        "S2A_16TFL_20200402_0_L2A",
+        "S2A_16TFL_20200402_1_L2A"
+      ],
+      "bands_sha256": "c593c4dedcf4a621415379ffadcd523b25238a989ac07f2233051630816650ca",
+      "sample_sha256": "bb5c47a6bba14796071f21dc45078eb6968057277e8080790f876415ae688fab",
+      "sample": 35388,
+      "joint": 21038,
+      "fraction": 0.5944953091443427,
+      "positive_bsi": 0.7767039674465921,
+      "green_share": 0.3812591839041483,
+      "high": false
+    },
+    "2020-GAR": {
+      "code": "GAR",
+      "site": "Garden City KS",
+      "year": 2020,
+      "lat": 38.08,
+      "lon": -100.86,
+      "window": [
+        "2020-03-15",
+        "2020-04-30"
+      ],
+      "crs": "EPSG:32614",
+      "bounds": [
+        326860.0,
+        4206320.0,
+        346880.0,
+        4226340.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_14SLH_20200331_1_L2A",
+            "S2A_14SLH_20200331_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9998023954067911
+        }
+      ],
+      "ids": [
+        "S2A_14SLH_20200331_1_L2A"
+      ],
+      "bands_sha256": "8a0d1c6955ac79c481b3894f9f7725407bd62716c668cc736205abfb888d28ea",
+      "sample_sha256": "17ef8b0c34befbc78d243b2d1b47f02a630cd06fa8966f96ea0a4559f58a466c",
+      "sample": 39989,
+      "joint": 35699,
+      "fraction": 0.8927204981369876,
+      "positive_bsi": 0.9387081447398035,
+      "green_share": 0.09822701242841782,
+      "high": true
+    },
+    "2020-GTF": {
+      "code": "GTF",
+      "site": "Great Falls MT",
+      "year": 2020,
+      "lat": 47.65,
+      "lon": -111.38,
+      "window": [
+        "2020-04-01",
+        "2020-05-15"
+      ],
+      "crs": "EPSG:32612",
+      "bounds": [
+        461460.0,
+        5267460.0,
+        481480.0,
+        5287480.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_12TVT_20200428_1_L2A",
+            "S2A_12TVT_20200428_0_L2A"
+          ],
+          "coverage": 0.938638783793629,
+          "kept": 0.8886627857656829
+        },
+        {
+          "ids": [
+            "S2A_12TVT_20200505_1_L2A",
+            "S2A_12TVT_20200505_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9963393250106537
+        }
+      ],
+      "ids": [
+        "S2A_12TVT_20200505_1_L2A"
+      ],
+      "bands_sha256": "173b6ba6ddfc2b923b762ebf62a93c8dd4bbe6cc58e8f9b6235d53fbf0f2df60",
+      "sample_sha256": "fee3548c722197b38a3a0f9f2e4a580c1bc383951fdd21b162d5da81a9eeb991",
+      "sample": 39713,
+      "joint": 37838,
+      "fraction": 0.9527862412811926,
+      "positive_bsi": 0.9918414624933901,
+      "green_share": 0.027673557777050335,
+      "high": true
+    },
+    "2020-HAY": {
+      "code": "HAY",
+      "site": "Hays KS",
+      "year": 2020,
+      "lat": 38.87,
+      "lon": -99.51,
+      "window": [
+        "2020-03-15",
+        "2020-04-30"
+      ],
+      "crs": "EPSG:32614",
+      "bounds": [
+        445740.0,
+        4292460.0,
+        465760.0,
+        4312480.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_14SMH_20200331_1_L2A",
+            "S2A_14SMJ_20200331_1_L2A",
+            "S2A_14SMH_20200331_0_L2A",
+            "S2A_14SMJ_20200331_0_L2A"
+          ],
+          "coverage": 0.17451279988742527,
+          "kept": 0.17416449684181953
+        },
+        {
+          "ids": [
+            "S2A_14SMH_20200410_1_L2A",
+            "S2A_14SMJ_20200410_1_L2A",
+            "S2A_14SMJ_20200410_0_L2A",
+            "S2A_14SMH_20200410_0_L2A"
+          ],
+          "coverage": 0.18222137502856783,
+          "kept": 0.1816175832159848
+        },
+        {
+          "ids": [
+            "S2A_14SMJ_20200427_2_L2A",
+            "S2A_14SMH_20200427_2_L2A",
+            "S2A_14SMJ_20200427_1_L2A",
+            "S2A_14SMH_20200427_1_L2A",
+            "S2A_14SMJ_20200427_0_L2A",
+            "S2A_14SMH_20200427_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9989051907133826
+        }
+      ],
+      "ids": [
+        "S2A_14SMJ_20200427_2_L2A"
+      ],
+      "bands_sha256": "719ae47362f31ac788c3aefa2aebfec50192dfdc628fa770791e2a9ca678291b",
+      "sample_sha256": "404b7f0f5718d8f1a32deb38cf1317b5709d917dad72c31eca596b989a272823",
+      "sample": 39942,
+      "joint": 33545,
+      "fraction": 0.8398427720194281,
+      "positive_bsi": 0.916554003304792,
+      "green_share": 0.15647689149266436,
+      "high": true
+    },
+    "2020-JON": {
+      "code": "JON",
+      "site": "Jonesboro AR",
+      "year": 2020,
+      "lat": 35.78,
+      "lon": -90.52,
+      "window": [
+        "2020-03-01",
+        "2020-04-15"
+      ],
+      "crs": "EPSG:32615",
+      "bounds": [
+        714140.0,
+        3952380.0,
+        734160.0,
+        3972400.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_15SYV_20200415_1_L2A",
+            "S2A_15SYV_20200415_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.991592822761654
+        }
+      ],
+      "ids": [
+        "S2A_15SYV_20200415_1_L2A"
+      ],
+      "bands_sha256": "e1c3045f32b906f977b5b3fe6afb475a50cd640a1e48ea61935d6c650a0e76f4",
+      "sample_sha256": "c3a060b66b1dada28b47f86eac64194b04ecedbb245f1079cf081a3151333475",
+      "sample": 39619,
+      "joint": 30125,
+      "fraction": 0.7603675004417073,
+      "positive_bsi": 0.8145839117595093,
+      "green_share": 0.22683560917741488,
+      "high": true
+    },
+    "2020-KIN": {
+      "code": "KIN",
+      "site": "Kinston NC",
+      "year": 2020,
+      "lat": 35.33,
+      "lon": -77.72,
+      "window": [
+        "2020-03-01",
+        "2020-04-15"
+      ],
+      "crs": "EPSG:32618",
+      "bounds": [
+        242760.0,
+        3903020.0,
+        262780.0,
+        3923040.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_18STE_20200301_0_L2A",
+            "S2A_17SQV_20200301_1_L2A",
+            "S2A_18STE_20200301_1_L2A",
+            "S2A_17SQV_20200301_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9739022216544694
+        }
+      ],
+      "ids": [
+        "S2A_18STE_20200301_0_L2A",
+        "S2A_17SQV_20200301_1_L2A"
+      ],
+      "bands_sha256": "73eba3209e429a53461666431f624cf9d48b41040df0f2f1bf424466e75ddf9a",
+      "sample_sha256": "31826920db0a20aff75c886095b3cfea34a526e1650772b37679e0d7f1a32081",
+      "sample": 38832,
+      "joint": 9794,
+      "fraction": 0.25221466831479195,
+      "positive_bsi": 0.6786155747836835,
+      "green_share": 0.7451586320560363,
+      "high": false
+    },
+    "2020-MCC": {
+      "code": "MCC",
+      "site": "McCook NE",
+      "year": 2020,
+      "lat": 40.28,
+      "lon": -100.67,
+      "window": [
+        "2020-03-15",
+        "2020-04-30"
+      ],
+      "crs": "EPSG:32614",
+      "bounds": [
+        348020.0,
+        4450160.0,
+        368040.0,
+        4470180.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_14TLK_20200331_1_L2A",
+            "S2A_14TLK_20200331_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9933912241604549
+        }
+      ],
+      "ids": [
+        "S2A_14TLK_20200331_1_L2A"
+      ],
+      "bands_sha256": "dbf272703194b871dfd7d2efffc2bf376ccbd454a25edb3edaaf2fa609badd8c",
+      "sample_sha256": "1aae993c006aa288f2bc7f41427dfe27ae23cfc90ff317b9854517a3bff328e7",
+      "sample": 39377,
+      "joint": 35970,
+      "fraction": 0.913477410671204,
+      "positive_bsi": 0.9685857226299617,
+      "green_share": 0.07288518678416335,
+      "high": true
+    },
+    "2020-MCP": {
+      "code": "MCP",
+      "site": "McPherson KS",
+      "year": 2020,
+      "lat": 38.3,
+      "lon": -97.75,
+      "window": [
+        "2020-03-15",
+        "2020-04-30"
+      ],
+      "crs": "EPSG:32614",
+      "bounds": [
+        599300.0,
+        4229840.0,
+        619320.0,
+        4249860.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_14SPH_20200320_1_L2A",
+            "S2B_14SNH_20200320_1_L2A",
+            "S2B_14SPH_20200320_0_L2A",
+            "S2B_14SNH_20200320_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9943632790785638
+        }
+      ],
+      "ids": [
+        "S2B_14SPH_20200320_1_L2A",
+        "S2B_14SNH_20200320_1_L2A"
+      ],
+      "bands_sha256": "d695aa7ec081c46a95f724d3837218ef7d33deecea372bdbf327ff3315dac91b",
+      "sample_sha256": "3bff685910de8ce2096f932876ee53c6320529c3373ffa865544717598b405bb",
+      "sample": 39588,
+      "joint": 24984,
+      "fraction": 0.6311003334343741,
+      "positive_bsi": 0.8192128927957967,
+      "green_share": 0.3545771445892695,
+      "high": false
+    },
+    "2020-PER": {
+      "code": "PER",
+      "site": "Perryton TX",
+      "year": 2020,
+      "lat": 36.29,
+      "lon": -100.78,
+      "window": [
+        "2020-03-01",
+        "2020-04-15"
+      ],
+      "crs": "EPSG:32614",
+      "bounds": [
+        330140.0,
+        4007580.0,
+        350160.0,
+        4027600.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_14SLF_20200301_2_L2A",
+            "S2A_14SLF_20200301_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9999780439340878
+        }
+      ],
+      "ids": [
+        "S2A_14SLF_20200301_2_L2A"
+      ],
+      "bands_sha256": "625f16fdee15ffa76758c72f704822e722813fbd8389144ac71c39bd2a57b6b6",
+      "sample_sha256": "cc9c1abd9c4251ac32c1cbb752e6e9c6e5b6c07c39bdbd2608c887eae0a663ec",
+      "sample": 40000,
+      "joint": 37024,
+      "fraction": 0.9256,
+      "positive_bsi": 0.972825,
+      "green_share": 0.069075,
+      "high": true
+    },
+    "2020-PIR": {
+      "code": "PIR",
+      "site": "Onida SD",
+      "year": 2020,
+      "lat": 44.7,
+      "lon": -100.08,
+      "window": [
+        "2020-04-01",
+        "2020-05-15"
+      ],
+      "crs": "EPSG:32614",
+      "bounds": [
+        404420.0,
+        4940180.0,
+        424440.0,
+        4960200.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_14TLQ_20200430_1_L2A",
+            "S2A_14TMQ_20200430_1_L2A",
+            "S2A_14TLQ_20200430_0_L2A",
+            "S2A_14TMQ_20200430_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9798493215076631
+        }
+      ],
+      "ids": [
+        "S2A_14TLQ_20200430_1_L2A",
+        "S2A_14TMQ_20200430_1_L2A"
+      ],
+      "bands_sha256": "8e0c7b3fab598cf48d28d01e111eadb4745601faf92c0dce80bc1d86c6116dcc",
+      "sample_sha256": "ada81ccd1efbea3d5193b7fd42091900cc4a639e7bab6ef0a7f23c4924ce37a8",
+      "sample": 38761,
+      "joint": 33813,
+      "fraction": 0.8723459147080829,
+      "positive_bsi": 0.9931374319548,
+      "green_share": 0.12053352596682232,
+      "high": true
+    },
+    "2020-SAG": {
+      "code": "SAG",
+      "site": "Saginaw MI",
+      "year": 2020,
+      "lat": 43.35,
+      "lon": -83.9,
+      "window": [
+        "2020-04-01",
+        "2020-05-15"
+      ],
+      "crs": "EPSG:32617",
+      "bounds": [
+        254960.0,
+        4793760.0,
+        274980.0,
+        4813780.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_16TGN_20200402_1_L2A",
+            "S2A_16TGP_20200402_2_L2A",
+            "S2A_16TGP_20200402_1_L2A",
+            "S2A_16TGN_20200402_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9531776914394297
+        }
+      ],
+      "ids": [
+        "S2A_16TGN_20200402_1_L2A",
+        "S2A_16TGP_20200402_2_L2A"
+      ],
+      "bands_sha256": "e9dd5ba7fe000a2d0b28d5d530f460c591b53cf4ca72444c371b70a1042787eb",
+      "sample_sha256": "1b1cd8e05b2e2b9717404823641fe08f22f40be7761c88043411d941176b2aa9",
+      "sample": 37330,
+      "joint": 27102,
+      "fraction": 0.726011251004554,
+      "positive_bsi": 0.9143316367532816,
+      "green_share": 0.24931690329493705,
+      "high": true
+    },
+    "2020-SAL": {
+      "code": "SAL",
+      "site": "Salisbury MD",
+      "year": 2020,
+      "lat": 38.32,
+      "lon": -75.47,
+      "window": [
+        "2020-03-15",
+        "2020-04-30"
+      ],
+      "crs": "EPSG:32618",
+      "bounds": [
+        448900.0,
+        4231420.0,
+        468920.0,
+        4251440.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_18SVH_20200422_0_L2A",
+            "S2B_18SVH_20200422_1_L2A"
+          ],
+          "coverage": 0.8226828116938008,
+          "kept": 0.8179802215766252
+        },
+        {
+          "ids": [
+            "S2B_18SVH_20200402_0_L2A",
+            "S2B_18SVH_20200402_1_L2A"
+          ],
+          "coverage": 0.8320830019131717,
+          "kept": 0.7926349374900823
+        },
+        {
+          "ids": [
+            "S2A_18SVH_20200417_0_L2A",
+            "S2A_18SVH_20200417_1_L2A"
+          ],
+          "coverage": 0.848714721841595,
+          "kept": 0.8045131691485338
+        },
+        {
+          "ids": [
+            "S2B_18SVH_20200326_0_L2A",
+            "S2B_18SVH_20200326_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.8677885551012424
+        }
+      ],
+      "ids": [
+        "S2B_18SVH_20200326_0_L2A"
+      ],
+      "bands_sha256": "11b725e2a049a1e067b4e108257f5a42293ccaba326804734e43c7d673da23f5",
+      "sample_sha256": "210a13efb942bedc6d749553b80f0f77faa10961e92dbcd7664012b90f29bb1d",
+      "sample": 34685,
+      "joint": 3047,
+      "fraction": 0.08784777281245496,
+      "positive_bsi": 0.2648695401470376,
+      "green_share": 0.8921435779155255,
+      "high": false
+    },
+    "2020-SID": {
+      "code": "SID",
+      "site": "Sidney NE",
+      "year": 2020,
+      "lat": 41.25,
+      "lon": -102.98,
+      "window": [
+        "2020-03-15",
+        "2020-04-30"
+      ],
+      "crs": "EPSG:32613",
+      "bounds": [
+        659240.0,
+        4558460.0,
+        679260.0,
+        4578480.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_13TFF_20200408_1_L2A",
+            "S2B_13TFF_20200408_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9999720559161118
+        }
+      ],
+      "ids": [
+        "S2B_13TFF_20200408_1_L2A"
+      ],
+      "bands_sha256": "63a8d69f03c7ed7ec4b842caf273ac5e86b6b7c2fd274955eb9d78b286408cc0",
+      "sample_sha256": "b2e8213a79cf6e6985705bbedc06742d8755c4cc701732d805791fadfeb5e8be",
+      "sample": 39998,
+      "joint": 38842,
+      "fraction": 0.9710985549277464,
+      "positive_bsi": 0.9991249562478124,
+      "green_share": 0.0104005200260013,
+      "high": true
+    },
+    "2020-VAN": {
+      "code": "VAN",
+      "site": "Vandalia IL",
+      "year": 2020,
+      "lat": 38.9,
+      "lon": -89.23,
+      "window": [
+        "2020-03-15",
+        "2020-04-30"
+      ],
+      "crs": "EPSG:32616",
+      "bounds": [
+        296600.0,
+        4298040.0,
+        316620.0,
+        4318060.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_16SCH_20200420_1_L2A",
+            "S2B_16SBH_20200420_1_L2A",
+            "S2B_16SBJ_20200420_1_L2A",
+            "S2B_16SCJ_20200420_1_L2A",
+            "S2B_16SCJ_20200420_0_L2A",
+            "S2B_16SBJ_20200420_0_L2A",
+            "S2B_16SCH_20200420_0_L2A",
+            "S2B_16SBH_20200420_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9715309665359615
+        }
+      ],
+      "ids": [
+        "S2B_16SCH_20200420_1_L2A",
+        "S2B_16SBH_20200420_1_L2A",
+        "S2B_16SBJ_20200420_1_L2A",
+        "S2B_16SCJ_20200420_1_L2A"
+      ],
+      "bands_sha256": "3acd9c8ea42c867bd4fbb8d016c31065084940cfa22e0a653eeaf703c0601384",
+      "sample_sha256": "4603a520dca7728dd7fcf33dec716c746e5141db794e0bfdf9e0c1e413b1177b",
+      "sample": 38820,
+      "joint": 22778,
+      "fraction": 0.5867594023699124,
+      "positive_bsi": 0.772952086553323,
+      "green_share": 0.4097887686759402,
+      "high": false
+    },
+    "2020-VER": {
+      "code": "VER",
+      "site": "Vernon TX",
+      "year": 2020,
+      "lat": 34.15,
+      "lon": -99.38,
+      "window": [
+        "2020-03-01",
+        "2020-04-15"
+      ],
+      "crs": "EPSG:32614",
+      "bounds": [
+        454960.0,
+        3768840.0,
+        474980.0,
+        3788860.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_14SMC_20200305_1_L2A",
+            "S2A_14SMC_20200305_0_L2A"
+          ],
+          "coverage": 0.44242071614698986,
+          "kept": 0.44203149497854793
+        },
+        {
+          "ids": [
+            "S2A_14SMC_20200328_0_L2A",
+            "S2A_14SMC_20200328_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9938463135266332
+        }
+      ],
+      "ids": [
+        "S2A_14SMC_20200328_0_L2A"
+      ],
+      "bands_sha256": "240431d1090fc111cac8e6211d9adf56501a3af059b1f0dcfd81216f29e51673",
+      "sample_sha256": "127a0edca9a823028cddc3d05a79dbbb51e467af4f56607ec6340775357130f6",
+      "sample": 39773,
+      "joint": 19390,
+      "fraction": 0.4875166570286375,
+      "positive_bsi": 0.7361526663817163,
+      "green_share": 0.50853594146783,
+      "high": false
+    },
+    "2020-VIN": {
+      "code": "VIN",
+      "site": "Vincennes IN",
+      "year": 2020,
+      "lat": 38.73,
+      "lon": -87.47,
+      "window": [
+        "2020-03-15",
+        "2020-04-30"
+      ],
+      "crs": "EPSG:32616",
+      "bounds": [
+        449140.0,
+        4276900.0,
+        469160.0,
+        4296920.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_16SDJ_20200420_1_L2A",
+            "S2B_16SDH_20200420_1_L2A",
+            "S2B_16SDH_20200420_0_L2A",
+            "S2B_16SDJ_20200420_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9905489116278328
+        }
+      ],
+      "ids": [
+        "S2B_16SDJ_20200420_1_L2A",
+        "S2B_16SDH_20200420_1_L2A"
+      ],
+      "bands_sha256": "b3521ac5ca8d71ace66b1cc963341490455940e7c23a9bf9533f26f102112d79",
+      "sample_sha256": "071f54ad3c74ef93c117ca9684b897ddf362535b80c41c88b2bc47fc3747a501",
+      "sample": 39020,
+      "joint": 22142,
+      "fraction": 0.5674525884161968,
+      "positive_bsi": 0.7305484366991286,
+      "green_share": 0.4217068170169144,
+      "high": false
+    },
+    "2020-WIN": {
+      "code": "WIN",
+      "site": "Winner SD",
+      "year": 2020,
+      "lat": 43.45,
+      "lon": -99.82,
+      "window": [
+        "2020-04-01",
+        "2020-05-15"
+      ],
+      "crs": "EPSG:32614",
+      "bounds": [
+        423640.0,
+        4801100.0,
+        443660.0,
+        4821120.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_14TMP_20200430_1_L2A",
+            "S2A_14TMP_20200430_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9974351323002671
+        }
+      ],
+      "ids": [
+        "S2A_14TMP_20200430_1_L2A"
+      ],
+      "bands_sha256": "80eb7516c5d35eca58fe6b6896654b68b5730828bcdd7ff62f2248d89754b0ab",
+      "sample_sha256": "5b77fffc60a0e2343b095800777a4a486b4d965570513d66b14cf4f73ab20631",
+      "sample": 39882,
+      "joint": 26754,
+      "fraction": 0.6708289453888973,
+      "positive_bsi": 0.9340303896494659,
+      "green_share": 0.32307808033699414,
+      "high": false
+    },
+    "2020-YUM": {
+      "code": "YUM",
+      "site": "Yuma CO",
+      "year": 2020,
+      "lat": 40.1,
+      "lon": -102.74,
+      "window": [
+        "2020-03-15",
+        "2020-04-30"
+      ],
+      "crs": "EPSG:32613",
+      "bounds": [
+        682620.0,
+        4431300.0,
+        702640.0,
+        4451320.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_13TFE_20200331_1_L2A",
+            "S2A_13TGE_20200331_1_L2A",
+            "S2A_13TGE_20200331_0_L2A",
+            "S2A_13TFE_20200331_0_L2A"
+          ],
+          "coverage": 0.3778529163144548,
+          "kept": 0.37752656933476114
+        },
+        {
+          "ids": [
+            "S2B_13TGE_20200408_1_L2A",
+            "S2B_13TFE_20200408_1_L2A",
+            "S2B_13TGE_20200408_0_L2A",
+            "S2B_13TFE_20200408_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9996287428854861
+        }
+      ],
+      "ids": [
+        "S2B_13TGE_20200408_1_L2A",
+        "S2B_13TFE_20200408_1_L2A"
+      ],
+      "bands_sha256": "9e39c498aaa294e0830f0e03872ea555395ed07785ab5d37ccf0c6803174d64b",
+      "sample_sha256": "b937c0cf96d1857127960fc3bcf89b27d35ecddf5010f39f58c3c662d1e718cd",
+      "sample": 39982,
+      "joint": 36701,
+      "fraction": 0.9179380721324596,
+      "positive_bsi": 0.954354459506778,
+      "green_share": 0.07693462057926066,
+      "high": true
+    },
+    "2021-ALT": {
+      "code": "ALT",
+      "site": "Altus OK",
+      "year": 2021,
+      "lat": 34.69,
+      "lon": -99.33,
+      "window": [
+        "2021-03-01",
+        "2021-04-15"
+      ],
+      "crs": "EPSG:32614",
+      "bounds": [
+        459760.0,
+        3828700.0,
+        479780.0,
+        3848720.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_14SMD_20210320_2_L2A",
+            "S2A_14SMD_20210320_1_L2A",
+            "S2A_14SMD_20210320_0_L2A"
+          ],
+          "coverage": 0.06576939543972511,
+          "kept": 0.06574943537980502
+        },
+        {
+          "ids": [
+            "S2B_14SMD_20210328_1_L2A",
+            "S2B_14SMD_20210328_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9995698607087219
+        }
+      ],
+      "ids": [
+        "S2B_14SMD_20210328_1_L2A"
+      ],
+      "bands_sha256": "4dfe02d53ea47bc5156518dfddc5d7ed938d1e9059533b0223169b12fa971aea",
+      "sample_sha256": "003a6c9e0409db4b333853ac3b472a0731153701fb955841d78f813297c769c3",
+      "sample": 39871,
+      "joint": 20785,
+      "fraction": 0.5213062125354267,
+      "positive_bsi": 0.7651175039502395,
+      "green_share": 0.4650999473301397,
+      "high": false
+    },
+    "2021-BEL": {
+      "code": "BEL",
+      "site": "Belleville IL",
+      "year": 2021,
+      "lat": 38.46,
+      "lon": -89.84,
+      "window": [
+        "2021-03-15",
+        "2021-04-30"
+      ],
+      "crs": "EPSG:32616",
+      "bounds": [
+        242180.0,
+        4250660.0,
+        262200.0,
+        4270680.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_16SBH_20210430_1_L2A",
+            "S2A_15SYC_20210430_1_L2A",
+            "S2A_16SBH_20210430_0_L2A",
+            "S2A_15SYC_20210430_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9928662745845563
+        }
+      ],
+      "ids": [
+        "S2A_16SBH_20210430_1_L2A"
+      ],
+      "bands_sha256": "ce3a4587ae06a2fb4cb2a8bd0a695d5f8257a2772506e782eca8a943d1e663f9",
+      "sample_sha256": "5f62b9f1110dd9b1684e74fb602add0a04ee0c98839cfc496f18efc0c93e053c",
+      "sample": 39541,
+      "joint": 18243,
+      "fraction": 0.46136921170430695,
+      "positive_bsi": 0.5360006069649225,
+      "green_share": 0.5196631344680205,
+      "high": false
+    },
+    "2021-BOW": {
+      "code": "BOW",
+      "site": "Bowling Green KY",
+      "year": 2021,
+      "lat": 36.89,
+      "lon": -86.57,
+      "window": [
+        "2021-03-01",
+        "2021-04-15"
+      ],
+      "crs": "EPSG:32616",
+      "bounds": [
+        528300.0,
+        4072740.0,
+        548320.0,
+        4092760.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_16SEF_20210412_1_L2A",
+            "S2B_16SEG_20210412_1_L2A",
+            "S2B_16SEF_20210412_0_L2A",
+            "S2B_16SEG_20210412_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9966487059394152
+        }
+      ],
+      "ids": [
+        "S2B_16SEF_20210412_1_L2A"
+      ],
+      "bands_sha256": "2c7b376d9ef319b43b50a1d9488a978cf79aa3d7f8b26d50b662b223b322ac9e",
+      "sample_sha256": "19c52b5fbf9851de00ed36e8470e1f283ae1e1b1853ef5480d6efc84bbac4af5",
+      "sample": 39796,
+      "joint": 9148,
+      "fraction": 0.22987234897979697,
+      "positive_bsi": 0.3798120414111971,
+      "green_share": 0.7579153683787315,
+      "high": false
+    },
+    "2021-DOV": {
+      "code": "DOV",
+      "site": "Dover DE",
+      "year": 2021,
+      "lat": 39.08,
+      "lon": -75.63,
+      "window": [
+        "2021-03-15",
+        "2021-04-30"
+      ],
+      "crs": "EPSG:32618",
+      "bounds": [
+        435500.0,
+        4315840.0,
+        455520.0,
+        4335860.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_18SVJ_20210405_1_L2A",
+            "S2A_18SVJ_20210405_2_L2A",
+            "S2A_18SVJ_20210405_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9869650828691787
+        }
+      ],
+      "ids": [
+        "S2A_18SVJ_20210405_1_L2A"
+      ],
+      "bands_sha256": "b12feff4b6d9f14ea0b457ac638d198afcb23e32cf29cfc04d02561d0260b3b0",
+      "sample_sha256": "498d69199f6779e3c8a65b3e0d7a4c638936155e4dafc54e8433206fdcb4df6c",
+      "sample": 39411,
+      "joint": 7807,
+      "fraction": 0.1980919032757352,
+      "positive_bsi": 0.5880337976707011,
+      "green_share": 0.7809748547359874,
+      "high": false
+    },
+    "2021-DYE": {
+      "code": "DYE",
+      "site": "Dyersburg TN",
+      "year": 2021,
+      "lat": 36.08,
+      "lon": -89.47,
+      "window": [
+        "2021-03-01",
+        "2021-04-15"
+      ],
+      "crs": "EPSG:32616",
+      "bounds": [
+        267580.0,
+        3985640.0,
+        287600.0,
+        4005660.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_16SBF_20210306_1_L2A",
+            "S2B_15SYA_20210306_1_L2A",
+            "S2B_16SBE_20210306_1_L2A",
+            "S2B_15SYV_20210306_1_L2A",
+            "S2B_16SBF_20210306_0_L2A",
+            "S2B_16SBE_20210306_0_L2A",
+            "S2B_15SYA_20210306_0_L2A",
+            "S2B_15SYV_20210306_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9799012176634554
+        }
+      ],
+      "ids": [
+        "S2B_16SBF_20210306_1_L2A",
+        "S2B_15SYA_20210306_1_L2A",
+        "S2B_16SBE_20210306_1_L2A"
+      ],
+      "bands_sha256": "e381025316f6c216b47d83cbdb0c55cba514de4bb0a39e45c1f4018f16e27d75",
+      "sample_sha256": "190b7508dc84cbec21e51b5acde8cbe733491d76243007d469173fd685fa6d1f",
+      "sample": 37204,
+      "joint": 23568,
+      "fraction": 0.6334802709386087,
+      "positive_bsi": 0.9157348672185787,
+      "green_share": 0.304322115901516,
+      "high": false
+    },
+    "2021-FIN": {
+      "code": "FIN",
+      "site": "Bucyrus OH",
+      "year": 2021,
+      "lat": 40.84,
+      "lon": -82.93,
+      "window": [
+        "2021-03-15",
+        "2021-04-30"
+      ],
+      "crs": "EPSG:32617",
+      "bounds": [
+        327280.0,
+        4512780.0,
+        347300.0,
+        4532800.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_17TLF_20210320_1_L2A",
+            "S2B_17TLF_20210320_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9952984078858205
+        }
+      ],
+      "ids": [
+        "S2B_17TLF_20210320_1_L2A"
+      ],
+      "bands_sha256": "19eba04cf07055c2e1e44490074fac2fcef659f9b0771501ba2cb7cef885026f",
+      "sample_sha256": "1625ca98a7d581c8190cf8e73891f08df9310ac748929d8c1242c281dacbc448",
+      "sample": 39762,
+      "joint": 33379,
+      "fraction": 0.8394698455812082,
+      "positive_bsi": 0.9277199336049494,
+      "green_share": 0.15356370403903224,
+      "high": true
+    },
+    "2021-FOR": {
+      "code": "FOR",
+      "site": "Fort Wayne IN",
+      "year": 2021,
+      "lat": 41.15,
+      "lon": -84.94,
+      "window": [
+        "2021-03-15",
+        "2021-04-30"
+      ],
+      "crs": "EPSG:32616",
+      "bounds": [
+        662860.0,
+        4547440.0,
+        682880.0,
+        4567460.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_16TFL_20210402_2_L2A",
+            "S2B_16TFL_20210402_1_L2A",
+            "S2B_16TFL_20210402_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.831149869111907
+        }
+      ],
+      "ids": [
+        "S2B_16TFL_20210402_2_L2A"
+      ],
+      "bands_sha256": "88bf73ecd3f8f8cc83b5bcf1b3cd0c6eb9b1b952ded382c4279bf5e5727eeafb",
+      "sample_sha256": "ca3d00c070d57a329f40a28f8a59bba51691b427541aabd1437d5ccc3900105c",
+      "sample": 32972,
+      "joint": 17653,
+      "fraction": 0.5353936673541186,
+      "positive_bsi": 0.6709025840106757,
+      "green_share": 0.4304561446075458,
+      "high": false
+    },
+    "2021-GAR": {
+      "code": "GAR",
+      "site": "Garden City KS",
+      "year": 2021,
+      "lat": 38.08,
+      "lon": -100.86,
+      "window": [
+        "2021-03-15",
+        "2021-04-30"
+      ],
+      "crs": "EPSG:32614",
+      "bounds": [
+        326860.0,
+        4206320.0,
+        346880.0,
+        4226340.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_14SLH_20210328_1_L2A",
+            "S2B_14SLH_20210328_0_L2A"
+          ],
+          "coverage": 0.2145466920691696,
+          "kept": 0.21449279990738532
+        },
+        {
+          "ids": [
+            "S2A_14SLH_20210425_2_L2A",
+            "S2A_14SLH_20210425_1_L2A",
+            "S2A_14SLH_20210425_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9998722556165114
+        }
+      ],
+      "ids": [
+        "S2A_14SLH_20210425_2_L2A"
+      ],
+      "bands_sha256": "1064b5ca23c047f9a88a89c7e219b750f0e94637d51349441b4ae0ce0ee94966",
+      "sample_sha256": "bc68bb6bcdf9ad2deebcbfaefd666f8f540d734f10ad191de511702df3a8284b",
+      "sample": 39992,
+      "joint": 25915,
+      "fraction": 0.6480046009201841,
+      "positive_bsi": 0.6816863372674535,
+      "green_share": 0.34634426885377073,
+      "high": false
+    },
+    "2021-GTF": {
+      "code": "GTF",
+      "site": "Great Falls MT",
+      "year": 2021,
+      "lat": 47.65,
+      "lon": -111.38,
+      "window": [
+        "2021-04-01",
+        "2021-05-15"
+      ],
+      "crs": "EPSG:32612",
+      "bounds": [
+        461460.0,
+        5267460.0,
+        481480.0,
+        5287480.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_12TVT_20210515_0_L2A",
+            "S2B_12TVT_20210515_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9516088307297098
+        }
+      ],
+      "ids": [
+        "S2B_12TVT_20210515_0_L2A",
+        "S2B_12TVT_20210515_1_L2A"
+      ],
+      "bands_sha256": "8599a79c41efbbff1408e3a5960a5d4c3525d908ad20760b41a026334f3fd709",
+      "sample_sha256": "9063f9f330674741799261c2ed7078f527a367b2aa916a40d7493a135cd968bb",
+      "sample": 37923,
+      "joint": 30777,
+      "fraction": 0.8115655407008939,
+      "positive_bsi": 0.917701658624054,
+      "green_share": 0.16008754581652296,
+      "high": true
+    },
+    "2021-HAY": {
+      "code": "HAY",
+      "site": "Hays KS",
+      "year": 2021,
+      "lat": 38.87,
+      "lon": -99.51,
+      "window": [
+        "2021-03-15",
+        "2021-04-30"
+      ],
+      "crs": "EPSG:32614",
+      "bounds": [
+        445740.0,
+        4292460.0,
+        465760.0,
+        4312480.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_14SMH_20210425_2_L2A",
+            "S2A_14SMH_20210425_1_L2A",
+            "S2A_14SMJ_20210425_1_L2A",
+            "S2A_14SMJ_20210425_2_L2A",
+            "S2A_14SMH_20210425_0_L2A",
+            "S2A_14SMJ_20210425_0_L2A"
+          ],
+          "coverage": 0.2063351234180405,
+          "kept": 0.20607763864507123
+        },
+        {
+          "ids": [
+            "S2B_14SMJ_20210321_2_L2A",
+            "S2B_14SMH_20210321_1_L2A",
+            "S2B_14SMJ_20210321_1_L2A",
+            "S2B_14SMH_20210321_2_L2A",
+            "S2B_14SMH_20210321_0_L2A",
+            "S2B_14SMJ_20210321_0_L2A"
+          ],
+          "coverage": 0.1610108173544737,
+          "kept": 0.16072938050960028
+        },
+        {
+          "ids": [
+            "S2B_14SMH_20210430_1_L2A",
+            "S2B_14SMJ_20210430_1_L2A",
+            "S2B_14SMJ_20210430_0_L2A",
+            "S2B_14SMH_20210430_0_L2A"
+          ],
+          "coverage": 0.19241996764474287,
+          "kept": 0.1918231618531319
+        },
+        {
+          "ids": [
+            "S2B_14SMH_20210328_1_L2A",
+            "S2B_14SMJ_20210328_1_L2A",
+            "S2B_14SMJ_20210328_0_L2A",
+            "S2B_14SMH_20210328_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9992664677979364
+        }
+      ],
+      "ids": [
+        "S2B_14SMH_20210328_1_L2A",
+        "S2B_14SMJ_20210328_1_L2A"
+      ],
+      "bands_sha256": "475e19e942be00bbcb8effcf7c06b1388fa92e44a994aa6d7e8c822460efaa27",
+      "sample_sha256": "64060c673c527105cfe9eb293195f787769f6f50fd39866255727667e1438fea",
+      "sample": 39965,
+      "joint": 34995,
+      "fraction": 0.8756411860377831,
+      "positive_bsi": 0.9103715751282372,
+      "green_share": 0.12050544226197923,
+      "high": true
+    },
+    "2021-JON": {
+      "code": "JON",
+      "site": "Jonesboro AR",
+      "year": 2021,
+      "lat": 35.78,
+      "lon": -90.52,
+      "window": [
+        "2021-03-01",
+        "2021-04-15"
+      ],
+      "crs": "EPSG:32615",
+      "bounds": [
+        714140.0,
+        3952380.0,
+        734160.0,
+        3972400.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_15SYV_20210306_1_L2A",
+            "S2B_15SYV_20210306_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9124032810346496
+        }
+      ],
+      "ids": [
+        "S2B_15SYV_20210306_1_L2A"
+      ],
+      "bands_sha256": "0885e6ccb46a7ca027b4d7c9c94545e47523582a1d690e3c9ddd3d825b91911f",
+      "sample_sha256": "33f4c89dfe842b395d3b3da66b5a831d876d325e7f5a4abdaafc0f9d4acffe53",
+      "sample": 36434,
+      "joint": 26687,
+      "fraction": 0.7324751605643081,
+      "positive_bsi": 0.9295712795740243,
+      "green_share": 0.23881539221606193,
+      "high": true
+    },
+    "2021-KIN": {
+      "code": "KIN",
+      "site": "Kinston NC",
+      "year": 2021,
+      "lat": 35.33,
+      "lon": -77.72,
+      "window": [
+        "2021-03-01",
+        "2021-04-15"
+      ],
+      "crs": "EPSG:32618",
+      "bounds": [
+        242760.0,
+        3903020.0,
+        262780.0,
+        3923040.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_18STE_20210405_1_L2A",
+            "S2A_17SQV_20210405_1_L2A",
+            "S2A_17SQV_20210405_2_L2A",
+            "S2A_18STE_20210405_2_L2A",
+            "S2A_18STE_20210405_0_L2A",
+            "S2A_17SQV_20210405_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9883822471235059
+        }
+      ],
+      "ids": [
+        "S2A_18STE_20210405_1_L2A"
+      ],
+      "bands_sha256": "60e1dbfddc32d80ed278eeec21ab16487683af32d048f3e412f379cf936f6870",
+      "sample_sha256": "83ff29f283016816b037a555517fee81082efec32f4eed8848a4f079f3911249",
+      "sample": 39483,
+      "joint": 14194,
+      "fraction": 0.3594964921611833,
+      "positive_bsi": 0.5932426613985766,
+      "green_share": 0.6335384849175595,
+      "high": false
+    },
+    "2021-MCC": {
+      "code": "MCC",
+      "site": "McCook NE",
+      "year": 2021,
+      "lat": 40.28,
+      "lon": -100.67,
+      "window": [
+        "2021-03-15",
+        "2021-04-30"
+      ],
+      "crs": "EPSG:32614",
+      "bounds": [
+        348020.0,
+        4450160.0,
+        368040.0,
+        4470180.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_14TLK_20210430_1_L2A",
+            "S2B_14TLK_20210430_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9989381248122506
+        }
+      ],
+      "ids": [
+        "S2B_14TLK_20210430_1_L2A"
+      ],
+      "bands_sha256": "7b1fe1a08fb79109ad82b708df80ad681ea7668981a77b1500c2855c1ccf5819",
+      "sample_sha256": "c17b5ea47d0a73e0a3cc225b76901911eeace845b20ec9aa44363240ffd4aa49",
+      "sample": 39584,
+      "joint": 33538,
+      "fraction": 0.8472615198059822,
+      "positive_bsi": 0.9117572756669361,
+      "green_share": 0.1444270412287793,
+      "high": true
+    },
+    "2021-MCP": {
+      "code": "MCP",
+      "site": "McPherson KS",
+      "year": 2021,
+      "lat": 38.3,
+      "lon": -97.75,
+      "window": [
+        "2021-03-15",
+        "2021-04-30"
+      ],
+      "crs": "EPSG:32614",
+      "bounds": [
+        599300.0,
+        4229840.0,
+        619320.0,
+        4249860.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_14SNH_20210429_1_L2A",
+            "S2A_14SPH_20210429_1_L2A",
+            "S2A_14SPH_20210429_0_L2A",
+            "S2A_14SNH_20210429_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9978882256604534
+        }
+      ],
+      "ids": [
+        "S2A_14SNH_20210429_1_L2A",
+        "S2A_14SPH_20210429_1_L2A"
+      ],
+      "bands_sha256": "eb236da5d106b3443e7dd7d3ba50fb43a19b31fc6ba84241ca269fe56024a5f5",
+      "sample_sha256": "00a3aa961b67301bd891bd098ad31239d962a548e9aca84e330d4e8318c5dc6a",
+      "sample": 39764,
+      "joint": 17476,
+      "fraction": 0.43949300875163466,
+      "positive_bsi": 0.540765516547631,
+      "green_share": 0.5461221205110149,
+      "high": false
+    },
+    "2021-PER": {
+      "code": "PER",
+      "site": "Perryton TX",
+      "year": 2021,
+      "lat": 36.29,
+      "lon": -100.78,
+      "window": [
+        "2021-03-01",
+        "2021-04-15"
+      ],
+      "crs": "EPSG:32614",
+      "bounds": [
+        330140.0,
+        4007580.0,
+        350160.0,
+        4027600.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_14SLF_20210410_1_L2A",
+            "S2B_14SLF_20210410_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9991866275582559
+        }
+      ],
+      "ids": [
+        "S2B_14SLF_20210410_1_L2A"
+      ],
+      "bands_sha256": "733b617b6caa81a272ef41cd87b110e598e7e74db3758f89a649b4d250c9bb13",
+      "sample_sha256": "5a1f102af32ffb002e57b6a81ca9ea997cf08b32e5e54cf61af020c14a306352",
+      "sample": 39969,
+      "joint": 31717,
+      "fraction": 0.7935399934949586,
+      "positive_bsi": 0.8562135655132728,
+      "green_share": 0.20253196227075984,
+      "high": true
+    },
+    "2021-PIR": {
+      "code": "PIR",
+      "site": "Onida SD",
+      "year": 2021,
+      "lat": 44.7,
+      "lon": -100.08,
+      "window": [
+        "2021-04-01",
+        "2021-05-15"
+      ],
+      "crs": "EPSG:32614",
+      "bounds": [
+        404420.0,
+        4940180.0,
+        424440.0,
+        4960200.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_14TLQ_20210410_0_L2A",
+            "S2B_14TMQ_20210410_1_L2A",
+            "S2B_14TLQ_20210410_1_L2A",
+            "S2B_14TMQ_20210410_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9491986534943578
+        }
+      ],
+      "ids": [
+        "S2B_14TLQ_20210410_0_L2A",
+        "S2B_14TMQ_20210410_1_L2A"
+      ],
+      "bands_sha256": "c25724494c6f69da59f7a4c5203c4d73e4b86125065c9ba9b5b5513fb53a6f7d",
+      "sample_sha256": "4ca85f113fcdb2c306db2cc2d21cff15a68e040c0630240299185405187c4a00",
+      "sample": 37484,
+      "joint": 36104,
+      "fraction": 0.9631842919645716,
+      "positive_bsi": 0.9945576779425889,
+      "green_share": 0.03401451285881976,
+      "high": true
+    },
+    "2021-SAG": {
+      "code": "SAG",
+      "site": "Saginaw MI",
+      "year": 2021,
+      "lat": 43.35,
+      "lon": -83.9,
+      "window": [
+        "2021-04-01",
+        "2021-05-15"
+      ],
+      "crs": "EPSG:32617",
+      "bounds": [
+        254960.0,
+        4793760.0,
+        274980.0,
+        4813780.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_16TGP_20210514_2_L2A",
+            "S2A_16TGN_20210514_2_L2A",
+            "S2A_16TGN_20210514_1_L2A",
+            "S2A_16TGP_20210514_1_L2A",
+            "S2A_16TGP_20210514_0_L2A",
+            "S2A_16TGN_20210514_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9872564997440122
+        }
+      ],
+      "ids": [
+        "S2A_16TGP_20210514_2_L2A"
+      ],
+      "bands_sha256": "b0eeaf51f33b126b846d377d57727b57ad4b9e786a3f7d4ffbd1121d1f9edd93",
+      "sample_sha256": "235c673f9a08d4c3b26b475d600718482511bd39ad90601570eab98a9fde503b",
+      "sample": 38977,
+      "joint": 16556,
+      "fraction": 0.4247633219591041,
+      "positive_bsi": 0.5054006208789799,
+      "green_share": 0.5523513867152423,
+      "high": false
+    },
+    "2021-SAL": {
+      "code": "SAL",
+      "site": "Salisbury MD",
+      "year": 2021,
+      "lat": 38.32,
+      "lon": -75.47,
+      "window": [
+        "2021-03-15",
+        "2021-04-30"
+      ],
+      "crs": "EPSG:32618",
+      "bounds": [
+        448900.0,
+        4231420.0,
+        468920.0,
+        4251440.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_18SVH_20210405_2_L2A",
+            "S2A_18SVH_20210405_1_L2A",
+            "S2A_18SVH_20210405_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9202735326611451
+        }
+      ],
+      "ids": [
+        "S2A_18SVH_20210405_2_L2A"
+      ],
+      "bands_sha256": "8d4764d62b95aef9eebb96cff18021b0e01ed09730be67512fb09aaf978f9b16",
+      "sample_sha256": "919ab94880e908c52e7b2d19f7921a9b4a707d58f238d87b0adab02654aba573",
+      "sample": 36808,
+      "joint": 4585,
+      "fraction": 0.12456531188871985,
+      "positive_bsi": 0.3607367963486199,
+      "green_share": 0.8652195174961965,
+      "high": false
+    },
+    "2021-SID": {
+      "code": "SID",
+      "site": "Sidney NE",
+      "year": 2021,
+      "lat": 41.25,
+      "lon": -102.98,
+      "window": [
+        "2021-03-15",
+        "2021-04-30"
+      ],
+      "crs": "EPSG:32613",
+      "bounds": [
+        659240.0,
+        4558460.0,
+        679260.0,
+        4578480.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_13TFF_20210408_1_L2A",
+            "S2A_13TFF_20210408_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9999720559161118
+        }
+      ],
+      "ids": [
+        "S2A_13TFF_20210408_1_L2A"
+      ],
+      "bands_sha256": "2c0cd7bd4cafb6af27ebf5b78aed3afb4f2648e3506e86d54975a2debde1b4c7",
+      "sample_sha256": "0fecb87ab9945db9b158f69dfe50f77e14b985c889ad869c7595c8529820ab0a",
+      "sample": 39997,
+      "joint": 39400,
+      "fraction": 0.9850738805410406,
+      "positive_bsi": 0.9994749606220467,
+      "green_share": 0.010150761307098032,
+      "high": true
+    },
+    "2021-VAN": {
+      "code": "VAN",
+      "site": "Vandalia IL",
+      "year": 2021,
+      "lat": 38.9,
+      "lon": -89.23,
+      "window": [
+        "2021-03-15",
+        "2021-04-30"
+      ],
+      "crs": "EPSG:32616",
+      "bounds": [
+        296600.0,
+        4298040.0,
+        316620.0,
+        4318060.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_16SCJ_20210430_1_L2A",
+            "S2A_16SCH_20210430_1_L2A",
+            "S2A_16SBH_20210430_1_L2A",
+            "S2A_16SBJ_20210430_1_L2A",
+            "S2A_16SCH_20210430_0_L2A",
+            "S2A_16SCJ_20210430_0_L2A",
+            "S2A_16SBJ_20210430_0_L2A",
+            "S2A_16SBH_20210430_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9922654767809613
+        }
+      ],
+      "ids": [
+        "S2A_16SCJ_20210430_1_L2A",
+        "S2A_16SBH_20210430_1_L2A",
+        "S2A_16SBJ_20210430_1_L2A"
+      ],
+      "bands_sha256": "cdf5b3263fc0366a00f082f1f928429ebcf8447de22acb2fd1f413622c05a89f",
+      "sample_sha256": "cf576eef6f5ce21ce07fb9fb35f4bda44cccff8845ac7960a92f4eba67dd518d",
+      "sample": 39642,
+      "joint": 20283,
+      "fraction": 0.5116543060390495,
+      "positive_bsi": 0.5953786388174158,
+      "green_share": 0.48304828212501894,
+      "high": false
+    },
+    "2021-VER": {
+      "code": "VER",
+      "site": "Vernon TX",
+      "year": 2021,
+      "lat": 34.15,
+      "lon": -99.38,
+      "window": [
+        "2021-03-01",
+        "2021-04-15"
+      ],
+      "crs": "EPSG:32614",
+      "bounds": [
+        454960.0,
+        3768840.0,
+        474980.0,
+        3788860.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_14SMC_20210320_2_L2A",
+            "S2A_14SMC_20210320_1_L2A",
+            "S2A_14SMC_20210320_0_L2A"
+          ],
+          "coverage": 0.5037260441855846,
+          "kept": 0.503397701199899
+        },
+        {
+          "ids": [
+            "S2B_14SMC_20210328_1_L2A",
+            "S2B_14SMC_20210328_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9995049905139816
+        }
+      ],
+      "ids": [
+        "S2B_14SMC_20210328_1_L2A"
+      ],
+      "bands_sha256": "27c0d010c4eb74a892c2254cdd6f6afe8d1b4eabf82f04f759b81effed888f36",
+      "sample_sha256": "bc6ded50c6aed10b72797dab22c28695630ca6be8fc22d4e27110087fde1312f",
+      "sample": 39978,
+      "joint": 21584,
+      "fraction": 0.5398969433188253,
+      "positive_bsi": 0.7645455000250138,
+      "green_share": 0.4525489018960428,
+      "high": false
+    },
+    "2021-VIN": {
+      "code": "VIN",
+      "site": "Vincennes IN",
+      "year": 2021,
+      "lat": 38.73,
+      "lon": -87.47,
+      "window": [
+        "2021-03-15",
+        "2021-04-30"
+      ],
+      "crs": "EPSG:32616",
+      "bounds": [
+        449140.0,
+        4276900.0,
+        469160.0,
+        4296920.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_16SDH_20210430_1_L2A",
+            "S2A_16SDJ_20210430_1_L2A",
+            "S2A_16SDJ_20210430_0_L2A",
+            "S2A_16SDH_20210430_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9927724623029318
+        }
+      ],
+      "ids": [
+        "S2A_16SDH_20210430_1_L2A"
+      ],
+      "bands_sha256": "6afa12f6440514f0a960b4ec9ec13a9484bd2001304acdfa5c03892e5ccabe5c",
+      "sample_sha256": "6731ac3ff4f58b94ed521ce822c499073d455dd8a8cf39ac7033ee413ff6eac8",
+      "sample": 39216,
+      "joint": 21982,
+      "fraction": 0.5605365157078743,
+      "positive_bsi": 0.6235210118319053,
+      "green_share": 0.4256935944512444,
+      "high": false
+    },
+    "2021-WIN": {
+      "code": "WIN",
+      "site": "Winner SD",
+      "year": 2021,
+      "lat": 43.45,
+      "lon": -99.82,
+      "window": [
+        "2021-04-01",
+        "2021-05-15"
+      ],
+      "crs": "EPSG:32614",
+      "bounds": [
+        423640.0,
+        4801100.0,
+        443660.0,
+        4821120.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_14TMP_20210410_0_L2A",
+            "S2B_14TMP_20210410_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9917026030912145
+        }
+      ],
+      "ids": [
+        "S2B_14TMP_20210410_0_L2A",
+        "S2B_14TMP_20210410_1_L2A"
+      ],
+      "bands_sha256": "4e3004453d92185790c9aa3854abcba1ac549f1bf8d45302a752b30166dc0702",
+      "sample_sha256": "b0f01acdad1724c1d5dba30faac415de6d25fc4042585f64c4249aad9f45f0dd",
+      "sample": 39668,
+      "joint": 31774,
+      "fraction": 0.8009982857719068,
+      "positive_bsi": 0.9745134617323787,
+      "green_share": 0.19607744277503278,
+      "high": true
+    },
+    "2021-YUM": {
+      "code": "YUM",
+      "site": "Yuma CO",
+      "year": 2021,
+      "lat": 40.1,
+      "lon": -102.74,
+      "window": [
+        "2021-03-15",
+        "2021-04-30"
+      ],
+      "crs": "EPSG:32613",
+      "bounds": [
+        682620.0,
+        4431300.0,
+        702640.0,
+        4451320.0
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_13TFE_20210430_1_L2A",
+            "S2B_13TGE_20210430_1_L2A",
+            "S2B_13TGE_20210430_0_L2A",
+            "S2B_13TFE_20210430_0_L2A"
+          ],
+          "coverage": 0.3745425403767062,
+          "kept": 0.3741652952442163
+        },
+        {
+          "ids": [
+            "S2B_13TFE_20210410_1_L2A",
+            "S2B_13TGE_20210410_1_L2A",
+            "S2B_13TFE_20210410_0_L2A",
+            "S2B_13TGE_20210410_0_L2A"
+          ],
+          "coverage": 0.3731812642901554,
+          "kept": 0.3728768733763739
+        },
+        {
+          "ids": [
+            "S2A_13TGE_20210319_1_L2A",
+            "S2A_13TFE_20210319_1_L2A",
+            "S2A_13TGE_20210319_2_L2A",
+            "S2A_13TFE_20210319_2_L2A",
+            "S2A_13TFE_20210319_0_L2A",
+            "S2A_13TGE_20210319_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9995269465798936
+        }
+      ],
+      "ids": [
+        "S2A_13TGE_20210319_1_L2A",
+        "S2A_13TFE_20210319_1_L2A"
+      ],
+      "bands_sha256": "11e145690a78d8dae3a7a2fe4c063de437876cbd3d621dcf0810cbfbe2cdf171",
+      "sample_sha256": "6f8494ba0a338b03bb1a5362c9677c8c08428087b651b8c42b26046dc2bb417f",
+      "sample": 39976,
+      "joint": 35368,
+      "fraction": 0.8847308385031019,
+      "positive_bsi": 0.9554482689613768,
+      "green_share": 0.10793976385831498,
+      "high": true
+    }
+  }
+}

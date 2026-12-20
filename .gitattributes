@@ -7,3 +7,7 @@ evidence/replay/**/*.npz binary
 docs/evidence/cctti-transfer/protocol.md -text
 docs/evidence/cctti-transfer/scores.csv -text
 evidence/cctti-transfer/*.npz binary
+docs/evidence/cctti-conditions/protocol.md -text
+docs/evidence/cctti-conditions/predictions.json -text
+docs/evidence/cctti-conditions/scores.csv -text
+evidence/cctti-conditions/**/*.npz binary

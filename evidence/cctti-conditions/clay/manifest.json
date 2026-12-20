@@ -1,0 +1,265 @@
+{
+  "base_url": "https://files.isric.org/soilgrids/latest/data/clay/",
+  "documentation": "https://docs.isric.org/globaldata/soilgrids/SoilGrids_faqs_01.html",
+  "fetched_utc": "2026-12-20T18:23:36.795488+00:00",
+  "frames": {
+    "ALT": {
+      "bounds": [
+        459760.0,
+        3828700.0,
+        479780.0,
+        3848720.0
+      ],
+      "crs": "EPSG:32614"
+    },
+    "BEL": {
+      "bounds": [
+        242180.0,
+        4250660.0,
+        262200.0,
+        4270680.0
+      ],
+      "crs": "EPSG:32616"
+    },
+    "BOW": {
+      "bounds": [
+        528300.0,
+        4072740.0,
+        548320.0,
+        4092760.0
+      ],
+      "crs": "EPSG:32616"
+    },
+    "DOV": {
+      "bounds": [
+        435500.0,
+        4315840.0,
+        455520.0,
+        4335860.0
+      ],
+      "crs": "EPSG:32618"
+    },
+    "DYE": {
+      "bounds": [
+        267580.0,
+        3985640.0,
+        287600.0,
+        4005660.0
+      ],
+      "crs": "EPSG:32616"
+    },
+    "FIN": {
+      "bounds": [
+        327280.0,
+        4512780.0,
+        347300.0,
+        4532800.0
+      ],
+      "crs": "EPSG:32617"
+    },
+    "FOR": {
+      "bounds": [
+        662860.0,
+        4547440.0,
+        682880.0,
+        4567460.0
+      ],
+      "crs": "EPSG:32616"
+    },
+    "GAR": {
+      "bounds": [
+        326860.0,
+        4206320.0,
+        346880.0,
+        4226340.0
+      ],
+      "crs": "EPSG:32614"
+    },
+    "GTF": {
+      "bounds": [
+        461460.0,
+        5267460.0,
+        481480.0,
+        5287480.0
+      ],
+      "crs": "EPSG:32612"
+    },
+    "HAY": {
+      "bounds": [
+        445740.0,
+        4292460.0,
+        465760.0,
+        4312480.0
+      ],
+      "crs": "EPSG:32614"
+    },
+    "JON": {
+      "bounds": [
+        714140.0,
+        3952380.0,
+        734160.0,
+        3972400.0
+      ],
+      "crs": "EPSG:32615"
+    },
+    "KIN": {
+      "bounds": [
+        242760.0,
+        3903020.0,
+        262780.0,
+        3923040.0
+      ],
+      "crs": "EPSG:32618"
+    },
+    "MCC": {
+      "bounds": [
+        348020.0,
+        4450160.0,
+        368040.0,
+        4470180.0
+      ],
+      "crs": "EPSG:32614"
+    },
+    "MCP": {
+      "bounds": [
+        599300.0,
+        4229840.0,
+        619320.0,
+        4249860.0
+      ],
+      "crs": "EPSG:32614"
+    },
+    "PER": {
+      "bounds": [
+        330140.0,
+        4007580.0,
+        350160.0,
+        4027600.0
+      ],
+      "crs": "EPSG:32614"
+    },
+    "PIR": {
+      "bounds": [
+        404420.0,
+        4940180.0,
+        424440.0,
+        4960200.0
+      ],
+      "crs": "EPSG:32614"
+    },
+    "SAG": {
+      "bounds": [
+        254960.0,
+        4793760.0,
+        274980.0,
+        4813780.0
+      ],
+      "crs": "EPSG:32617"
+    },
+    "SAL": {
+      "bounds": [
+        448900.0,
+        4231420.0,
+        468920.0,
+        4251440.0
+      ],
+      "crs": "EPSG:32618"
+    },
+    "SID": {
+      "bounds": [
+        659240.0,
+        4558460.0,
+        679260.0,
+        4578480.0
+      ],
+      "crs": "EPSG:32613"
+    },
+    "VAN": {
+      "bounds": [
+        296600.0,
+        4298040.0,
+        316620.0,
+        4318060.0
+      ],
+      "crs": "EPSG:32616"
+    },
+    "VER": {
+      "bounds": [
+        454960.0,
+        3768840.0,
+        474980.0,
+        3788860.0
+      ],
+      "crs": "EPSG:32614"
+    },
+    "VIN": {
+      "bounds": [
+        449140.0,
+        4276900.0,
+        469160.0,
+        4296920.0
+      ],
+      "crs": "EPSG:32616"
+    },
+    "WIN": {
+      "bounds": [
+        423640.0,
+        4801100.0,
+        443660.0,
+        4821120.0
+      ],
+      "crs": "EPSG:32614"
+    },
+    "YUM": {
+      "bounds": [
+        682620.0,
+        4431300.0,
+        702640.0,
+        4451320.0
+      ],
+      "crs": "EPSG:32613"
+    }
+  },
+  "index": "clay_0-5cm_mean.vrt",
+  "index_sha256": "ad1a77d56090bf543e3600bc48d4cd6fa80f8e1a9eb37177044de65a64848ede",
+  "nodata": -32768,
+  "protocol_sha256": "088eabfb9e7c1c6dbdc95194e6716a999f0b579a98fa6546b3876d5e7d60e292",
+  "samples_sha256": "efc6d869a33d56a0884d134a41ee970d854f31cf46fbd6e1328f5c4bab5ba1a2",
+  "sampling": "80 × 80 UTM cell centers per frame, north to south, west to east. Nearest native 250 m cell. Mean of valid samples divided by 10 gives percent. Exclude frames with less than 50% coverage from clay diagnostics.",
+  "source": "ISRIC SoilGrids 2.0, mean clay at 0–5 cm, modeled g/kg",
+  "tile_sha256": {
+    "clay_0-5cm_mean/tileSG-007-017/tileSG-007-017_2-4.tif": "557e0af8cb0a1f3a20396c9105b17aaaea44d596beadeaa4d0d529a73b3a46ec",
+    "clay_0-5cm_mean/tileSG-008-019/tileSG-008-019_1-4.tif": "83d8b1b02d9ec19f857ce3325602e2bfa07d2f1c3c5c279311429110748fdf73",
+    "clay_0-5cm_mean/tileSG-008-019/tileSG-008-019_2-4.tif": "46a853585a401fef785d858cb372c16db0abd4a2491f0eca188462adb836da71",
+    "clay_0-5cm_mean/tileSG-008-019/tileSG-008-019_4-1.tif": "73c78dcf546654a8b63199d3f63844b7d421f713735e2e5ea7d6452182e2dc15",
+    "clay_0-5cm_mean/tileSG-008-019/tileSG-008-019_4-2.tif": "85f0335d5f86fb14e3e03aa7bfb5b51d38dcfb7e5ef5d431193c32b04ac741ba",
+    "clay_0-5cm_mean/tileSG-008-022/tileSG-008-022_2-3.tif": "11eeef9852b265a6bc80b1e298c4d15f0aebee9ca4c2755e7385a169a2ebf1e0",
+    "clay_0-5cm_mean/tileSG-008-022/tileSG-008-022_2-4.tif": "91a6578774961e57d3c96213d3be007f86e02bda740979bc9e0a5af08da437e2",
+    "clay_0-5cm_mean/tileSG-008-022/tileSG-008-022_4-3.tif": "42cf5a2881049e88b9de8b301604bf4c05801cdf35a9f7972e75a7e918916ce0",
+    "clay_0-5cm_mean/tileSG-008-022/tileSG-008-022_4-4.tif": "45c579439310e7a81cfb05c96125125e14d555063777a843d0426c27428d9775",
+    "clay_0-5cm_mean/tileSG-008-023/tileSG-008-023_4-1.tif": "d0c9d7c4a539bd15630660cf4b33c80578668afa768e5c9d97ef5d641563a53f",
+    "clay_0-5cm_mean/tileSG-009-019/tileSG-009-019_1-1.tif": "3b3b75423fa31d5f37b69ae6869f6e760460434ee9d219cf6bdbf57d632f83f8",
+    "clay_0-5cm_mean/tileSG-009-019/tileSG-009-019_1-2.tif": "3403648b07f739437b5c0a17b192b6bc0c0806a70a30d83cb0c505549342353f",
+    "clay_0-5cm_mean/tileSG-009-019/tileSG-009-019_1-3.tif": "7ed01611b8af9a002aaf249d416ced4e2dd8beea084557ff7032a9f209229217",
+    "clay_0-5cm_mean/tileSG-009-019/tileSG-009-019_2-4.tif": "6fc6cbfec88653a9aed620c89ca7d59a2bc20c8107c68f6559e275ada72027b3",
+    "clay_0-5cm_mean/tileSG-009-019/tileSG-009-019_3-3.tif": "ec216e135fa1c96c0ac9b1518ff32e95c8c59e321d25fbd05f9bb692cb2db044",
+    "clay_0-5cm_mean/tileSG-009-019/tileSG-009-019_3-4.tif": "3f3efe78f9fb010b6e692d3006587c2a10e66ffde0fa1f5210e9d9d9a541c70c",
+    "clay_0-5cm_mean/tileSG-009-020/tileSG-009-020_3-1.tif": "3d71d154a828b78554c017d6e9580d79e7bf1a4e75c5ece376036f8e6d18f578",
+    "clay_0-5cm_mean/tileSG-009-021/tileSG-009-021_2-4.tif": "a5cc1858bd98df63430483a5b21fa7b5d5450cc846b1dbc52a6f2dfc9ecb4d73",
+    "clay_0-5cm_mean/tileSG-009-021/tileSG-009-021_3-3.tif": "1dd0c3e18864231c2ccbc1284c311bdbbe95fe7f826cd0acdf50fce52d51a63a",
+    "clay_0-5cm_mean/tileSG-009-021/tileSG-009-021_3-4.tif": "bf75c99860d3925dff8606492c907a83ed21b8c4568ce1dc47490b94721a85d2",
+    "clay_0-5cm_mean/tileSG-009-022/tileSG-009-022_1-4.tif": "3bd52f5399582dc572b6ed50a2d7cc097897843e814cfda1211879a2cc6d29e0",
+    "clay_0-5cm_mean/tileSG-009-022/tileSG-009-022_3-1.tif": "f1cc51aa70291ce6eddacb02bd5096d8457bd079d23aa7bf609962e4799340bd",
+    "clay_0-5cm_mean/tileSG-009-022/tileSG-009-022_4-2.tif": "dbb182683ba9eba4b21b1b5428095bed9931ec402f5cbdb94f62e1cef2178463",
+    "clay_0-5cm_mean/tileSG-009-023/tileSG-009-023_1-1.tif": "0a386ba54fa9ae4746c2647d9c146fa0a8ee0d212ab60d0a7a0f0859230cf076",
+    "clay_0-5cm_mean/tileSG-009-024/tileSG-009-024_2-2.tif": "00424fa13370cd8a7b90ec1aa3f0160f25392de4f335e86dc9850e324170f8bf",
+    "clay_0-5cm_mean/tileSG-009-024/tileSG-009-024_3-3.tif": "9dce58cfca4d9d4fe7518229c2783624a63dafb939a6f88fe0aa41dac3570b06",
+    "clay_0-5cm_mean/tileSG-010-019/tileSG-010-019_1-3.tif": "99117f21e89ae6177ccfc0625a5be62f756be2de19f0bf78e661bf3eac214338",
+    "clay_0-5cm_mean/tileSG-010-019/tileSG-010-019_3-4.tif": "e53e44743adbf93b58ce9b9fdc478efbba3372617aa700ef1115cd438a68cf5b",
+    "clay_0-5cm_mean/tileSG-010-021/tileSG-010-021_1-3.tif": "e4e7bf7304aa9649570eb315636180e19253a2ac39436653b4e4f3fae11a8ff1",
+    "clay_0-5cm_mean/tileSG-010-021/tileSG-010-021_1-4.tif": "442f14b6b14a3c0b75d318d06e897e634be2d7fc0b09e145559be6945121a84a",
+    "clay_0-5cm_mean/tileSG-010-021/tileSG-010-021_2-3.tif": "8b8ff56cf4a5040c124c565b25090d3f9398bf680a4078dca4fd88a405452a6a",
+    "clay_0-5cm_mean/tileSG-010-022/tileSG-010-022_1-2.tif": "680744950219dfcdc1d9cab8c7cc6982766778674ba2b5cbeb2721d5176f2635",
+    "clay_0-5cm_mean/tileSG-010-024/tileSG-010-024_2-2.tif": "af28a06cdd30d578a916323abb2d67179973ed4aa020d30d10dcc839512cc7d1"
+  }
+}
