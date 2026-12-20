@@ -1,3 +1,21 @@
+# Independent wheat comparison · 2026-12-20
+Scope: knowledge/procedural/reference_map_scoring.md, execution/wheat_fields.py, execution/wheat_blind.py, execution/wheat_score.py, tests/test_wheat_blind.py, docs/evidence/wheat-blind/, evidence/wheat-blind/. Scratch .tmp/disposable/wheat-blind-20261220/. No private credentials, push, publication or live formula changes.
+
+- [x] Confirm reference labels originate in independent field records.
+- [x] Verify new study areas are disjoint from prior Atlas test areas.
+- [x] Freeze site selection before retrieving reflectance.
+- [x] Freeze date selection before retrieving reflectance.
+- [x] Freeze evaluation rules before retrieving reflectance.
+- [x] Preserve predictions without crop labels before the outcome join.
+- [x] Compare simplified CCTTI, NDVI, SAVI and MSAVI2 on identical observations.
+- [x] Keep repeated spring dates at a site together for uncertainty.
+- [x] Document excluded locations and observations.
+- [x] Quantify single-field sensitivity separately from the primary analysis.
+- [x] Verify replay from derived inputs offline.
+- [x] Preserve raw captures privately.
+- [x] Run regression tests.
+- [x] Obtain independent verification.
+
 # Predicting the CCTTI advantage · 2026-12-20
 Scope: knowledge/procedural/reference_map_scoring.md, execution/cctti_predict.py, tests/test_cctti_predict.py, docs/evidence/cctti-predict/, evidence/cctti-predict/. Scratch .tmp/disposable/cctti-predict-20261220/. No credentials, push, publication or operational change.
 

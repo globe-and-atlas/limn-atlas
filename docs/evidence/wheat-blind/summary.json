@@ -1,0 +1,482 @@
+{
+  "sites": 8,
+  "overall": {
+    "n": 24,
+    "simultaneous": 2,
+    "ceiling": 9,
+    "auc": {
+      "simple": 0.9015210733933327,
+      "ndvi": 0.9009634721735478,
+      "savi": 0.8822130580701487,
+      "msavi2": 0.8805557166135932
+    },
+    "ndvi": {
+      "gain": 0.0005576012197849959,
+      "positive": 3,
+      "wins": 2,
+      "ties": 21,
+      "losses": 1,
+      "interval": [
+        -0.003950371011368031,
+        0.007724252491694334
+      ],
+      "leave_one_out": [
+        -0.0020082441086055032,
+        0.0015601082969562022
+      ]
+    },
+    "savi": {
+      "gain": 0.019308015323184092,
+      "positive": 15,
+      "wins": 9,
+      "ties": 13,
+      "losses": 2,
+      "interval": [
+        0.003970478115824655,
+        0.04287888483456408
+      ],
+      "leave_one_out": [
+        0.010955192115384994,
+        0.023140635398389255
+      ]
+    },
+    "msavi2": {
+      "gain": 0.02096535677973956,
+      "positive": 15,
+      "wins": 11,
+      "ties": 11,
+      "losses": 2,
+      "interval": [
+        0.004648354042326977,
+        0.046836828783658864
+      ],
+      "leave_one_out": [
+        0.011866681368833119,
+        0.02509281192945845
+      ]
+    }
+  },
+  "windows": {
+    "early": {
+      "n": 8,
+      "simultaneous": 1,
+      "ceiling": 5,
+      "auc": {
+        "simple": 0.9807724668019311,
+        "ndvi": 0.9776833390621175,
+        "savi": 0.9748975206408843,
+        "msavi2": 0.9730585736799862
+      },
+      "ndvi": {
+        "gain": 0.0030891277398135686,
+        "positive": 2,
+        "wins": 1,
+        "ties": 7,
+        "losses": 0
+      },
+      "savi": {
+        "gain": 0.005874946161046654,
+        "positive": 3,
+        "wins": 1,
+        "ties": 6,
+        "losses": 1
+      },
+      "msavi2": {
+        "gain": 0.007713893121944829,
+        "positive": 3,
+        "wins": 1,
+        "ties": 6,
+        "losses": 1
+      }
+    },
+    "middle": {
+      "n": 8,
+      "simultaneous": 1,
+      "ceiling": 4,
+      "auc": {
+        "simple": 0.9602075299822259,
+        "ndvi": 0.9611393579386536,
+        "savi": 0.9460222814839496,
+        "msavi2": 0.9437802571694702
+      },
+      "ndvi": {
+        "gain": -0.0009318279564275722,
+        "positive": 1,
+        "wins": 1,
+        "ties": 6,
+        "losses": 1
+      },
+      "savi": {
+        "gain": 0.014185248498276404,
+        "positive": 5,
+        "wins": 1,
+        "ties": 7,
+        "losses": 0
+      },
+      "msavi2": {
+        "gain": 0.01642727281275573,
+        "positive": 5,
+        "wins": 3,
+        "ties": 5,
+        "losses": 0
+      }
+    },
+    "late": {
+      "n": 8,
+      "simultaneous": 0,
+      "ceiling": 0,
+      "auc": {
+        "simple": 0.7635832233958415,
+        "ndvi": 0.7640677195198724,
+        "savi": 0.7257193720856122,
+        "msavi2": 0.7248283189913234
+      },
+      "ndvi": {
+        "gain": -0.0004844961240310086,
+        "positive": 0,
+        "wins": 0,
+        "ties": 8,
+        "losses": 0
+      },
+      "savi": {
+        "gain": 0.037863851310229214,
+        "positive": 7,
+        "wins": 7,
+        "ties": 0,
+        "losses": 1
+      },
+      "msavi2": {
+        "gain": 0.03875490440451811,
+        "positive": 7,
+        "wins": 7,
+        "ties": 0,
+        "losses": 1
+      }
+    }
+  },
+  "by_site": {
+    "Q01": {
+      "n": 3,
+      "simultaneous": 0,
+      "ceiling": 2,
+      "auc": {
+        "simple": 0.9268292682926829,
+        "ndvi": 0.9266260162601626,
+        "savi": 0.934349593495935,
+        "msavi2": 0.9347560975609756
+      },
+      "ndvi": {
+        "gain": 0.0002032520325203254,
+        "positive": 1,
+        "wins": 0,
+        "ties": 3,
+        "losses": 0
+      },
+      "savi": {
+        "gain": -0.007520325203252039,
+        "positive": 1,
+        "wins": 0,
+        "ties": 2,
+        "losses": 1
+      },
+      "msavi2": {
+        "gain": -0.00792682926829269,
+        "positive": 1,
+        "wins": 0,
+        "ties": 2,
+        "losses": 1
+      }
+    },
+    "Q02": {
+      "n": 3,
+      "simultaneous": 0,
+      "ceiling": 0,
+      "auc": {
+        "simple": 0.8354497354497354,
+        "ndvi": 0.8412698412698413,
+        "savi": 0.8306878306878307,
+        "msavi2": 0.8291005291005291
+      },
+      "ndvi": {
+        "gain": -0.0058201058201058364,
+        "positive": 0,
+        "wins": 0,
+        "ties": 3,
+        "losses": 0
+      },
+      "savi": {
+        "gain": 0.004761904761904782,
+        "positive": 2,
+        "wins": 1,
+        "ties": 1,
+        "losses": 1
+      },
+      "msavi2": {
+        "gain": 0.006349206349206364,
+        "positive": 2,
+        "wins": 2,
+        "ties": 0,
+        "losses": 1
+      }
+    },
+    "Q05": {
+      "n": 3,
+      "simultaneous": 0,
+      "ceiling": 2,
+      "auc": {
+        "simple": 0.9421487603305785,
+        "ndvi": 0.9421487603305785,
+        "savi": 0.9207988980716254,
+        "msavi2": 0.9201101928374656
+      },
+      "ndvi": {
+        "gain": 0.0,
+        "positive": 0,
+        "wins": 0,
+        "ties": 3,
+        "losses": 0
+      },
+      "savi": {
+        "gain": 0.02134986225895319,
+        "positive": 2,
+        "wins": 1,
+        "ties": 2,
+        "losses": 0
+      },
+      "msavi2": {
+        "gain": 0.022038567493112986,
+        "positive": 2,
+        "wins": 1,
+        "ties": 2,
+        "losses": 0
+      }
+    },
+    "Q06": {
+      "n": 3,
+      "simultaneous": 2,
+      "ceiling": 0,
+      "auc": {
+        "simple": 0.7952380952380952,
+        "ndvi": 0.7767195767195768,
+        "savi": 0.7174603174603175,
+        "msavi2": 0.7105820105820105
+      },
+      "ndvi": {
+        "gain": 0.01851851851851849,
+        "positive": 2,
+        "wins": 2,
+        "ties": 1,
+        "losses": 0
+      },
+      "savi": {
+        "gain": 0.07777777777777778,
+        "positive": 3,
+        "wins": 3,
+        "ties": 0,
+        "losses": 0
+      },
+      "msavi2": {
+        "gain": 0.08465608465608464,
+        "positive": 3,
+        "wins": 3,
+        "ties": 0,
+        "losses": 0
+      }
+    },
+    "Q08": {
+      "n": 3,
+      "simultaneous": 0,
+      "ceiling": 2,
+      "auc": {
+        "simple": 0.9327830188679246,
+        "ndvi": 0.9335691823899371,
+        "savi": 0.9139150943396226,
+        "msavi2": 0.914308176100629
+      },
+      "ndvi": {
+        "gain": -0.0007861635220125507,
+        "positive": 0,
+        "wins": 0,
+        "ties": 3,
+        "losses": 0
+      },
+      "savi": {
+        "gain": 0.01886792452830192,
+        "positive": 2,
+        "wins": 1,
+        "ties": 2,
+        "losses": 0
+      },
+      "msavi2": {
+        "gain": 0.01847484276729557,
+        "positive": 2,
+        "wins": 2,
+        "ties": 1,
+        "losses": 0
+      }
+    },
+    "Q09": {
+      "n": 3,
+      "simultaneous": 0,
+      "ceiling": 1,
+      "auc": {
+        "simple": 0.9328165374677001,
+        "ndvi": 0.9392764857881136,
+        "savi": 0.9224806201550387,
+        "msavi2": 0.9181739879414298
+      },
+      "ndvi": {
+        "gain": -0.0064599483204134485,
+        "positive": 0,
+        "wins": 0,
+        "ties": 2,
+        "losses": 1
+      },
+      "savi": {
+        "gain": 0.01033591731266148,
+        "positive": 1,
+        "wins": 1,
+        "ties": 2,
+        "losses": 0
+      },
+      "msavi2": {
+        "gain": 0.014642549526270457,
+        "positive": 1,
+        "wins": 1,
+        "ties": 2,
+        "losses": 0
+      }
+    },
+    "Q10": {
+      "n": 3,
+      "simultaneous": 0,
+      "ceiling": 0,
+      "auc": {
+        "simple": 0.9056152927120668,
+        "ndvi": 0.906810035842294,
+        "savi": 0.8918757467144564,
+        "msavi2": 0.8912783751493429
+      },
+      "ndvi": {
+        "gain": -0.0011947431302270124,
+        "positive": 0,
+        "wins": 0,
+        "ties": 3,
+        "losses": 0
+      },
+      "savi": {
+        "gain": 0.013739545997610477,
+        "positive": 3,
+        "wins": 1,
+        "ties": 2,
+        "losses": 0
+      },
+      "msavi2": {
+        "gain": 0.014336917562724002,
+        "positive": 3,
+        "wins": 1,
+        "ties": 2,
+        "losses": 0
+      }
+    },
+    "Q11": {
+      "n": 3,
+      "simultaneous": 0,
+      "ceiling": 2,
+      "auc": {
+        "simple": 0.9412878787878788,
+        "ndvi": 0.9412878787878788,
+        "savi": 0.9261363636363636,
+        "msavi2": 0.9261363636363636
+      },
+      "ndvi": {
+        "gain": 0.0,
+        "positive": 0,
+        "wins": 0,
+        "ties": 3,
+        "losses": 0
+      },
+      "savi": {
+        "gain": 0.015151515151515138,
+        "positive": 1,
+        "wins": 1,
+        "ties": 2,
+        "losses": 0
+      },
+      "msavi2": {
+        "gain": 0.015151515151515138,
+        "positive": 1,
+        "wins": 1,
+        "ties": 2,
+        "losses": 0
+      }
+    }
+  },
+  "two_dates": {
+    "n": 4,
+    "simultaneous": 0,
+    "ceiling": 3,
+    "auc": {
+      "simple": 0.9832535885167464,
+      "ndvi": 0.9832535885167464,
+      "savi": 0.9736842105263157,
+      "msavi2": 0.9733851674641147
+    },
+    "ndvi": {
+      "gain": 0.0,
+      "positive": 0,
+      "wins": 0,
+      "ties": 4,
+      "losses": 0
+    },
+    "savi": {
+      "gain": 0.009569377990430616,
+      "positive": 1,
+      "wins": 1,
+      "ties": 3,
+      "losses": 0
+    },
+    "msavi2": {
+      "gain": 0.009868421052631582,
+      "positive": 1,
+      "wins": 1,
+      "ties": 3,
+      "losses": 0
+    }
+  },
+  "one_date": {
+    "n": 1,
+    "simultaneous": 0,
+    "ceiling": 0,
+    "auc": {
+      "simple": 0.95,
+      "ndvi": 0.95,
+      "savi": 0.9339285714285714,
+      "msavi2": 0.9339285714285714
+    },
+    "ndvi": {
+      "gain": 0.0,
+      "positive": 0,
+      "wins": 0,
+      "ties": 1,
+      "losses": 0
+    },
+    "savi": {
+      "gain": 0.016071428571428514,
+      "positive": 1,
+      "wins": 1,
+      "ties": 0,
+      "losses": 0
+    },
+    "msavi2": {
+      "gain": 0.016071428571428514,
+      "positive": 1,
+      "wins": 1,
+      "ties": 0,
+      "losses": 0
+    }
+  },
+  "consistent": false,
+  "practical": false,
+  "interval_pct": 98.33333333333333
+}

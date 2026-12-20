@@ -1,0 +1,12 @@
+site,start_winter,start_spring,winter,spring,lost,common_pixels,missing,status
+Q01,41,41,40,41,1,4391,,primary
+Q02,31,43,30,42,2,7744,,primary
+Q03,31,37,31,37,0,8660,late,incomplete dates
+Q04,26,51,22,38,17,6524,middle,incomplete dates
+Q05,22,22,22,22,0,7186,,primary
+Q06,21,30,21,30,0,3373,,primary
+Q07,20,72,20,28,44,3817,early late,incomplete dates
+Q08,19,54,16,53,4,6492,,primary
+Q09,18,48,18,43,5,6451,,primary
+Q10,18,31,18,31,0,7353,,primary
+Q11,22,17,22,16,1,5939,,primary

@@ -24,6 +24,10 @@ These are exploratory tests, not independent validation. Every record stays belo
 
 These examples reproduce three distinct effects. A lower bound creates ties, a gate suppresses otherwise informative observations, and multiplication changes the ranking differently depending on other terms. They do not justify a universal explanation or a new winning formula. Means are unweighted across sites within each question. AUC and Spearman correlation measure different quantities. Differences are descriptive, with no generalization intervals. The original reference-map verdicts below retain their 0.01 margin.
 
+## Does the Montana wheat result carry over to grower declarations?
+
+The [masked Québec study](wheat-blind/README.md) followed 465 fields across three spring dates at eight new sites. Simplified CCTTI averaged 0.90152 AUC against 0.90096 for NDVI, 0.88221 for SAVI and 0.88056 for MSAVI2. Both wins over all three by more than 0.01 came from one site. The records identify declared wheat season. They do not establish planting day or crop development on an image date.
+
 ## Can we predict when simplified CCTTI will help?
 
 The [prediction study](cctti-predict/README.md) tested a brightness rule across 69 archived images and six new observations. It missed all 15 wins over both soil-adjusted standards. In a separate eight-location pilot, previous winners won 5 of 8 later comparisons versus 2 of 8 at matched locations. Only one of those seven wins also beat NDVI by more than 0.01 AUC.

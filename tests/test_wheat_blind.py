@@ -117,3 +117,44 @@ class MaskedWheatTest(unittest.TestCase):
 
     def test_tied_ranks(self):
         self.assertAlmostEqual(blind.ref.auc(np.array([.5, .75]), np.array([.5, .25])), .875)
+
+    def test_replay_results(self):
+        from xml.etree import ElementTree as ET
+        import plot_wheat_blind
+        scores, fields, result = evaluation.compute()
+        folder = blind.OUT
+        for records, filename in [(scores, 'scores.csv'), (fields, 'fields.csv')]:
+            with (folder / filename).open() as handle:
+                stored = list(csv.DictReader(handle))
+            expected = [{k: ('' if v is None else str(v)) for k, v in r.items()} for r in records]
+            self.assertEqual(expected, stored)
+        self.assertEqual(result, json.loads((folder / 'summary.json').read_text()))
+        chart = plot_wheat_blind.render(scores, fields, result)
+        self.assertEqual(chart, (folder / 'comparisons.svg').read_text())
+        cells = ET.fromstring(chart).findall(".//*[@class='score']")
+        self.assertEqual(len(cells), 99)
+        self.assertEqual(sum(c.text == '–' for c in cells), 3*sum(r['simple'] is None for r in scores))
+        self.assertEqual(len(scores), 33)
+        self.assertEqual(sum(r['winter']+r['spring']+r['lost'] for r in fields), 715)
+
+    def test_changed_key_does_not_score(self):
+        from unittest.mock import patch
+        with patch.object(evaluation, 'replay', return_value=([], {})), patch.object(
+                evaluation, 'sha', return_value='changed'):
+            with self.assertRaisesRegex(ValueError, 'Answer file differs'):
+                evaluation.compute()
+
+    def test_pair_influence(self):
+        import wheat_sensitivity as sensitivity
+        w, s = np.array([.5, .7, .85]), np.array([.4, .5, .9, .95])
+        matrix = sensitivity.pair_credit(w, s)
+        self.assertEqual(matrix[0, 1], .5)
+        expected = [blind.ref.auc(np.delete(w, i), s) for i in range(w.size)]
+        expected.extend(blind.ref.auc(w, np.delete(s, i)) for i in range(s.size))
+        np.testing.assert_array_equal(sensitivity.omit_one(matrix), expected)
+        rows = sensitivity.influence()
+        with (blind.OUT / 'sensitivity.csv').open() as handle:
+            self.assertEqual([{k: str(v) for k, v in r.items()} for r in rows], list(csv.DictReader(handle)))
+        self.assertEqual(len(rows), 24)
+        self.assertEqual([(r['site'], r['stage'], r['deletions_beating_three']) for r in rows
+                          if r['deletions_beating_three']], [('Q06', 'early', 51), ('Q06', 'middle', 49)])

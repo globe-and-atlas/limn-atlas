@@ -20,3 +20,4 @@ docs/evidence/cctti-predict/*.csv -text
 evidence/cctti-predict/**/*.npz binary
 docs/evidence/wheat-blind/* -text
 evidence/wheat-blind/*.npz binary
+evidence/wheat-blind/labels.json -text

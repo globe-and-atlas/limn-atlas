@@ -12,10 +12,13 @@ From the repository root, use Python 3.13 with [the replay packages](../../../re
 ```sh
 python3 -B execution/wheat_blind.py replay
 python3 -B execution/wheat_score.py --out .tmp/disposable/wheat-blind-replay
+python3 -B execution/wheat_sensitivity.py --out .tmp/disposable/wheat-blind-replay
 python3 -B -m unittest discover -s tests -p 'test_wheat_blind.py'
 ```
 
-Compare `scores.csv`, `fields.csv`, `summary.json` and `comparisons.svg` in that output directory with the files here. The [protocol](protocol.md) and [site inventory](sites.json) identify the precommitted reference population. [Scene records](scenes.json) include attempted passes in order, their coverage and quality fractions, selected item identifiers and checksums. [Forecasts](predictions.csv) preserve the four field medians or an exclusion for each field on each acquired date. Missing images have no forecast rows.
+Compare `scores.csv`, `fields.csv`, `summary.json`, `comparisons.svg` and `sensitivity.csv` in that output directory with the files here. The third command is an exploratory follow-up. It enumerates the winter and spring field pairs in each primary comparison and recalculates the AUC differences after removing each field in turn. A critical field is one whose removal prevents a win over all three standards. Counts of critical fields are blank for comparisons without a win.
+
+The [protocol](protocol.md) and [site inventory](sites.json) identify the precommitted reference population. [Scene records](scenes.json) include attempted passes in order, their coverage and quality fractions, selected item identifiers and checksums. [Forecasts](predictions.csv) preserve the four field medians or an exclusion for each field on each acquired date. Missing images have no forecast rows.
 
 The [derived inputs](../../../evidence/wheat-blind/) suffice to reproduce the field scores offline. The point rosters map zero-based row-major offsets on an 800 × 800 grid to zero-based field numbers and pseudonymous IDs. Each date file stores the six band values in 1/10,000 reflectance units and the classification at those same locations, in roster order. The separate `labels.json` maps IDs to the four declared crops. IDs are hashed for compactness. Coordinates still locate parcels. These files do not include client names or individual sowing dates.
 

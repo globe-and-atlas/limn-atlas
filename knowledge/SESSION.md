@@ -1,5 +1,19 @@
 # Session Log
 
+## 2026-12-20 — Independent wheat labels
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: neither planned criterion passed. Keep NDVI as the reference.
+Goal: test simplified CCTTI against three references at new sites over multiple spring dates using independent records.
+Status: complete locally. No publication or live change. See docs/evidence/wheat-blind/README.md. Commit 17348b6 froze the plan and roster before scene search. FADQ 2021 client declarations provide wheat season and parcel boundaries. An independent reconstruction matched 715 fields and 76,547 centers at 11 sites, at least 656 km from the earlier locations.
+- Commit c697047 sealed 1,816 prediction rows before opening the key. 29 of 33 windows qualified. Eight complete sites with 465 fields gave two wins in 24 comparisons, both Q06. The gain over NDVI was +0.00056 with an interval from −0.00395 to +0.00772. Exploratory single-field removal left 51/51 April wins and 49/51 May wins at Q06. Neither index ranked winter wheat above spring wheat reliably there in June.
+- A separate AI reconstruction verified the full-scene inputs against sampled arrays, 6,796 field scores, 116 AUCs, intervals, figure and sensitivity table. All five outputs reproduced byte for byte. 113 Python tests and the npm suite passed. Live catalog order and upstream resampling were not independently repeated.
+- Retained 34 verified originals (369.2 MiB) under ignored evidence/originals-wheat-20261220/. Removed 421,962,270 bytes of duplicates, reader and inspection outputs under .tmp/disposable/wheat-blind-20261220/. Only its cleanup marker remains.
+
+S.D.G.: Atlas readers can compare three dates on the same declared fields and see exactly how much the soil term contributes.
+Feynman gap: The declarations do not tell us when the crops emerged or whether the two Q06 wins recur in another season.
+
 ## 2026-12-20 — Can we predict the CCTTI advantage?
 Agent: OpenAI Codex
 Handoff-from: OpenAI Codex
@@ -516,3 +530,6 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-20 14:04 — commit: Record 71 image-only predictions before testing the archived comparisons | docs/evidence/cctti-predict/archive-predictions.json,execution/cctti_predict.py
 - 2026-12-20 14:07 — commit: Freeze the six 2022 and 2023 return predictions before testing the new images | docs/evidence/cctti-predict/return-predictions.json,evidence/cctti-predict/land/2022-CON.npz,evidence/cctti-predict/land/2022-LEW.npz,evidence/cctti-predict/land/2022-LIM.npz,evidence/cctti-predict/land/2023-CON.npz
 - 2026-12-20 14:08 — commit: Freeze predictions from 2021 site history for a separate eight-site pilot | docs/evidence/cctti-predict/history-plan.md
+- 2026-12-20 14:19 — commit: Test CCTTI predictions and explain Montana and Colorado results | .gitattributes,docs/evidence/README.md,docs/evidence/cctti-predict/README.md,docs/evidence/cctti-predict/cases.csv,docs/evidence/cctti-predict/cases.svg
+- 2026-12-20 15:44 — commit: Freeze the Québec declared wheat test and anonymous field locations before scene search | .gitattributes,docs/evidence/wheat-blind/protocol.md,docs/evidence/wheat-blind/sites.json,evidence/wheat-blind/Q01-points.npz,evidence/wheat-blind/Q02-points.npz
+- 2026-12-20 15:57 — commit: Seal unlabeled parcel forecasts before joining the Quebec crop key | docs/evidence/wheat-blind/predictions.csv,docs/evidence/wheat-blind/replay.md,docs/evidence/wheat-blind/scenes.json,evidence/wheat-blind/Q01-early.npz,evidence/wheat-blind/Q01-late.npz
