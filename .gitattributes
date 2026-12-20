@@ -27,3 +27,6 @@ evidence/q06/*.json -text
 docs/evidence/two-date/* -text
 evidence/two-date/*.npz binary
 evidence/two-date/answers.json -text
+docs/evidence/wheat-timing/* -text
+evidence/wheat-timing/*.npz binary
+evidence/wheat-timing/*.json -text
