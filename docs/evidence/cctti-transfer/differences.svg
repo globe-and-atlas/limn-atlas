@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="624" viewBox="0 0 990 624"
+ font-family="Arial, sans-serif" font-size="15" fill="#193142" role="img" aria-labelledby="title desc">
+<title id="title">Change in AUC after adding the soil adjustment to NDVI</title>
+<desc id="desc">Differences by site for spring 2022 and spring 2023. The shaded region marks ties.</desc>
+<rect width="990" height="624" fill="#fff"/>
+<text x="24" y="37" font-size="23" font-weight="bold">How much did the soil adjustment change the ranking?</text>
+<text x="24" y="65">AUC difference from NDVI   ·   Positive values favor the adjustment. The shaded band marks practical ties.</text>
+<rect x="255" y="112" width="244" height="456" fill="#e9eef1"/>
+<path d="M255 112v456" stroke="#c7d1d7"/><text x="255" y="101" text-anchor="middle">-0.01</text>
+<path d="M377 112v456" stroke="#566e7c"/><text x="377" y="101" text-anchor="middle">0</text>
+<path d="M499 112v456" stroke="#c7d1d7"/><text x="499" y="101" text-anchor="middle">+0.01</text>
+<path d="M621 112v456" stroke="#c7d1d7"/><text x="621" y="101" text-anchor="middle">+0.02</text>
+<path d="M743 112v456" stroke="#c7d1d7"/><text x="743" y="101" text-anchor="middle">+0.03</text>
+<text x="860" y="101" text-anchor="end" font-weight="bold" fill="#005c67">2022</text>
+<text x="960" y="101" text-anchor="end" font-weight="bold" fill="#9d4817">2023</text>
+<text x="24" y="136">Texas Panhandle TX</text><path d="M24 150H966" stroke="#dae3e7"/>
+<path d="M377 126H741.66" stroke="#005c67" stroke-width="2"/>
+<circle cx="741.66" cy="126" r="4" fill="#005c67"/>
+<text x="860" y="136" fill="#005c67" text-anchor="end">+0.02989</text>
+<path d="M377 136H258.65" stroke="#9d4817" stroke-width="2"/>
+<circle cx="258.65" cy="136" r="4" fill="#9d4817"/>
+<text x="960" y="136" fill="#9d4817" text-anchor="end">-0.00970</text>
+<text x="24" y="174">North central Montana MT</text><path d="M24 188H966" stroke="#dae3e7"/>
+<path d="M377 164H606.56" stroke="#005c67" stroke-width="2"/>
+<circle cx="606.56" cy="164" r="4" fill="#005c67"/>
+<text x="860" y="174" fill="#005c67" text-anchor="end">+0.01882</text>
+<path d="M377 174H408.78" stroke="#9d4817" stroke-width="2"/>
+<circle cx="408.78" cy="174" r="4" fill="#9d4817"/>
+<text x="960" y="174" fill="#9d4817" text-anchor="end">+0.00261</text>
+<text x="24" y="212">Central South Dakota SD</text><path d="M24 226H966" stroke="#dae3e7"/>
+<path d="M377 202H468.41" stroke="#005c67" stroke-width="2"/>
+<circle cx="468.41" cy="202" r="4" fill="#005c67"/>
+<text x="860" y="212" fill="#005c67" text-anchor="end">+0.00749</text>
+<path d="M377 212H415.43" stroke="#9d4817" stroke-width="2"/>
+<circle cx="415.43" cy="212" r="4" fill="#9d4817"/>
+<text x="960" y="212" fill="#9d4817" text-anchor="end">+0.00315</text>
+<text x="24" y="250">Missouri Bootheel MO</text><path d="M24 264H966" stroke="#dae3e7"/>
+<path d="M377 240H412.03" stroke="#005c67" stroke-width="2"/>
+<circle cx="412.03" cy="240" r="4" fill="#005c67"/>
+<text x="860" y="250" fill="#005c67" text-anchor="end">+0.00287</text>
+<path d="M377 250H377.39" stroke="#9d4817" stroke-width="2"/>
+<circle cx="377.39" cy="250" r="4" fill="#9d4817"/>
+<text x="960" y="250" fill="#9d4817" text-anchor="end">+0.00003</text>
+<text x="24" y="288">South central Nebraska NE</text><path d="M24 302H966" stroke="#dae3e7"/>
+<path d="M377 278H408.89" stroke="#005c67" stroke-width="2"/>
+<circle cx="408.89" cy="278" r="4" fill="#005c67"/>
+<text x="860" y="288" fill="#005c67" text-anchor="end">+0.00261</text>
+<path d="M377 288H440.11" stroke="#9d4817" stroke-width="2"/>
+<circle cx="440.11" cy="288" r="4" fill="#9d4817"/>
+<text x="960" y="288" fill="#9d4817" text-anchor="end">+0.00517</text>
+<text x="24" y="326">Enid OK</text><path d="M24 340H966" stroke="#dae3e7"/>
+<path d="M377 316H389.91" stroke="#005c67" stroke-width="2"/>
+<circle cx="389.91" cy="316" r="4" fill="#005c67"/>
+<text x="860" y="326" fill="#005c67" text-anchor="end">+0.00106</text>
+<path d="M377 326H394.75" stroke="#9d4817" stroke-width="2"/>
+<circle cx="394.75" cy="326" r="4" fill="#9d4817"/>
+<text x="960" y="326" fill="#9d4817" text-anchor="end">+0.00145</text>
+<text x="24" y="364">Eastern Colorado CO</text><path d="M24 378H966" stroke="#dae3e7"/>
+<path d="M377 354H386.79" stroke="#005c67" stroke-width="2"/>
+<circle cx="386.79" cy="354" r="4" fill="#005c67"/>
+<text x="860" y="364" fill="#005c67" text-anchor="end">+0.00080</text>
+<path d="M377 364H460.41" stroke="#9d4817" stroke-width="2"/>
+<circle cx="460.41" cy="364" r="4" fill="#9d4817"/>
+<text x="960" y="364" fill="#9d4817" text-anchor="end">+0.00684</text>
+<text x="24" y="402">Hopkinsville KY</text><path d="M24 416H966" stroke="#dae3e7"/>
+<path d="M377 392H380.28" stroke="#005c67" stroke-width="2"/>
+<circle cx="380.28" cy="392" r="4" fill="#005c67"/>
+<text x="860" y="402" fill="#005c67" text-anchor="end">+0.00027</text>
+<path d="M377 402H376.87" stroke="#9d4817" stroke-width="2"/>
+<circle cx="376.87" cy="402" r="4" fill="#9d4817"/>
+<text x="960" y="402" fill="#9d4817" text-anchor="end">-0.00001</text>
+<text x="24" y="440">Thumb MI</text><path d="M24 454H966" stroke="#dae3e7"/>
+<path d="M377 430H379.98" stroke="#005c67" stroke-width="2"/>
+<circle cx="379.98" cy="430" r="4" fill="#005c67"/>
+<text x="860" y="440" fill="#005c67" text-anchor="end">+0.00024</text>
+<path d="M377 440H381.85" stroke="#9d4817" stroke-width="2"/>
+<circle cx="381.85" cy="440" r="4" fill="#9d4817"/>
+<text x="960" y="440" fill="#9d4817" text-anchor="end">+0.00040</text>
+<text x="24" y="478">Eastern Shore MD</text><path d="M24 492H966" stroke="#dae3e7"/>
+<path d="M377 468H374.00" stroke="#005c67" stroke-width="2"/>
+<circle cx="374.00" cy="468" r="4" fill="#005c67"/>
+<text x="860" y="478" fill="#005c67" text-anchor="end">-0.00025</text>
+<path d="M377 478H377.10" stroke="#9d4817" stroke-width="2"/>
+<circle cx="377.10" cy="478" r="4" fill="#9d4817"/>
+<text x="960" y="478" fill="#9d4817" text-anchor="end">+0.00001</text>
+<text x="24" y="516">Northwest Ohio OH</text><path d="M24 530H966" stroke="#dae3e7"/>
+<path d="M377 506H341.52" stroke="#005c67" stroke-width="2"/>
+<circle cx="341.52" cy="506" r="4" fill="#005c67"/>
+<text x="860" y="516" fill="#005c67" text-anchor="end">-0.00291</text>
+<path d="M377 516H372.39" stroke="#9d4817" stroke-width="2"/>
+<circle cx="372.39" cy="516" r="4" fill="#9d4817"/>
+<text x="960" y="516" fill="#9d4817" text-anchor="end">-0.00038</text>
+<text x="24" y="554">Pendleton OR</text><path d="M24 568H966" stroke="#dae3e7"/>
+<text x="860" y="554" fill="#005c67" text-anchor="end">—</text>
+<path d="M377 554H393.71" stroke="#9d4817" stroke-width="2"/>
+<circle cx="393.71" cy="554" r="4" fill="#9d4817"/>
+<text x="960" y="554" fill="#9d4817" text-anchor="end">+0.00137</text>
+<text x="24" y="603">Pendleton had no qualifying 2022 scene. Labels come from annual crop maps, with one image per eligible site and year.</text></svg>

@@ -1,5 +1,18 @@
 # Session Log
 
+## 2026-12-20 — CCTTI spatial transfer
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: pending
+Goal: test the exact soil-only branch on unseen locations versus NDVI.
+Status: verified locally. c58d529 froze the protocol before acquisition. See docs/evidence/cctti-transfer/README.md for the figure, paired scores and offline replay. No push or change to the live formula.
+- Spring 2022 mean AUC difference +0.00554, 2 practical wins in 11. Spring 2023 +0.00091, 0 in 12. Only the first interval clears zero. Keep NDVI as the default. Texas and Montana contributed 80% of the 2022 net improvement.
+- Independent AI review reproduced 23 paired scores, checked the excluded Oregon passes and verified the figure. 58 Python tests with Shapely and 5 JS tests passed. Retained 72 verified files in ignored evidence/originals-cctti-20261220/ (277 MiB). Cleared duplicate scratch in .tmp/disposable/cctti-transfer-20261220/.
+
+S.D.G.: Atlas readers can check the soil adjustment on unseen locations before deciding whether to adopt it.
+Feynman gap: Annual crop labels cannot establish actual green cover or termination on the acquisition date.
+
 ## 2026-12-20 — Preserve and replay Atlas evidence
 Agent: OpenAI Codex
 Handoff-from: Claude Code CLI
@@ -448,3 +461,5 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-17 13:19 — commit: feat: score HSAI, TFIDI and PCADI on reference maps and withdraw TFIDI | README.md,atlas.html,docs/evidence/README.md,docs/evidence/reference-maps-rules.md,docs/evidence/reference-maps.csv
 - 2026-12-17 13:44 — commit: data: score PCADI on asphalt-only pavement (round 3, inconclusive) | docs/evidence/README.md,docs/evidence/reference-maps-rules.md,docs/evidence/reference-maps.csv,execution/score_reference_maps.py,knowledge/SESSION.md
 - 2026-12-20 11:57 — commit: Reproduce Atlas results offline and publish seven matched component studies | .gitattributes,.github/workflows/ci.yml,.gitignore,README.md,docs/evidence/README.md
+- 2026-12-20 11:59 — commit: Record verified Atlas replay and public deployment | knowledge/SESSION.md,task.md
+- 2026-12-20 12:03 — commit: Freeze 12 unseen CCTTI sites and paired transfer criteria before scoring | docs/evidence/cctti-transfer/protocol.md

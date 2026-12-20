@@ -3,12 +3,12 @@
 | File | Type | Summary |
 |------|------|---------|
 | [context.md](context.md) | domain | 2026-12-20 · Project identity and current offline scope |
-| [SESSION.md](SESSION.md) | log | 2026-12-20 · Replay and publication handoff |
+| [SESSION.md](SESSION.md) | log | 2026-12-20 · CCTTI transfer and earlier replay publication |
 | [DECISIONS.md](DECISIONS.md) | log | 2026-12-20 · Frozen experiments and public derived inputs |
 | [ERRORS.md](ERRORS.md) | log | 2026-12-20 · Replay after gallery withdrawals |
 | [domain/deps.md](domain/deps.md) | domain | 2026-12-20 · Tested numerical and raster packages |
 | [domain/scientific_qc_2026_10_25.md](domain/scientific_qc_2026_10_25.md) | domain | 2026-10-25 full registry and live-overlay scientific QC limits |
-| [procedural/reference_map_scoring.md](procedural/reference_map_scoring.md) | procedural | 2026-12-20 · Reproduce the evidence offline or rerun pinned scenes |
+| [procedural/reference_map_scoring.md](procedural/reference_map_scoring.md) | procedural | 2026-12-20 · Offline replay, scene screening and the CCTTI transfer study |
 | [REFLECTIONS.jsonl](REFLECTIONS.jsonl) | reflection | 2026-12-20 · QC and reproducibility lessons |
 
 Add domain or procedural files as real knowledge emerges.

@@ -1,0 +1,690 @@
+{
+  "2022-CO": {
+    "site": "Eastern Colorado CO",
+    "year": 2022,
+    "lat": 39.3,
+    "lon": -102.48,
+    "window": [
+      "2022-03-15",
+      "2022-04-30"
+    ],
+    "crs": "EPSG:32613",
+    "bounds": [
+      707300.0,
+      4343080.0,
+      727320.0,
+      4363100.0
+    ],
+    "ids": [
+      "S2B_13SFD_20220418_0_L2A",
+      "S2B_14SKJ_20220418_0_L2A",
+      "S2B_13SGD_20220418_0_L2A"
+    ],
+    "rejected": [],
+    "target": 120270,
+    "background": 279411,
+    "valid": 1001925,
+    "bands_sha256": "1297c74c559eb72af2d759fac29c8e08d59e642b115cf848e767ca2370ee8ed7",
+    "cdl_sha256": "834cea2d45247b5aa0205bbf92ed380e405ee82cbee43a78b62582011938663a",
+    "masks_sha256": "4800ce095d33662e8d42dfbb9355064b720a528bff621ff2000a7ad9a28e0f58",
+    "sha256": "fa214ee23ecde73d93a29db336cf3152cec347c9aa5a5ae58e4f011c3683d065"
+  },
+  "2022-KY": {
+    "site": "Hopkinsville KY",
+    "year": 2022,
+    "lat": 36.82,
+    "lon": -87.45,
+    "window": [
+      "2022-03-01",
+      "2022-04-15"
+    ],
+    "crs": "EPSG:32616",
+    "bounds": [
+      449860.0,
+      4064980.0,
+      469880.0,
+      4085000.0
+    ],
+    "ids": [
+      "S2A_16SDF_20220303_0_L2A"
+    ],
+    "rejected": [],
+    "target": 130557,
+    "background": 156950,
+    "valid": 1002001,
+    "bands_sha256": "1f8e32074a3692a6882a3be4a2dc871816efb90dbddf3cca499dcb3fc33c5c13",
+    "cdl_sha256": "a2a18d979c995123fd87cdbb037a54b54aef28872db4304681bffe25be8af8ca",
+    "masks_sha256": "8aa4eb45456dc76de2cb583d70bf106ed0ce3347c587042ac19ba069ba8c7875",
+    "sha256": "20a3c016f1adb1a7a5b682532277c6a2f338e640ad581c76fe4aab412d57da41"
+  },
+  "2022-MD": {
+    "site": "Eastern Shore MD",
+    "year": 2022,
+    "lat": 39.23,
+    "lon": -76.02,
+    "window": [
+      "2022-03-15",
+      "2022-04-30"
+    ],
+    "crs": "EPSG:32618",
+    "bounds": [
+      401960.0,
+      4332780.0,
+      421980.0,
+      4352800.0
+    ],
+    "ids": [
+      "S2A_18SVJ_20220321_1_L2A"
+    ],
+    "rejected": [],
+    "target": 59206,
+    "background": 210584,
+    "valid": 988734,
+    "bands_sha256": "b8f97e0e655e41dac5f28b6fb4c97be3a762f2732b29894f40cfe4205dcf95ff",
+    "cdl_sha256": "4698f6ab9abc8ca0f5fd8beab23b2a844860c261ddf808caca4dfadf8e2d07f8",
+    "masks_sha256": "4d92326adb7ef6eee5949e1588189e38e1a745e5dc7907427ec6e2a449380228",
+    "sha256": "2a7ef61db5fb9eefa5e5a714593511fbbd0ad1a1b83edd12f07390f6d4d34250"
+  },
+  "2022-MI": {
+    "site": "Thumb MI",
+    "year": 2022,
+    "lat": 43.78,
+    "lon": -83.04,
+    "window": [
+      "2022-04-01",
+      "2022-05-15"
+    ],
+    "crs": "EPSG:32617",
+    "bounds": [
+      325840.0,
+      4839460.0,
+      345860.0,
+      4859480.0
+    ],
+    "ids": [
+      "S2A_17TLJ_20220509_0_L2A"
+    ],
+    "rejected": [],
+    "target": 52953,
+    "background": 145985,
+    "valid": 998439,
+    "bands_sha256": "a0c10017776dcf513a5f53042a372068d3daebd51baca0cf6bb1c433c5be7251",
+    "cdl_sha256": "b3e7348f7335f5bbc05340229a46df2e38a7ba21c3b4cf1d738be4ba86f0cd74",
+    "masks_sha256": "b1a015cf8bd5230fab5c0c37bb42b8c8cad49d42177680f2635e51156a5373ea",
+    "sha256": "0bfe73ebf1c6be4e4ec4f82b822a919259691aed7c954e7769e305e56737e820"
+  },
+  "2022-MO": {
+    "site": "Missouri Bootheel MO",
+    "year": 2022,
+    "lat": 36.68,
+    "lon": -89.55,
+    "window": [
+      "2022-03-01",
+      "2022-04-15"
+    ],
+    "crs": "EPSG:32616",
+    "bounds": [
+      262140.0,
+      4052400.0,
+      282160.0,
+      4072420.0
+    ],
+    "ids": [
+      "S2B_15SYA_20220301_0_L2A",
+      "S2B_16SBF_20220301_0_L2A"
+    ],
+    "rejected": [],
+    "target": 13449,
+    "background": 360244,
+    "valid": 1001457,
+    "bands_sha256": "eff4dc865d6f271e3d536c25c636e996b09c649081b8e3cde3bf17b38a38e823",
+    "cdl_sha256": "7ded1e78980960387f31849717e844cce6e1a1f886ec885bc88c8c7baabf310a",
+    "masks_sha256": "a645213bc4408f65187d7ee89a7bec4305fc763b5d67007c8eda79a409c5e120",
+    "sha256": "6379055959cc6aae9fc27b62d64620bff7f578ca58d3440da4bbfe164989376d"
+  },
+  "2022-MT": {
+    "site": "North central Montana MT",
+    "year": 2022,
+    "lat": 48.12,
+    "lon": -110.05,
+    "window": [
+      "2022-04-01",
+      "2022-05-15"
+    ],
+    "crs": "EPSG:32612",
+    "bounds": [
+      560700.0,
+      5320060.0,
+      580720.0,
+      5340080.0
+    ],
+    "ids": [
+      "S2A_12UWU_20220425_0_L2A"
+    ],
+    "rejected": [
+      "('S2B', '20220407') cover 0.74 kept 0.73",
+      "('S2A', '20220402') cover 0.75 kept 0.75",
+      "('S2B', '20220417') cover 0.73 kept 0.00",
+      "('S2A', '20220502') cover 0.73 kept 0.72",
+      "('S2B', '20220510') cover 1.00 kept 0.55"
+    ],
+    "target": 35754,
+    "background": 12253,
+    "valid": 850856,
+    "bands_sha256": "a20d4f1f870e959f591428e6dac40318726e5c295d4b1692dbc946c2d5b7a8dc",
+    "cdl_sha256": "ce20bc0c801e0aefd544fa407c3113c4d5a64d8eee6e9ae42ed2babd5c3d8fd4",
+    "masks_sha256": "55aa2d94e7bc35110f7f25f47f419d9c5af951842987943ea2e054a803f820b7",
+    "sha256": "63de52513583e90e7cfbc973657352903ee776b36068f67d659d5155c3e33b91"
+  },
+  "2022-NE": {
+    "site": "South central Nebraska NE",
+    "year": 2022,
+    "lat": 40.22,
+    "lon": -98.15,
+    "window": [
+      "2022-03-15",
+      "2022-04-30"
+    ],
+    "crs": "EPSG:32614",
+    "bounds": [
+      562320.0,
+      4442520.0,
+      582340.0,
+      4462540.0
+    ],
+    "ids": [
+      "S2B_14TNK_20220402_0_L2A"
+    ],
+    "rejected": [],
+    "target": 13786,
+    "background": 245706,
+    "valid": 996989,
+    "bands_sha256": "f404d08d258aed8a55fe3dd3211f4d10f28faebe7c20189d92c363e244107920",
+    "cdl_sha256": "f0366e06f2ed447f2df9f5841d69714c5ba3b0e78d27ae1912470e32b3c3b235",
+    "masks_sha256": "ef6d305a2b87fea07100102ae481863ded425871428c5ca4aa07c02fb97a0c3d",
+    "sha256": "96e3dc628f328fecee9f506a9ee6153ddd37801e7900984d406f41a39ae4a0af"
+  },
+  "2022-OH": {
+    "site": "Northwest Ohio OH",
+    "year": 2022,
+    "lat": 41.34,
+    "lon": -83.55,
+    "window": [
+      "2022-03-15",
+      "2022-04-30"
+    ],
+    "crs": "EPSG:32617",
+    "bounds": [
+      276620.0,
+      4569620.0,
+      296640.0,
+      4589640.0
+    ],
+    "ids": [
+      "S2A_16TGM_20220320_0_L2A",
+      "S2A_16TGL_20220320_1_L2A"
+    ],
+    "rejected": [],
+    "target": 12110,
+    "background": 339169,
+    "valid": 993979,
+    "bands_sha256": "56c43dbc16479ea676f46fd8811825842fd8216570376268d423fefcfb3d2378",
+    "cdl_sha256": "1b841d59d5782ed2caa3df150487b53c453be73a012a1adb3eef39d359c1ec90",
+    "masks_sha256": "7b453d67306932468e7f52b970ff60047300b3a9c2ab0dbeb10967d72ac3e02b",
+    "sha256": "d009f8d47625c34f58fa4043a4fbe16a2ac3fc90d441d283206eefc079a84854"
+  },
+  "2022-OK": {
+    "site": "Enid OK",
+    "year": 2022,
+    "lat": 36.35,
+    "lon": -97.75,
+    "window": [
+      "2022-03-01",
+      "2022-04-15"
+    ],
+    "crs": "EPSG:32614",
+    "bounds": [
+      602160.0,
+      4013480.0,
+      622180.0,
+      4033500.0
+    ],
+    "ids": [
+      "S2A_14SPF_20220315_0_L2A"
+    ],
+    "rejected": [],
+    "target": 243102,
+    "background": 49068,
+    "valid": 1000946,
+    "bands_sha256": "5c3c1354ca555c0c71d9ed239e3889c3cde98841625efea5c128c2c416aa0595",
+    "cdl_sha256": "64b7aec4a86644d6cc07eb44cefaf32ff8fbce3c8b760bdd003843507d93b90c",
+    "masks_sha256": "106f7535af5a609b4b1a25725a54fa494f2e6fe4448e7632f5f7369982024e36",
+    "sha256": "12a2d2b6bd1e30d888d865216de6a14698f786e504086fe246f8d90290cbdb9c"
+  },
+  "2022-OR": {
+    "site": "Pendleton OR",
+    "year": 2022,
+    "lat": 45.6,
+    "lon": -118.85,
+    "window": [
+      "2022-03-15",
+      "2022-04-30"
+    ],
+    "crs": "EPSG:32611",
+    "bounds": [
+      345720.0,
+      5041260.0,
+      365740.0,
+      5061280.0
+    ],
+    "reason": "No qualifying scene"
+  },
+  "2022-SD": {
+    "site": "Central South Dakota SD",
+    "year": 2022,
+    "lat": 44.12,
+    "lon": -100.02,
+    "window": [
+      "2022-04-01",
+      "2022-05-15"
+    ],
+    "crs": "EPSG:32614",
+    "bounds": [
+      408380.0,
+      4875700.0,
+      428400.0,
+      4895720.0
+    ],
+    "ids": [
+      "S2A_14TMP_20220420_0_L2A"
+    ],
+    "rejected": [
+      "('S2B', '20220418') cover 0.01 kept 0.01",
+      "('S2B', '20220428') cover 0.04 kept 0.04",
+      "('S2A', '20220513') cover 0.04 kept 0.04"
+    ],
+    "target": 19109,
+    "background": 42395,
+    "valid": 946328,
+    "bands_sha256": "6c9042f647696e0ea56675d4994baccf97b859d51b8eee8963cd2950bec56c7d",
+    "cdl_sha256": "904044ce5eb0d61d827bf2142e3da816edffd572cd1d83a6f1fe8a388fb77896",
+    "masks_sha256": "5655e902c7d1aae2a05b7e61b674201c17528ef2858cd9a4ede35395512e5da7",
+    "sha256": "3bc3801439366d8b462966e9123998c5496081821eb20f898aced74f9411f76f"
+  },
+  "2022-TX": {
+    "site": "Texas Panhandle TX",
+    "year": 2022,
+    "lat": 35.05,
+    "lon": -101.95,
+    "window": [
+      "2022-03-01",
+      "2022-04-15"
+    ],
+    "crs": "EPSG:32614",
+    "bounds": [
+      220920.0,
+      3872560.0,
+      240940.0,
+      3892580.0
+    ],
+    "ids": [
+      "S2B_14SKD_20220326_0_L2A"
+    ],
+    "rejected": [],
+    "target": 8368,
+    "background": 30456,
+    "valid": 1001308,
+    "bands_sha256": "49273b036ed63c63be9fae3982f0346f19469a2ccc98f9ff2e885678c7b3747c",
+    "cdl_sha256": "d7f18728a683bb70994118fc473cce5b3f64a2038f6b500ebf5154d3ae0c4324",
+    "masks_sha256": "871d68acdc596a724e93454f2f96b122548fa8f42010fd56cf24d9c36d773c91",
+    "sha256": "f6cffc0bb9668a158c46ed8d6f860e30bfbd14db4fe9c83b3d3f7eb009b705f2"
+  },
+  "2023-CO": {
+    "site": "Eastern Colorado CO",
+    "year": 2023,
+    "lat": 39.3,
+    "lon": -102.48,
+    "window": [
+      "2023-03-15",
+      "2023-04-30"
+    ],
+    "crs": "EPSG:32613",
+    "bounds": [
+      707300.0,
+      4343080.0,
+      727320.0,
+      4363100.0
+    ],
+    "ids": [
+      "S2B_13SGD_20230403_0_L2A"
+    ],
+    "rejected": [],
+    "target": 150057,
+    "background": 244959,
+    "valid": 1001916,
+    "bands_sha256": "dc0f9793a2fbecd64530966228de4be8dc44f41481bcdac80c67f33e2442b626",
+    "cdl_sha256": "f161c93ce34ab90f28879127c59b572c5e088df6b34351f33df333053316a624",
+    "masks_sha256": "eaf61f4b4cd6743b5543e7e398a35d455f749dbbd5635a3c21fada1899f07fee",
+    "sha256": "406798215420ca6ec8dd78a0656c90c46cb762f76cd7117313c9e5a8fe120ec8"
+  },
+  "2023-KY": {
+    "site": "Hopkinsville KY",
+    "year": 2023,
+    "lat": 36.82,
+    "lon": -87.45,
+    "window": [
+      "2023-03-01",
+      "2023-04-15"
+    ],
+    "crs": "EPSG:32616",
+    "bounds": [
+      449860.0,
+      4064980.0,
+      469880.0,
+      4085000.0
+    ],
+    "ids": [
+      "S2B_16SDF_20230402_0_L2A"
+    ],
+    "rejected": [],
+    "target": 152083,
+    "background": 149760,
+    "valid": 998960,
+    "bands_sha256": "c3f331f4a0d41f4b2b06459a01733978ea3816e77bf982014bc6fe395bac95e9",
+    "cdl_sha256": "03e8f4b9ae4621cf73ca5548500cb950aa8d4204587b59a710084297702e1cd7",
+    "masks_sha256": "e3a7df003d3bcc073ceb8ece4129e8de5ce21baba5a8aedcecae103d37fe3265",
+    "sha256": "585fba09cf7fab0c8f36a2dbbdfd52b59cfcfaf3b360a8811d2ec459da2890fa"
+  },
+  "2023-MD": {
+    "site": "Eastern Shore MD",
+    "year": 2023,
+    "lat": 39.23,
+    "lon": -76.02,
+    "window": [
+      "2023-03-15",
+      "2023-04-30"
+    ],
+    "crs": "EPSG:32618",
+    "bounds": [
+      401960.0,
+      4332780.0,
+      421980.0,
+      4352800.0
+    ],
+    "ids": [
+      "S2B_18SUJ_20230410_0_L2A",
+      "S2B_18SVJ_20230410_0_L2A"
+    ],
+    "rejected": [],
+    "target": 39303,
+    "background": 221822,
+    "valid": 974231,
+    "bands_sha256": "6a37abb9e311e4446e0ec5f2a03719ab8db63ee4a32ef5de343ec663844f837b",
+    "cdl_sha256": "eadf012e58a40e722e10ab3ac9fb90f62cf7dd261e2920a5d780a166ae16d22f",
+    "masks_sha256": "34103675070abacc5b1fef77f8a96e534e7856a437b142c8b3dcab1f14571922",
+    "sha256": "b7de0293147aa910ef9549b286b2afc37dab574d8ef12c70eb992eb2d13cefef"
+  },
+  "2023-MI": {
+    "site": "Thumb MI",
+    "year": 2023,
+    "lat": 43.78,
+    "lon": -83.04,
+    "window": [
+      "2023-04-01",
+      "2023-05-15"
+    ],
+    "crs": "EPSG:32617",
+    "bounds": [
+      325840.0,
+      4839460.0,
+      345860.0,
+      4859480.0
+    ],
+    "ids": [
+      "S2B_17TLJ_20230412_0_L2A"
+    ],
+    "rejected": [],
+    "target": 53916,
+    "background": 147158,
+    "valid": 997109,
+    "bands_sha256": "a9d650eab129fd463ed80d010f9094ec3f3b540bb0725854602af9223859c2e5",
+    "cdl_sha256": "0781adb05191e90b894c753e8754efc59b52689684dd89a88ce59d8fabee43d5",
+    "masks_sha256": "0a3e23e99c5c8581a0fa5137a96e74120e80fd3bd90839f27b080eeca45f6b79",
+    "sha256": "c92d82e23c7ebde2c5e2658481bd760b75193e71862f179b17c2abced42f6513"
+  },
+  "2023-MO": {
+    "site": "Missouri Bootheel MO",
+    "year": 2023,
+    "lat": 36.68,
+    "lon": -89.55,
+    "window": [
+      "2023-03-01",
+      "2023-04-15"
+    ],
+    "crs": "EPSG:32616",
+    "bounds": [
+      262140.0,
+      4052400.0,
+      282160.0,
+      4072420.0
+    ],
+    "ids": [
+      "S2B_15SYA_20230326_0_L2A",
+      "S2B_16SBF_20230326_0_L2A"
+    ],
+    "rejected": [],
+    "target": 12563,
+    "background": 294143,
+    "valid": 922255,
+    "bands_sha256": "1e7bfb5996848f8e8502de3d875cb5b84cb9f6c937fb8715f2890ffc82bb9093",
+    "cdl_sha256": "fb046d95d1ff6a3efdca749adf8229e6b0ba80e73c72f58e133b319f92c81ba1",
+    "masks_sha256": "7af17daeed88dabd612dcba81ab4729e4fe1289e91b38c9fa09b9c5c85826c87",
+    "sha256": "dda3aaa73da60b066a4a5663788f510f228796ba2f3c60b60bbac6d3007c7dc7"
+  },
+  "2023-MT": {
+    "site": "North central Montana MT",
+    "year": 2023,
+    "lat": 48.12,
+    "lon": -110.05,
+    "window": [
+      "2023-04-01",
+      "2023-05-15"
+    ],
+    "crs": "EPSG:32612",
+    "bounds": [
+      560700.0,
+      5320060.0,
+      580720.0,
+      5340080.0
+    ],
+    "ids": [
+      "S2B_12UWU_20230515_0_L2A"
+    ],
+    "rejected": [
+      "('S2B', '20230502') cover 0.75 kept 0.74"
+    ],
+    "target": 58568,
+    "background": 22389,
+    "valid": 991381,
+    "bands_sha256": "1be913ebeb42c521ac2033d2937ba0663a6d234dec2b45c3ee6adc94e685744b",
+    "cdl_sha256": "de144053a1249bd91c878df6df3ec36a694ac89784b934e482148cdb13bebbe4",
+    "masks_sha256": "5934da710099ff27969883b2728b9609b4523126503ad885a39f94a170c98570",
+    "sha256": "751c3cbb911f0fec2dfc3ad5f684f48af4ca1a385706e6038d0a64affcdd9400"
+  },
+  "2023-NE": {
+    "site": "South central Nebraska NE",
+    "year": 2023,
+    "lat": 40.22,
+    "lon": -98.15,
+    "window": [
+      "2023-03-15",
+      "2023-04-30"
+    ],
+    "crs": "EPSG:32614",
+    "bounds": [
+      562320.0,
+      4442520.0,
+      582340.0,
+      4462540.0
+    ],
+    "ids": [
+      "S2A_14TNK_20230412_0_L2A"
+    ],
+    "rejected": [],
+    "target": 6341,
+    "background": 227787,
+    "valid": 1001624,
+    "bands_sha256": "a3c15e51eaf1d35ffb053434c3e69e29ac9eeeaefa5ab9bceda6e25665fa1b39",
+    "cdl_sha256": "0f385d64c1d8d41c3b3569d489e7ebda273bbac370cd8e678e91aa0f5b5581ba",
+    "masks_sha256": "457b974f96cf0f7b54acf1443210af5df9a5a89e931ed3082e814e3aea69c05e",
+    "sha256": "9b56b977190bc511ef3a1a664c493f2197ffe19c3dd536174c9c1359cd6131c7"
+  },
+  "2023-OH": {
+    "site": "Northwest Ohio OH",
+    "year": 2023,
+    "lat": 41.34,
+    "lon": -83.55,
+    "window": [
+      "2023-03-15",
+      "2023-04-30"
+    ],
+    "crs": "EPSG:32617",
+    "bounds": [
+      276620.0,
+      4569620.0,
+      296640.0,
+      4589640.0
+    ],
+    "ids": [
+      "S2B_16TGM_20230409_0_L2A",
+      "S2B_17TKF_20230409_0_L2A"
+    ],
+    "rejected": [
+      "('S2B', '20230412') cover 0.27 kept 0.27"
+    ],
+    "target": 28580,
+    "background": 326018,
+    "valid": 998683,
+    "bands_sha256": "e5c5b4504b8612c1b8b5bbe63f2bd1542ab246258fec996ca4798b9913264ed5",
+    "cdl_sha256": "f09f812de2a15faef1c2802c8c01e406ece7b3281320d570a934b5afec81671e",
+    "masks_sha256": "36167f7ab06546d30ef2e60e6f56ec96727fe81dd73015edbdf889d66144bbf5",
+    "sha256": "b5e85f61075905c507e9469503fcd62077ddb5415dcd98d21b8660a4a654417e"
+  },
+  "2023-OK": {
+    "site": "Enid OK",
+    "year": 2023,
+    "lat": 36.35,
+    "lon": -97.75,
+    "window": [
+      "2023-03-01",
+      "2023-04-15"
+    ],
+    "crs": "EPSG:32614",
+    "bounds": [
+      602160.0,
+      4013480.0,
+      622180.0,
+      4033500.0
+    ],
+    "ids": [
+      "S2B_14SNF_20230325_0_L2A",
+      "S2B_14SPF_20230325_0_L2A"
+    ],
+    "rejected": [],
+    "target": 234791,
+    "background": 62893,
+    "valid": 997870,
+    "bands_sha256": "1e05ab2991bd5a7069b4fe65da15d325d4ebc7fd29333ae8629e62897b705f61",
+    "cdl_sha256": "6675c869a475f9d0017fbbf93f049d207257fb4b21d9e250cf269985db35081f",
+    "masks_sha256": "37590727e2e8759429e6a2a49c679217dd750c70f61ac0d3c0d0df4b6f5c3d65",
+    "sha256": "2b7d9a8b287000a78b366c19f3845c78a75a4f8d48154c2fdba2bdbd41697477"
+  },
+  "2023-OR": {
+    "site": "Pendleton OR",
+    "year": 2023,
+    "lat": 45.6,
+    "lon": -118.85,
+    "window": [
+      "2023-03-15",
+      "2023-04-30"
+    ],
+    "crs": "EPSG:32611",
+    "bounds": [
+      345720.0,
+      5041260.0,
+      365740.0,
+      5061280.0
+    ],
+    "ids": [
+      "S2A_11TLL_20230429_0_L2A"
+    ],
+    "rejected": [],
+    "target": 73863,
+    "background": 56957,
+    "valid": 996081,
+    "bands_sha256": "bf76bf6b395d1fcf00268dd36e6358c4ee300466bc1e78f9c4806cae72b61d4f",
+    "cdl_sha256": "ccecda7a4569686097c5b9d474a1b116f20baa2112c072b38f2f61ef12ceac7a",
+    "masks_sha256": "8954ae7abd7d2557b7c7ca1497c1d8f2260ac2a533573a82ec19ac7f4b6dd7ef",
+    "sha256": "b3decfcbaaa2f0797a1cb3b80d7e3e648dcd7b0c57489e2ef96fcc81426c445f"
+  },
+  "2023-SD": {
+    "site": "Central South Dakota SD",
+    "year": 2023,
+    "lat": 44.12,
+    "lon": -100.02,
+    "window": [
+      "2023-04-01",
+      "2023-05-15"
+    ],
+    "crs": "EPSG:32614",
+    "bounds": [
+      408380.0,
+      4875700.0,
+      428400.0,
+      4895720.0
+    ],
+    "ids": [
+      "S2A_14TLP_20230515_0_L2A",
+      "S2A_14TMP_20230515_0_L2A"
+    ],
+    "rejected": [
+      "('S2B', '20230503') cover 0.01 kept 0.01",
+      "('S2B', '20230410') cover 1.00 kept 0.67"
+    ],
+    "target": 29056,
+    "background": 45158,
+    "valid": 999611,
+    "bands_sha256": "fceb3fbdd8451b454552b4788eca62fe51c51b4c65f21d82fbdc6be6ad443ddb",
+    "cdl_sha256": "cf17302941a239e1c33da4d3692822f50f39c08f480cebf4045b58fd1f187787",
+    "masks_sha256": "62792c057d532742e1f9c546935ce60ad95193e68f7acdb64da567c70742bf27",
+    "sha256": "a3296d0a8b0cdaec62dacce4637e5e68234a183679af16f5f596f1952121fc5f"
+  },
+  "2023-TX": {
+    "site": "Texas Panhandle TX",
+    "year": 2023,
+    "lat": 35.05,
+    "lon": -101.95,
+    "window": [
+      "2023-03-01",
+      "2023-04-15"
+    ],
+    "crs": "EPSG:32614",
+    "bounds": [
+      220920.0,
+      3872560.0,
+      240940.0,
+      3892580.0
+    ],
+    "ids": [
+      "S2A_13SGU_20230415_0_L2A"
+    ],
+    "rejected": [],
+    "target": 30765,
+    "background": 13626,
+    "valid": 1001673,
+    "bands_sha256": "49f1329948bcba2863633ac7284edfa9c21081de81d937774d4729478f36c0e7",
+    "cdl_sha256": "7d4e61333783dd82e2a5828deffa3f9aa4b0f33c894aa978d0536ee5719ca423",
+    "masks_sha256": "164d0228bb17846e1d5516f58ed1426739c58ec076f15b33cf74bea0afa274e2",
+    "sha256": "b3e8e50dbf4c72acd310366681903779ec7e70266a492dad11b6d73dfba76f33"
+  }
+}

@@ -24,6 +24,10 @@ These are exploratory tests, not independent validation. Every record stays belo
 
 These examples reproduce three distinct effects. A lower bound creates ties, a gate suppresses otherwise informative observations, and multiplication changes the ranking differently depending on other terms. They do not justify a universal explanation or a new winning formula. Means are unweighted across sites within each question. AUC and Spearman correlation measure different quantities. Differences are descriptive, with no generalization intervals. The original reference-map verdicts below retain their 0.01 margin.
 
+## CCTTI without the threshold at new sites
+
+The [prospective follow-up](cctti-transfer/README.md) tested the soil adjustment alone against NDVI. In spring 2022, mean AUC rose by 0.00554 across 11 new locations. Two cleared the 0.01 margin. In spring 2023, mean AUC rose by 0.00091 across 12 locations. None cleared the margin. Neither year met the practical rule. These comparisons use annual crop classes and leave the displayed CCTTI unchanged.
+
 ## BH-DFSI at six California fires
 
 [`bhdfsi-six-fires.csv`](bhdfsi-six-fires.csv). Each score is an AUC: 0.5 is chance and 1.0 is perfect separation between pixels just inside and just outside the CAL FIRE perimeter, within 250 m.

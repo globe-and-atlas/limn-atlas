@@ -1,3 +1,17 @@
+# CCTTI spatial transfer · 2026-12-20
+Scope: execution/cctti_transfer.py, tests/test_cctti_transfer.py, knowledge/procedural/reference_map_scoring.md, docs/evidence/cctti-transfer/, evidence/cctti-transfer/. Scratch .tmp/disposable/cctti-transfer-20261220/. Local study. No publishing or operational formula change.
+
+- [x] A local protocol commit precedes the first new measurement.
+- [x] Candidate scores match the prior soil-only variant at the three development sites.
+- [x] Each of the 12 predefined locations receives an eligibility record in 2022.
+- [x] Each of the 12 predefined locations receives an eligibility record in 2023.
+- [x] Each scored pair uses identical sample membership.
+- [x] The primary site-weighted difference is reported.
+- [x] The practical verdict uses the frozen margin.
+- [x] The retained measurements support offline verification.
+- [x] Unit tests pass.
+- [x] A fresh reviewer verifies the interpretation.
+
 # Evidence preservation and replication · 2026-12-20
 
 Scope: knowledge/procedural/reference_map_scoring.md, execution/score_reference_maps.py, experiment scripts, gallery, viewer captures, citations. Outputs in evidence/ and docs/evidence/. Scratch .tmp/disposable/atlas-evidence-20261220/. Retain originals outside scheduled cleanup. No credential reads or raw archive publication. Daniel approved pushing verified corrections, replay materials and GitHub description changes.

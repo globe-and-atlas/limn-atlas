@@ -342,7 +342,8 @@ def pass_of(item_id: str) -> tuple[str, str]:
     return parts[0], parts[2]
 
 
-def pick_scene(window: tuple[str, str], crs: str, bounds: tuple, box: list[float]) -> tuple[dict, list[str], list[str]]:
+def pick_scene(window: tuple[str, str], crs: str, bounds: tuple, box: list[float],
+               *, audit: list[dict] | None = None) -> tuple[dict, list[str], list[str]]:
     """Lowest tile cloud first, earlier on a tie; first one covering the frame with 80%+ kept classes."""
     from pystac_client import Client
 
@@ -363,6 +364,8 @@ def pick_scene(window: tuple[str, str], crs: str, bounds: tuple, box: list[float
             part = warp(tile.assets["scl"].href, crs, bounds, nearest=True)
             scl = part if scl.size == 1 else np.where(scl == 0, part, scl)
         cover, kept = float((scl > 0).mean()), float(np.isin(scl, KEEP_SCL).mean())
+        if audit is not None:
+            audit.append(dict(ids=[tile.id for tile in group], coverage=cover, kept=kept))
         if cover >= MIN_COVER and kept >= MIN_CLASS_SHARE:
             bands, used = read_scene(group, crs, bounds)
             return bands, used, rejected
