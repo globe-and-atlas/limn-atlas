@@ -1,0 +1,188 @@
+{
+  "protocol": "b0ea63ae23a929e91f9173e1cc2c995eddea85f49d9109b7555be0b69f63afdd",
+  "frames": {
+    "2022-CON": {
+      "site": "Conrad MT",
+      "code": "CON",
+      "lat": 48.15,
+      "lon": -111.96,
+      "year": 2022,
+      "window": [
+        "2022-04-01",
+        "2022-05-15"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_12UVU_20220515_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.8860051037873216
+        }
+      ],
+      "ids": [
+        "S2A_12UVU_20220515_0_L2A"
+      ],
+      "bands_sha256": "69ea6ded219debe83f2f31519487c99f55d44a5b3eedf45fb43a369ad3cfa4e2",
+      "sample_sha256": "b89ea8643faee790199acf8287d91ec81bab2eb7b9a6e349225f26d90490a199",
+      "land": 35417,
+      "subset": 33527,
+      "q75": 0.21019108593463898,
+      "rho": -0.4897580779485031,
+      "flag": true
+    },
+    "2022-LEW": {
+      "site": "Lewistown MT",
+      "code": "LEW",
+      "lat": 47.16,
+      "lon": -109.52,
+      "year": 2022,
+      "window": [
+        "2022-04-01",
+        "2022-05-15"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_12TWT_20220407_0_L2A",
+            "S2B_12TXT_20220407_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9895089925059956
+        }
+      ],
+      "ids": [
+        "S2B_12TWT_20220407_0_L2A",
+        "S2B_12TXT_20220407_0_L2A"
+      ],
+      "bands_sha256": "b00d3b537e389d37e40cc9e99f6021fa07578ad010c37909a72e7edd5ab29abb",
+      "sample_sha256": "bf823ed556a0d7c130671b6c7b9869d3cc3889647810f2a0ef64f00dcfcd7d0f",
+      "land": 39591,
+      "subset": 37136,
+      "q75": 0.2721608281135559,
+      "rho": -0.11518213091333575,
+      "flag": false
+    },
+    "2022-LIM": {
+      "site": "Limon CO",
+      "code": "LIM",
+      "lat": 39.23,
+      "lon": -103.54,
+      "year": 2022,
+      "window": [
+        "2022-03-15",
+        "2022-04-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_13SFD_20220418_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9999860279580559
+        }
+      ],
+      "ids": [
+        "S2B_13SFD_20220418_0_L2A"
+      ],
+      "bands_sha256": "75efe263e7f730b206f191c71412576c1694aaa5014b31d28a4b5abf72223fa9",
+      "sample_sha256": "57d0237ea872954eb62f3829e552b87e69a01c1d3687b6aa92854636280ecf59",
+      "land": 40000,
+      "subset": 39984,
+      "q75": 0.13819777965545654,
+      "rho": -0.30205057657876455,
+      "flag": true
+    },
+    "2023-CON": {
+      "site": "Conrad MT",
+      "code": "CON",
+      "lat": 48.15,
+      "lon": -111.96,
+      "year": 2023,
+      "window": [
+        "2023-04-01",
+        "2023-05-15"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_12UVU_20230430_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9993582840735687
+        }
+      ],
+      "ids": [
+        "S2A_12UVU_20230430_0_L2A"
+      ],
+      "bands_sha256": "38fcc97fc27741628ec6daf165e714835bc396f7bbdc367d04031a33fcddff0f",
+      "sample_sha256": "7a32cebbb54bada349c1f5710775b7e8cefd5205a7af17db4cd518eb2eeb7516",
+      "land": 39978,
+      "subset": 36580,
+      "q75": 0.24427935481071472,
+      "rho": -0.30960120452640416,
+      "flag": true
+    },
+    "2023-LEW": {
+      "site": "Lewistown MT",
+      "code": "LEW",
+      "lat": 47.16,
+      "lon": -109.52,
+      "year": 2023,
+      "window": [
+        "2023-04-01",
+        "2023-05-15"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_12TXT_20230430_0_L2A",
+            "S2A_12TWT_20230430_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9874541043372213
+        }
+      ],
+      "ids": [
+        "S2A_12TXT_20230430_0_L2A"
+      ],
+      "bands_sha256": "92a4bc61184c9e87265d0cf016e922fb5d4ad644a9e3e6a0f707886b505ca3d0",
+      "sample_sha256": "2bbe8a331f56c5e0221a1e7ffcb17469856eec63f0e2e6cdd75185e82f20437b",
+      "land": 39498,
+      "subset": 26003,
+      "q75": 0.3797566294670105,
+      "rho": -0.12107469495051872,
+      "flag": false
+    },
+    "2023-LIM": {
+      "site": "Limon CO",
+      "code": "LIM",
+      "lat": 39.23,
+      "lon": -103.54,
+      "year": 2023,
+      "window": [
+        "2023-03-15",
+        "2023-04-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_13SFD_20230403_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9999760479280959
+        }
+      ],
+      "ids": [
+        "S2B_13SFD_20230403_0_L2A"
+      ],
+      "bands_sha256": "5118ed9f7e5956a91b5bab76c29f8ba6440c965ba593c3551d62e71addbff5d3",
+      "sample_sha256": "919d3386b2c88a4fa18bfce49720c945b0ca058c6b906b850d535214d42a87e9",
+      "land": 40000,
+      "subset": 39963,
+      "q75": 0.13057783246040344,
+      "rho": -0.14908367753591878,
+      "flag": false
+    }
+  }
+}
