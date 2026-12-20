@@ -1,0 +1,74 @@
+{
+  "2019": {
+    "source": "https://www.fadq.qc.ca/fileadmin/geo4tb/BDPPAD/BDPPAD_V03_2019.zip",
+    "raw_sha256": "70ad4b3308c478ca9cb78a09e1b7ccd245c6c76a52271bb500b7ebc1b914022d",
+    "fields": 57,
+    "pixels": 3833,
+    "sha256": "9d82c3db8e874596a8565f3f349fa4bdff7ff5aab1fb3dab42280567e2e6238a",
+    "label_sha256": "0268ff1232a889e8d7bf1f7a77d2d3a69116abb4e7f4f93bb3a524ac15318481",
+    "soil_assigned": 53
+  },
+  "2020": {
+    "source": "https://www.fadq.qc.ca/fileadmin/geo4tb/BDPPAD/BDPPAD_V03_2020.zip",
+    "raw_sha256": "3d15683e1cbdce030f577582213e8ea8cc30de3f38a35a71d30d8b30cb2eec19",
+    "fields": 54,
+    "pixels": 3784,
+    "sha256": "217a20874a8aebf0a856bbdceb3d296585136386ea0cdb32d9280ca32e6298e6",
+    "label_sha256": "1b8e2bb70ecae9924182ba1ee18031fe03769a8cbfd7801ede82a344693527f6",
+    "soil_assigned": 52
+  },
+  "2021": {
+    "source": "https://www.fadq.qc.ca/fileadmin/geo4tb/BDPPAD/BDPPAD_V03_2021.zip",
+    "raw_sha256": "5d15aa3847009bcbbccdae00de00e20baf96d215ff8c14dcd1ba34494ccb7364",
+    "fields": 51,
+    "pixels": 3373,
+    "sha256": "4e192435f443cc7aae0a48e612a312ddefacec9ccd38b21556737b1c4758c273",
+    "label_sha256": "a1f6d79df29fe14ac14703e1c22999ea44c3d9f2c60cd366befc0e4c9d6932c7",
+    "soil_assigned": 48
+  },
+  "2022": {
+    "source": "https://www.fadq.qc.ca/fileadmin/geo4tb/BDPPAD/BDPPAD_v03_2022.zip",
+    "raw_sha256": "1783504ceec80c5d45f2546a77809c21e9282151b50d140483faa43648086e52",
+    "fields": 25,
+    "pixels": 2972,
+    "sha256": "d2592951034211eb1b3f3588251dedc59be98ccc5a0ef91a3f093acdb341fdc8",
+    "label_sha256": "0b86bd46f3a46953d03ca616c2f14f3d3e86a84662261e76936aed5154dfc280",
+    "soil_assigned": 25
+  },
+  "2023": {
+    "source": "https://www.fadq.qc.ca/fileadmin/geo4tb/BDPPAD/BDPPAD_V03_2023.zip",
+    "raw_sha256": "9258447ac941b23efc78bf582c8555f66d1eb0a732c5949fa2f169697c139f82",
+    "fields": 45,
+    "pixels": 2771,
+    "sha256": "551ffad70ddc4c35e24cbb50a41654faf131bc50c3bd27166c772ad851dabdd0",
+    "label_sha256": "a3137c8f5e53621e23f73af8966dcb773cb997b1ae1f96a8113b51bc6c91129c",
+    "soil_assigned": 43
+  },
+  "2024": {
+    "source": "https://www.fadq.qc.ca/fileadmin/geo4tb/BDPPAD/BDPPAD_V03_2024.zip",
+    "raw_sha256": "2e2ace2c5cef0281512dd76e91fd0531516308e82a7b9456b5a861cf573bceb4",
+    "fields": 18,
+    "pixels": 1444,
+    "sha256": "f14904cc45c775b9314634564ecb7693783ac041d28b90a806d09f0c118a20af",
+    "label_sha256": "282f5771e7647f786c6bf955d0b19ca16b6b4bdbec196819c654207f5392c74d",
+    "soil_assigned": 16
+  },
+  "2025": {
+    "source": "https://www.fadq.qc.ca/fileadmin/geo4tb/BDPPAD/BDPPAD_V03_2025.zip",
+    "raw_sha256": "7efde84231195debce92b4bfc531023d688a56e95f866fae392a34bcca3d607f",
+    "fields": 12,
+    "pixels": 595,
+    "sha256": "f70056f7857c9bb9dd23472b2eceb40cbcde7fc404398d1497ed199a9d460cfb",
+    "label_sha256": "44f1915744631430643ca84d406757d248826dfb0ab286709de134edd6973d01",
+    "soil_assigned": 12
+  },
+  "2026": {
+    "source": "https://www.fadq.qc.ca/fileadmin/geo4tb/BDPPAD/BDPPAD_V03_2026.zip",
+    "raw_sha256": "15457a7b0749fdd810e5115d88763dc7e1441597fdee76f9e376f9c9b90f816d",
+    "fields": 35,
+    "pixels": 1484,
+    "sha256": "63a2a9b4ffee429db57fc92355ca6768e93588c15c1de70940d080a7f12cd53e",
+    "label_sha256": "42f511c7defa678aaf7acadf6fff1e62088cf76c31d80ca435401f47104a92bf",
+    "soil_assigned": 35
+  }
+}
