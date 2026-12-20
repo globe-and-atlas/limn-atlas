@@ -1,0 +1,400 @@
+{
+  "2020-ALT": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_-313128_1286712_-292031_1308124.tif",
+    "sha256": "e7c9f5549f9699defd87dfa669d53222d2012b1cb34235016427a2ba2805bce8",
+    "grid_sha256": "f558cc8f8092859c767224e335ffcf3dd825cd58a10ce3e4bf3e9c02d6ae1320"
+  },
+  "2020-BEL": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_520959_1720317_543206_1742938.tif",
+    "sha256": "546a7942bb4acd1dadb00c535772a4234534070db19e66018a180361995b9a7c",
+    "grid_sha256": "7e8837dd7dc14d53954ef141f0565d4e6c47d202cd62d36ce01b0cafe1777069"
+  },
+  "2020-BOW": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_820076_1568396_842338_1591000.tif",
+    "sha256": "7362bbd508e3e9af842105be6ee76a1eccfc624a6950aef830552b1746a34a47",
+    "grid_sha256": "cdd39fc1a5538d4273d502caac05fd732ca79cd66e66b41065a1209e1aa9fcfc"
+  },
+  "2020-DOV": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_1720330_1957935_1744718_1982619.tif",
+    "sha256": "464d3d95d5dee757e7877062b825cad4c08bc2ed79dcdafae92c96286a2e704c",
+    "grid_sha256": "e7e9df2aed97f8a137479eb74bddcca071d96e90ea0cdc56baa54f6293d20519"
+  },
+  "2020-DYE": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_571196_1456422_593429_1479008.tif",
+    "sha256": "da0abaabfd8fadbe4ee3085ea0eccb55a6cdfb7adbe1441d99ecd1c9167d163a",
+    "grid_sha256": "6486a6196f08b4ae8a0574dfde1577cf7ccb4880636d44ab13e467dc3cf9b1c1"
+  },
+  "2020-FIN": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_1077934_2044274_1101336_2067971.tif",
+    "sha256": "70dc739379585a1875f92e1147d7d45a7106dbcf349c3696d396d0373a514f38",
+    "grid_sha256": "8c46a6156c889fd1ef08683bbc04e729ebe21ff0457f45a9b9e553a67f26f958"
+  },
+  "2020-FOR": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_907741_2058046_929992_2080573.tif",
+    "sha256": "4c0b0bb496735f7af3f51a029b693e5071b793ccabf8613b725a244293b92359",
+    "grid_sha256": "38ae6b91f056f7a55412bec4784058ccbe9ab72c9e2257e66dc26bdacd6875dd"
+  },
+  "2020-GAR": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_-432611_1671883_-411556_1693299.tif",
+    "sha256": "1d6429481d3366a727295d05d6db2e0d5d2e4c8f9993763ac6067df2a9bc6811",
+    "grid_sha256": "a2025032156661013b074ae5375855d677625a4925d273a0eb3547a033d8f5cd"
+  },
+  "2020-GTF": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_-1170249_2821783_-1146622_2845181.tif",
+    "sha256": "6179c48e759e4f752b36acd1080c91107a186b682668c79e801a4902d2d6c172",
+    "grid_sha256": "4daee3970e785f6ae0025c87f9eda287a2ac62d0829fa02b61da3b5044d9b075"
+  },
+  "2020-HAY": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_-312172_1755190_-291110_1776620.tif",
+    "sha256": "1ad1d5ebe25eadcf51d31ad4c1fa51fb3a3f54acf464a7935e1542f411250319",
+    "grid_sha256": "6784819d872e84440da4b60a3faae0d87786dc872955b41a45b8baadaa8a5573"
+  },
+  "2020-JON": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_480176_1417550_501264_1438969.tif",
+    "sha256": "8823968a4d6bd330ddd244faf9f60927a589c29272d7e0868ac14162c83f5374",
+    "grid_sha256": "953fd56874ad080dba13ac0ff4063f8f40dba5c758dad9f91adf259370b2e24c"
+  },
+  "2020-KIN": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_1625239_1509374_1649592_1534014.tif",
+    "sha256": "00f86f7490a046c4f0e9f70d092b079633752c30cecbd308f9043348c92e557b",
+    "grid_sha256": "76d8a889868febe232eedd4d3c4a7ad45882a9481c14d97527d18e3e372ae5ab"
+  },
+  "2020-MCC": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_-404015_1917320_-382959_1938707.tif",
+    "sha256": "7a3be80bbf4a0a6582ad01aefe8021bcbf435e4d40e49e65af37ee6f3d4e5fb8",
+    "grid_sha256": "ff56a21dedc515a9678e43e3d05ba07d69dd2853993a8fe2f4d0b1f3a91ed675"
+  },
+  "2020-MCP": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_-162110_1687130_-141048_1708579.tif",
+    "sha256": "78861d6e5cfd27da465452eb5ca8277900866f16af8ec91d0a7930b837658d7a",
+    "grid_sha256": "2b971292ef2a08ed3a341f232f7d39f1bf09d41ea13f1cd2dccc928584243b22"
+  },
+  "2020-PER": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_-435772_1471205_-414694_1492630.tif",
+    "sha256": "b8caaa898f8258073948fde99eb5c9a60ef2ef62d55474c85728df24bad23804",
+    "grid_sha256": "b10268b62c521220a1b10b38e7d1620531c44d42b0acb7ce19e51ceeddab9857"
+  },
+  "2020-PIR": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_-333197_2408622_-312024_2429872.tif",
+    "sha256": "9c764200b6056064f035dfb48c58f2a7a49a04954611accd40ba5a35f506dd93",
+    "grid_sha256": "f7e833b8e1ada1b4a4468b9940e509efafb75bbfe94c41533cd49b3186ded0ab"
+  },
+  "2020-SAG": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_961831_2312020_985324_2335691.tif",
+    "sha256": "b3c9b356a47598be82991ed59d39ac195171387062636bc137f0702c851384f1",
+    "grid_sha256": "aee0e80ea232c9c52008c99c2cb0a799f1a6d35a34d4bbf0a55cabb5ab4a9ee1"
+  },
+  "2020-SAL": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_1751982_1877656_1776366_1902339.tif",
+    "sha256": "b8fb6dd6c19fb92671078532a79fd64898c0fdb2d189c60e30a4da39b47791c5",
+    "grid_sha256": "cd1aeb4ce73c4e4538337f4934a045c4ba85b522426b2282106dad2ff04c5a0b"
+  },
+  "2020-SID": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_-591012_2036970_-568702_2059583.tif",
+    "sha256": "20fb4e2b38daa9c6f30e1beb9ef12d6e04419244040c7664edd4ecbb97634ec1",
+    "grid_sha256": "e2ac0efd1b8ed89dc6ae9885e1f362324d985f5df67707b1c9acd5618b4061fa"
+  },
+  "2020-VAN": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_570047_1773105_592305_1795729.tif",
+    "sha256": "a5a0b5f0569db27fa6be416d57266bf5e0c0fe818691ae866e896b15278d035a",
+    "grid_sha256": "9e1542b38b0e056e2698ca260d83161e0afe1fc18c771c9c415100c955625d81"
+  },
+  "2020-VER": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_-319818_1226538_-298710_1247941.tif",
+    "sha256": "7a25df545ca2d2358b22828029782e1561153ecde3a99cafb333b399d17ddf99",
+    "grid_sha256": "0d3dd65b9a7812d907f867324ec3fd584670473fcdd370507f5a3b9257463eee"
+  },
+  "2020-VIN": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_722493_1766277_744753_1788889.tif",
+    "sha256": "a4fbd72194304358837e8aad948d06272e0991fd5d384465dc8ab82180b8f881",
+    "grid_sha256": "6375bbf01459e91665aea6c07e913b77fa062b7de77458a0f26d7cf261acedf0"
+  },
+  "2020-WIN": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_-318229_2268473_-297094_2289789.tif",
+    "sha256": "2b6ca069f17e13d6f56dabdd12d252ffbfb01a86860adb3e84d2e7f006430d51",
+    "grid_sha256": "2327207e8cc70c17142b13fb833c42b0e01331393c8b5e771b219baab4076df5"
+  },
+  "2020-YUM": {
+    "source": "USDA CropScape",
+    "file": "cdl_2020_-580233_1907065_-557952_1929689.tif",
+    "sha256": "f00f9815ccb2e9ccd8c9633222b74dda1ebaa2ba8d34e1251a95134b5d882987",
+    "grid_sha256": "dc237e02794a30804948fd9c308378f25c8339f45cdfb6076e96f2cb88b7968d"
+  },
+  "2021-ALT": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_-376095_1372575_90000"
+    ],
+    "sha256": "0f4d9c5cc5a874565b760c3caf5502d3694f0d765b913ba34376c7007e149986",
+    "cropscape_agreement": {
+      "source": "USDA CropScape",
+      "file": "cdl_2021_-313128_1286712_-292031_1308124.tif",
+      "sha256": "adc8b507da2ff15e86991cc8e36aca35964e8437d460c17c580ade5f21ad75c6"
+    },
+    "grid_sha256": "c351ad6c95cd0195483539dc4b651fbac5ed6d5d18537d83e58c38d60b5d17f2"
+  },
+  "2021-BEL": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_433905_1732575_90000",
+      "cropland_2021_433905_1822575_90000",
+      "cropland_2021_523905_1732575_90000",
+      "cropland_2021_523905_1822575_90000"
+    ],
+    "sha256": "2b6c1dd9c02b0ffd3540ee7e437fd1aeaa1d688a4615df09ca02b9eecc279e8b",
+    "cropscape_agreement": {
+      "source": "USDA CropScape",
+      "file": "cdl_2021_520959_1720317_543206_1742938.tif",
+      "sha256": "e23ed6588d615c890c17567df4a761ed54b0081829175711fbbc89fdd4b92baf"
+    },
+    "grid_sha256": "5e017b9f3e165d5a4d306ab2e3e48c60593cd241c7427a6fbd84f6b4f8d6b389"
+  },
+  "2021-BOW": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_793905_1642575_90000"
+    ],
+    "sha256": "93ca6eab89204833ff7361f48cd18e8a8cd9e7cdad8642ce9a7a46e92f95c43b",
+    "cropscape_agreement": {
+      "source": "USDA CropScape",
+      "file": "cdl_2021_820076_1568396_842338_1591000.tif",
+      "sha256": "b1ead6dd633820761e7f3708630dbaf897bde80bcc1c7b59e331ebc09667d9de"
+    },
+    "grid_sha256": "78a742eb929382047da18638a1c171e603d35872b84b65433de04f3ea6326bb5"
+  },
+  "2021-DOV": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_1693905_2002575_90000"
+    ],
+    "sha256": "aafd89477ad5f20514a7aea28e564ad816a91b4a50243d02e59c34fb0697b9f0",
+    "cropscape_agreement": {
+      "source": "USDA CropScape",
+      "file": "cdl_2021_1720330_1957935_1744718_1982619.tif",
+      "sha256": "e2d25aa603de9df76f58e8e5925eb8821e76781754e8f9fcecd16e81d0d7d9d8"
+    },
+    "grid_sha256": "1a8ea82e0de2c5487b2515732e067500e492da85759ff6d23a40b9c222711dd2"
+  },
+  "2021-DYE": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_523905_1462575_90000",
+      "cropland_2021_523905_1552575_90000"
+    ],
+    "sha256": "7e4a8f1a95a49dcc7c1506e39842e18baccd2490d30f1cf2e1d72892e8e5dc22",
+    "cropscape_agreement": {
+      "source": "USDA CropScape",
+      "file": "cdl_2021_571196_1456422_593429_1479008.tif",
+      "sha256": "28a20bdaf5162993a7e4eb06f2485afbf5bcbe46961b9cddac5244a619788970"
+    },
+    "grid_sha256": "87156dfdbcabfdf36a36c3eafc9a412995b346080e53ec4891c9703b888a87f1"
+  },
+  "2021-FIN": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_1063905_2092575_90000"
+    ],
+    "sha256": "94dc01bae8d1593149506590b00a41d3c0e990cc6f1455678e016a4a4aa1b8e0",
+    "grid_sha256": "23a50816645cb896cd5d9f9cfdb6e31e53fee31c919ed759d85d35e43ad53856"
+  },
+  "2021-FOR": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_883905_2092575_90000"
+    ],
+    "sha256": "57c8575ffd007aa416606260c89c247b9fc8b09a7ae80a9fd5b7fbe7e5db5f8c",
+    "grid_sha256": "d1a10b55e842436bba6193b3cd4016cddb9ea8c9195f86e7c6c867d5b7f259b8"
+  },
+  "2021-GAR": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_-466095_1732575_90000"
+    ],
+    "sha256": "007bf2f46d98e47a7e812de926252c1ccad7401ba316c6d6e3a306ad09ecc143",
+    "grid_sha256": "8adaa907e0e91eb57f514f49dc3a9d1efab9f610d3be642982ee7ab911291885"
+  },
+  "2021-GTF": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_-1186095_2902575_90000"
+    ],
+    "sha256": "50fa88f1dc1e5a268e8cedfbfada322c9466c1292ef954dd3f1e2d6270905e98",
+    "grid_sha256": "58a5130bffb479ee216ccd6444dc71cd16ce7469b2d81ac084291b06380673ab"
+  },
+  "2021-HAY": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_-376095_1822575_90000"
+    ],
+    "sha256": "e9a317bed370c78425e1e45fa0a78d0265d4be829129d75896ac37840e8e8949",
+    "grid_sha256": "b8f4993020c9930158121c7ebcb90fa1a538ef39ec9641fb473c2e142c62361f"
+  },
+  "2021-JON": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_433905_1462575_90000"
+    ],
+    "sha256": "13fdc7d405ac6ff224da8784656576ff128b69f46f270e1e19c37fb5a81a33be",
+    "grid_sha256": "07c0d91cb08dcec0e42eca8fb8a9f58810f397f1ce2507dae26a468eb797ea51"
+  },
+  "2021-KIN": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_1603905_1552575_90000"
+    ],
+    "sha256": "63d323d1a5b9f5ef1963c079c6488d123049bad49618da1f51ccff99146a4f45",
+    "grid_sha256": "9f71aa27c27dc2740911bfb8ee0a33a9fed9a3cf116179e243570fecc571958d"
+  },
+  "2021-MCC": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_-466095_2002575_90000"
+    ],
+    "sha256": "f3a2e491abe81d46b6ea6fb2a7ef1317f2eee8818ed7a80157e1134866cfa2b9",
+    "grid_sha256": "2fa2e9f624a5e800dfdb40a7fdfe006f284287c042fcdf0f710d1aae25f1b55c"
+  },
+  "2021-MCP": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_-196095_1732575_90000"
+    ],
+    "sha256": "f757b24d2f02e7247b7919556b6ef01ebe77de0e0ca93eae3c15f6be54dfb225",
+    "grid_sha256": "10d2385ff89b060f8a128c0413f6e5d7cdd135aca9c9e546255ee5a7cb09c271"
+  },
+  "2021-PER": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_-466095_1552575_90000"
+    ],
+    "sha256": "e333676f87176b80bc8041fc6d78c9835bea4242596d21f50efcd3da37a4d220",
+    "grid_sha256": "f2e16570530aed202dd2860967233e73653f123963042a999655a933b328d3b3"
+  },
+  "2021-PIR": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_-376095_2452575_90000"
+    ],
+    "sha256": "d5e0178debdc2c996c7793118fae046f6e95013ebe1ce9ea443374f03c57b4fc",
+    "grid_sha256": "3b4187d2325280bac754b746c245804d9434003862e1d1487ac5c1923a6c995d"
+  },
+  "2021-SAG": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_883905_2362575_90000",
+      "cropland_2021_973905_2362575_90000"
+    ],
+    "sha256": "d1b1b865945aa727337d9c34d639a036ae534fe95414e511285bf69d57914c3c",
+    "grid_sha256": "c01591599dcadb813e63cb548eea744a4e7cf39fd9fa3a974713a66260690d5d"
+  },
+  "2021-SAL": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_1693905_1912575_90000"
+    ],
+    "sha256": "904695ed18e6bdbecf75a847dbe25f5fa0f941e79a6cb304077d0248141674d2",
+    "grid_sha256": "604415141a0cca1e8c6d6ef0dc1ad0fcc354a271f7b605f6c5e70a5c6da58797"
+  },
+  "2021-SID": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_-646095_2092575_90000"
+    ],
+    "sha256": "50a50f2b472b3404b58c20e4db6a9ecb6527ce37a4d99d001c0e4e025ef0b5d1",
+    "cropscape_agreement": {
+      "source": "USDA CropScape",
+      "file": "cdl_2021_-591012_2036970_-568702_2059583.tif",
+      "sha256": "4c64efd2e732370b35b4c587f4696981009588865fd48207807f9af76b892e04"
+    },
+    "grid_sha256": "87aed0c0aced3d09a802c70b45bff29a3448ea0d36399625fc0005a31ff93632"
+  },
+  "2021-VAN": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_523905_1822575_90000"
+    ],
+    "sha256": "5c406e649d77a0d4667d1d7956ac0d4b80e16dafcbe731fffc74a8f069b4c63b",
+    "cropscape_agreement": {
+      "source": "USDA CropScape",
+      "file": "cdl_2021_570047_1773105_592305_1795729.tif",
+      "sha256": "564e684fb2449ee2f71a11426b3934a9ffdfa29c8538bbf17694679ee8edcd8f"
+    },
+    "grid_sha256": "38730d538046aaf7fd828a4b8ff0bf5f64667fd3abf763cd0ad47ec6cf9ace8a"
+  },
+  "2021-VER": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_-376095_1282575_90000"
+    ],
+    "sha256": "2b4bf598cf619ffac2ffc441256ce799cc08bc929a1306c6809acd298f402ca5",
+    "cropscape_agreement": {
+      "source": "USDA CropScape",
+      "file": "cdl_2021_-319818_1226538_-298710_1247941.tif",
+      "sha256": "e219e6a9b524e7f5acd310330326a8e60a94160fb869f2ad8cd1e87b60aa0421"
+    },
+    "grid_sha256": "456a9c8e96099d8c9bd7aad4a12dded9743319bfbd4ef04fd66670fa3ff2db59"
+  },
+  "2021-VIN": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_703905_1822575_90000"
+    ],
+    "sha256": "1ad3c1e44851a9e9cb94dae457205005c84f6a65c3ce7c3026b235e2d3f0abbd",
+    "cropscape_agreement": {
+      "source": "USDA CropScape",
+      "file": "cdl_2021_722493_1766277_744753_1788889.tif",
+      "sha256": "fdb62e8a234e72ea35aa7c930d5975ccadb20c8008ee73bc11880b4b87d656fd"
+    },
+    "grid_sha256": "5a97d7da0b8306368092c9659c4b928e8e8b559c62b528915a5c1dd4cb36a71d"
+  },
+  "2021-WIN": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_-376095_2272575_90000",
+      "cropland_2021_-376095_2362575_90000"
+    ],
+    "sha256": "cc7fdbffd8b0a29d9dcd4b1ee1495111d8d4c2f51e2a29c52a3b38a28d94ac84",
+    "cropscape_agreement": {
+      "source": "USDA CropScape",
+      "file": "cdl_2021_-318229_2268473_-297094_2289789.tif",
+      "sha256": "8993e09d202e3d91153a432842e233794a14d44e43bd793976e8eaa353c07774"
+    },
+    "grid_sha256": "74108b1e5a2155d19d3dd8df56cb9966b93abb3a6b2e01dca4a95301ed4e4787"
+  },
+  "2021-YUM": {
+    "source": "USDA via Planetary Computer",
+    "ids": [
+      "cropland_2021_-646095_1912575_90000",
+      "cropland_2021_-646095_2002575_90000"
+    ],
+    "sha256": "8a9c99fc0fcbb6b0d4251fe132cc7f271f4b1516afba3fd8fb17011c26dcfc7f",
+    "cropscape_agreement": {
+      "source": "USDA CropScape",
+      "file": "cdl_2021_-580233_1907065_-557952_1929689.tif",
+      "sha256": "710ed27cce449f909ba8b0b44c0f2c27bdad74e76945905c3df125b7f8ec5c64"
+    },
+    "grid_sha256": "92f068f66263acd5647e6c5ca699952a3597378ea6fd2c65ad9acb1ebfbc85cc"
+  }
+}

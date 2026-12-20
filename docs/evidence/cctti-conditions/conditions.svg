@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="586" viewBox="0 0 1020 586"
+ font-family="Arial,sans-serif" font-size="14" fill="#152f40" role="img" aria-labelledby="title desc">
+<title id="title">Does the soil adjustment help more in scenes with a stronger soil signal?</title>
+<desc id="desc">Dots show adjusted AUC minus NDVI AUC. The right side of each panel is where the rule selects the adjustment. Horizontal bars mark the group means.</desc>
+<rect width="1020" height="586" fill="white"/>
+<text x="30" y="38" font-size="24" font-weight="bold">When does the soil adjustment help?</text>
+<text x="30" y="66" font-size="16">Each dot is a location. Above zero the adjustment helps. Thick bars show the mean change in each group.</text>
+<text x="30" y="98" font-size="14" font-weight="bold">Change in AUC from NDVI</text>
+<text x="85" y="130" font-size="18" font-weight="bold">2020   ·   22 sites</text>
+<rect x="374.6" y="146" width="118.4" height="314" fill="#e0f2ed"/>
+<path d="M85 446.00h408" stroke="#c5d4da"/>
+<text x="76" y="451.00" text-anchor="end">-0.01</text>
+<path d="M85 388.80h408" stroke="#46606c"/>
+<text x="76" y="393.80" text-anchor="end">0</text>
+<path d="M85 331.60h408" stroke="#c5d4da"/>
+<text x="76" y="336.60" text-anchor="end">+0.01</text>
+<path d="M85 274.40h408" stroke="#c5d4da"/>
+<text x="76" y="279.40" text-anchor="end">+0.02</text>
+<path d="M85 217.20h408" stroke="#c5d4da"/>
+<text x="76" y="222.20" text-anchor="end">+0.03</text>
+<path d="M85 160.00h408" stroke="#c5d4da"/>
+<text x="76" y="165.00" text-anchor="end">+0.04</text>
+<path d="M374.60 146v314" stroke="#157361" stroke-dasharray="5 4"/>
+<text x="85.00" y="482" text-anchor="middle">0%</text>
+<text x="187.00" y="482" text-anchor="middle">25%</text>
+<text x="289.00" y="482" text-anchor="middle">50%</text>
+<text x="374.60" y="482" text-anchor="middle">71%</text>
+<text x="493.00" y="482" text-anchor="middle">100%</text>
+<path d="M88.00 366.70H371.60" stroke="#865021" stroke-width="3.5"/>
+<circle cx="280.96" cy="388.99" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Altus OK, 2020   48.0%   -0.00003 AUC</title></circle>
+<circle cx="270.01" cy="388.64" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Belleville IL, 2020   45.3%   +0.00003 AUC</title></circle>
+<circle cx="237.09" cy="397.23" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Bowling Green KY, 2020   37.3%   -0.00147 AUC</title></circle>
+<circle cx="129.18" cy="388.73" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Dover DE, 2020   10.8%   +0.00001 AUC</title></circle>
+<circle cx="243.48" cy="388.68" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Dyersburg TN, 2020   38.8%   +0.00002 AUC</title></circle>
+<circle cx="299.73" cy="202.19" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Bucyrus OH, 2020   52.6%   +0.03262 AUC</title></circle>
+<text x="308.73" y="206.19" text-anchor="start" fill="#865021" font-size="13">Bucyrus</text>
+<circle cx="327.55" cy="392.86" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Fort Wayne IN, 2020   59.4%   -0.00071 AUC</title></circle>
+<circle cx="187.90" cy="317.78" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Kinston NC, 2020   25.2%   +0.01242 AUC</title></circle>
+<text x="196.90" y="321.78" text-anchor="start" fill="#865021" font-size="13">Kinston</text>
+<circle cx="342.49" cy="386.33" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>McPherson KS, 2020   63.1%   +0.00043 AUC</title></circle>
+<circle cx="324.40" cy="388.37" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Vandalia IL, 2020   58.7%   +0.00007 AUC</title></circle>
+<circle cx="283.91" cy="378.41" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Vernon TX, 2020   48.8%   +0.00182 AUC</title></circle>
+<circle cx="316.52" cy="388.82" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Vincennes IN, 2020   56.7%   -0.00000 AUC</title></circle>
+<circle cx="358.70" cy="360.14" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Winner SD, 2020   67.1%   +0.00501 AUC</title></circle>
+<text x="229.8" y="510" text-anchor="middle" font-size="13" fill="#865021" font-weight="bold">+0.00386  (n=13)</text>
+<path d="M377.60 370.63H490.00" stroke="#066358" stroke-width="3.5"/>
+<circle cx="449.23" cy="368.95" r="5.0" fill="#066358" fill-opacity=".78" stroke="white"><title>Garden City KS, 2020   89.3%   +0.00347 AUC</title></circle>
+<circle cx="473.74" cy="322.81" r="5.0" fill="#066358" fill-opacity=".78" stroke="white"><title>Great Falls MT, 2020   95.3%   +0.01154 AUC</title></circle>
+<text x="464.74" y="326.81" text-anchor="end" fill="#066358" font-size="13">Great Falls</text>
+<circle cx="427.66" cy="384.32" r="5.0" fill="#066358" fill-opacity=".78" stroke="white"><title>Hays KS, 2020   84.0%   +0.00078 AUC</title></circle>
+<circle cx="457.70" cy="384.35" r="5.0" fill="#066358" fill-opacity=".78" stroke="white"><title>McCook NE, 2020   91.3%   +0.00078 AUC</title></circle>
+<circle cx="462.64" cy="377.20" r="5.0" fill="#066358" fill-opacity=".78" stroke="white"><title>Perryton TX, 2020   92.6%   +0.00203 AUC</title></circle>
+<circle cx="440.92" cy="386.47" r="5.0" fill="#066358" fill-opacity=".78" stroke="white"><title>Onida SD, 2020   87.2%   +0.00041 AUC</title></circle>
+<circle cx="381.21" cy="361.99" r="5.0" fill="#066358" fill-opacity=".78" stroke="white"><title>Saginaw MI, 2020   72.6%   +0.00469 AUC</title></circle>
+<circle cx="481.21" cy="386.26" r="5.0" fill="#066358" fill-opacity=".78" stroke="white"><title>Sidney NE, 2020   97.1%   +0.00044 AUC</title></circle>
+<circle cx="459.52" cy="363.32" r="5.0" fill="#066358" fill-opacity=".78" stroke="white"><title>Yuma CO, 2020   91.8%   +0.00446 AUC</title></circle>
+<text x="433.8" y="510" text-anchor="middle" font-size="13" fill="#066358" font-weight="bold">+0.00318  (n=9)</text>
+<text x="575" y="130" font-size="18" font-weight="bold">2021   ·   24 sites</text>
+<rect x="864.6" y="146" width="118.4" height="314" fill="#e0f2ed"/>
+<path d="M575 446.00h408" stroke="#c5d4da"/>
+<text x="566" y="451.00" text-anchor="end">-0.01</text>
+<path d="M575 388.80h408" stroke="#46606c"/>
+<text x="566" y="393.80" text-anchor="end">0</text>
+<path d="M575 331.60h408" stroke="#c5d4da"/>
+<text x="566" y="336.60" text-anchor="end">+0.01</text>
+<path d="M575 274.40h408" stroke="#c5d4da"/>
+<text x="566" y="279.40" text-anchor="end">+0.02</text>
+<path d="M575 217.20h408" stroke="#c5d4da"/>
+<text x="566" y="222.20" text-anchor="end">+0.03</text>
+<path d="M575 160.00h408" stroke="#c5d4da"/>
+<text x="566" y="165.00" text-anchor="end">+0.04</text>
+<path d="M864.60 146v314" stroke="#157361" stroke-dasharray="5 4"/>
+<text x="575.00" y="482" text-anchor="middle">0%</text>
+<text x="677.00" y="482" text-anchor="middle">25%</text>
+<text x="779.00" y="482" text-anchor="middle">50%</text>
+<text x="864.60" y="482" text-anchor="middle">71%</text>
+<text x="983.00" y="482" text-anchor="middle">100%</text>
+<path d="M578.00 387.24H861.60" stroke="#865021" stroke-width="3.5"/>
+<circle cx="787.69" cy="391.43" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Altus OK, 2021   52.1%   -0.00046 AUC</title></circle>
+<circle cx="763.24" cy="388.80" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Belleville IL, 2021   46.1%   +0.00000 AUC</title></circle>
+<circle cx="668.79" cy="388.74" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Bowling Green KY, 2021   23.0%   +0.00001 AUC</title></circle>
+<circle cx="655.82" cy="384.51" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Dover DE, 2021   19.8%   +0.00075 AUC</title></circle>
+<circle cx="833.46" cy="388.47" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Dyersburg TN, 2021   63.3%   +0.00006 AUC</title></circle>
+<circle cx="793.44" cy="387.40" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Fort Wayne IN, 2021   53.5%   +0.00025 AUC</title></circle>
+<circle cx="839.39" cy="388.47" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Garden City KS, 2021   64.8%   +0.00006 AUC</title></circle>
+<circle cx="721.67" cy="384.96" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Kinston NC, 2021   35.9%   +0.00067 AUC</title></circle>
+<circle cx="754.31" cy="388.87" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>McPherson KS, 2021   43.9%   -0.00001 AUC</title></circle>
+<circle cx="748.30" cy="388.78" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Saginaw MI, 2021   42.5%   +0.00000 AUC</title></circle>
+<circle cx="625.82" cy="391.05" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Salisbury MD, 2021   12.5%   -0.00039 AUC</title></circle>
+<circle cx="783.75" cy="388.80" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Vandalia IL, 2021   51.2%   +0.00000 AUC</title></circle>
+<circle cx="795.28" cy="372.32" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Vernon TX, 2021   54.0%   +0.00288 AUC</title></circle>
+<circle cx="803.70" cy="388.80" r="5.0" fill="#865021" fill-opacity=".78" stroke="white"><title>Vincennes IN, 2021   56.1%   +0.00000 AUC</title></circle>
+<text x="719.8" y="510" text-anchor="middle" font-size="13" fill="#865021" font-weight="bold">+0.00027  (n=14)</text>
+<path d="M867.60 359.46H980.00" stroke="#066358" stroke-width="3.5"/>
+<circle cx="917.50" cy="394.94" r="5.0" fill="#066358" fill-opacity=".78" stroke="white"><title>Bucyrus OH, 2021   83.9%   -0.00107 AUC</title></circle>
+<circle cx="906.12" cy="384.67" r="5.0" fill="#066358" fill-opacity=".78" stroke="white"><title>Great Falls MT, 2021   81.2%   +0.00072 AUC</title></circle>
+<circle cx="932.26" cy="381.87" r="5.0" fill="#066358" fill-opacity=".78" stroke="white"><title>Hays KS, 2021   87.6%   +0.00121 AUC</title></circle>
+<circle cx="873.85" cy="347.92" r="5.0" fill="#066358" fill-opacity=".78" stroke="white"><title>Jonesboro AR, 2021   73.2%   +0.00715 AUC</title></circle>
+<circle cx="920.68" cy="388.41" r="5.0" fill="#066358" fill-opacity=".78" stroke="white"><title>McCook NE, 2021   84.7%   +0.00007 AUC</title></circle>
+<circle cx="898.76" cy="389.91" r="5.0" fill="#066358" fill-opacity=".78" stroke="white"><title>Perryton TX, 2021   79.4%   -0.00019 AUC</title></circle>
+<circle cx="967.98" cy="239.87" r="5.0" fill="#066358" fill-opacity=".78" stroke="white"><title>Onida SD, 2021   96.3%   +0.02604 AUC</title></circle>
+<text x="958.98" y="243.87" text-anchor="end" fill="#066358" font-size="13">Onida</text>
+<circle cx="976.91" cy="360.64" r="5.0" fill="#066358" fill-opacity=".78" stroke="white"><title>Sidney NE, 2021   98.5%   +0.00492 AUC</title></circle>
+<circle cx="901.81" cy="327.30" r="5.0" fill="#066358" fill-opacity=".78" stroke="white"><title>Winner SD, 2021   80.1%   +0.01075 AUC</title></circle>
+<text x="910.81" y="331.30" text-anchor="start" fill="#066358" font-size="13">Winner</text>
+<circle cx="935.97" cy="379.08" r="5.0" fill="#066358" fill-opacity=".78" stroke="white"><title>Yuma CO, 2021   88.5%   +0.00170 AUC</title></circle>
+<text x="923.8" y="510" text-anchor="middle" font-size="13" fill="#066358" font-weight="bold">+0.00513  (n=10)</text>
+<text x="510" y="546" text-anchor="middle" font-size="16" font-weight="bold">Share of sampled land with positive BSI and NDVI from 0.10 to below 0.40</text>
+<text x="510" y="571" text-anchor="middle">The shaded area starts at the frozen 70.98% cutoff. Practical wins exceed +0.01 AUC. Losses fall below −0.01.</text></svg>

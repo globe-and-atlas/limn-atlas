@@ -1,3 +1,19 @@
+# CCTTI condition prediction · 2026-12-20
+Scope: knowledge/procedural/reference_map_scoring.md, execution/cctti_conditions.py, tests/test_cctti_conditions.py, docs/evidence/cctti-conditions/, evidence/cctti-conditions/. Scratch .tmp/disposable/cctti-conditions-20261220/. No publication. No live formula changes. No credential access.
+
+- [x] Development observations are isolated from the fresh test.
+- [x] A local protocol commit precedes test acquisition.
+- [x] Predictions can be computed without crop labels.
+- [x] A dated decision is saved for each eligible scene before evaluating its AUC.
+- [x] Paired differences use the original CCTTI transfer eligibility rules.
+- [x] Directional evidence for the predicted conditions is quantified.
+- [x] The decision rule is compared to always using NDVI.
+- [x] The decision rule is compared to always using the adjusted score.
+- [x] Excluded frames have documented reasons.
+- [x] Compact observations reproduce the results without network access.
+- [x] Unit tests pass.
+- [x] A fresh reviewer checks the reported finding.
+
 # CCTTI spatial transfer · 2026-12-20
 Scope: execution/cctti_transfer.py, tests/test_cctti_transfer.py, knowledge/procedural/reference_map_scoring.md, docs/evidence/cctti-transfer/, evidence/cctti-transfer/. Scratch .tmp/disposable/cctti-transfer-20261220/. Local study. No publishing or operational formula change.
 

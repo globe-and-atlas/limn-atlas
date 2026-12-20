@@ -1,5 +1,19 @@
 # Session Log
 
+## 2026-12-20 — CCTTI condition prediction
+Agent: OpenAI Codex
+Handoff-from: OpenAI Codex
+Handoff-type: continuation
+Verdict: pending
+Goal: test whether soil and vegetation conditions predict when the adjustment helps.
+Status: verified locally, no publication or change to displayed CCTTI. The protocol a25bfc7 and predictions a04444c precede evaluation. Ohio brightness concern recorded in 89d1b48. See docs/evidence/cctti-conditions/README.md.
+- 46 eligible comparisons across 24 new locations in 2020–21. High-minus-low gain +0.00209 AUC, interval −0.00194 to +0.00587. Always adjusting beat the condition rule by 0.00122. Removing the flagged Ohio frame changes evidence for the group difference but leaves the strategy ranking unchanged.
+- CropScape stalled after 35 deliveries. All 24 replacement 2021 grids came from the same USDA product on Planetary Computer. The 11 overlapping scoring grids were identical. Independent AI verification reproduced scores, intervals and chart. 78 Python tests and 5 JS tests passed.
+- 166 checksummed files in ignored evidence/originals-conditions-20261220/ (591 MiB). Task scratch cleared, marker only.
+
+S.D.G.: Atlas readers can check whether the extra soil term earns its place before choosing a formula.
+Feynman gap: Annual crop labels and mapped clay cannot explain the cause of a gain or establish actual surface cover on the acquisition date.
+
 ## 2026-12-20 — CCTTI spatial transfer
 Agent: OpenAI Codex
 Handoff-from: OpenAI Codex
@@ -463,3 +477,7 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-20 11:57 — commit: Reproduce Atlas results offline and publish seven matched component studies | .gitattributes,.github/workflows/ci.yml,.gitignore,README.md,docs/evidence/README.md
 - 2026-12-20 11:59 — commit: Record verified Atlas replay and public deployment | knowledge/SESSION.md,task.md
 - 2026-12-20 12:03 — commit: Freeze 12 unseen CCTTI sites and paired transfer criteria before scoring | docs/evidence/cctti-transfer/protocol.md
+- 2026-12-20 12:14 — commit: Test threshold-free CCTTI against NDVI at 12 new locations over two springs | .gitattributes,docs/evidence/README.md,docs/evidence/cctti-transfer/README.md,docs/evidence/cctti-transfer/differences.svg,docs/evidence/cctti-transfer/exclusions.json
+- 2026-12-20 12:20 — commit: Freeze the CCTTI condition predictor and two-year holdout before acquisition | docs/evidence/cctti-conditions/protocol.md
+- 2026-12-20 12:25 — commit: Record 48 label-free decisions before evaluating crop separation | .gitattributes,docs/evidence/cctti-conditions/predictions.json,evidence/cctti-conditions/clay/manifest.json,evidence/cctti-conditions/clay/samples.npz,evidence/cctti-conditions/land/2020-ALT.npz
+- 2026-12-20 12:29 — commit: Record Bucyrus brightness concern before scoring and retain the frozen test | docs/evidence/cctti-conditions/quality-control.md

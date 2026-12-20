@@ -77,3 +77,9 @@ Record deterministic errors, root causes, and fixes here.
 - Cause: the program required a live gallery card even for a withdrawn historical study. Summary CSVs also omitted adjacent tile IDs.
 - Fix: reference-scenes.json records immutable scene selection, grid, tile order and checksums. The scorer isolates new results from published controls. CI covers the withdrawn cases and replay tables.
 - Graduated to: procedural/reference_map_scoring.md.
+
+## 2026-12-20 — CropScape stalls and tile seams
+
+- The public CropScape delivery timed out repeatedly. An initial fallback that warped the separate USDA tiles before merging failed the mosaic checks for four multi-tile windows. Independent warps can disagree where pixels are near a boundary.
+- Join the native 30 m EPSG:5070 grid at its actual 15 m offset, then warp once. The 11 overlapping 2021 projected crop arrays matched CropScape exactly. Projected equality does not imply identical download margins.
+- Graduated to execution/cctti_cdl_mirror.py and knowledge/procedural/reference_map_scoring.md.

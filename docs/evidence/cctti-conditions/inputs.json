@@ -1,0 +1,391 @@
+{
+  "predictions_sha256": "48007675e0f51d399a83773aaa44dcf647443fde09da0490888506add24dd2db",
+  "frames": {
+    "2020-ALT": {
+      "retries": [],
+      "sha256": "f9aa41ccac5cfe72ba51c6b3bf7b3127d53bcb2517dbfccd611d3a298d1c50e1",
+      "target": 50801,
+      "background": 773,
+      "valid": 999308,
+      "masks_sha256": "621832417bac849cf95d403b404a0037501dca3dfa57d85dc493c79d753af3a3"
+    },
+    "2020-BEL": {
+      "retries": [],
+      "sha256": "0e18921d7e99bc4ba7fd30e881a89994ed776a7f38d2ac92de57e2e05d04f99f",
+      "target": 10845,
+      "background": 279711,
+      "valid": 972247,
+      "masks_sha256": "78b7e54fd3b9dce5c79aae98584eb35ac5eca310a79e1f8882525968f098858a"
+    },
+    "2020-BOW": {
+      "retries": [],
+      "sha256": "77aac7987e4c3a1b6b21e7b66015877f3fd9717ddb9b3c5310c9b759c4830fb6",
+      "target": 83910,
+      "background": 135842,
+      "valid": 995901,
+      "masks_sha256": "aa6b8552267fe2b0ed5c7c6286e0b54e4af10587e31faca7a383978566938fa4"
+    },
+    "2020-DOV": {
+      "retries": [],
+      "sha256": "4b89310ca3147190bf461dad018e635cb94869c05513f87b5099bf2db9847898",
+      "target": 14079,
+      "background": 89261,
+      "valid": 973351,
+      "masks_sha256": "ec4c7a3fa2a6c4fdbb42a44d350b60298b60e0aeeffa8821cc52f6ae94ea9102"
+    },
+    "2020-DYE": {
+      "retries": [],
+      "sha256": "d833ee9f78066ea1d183ec8ffb074c1456241062a61d1e7498dfc55d98a7751d",
+      "target": 7525,
+      "background": 292074,
+      "valid": 967864,
+      "masks_sha256": "884764ba2d4773e4bb40bbe47f6920863694863ad1607f8ba9a621bece47395a"
+    },
+    "2020-FIN": {
+      "retries": [],
+      "sha256": "0fe18d3db71356c13242002bc0b7bbb1a70c35daf9ab89e8bfd609814699f32a",
+      "target": 15506,
+      "background": 300063,
+      "valid": 906487,
+      "masks_sha256": "35ed53fa36bceef53fc09bb12630aa152abe87f8da0d59691829ff44d4c56695"
+    },
+    "2020-FOR": {
+      "retries": [],
+      "sha256": "e5aa374514667998262b9ba37ae04eacea865b805b65272a2adebdc67d312085",
+      "target": 6790,
+      "background": 175968,
+      "valid": 895680,
+      "masks_sha256": "2173a852e6bc21d9a93fad13defa2a6effd68f54422a054fc88a2b36b3c1d2d8"
+    },
+    "2020-GAR": {
+      "retries": [],
+      "sha256": "096b64222760e1964c478d4319b5414b1ebafd6f5282d18bb31809c3a8cb571f",
+      "target": 74660,
+      "background": 336880,
+      "valid": 1001803,
+      "masks_sha256": "ac3c61ab6435e8445287b4d7196409af2320a03513f8862b606763be78e9fed1"
+    },
+    "2020-GTF": {
+      "retries": [],
+      "sha256": "5ca703ef826e6ce5f3de27d43e94249995e98dedbaa4541094b8b8d8187af670",
+      "target": 81700,
+      "background": 52739,
+      "valid": 998333,
+      "masks_sha256": "64ee1d82645d879040fbd78ae6d556cd75f02af5d44e168642ad253710d60c29"
+    },
+    "2020-HAY": {
+      "retries": [],
+      "sha256": "09d9b9118c787ad54852130b8cc9c14fa0f8511705205710b8aa252ba558941e",
+      "target": 72229,
+      "background": 120997,
+      "valid": 1000904,
+      "masks_sha256": "e43e360a7f26d21846ad6938f9282edaffbb7f08ffe79c64dab577bf16c82be0"
+    },
+    "2020-JON": {
+      "retries": [],
+      "sha256": "d6209fa4b3bc9b62c18407a04bed55acf23c440e2cd95806c3433fb50d9ee23a",
+      "target": 181,
+      "background": 209750,
+      "valid": 993577,
+      "masks_sha256": "ccf4bccbace9d226f5f1c3619e0e9821b93a6d1864c2c8e1aaac7dc953dc8a61",
+      "reason": "Too few class pixels"
+    },
+    "2020-KIN": {
+      "retries": [],
+      "sha256": "640dc241c269124820c9cf6eba11e343ba7040d40c0608a8e8acbe10d8e70a32",
+      "target": 15612,
+      "background": 84736,
+      "valid": 975851,
+      "masks_sha256": "1472ae9c3032dae8b8226005fdceb86cd4b7a5c02021a442225168f935cb585a"
+    },
+    "2020-MCC": {
+      "retries": [],
+      "sha256": "bc48de42b2e543e85a5002165a77f964d9a070ec55430087dce6d0e34a8ef05f",
+      "target": 25499,
+      "background": 202553,
+      "valid": 995379,
+      "masks_sha256": "c69bf0d78ba4dd4a6821eb84f9fdec325cc162c9e4af8d7a354bebd2a16055c2"
+    },
+    "2020-MCP": {
+      "retries": [],
+      "sha256": "f1de949e2796475b90a615644d85c2f28e65ce73a59ce79afe9a7bc403db6948",
+      "target": 186426,
+      "background": 190086,
+      "valid": 996353,
+      "masks_sha256": "2d1cf45fc145bca8b0733214fbee3c3111935b5b139eff0bc2824b779118eee0"
+    },
+    "2020-PER": {
+      "retries": [],
+      "sha256": "99d33ffb31197db8d0f51a841cb24094324977d1371541907e557f517cf619d9",
+      "target": 85978,
+      "background": 107336,
+      "valid": 1001979,
+      "masks_sha256": "116eae8e7d6e27bd7ac1e71e9cbe4ed66f3564a4500a69b79ae9d762f9413262"
+    },
+    "2020-PIR": {
+      "retries": [],
+      "sha256": "9ce35640791e3d288e42202419c456c77aa28c4ab6d08cc2e6ad4de2573e91b4",
+      "target": 80589,
+      "background": 261409,
+      "valid": 981810,
+      "masks_sha256": "be02d83e84f59ecf8167138720fd16895794d98d76e3a59eb47bc044acb3ec6e"
+    },
+    "2020-SAG": {
+      "retries": [],
+      "sha256": "2539a66242cb6e74f4ba4e9b77acc43b6aac14ed313e706fb92a9ff9069e6b84",
+      "target": 14056,
+      "background": 144435,
+      "valid": 955085,
+      "masks_sha256": "4481e472b2e5e6c241d6e0a681e051810e0793097d9e02f87645c9cbc746bddc"
+    },
+    "2020-SAL": {
+      "retries": [],
+      "sha256": "78460403df3ec8bf6645bc11e84cb26904570542be4df7d80b6bd5354604730b",
+      "target": 365,
+      "background": 61011,
+      "valid": 869525,
+      "masks_sha256": "7c5135cf9c9e6c5b23a61eb47ba05539153ffcee46332e2e8b9f81f360027f0b",
+      "reason": "Too few class pixels"
+    },
+    "2020-SID": {
+      "retries": [],
+      "sha256": "fbce377bde738290408c23647dc9878f85c818ec95027968c47dcf20711a3ce1",
+      "target": 109674,
+      "background": 144102,
+      "valid": 1001973,
+      "masks_sha256": "b6fdafab0072181dedb289f04dd76e871ce5e4f2ff27f567ea0876e9b9961317"
+    },
+    "2020-VAN": {
+      "retries": [],
+      "sha256": "4dba608f7c86d321dcfc2250697e370ba38346569dadb37fff4c5e8ff2207468",
+      "target": 8750,
+      "background": 269531,
+      "valid": 973475,
+      "masks_sha256": "28033570e9569f85a605c46c2f3cd4d0573584824227aea7d8bf694e8d4ae50a"
+    },
+    "2020-VER": {
+      "retries": [],
+      "sha256": "4842cfaca56ffd9e5ed75f49dcc55a5e220998ab754fff362ab026fa2041152f",
+      "target": 145497,
+      "background": 11711,
+      "valid": 995835,
+      "masks_sha256": "6fc96a63054eb0bf1c2d0d45d14d005137b0a56e924d95bd2db0074d7bc0c706"
+    },
+    "2020-VIN": {
+      "retries": [],
+      "sha256": "37688d0f78fba5e7a14212548220ba1a4c910d2d32ad6c6424888af8865c1502",
+      "target": 13691,
+      "background": 291543,
+      "valid": 992531,
+      "masks_sha256": "811ee3210edf2d927cb4b09840b51fed6d8ec2a0a9b4487d825370986ace5e6a"
+    },
+    "2020-WIN": {
+      "retries": [],
+      "sha256": "1f019ac30083a099c19d4e2642fd1924d065b9c7f351bbe8626afcfea2a11b8c",
+      "target": 21669,
+      "background": 116144,
+      "valid": 999431,
+      "masks_sha256": "96994824357cdef4efbde33ac53aac9426a7661b9fa33f7c3db1953a79cc8c86"
+    },
+    "2020-YUM": {
+      "retries": [],
+      "sha256": "b73219bc7ddab6ea5d5e7eb0faee770cfe7e8e61a41c04f685066fcdeeaa0817",
+      "target": 71056,
+      "background": 270046,
+      "valid": 1001629,
+      "masks_sha256": "3402a8d88688f02b4ccdab453982e608352cdb4cc3b5ce8ed231060cf1b9792a"
+    },
+    "2021-ALT": {
+      "retries": [],
+      "sha256": "aa8d6e6cc4c90b013bb174b649fb25276d26994f454c8e6e24ac09ef4c6bfc54",
+      "target": 66107,
+      "background": 524,
+      "valid": 1001570,
+      "masks_sha256": "c1f48b2f70a19e3c90313313f51cbcb7b818d274a41b268c57cc9fed3026689a"
+    },
+    "2021-BEL": {
+      "retries": [],
+      "sha256": "74fc88d4a674be91769626e28f0de3e8b2b51c26585f6e6dd3596617841ce99b",
+      "target": 16310,
+      "background": 274767,
+      "valid": 994853,
+      "masks_sha256": "900339bfeda5cc365d487cc649e316a12219be2f3c923db571d1395395fe68bc"
+    },
+    "2021-BOW": {
+      "retries": [],
+      "sha256": "7d6a26cf62291c48cd10486d9c185a119bcb28b08a88d647160588d22b7c7b41",
+      "target": 79207,
+      "background": 138301,
+      "valid": 998643,
+      "masks_sha256": "5d0b297b4de96a0ebcfb4cc8a16d5819322ddc475683b2bb1ca1f266e52a168c"
+    },
+    "2021-DOV": {
+      "retries": [],
+      "sha256": "a76a294be6049b44c8acd894c813776728240cfad5afffba4e2a72efcafdd5b6",
+      "target": 6382,
+      "background": 97917,
+      "valid": 988940,
+      "masks_sha256": "40f2069622eb28d55d1128e04365e093009dd86b71548895b60723574c037221"
+    },
+    "2021-DYE": {
+      "retries": [],
+      "sha256": "8e89244687cc3c58ca2f2896bb8dbde05736462caa2f5fe20d699517529b2d41",
+      "target": 12904,
+      "background": 305308,
+      "valid": 981862,
+      "masks_sha256": "50912355900a8f2e210ba64db9bef4d30e65f424ad8e471d051d034284513bbe"
+    },
+    "2021-FIN": {
+      "retries": [],
+      "sha256": "382c807e0b7622f356ec45e75866617c56f27ee6525187b2ced3d155a26f3897",
+      "target": 15951,
+      "background": 350947,
+      "valid": 997290,
+      "masks_sha256": "451ef91ca4d7f5f9dcf8381b8d0df67f8bf7088bd99740e8549e02901ede8916"
+    },
+    "2021-FOR": {
+      "retries": [],
+      "sha256": "aa03925f68619f833a312d30561df789087b03a092bd3f1adb582552852bd579",
+      "target": 13301,
+      "background": 129324,
+      "valid": 832813,
+      "masks_sha256": "e697dd366879710b9b8553ce6f4e2a75d47a7e0b3c874f6502a631a8d9d4fcd4"
+    },
+    "2021-GAR": {
+      "retries": [],
+      "sha256": "6446b75bd5bcd6e88db1352f6aca636e1b1a6d51cf6ca4818c5078dab688f529",
+      "target": 142403,
+      "background": 279071,
+      "valid": 1001873,
+      "masks_sha256": "06f8d75f67a4fe595c40daf00c0990a7809ea397dc1a170704706e3bfd2393f5"
+    },
+    "2021-GTF": {
+      "retries": [],
+      "sha256": "b6da351c68d7fd6a5309396b78a8ce86dd40133abfab1bea412b99e8fd6bdde9",
+      "target": 122145,
+      "background": 26435,
+      "valid": 953513,
+      "masks_sha256": "ee54581a854f0451293cfa1649126a66eb37359dafdcd08ac6e9c28502c4bb6f"
+    },
+    "2021-HAY": {
+      "retries": [],
+      "sha256": "2db11c908f5ee5ee92aa4fc866517d750ff1d489284cbcb81b78d1d3d55eba7b",
+      "target": 67064,
+      "background": 126850,
+      "valid": 1001266,
+      "masks_sha256": "c8e722eba6d7be68381f667a4c9a776f34419d698996a6d467644b6c52a552d5"
+    },
+    "2021-JON": {
+      "retries": [],
+      "sha256": "de5f83886d85d144cdc079e34841ad100fad4d86737fd5ddb1c64c51709331ad",
+      "target": 984,
+      "background": 229728,
+      "valid": 914229,
+      "masks_sha256": "a31b9f58f1c21a0e3151a488632c6cadaeacddf1a98440f4b7dc933ca9ed1db6"
+    },
+    "2021-KIN": {
+      "retries": [],
+      "sha256": "26f367531267f7142b94fa25461006acb45bc48b75b83c85d4053d8196399d52",
+      "target": 7039,
+      "background": 81309,
+      "valid": 990360,
+      "masks_sha256": "8a58eed99b9135c3ea353f198661c913d6370ad0e62d3f873a8429804f150726"
+    },
+    "2021-MCC": {
+      "retries": [],
+      "sha256": "0174b2f1bc595277b5003d4f138dc616e70f507b7d84863fc136a3d61363778e",
+      "target": 36728,
+      "background": 183749,
+      "valid": 1000937,
+      "masks_sha256": "c28e862251c1323d0ce711c63f8b3158fbb897c98fc0660e4f7f794ad36600e1"
+    },
+    "2021-MCP": {
+      "retries": [],
+      "sha256": "16d12f1c189d13d5977d05f3329b229c2f07ef7dfba3c2078ff5b1694049f432",
+      "target": 190267,
+      "background": 180805,
+      "valid": 999885,
+      "masks_sha256": "4da0d0ecb501c559003dcecb38760c55cd02c9e8419297afa75c653f47f56be9"
+    },
+    "2021-PER": {
+      "retries": [],
+      "sha256": "ebbc9c791aabd35850c856b54f454c4370748be294440b4d2d55778aaf879c4d",
+      "target": 108132,
+      "background": 94939,
+      "valid": 1001186,
+      "masks_sha256": "61cffd96bf12e9cf8ba695d2fc1f4257084040522d65c5c0ef1afe6469d13270"
+    },
+    "2021-PIR": {
+      "retries": [],
+      "sha256": "d7766cdc6fc7abcf6f7a556d7846d5f5439339037eb48c944e39532bd03ab9b4",
+      "target": 98388,
+      "background": 262255,
+      "valid": 951098,
+      "masks_sha256": "f6dc4fde5d850035b7d939fee94f49092e9d47061a8e42a50912f79a8c5faec4"
+    },
+    "2021-SAG": {
+      "retries": [],
+      "sha256": "8ed0db63e8f2193f3e3bbd9897c25caea18b6e4912de15e5acf50a6a5db8c4a2",
+      "target": 25394,
+      "background": 159366,
+      "valid": 989232,
+      "masks_sha256": "5a917b7f8e9c35612564338d29cff5ab71aeb5ed54c12c92def54594884b93f0"
+    },
+    "2021-SAL": {
+      "retries": [],
+      "sha256": "065bc8ec1d428e01539fc311ae4e721ade7a56612203e303b3f20affd13d8c89",
+      "target": 857,
+      "background": 59654,
+      "valid": 922115,
+      "masks_sha256": "13157fb44069bedd702ec9605d4bc1cd1dbd5e0453dab1df71e252e665b6a1db"
+    },
+    "2021-SID": {
+      "retries": [],
+      "sha256": "58e0f977e423a50921200e5f80159485a3d88aebef63d3b68c8c978c6701e9f9",
+      "target": 99694,
+      "background": 126405,
+      "valid": 1001973,
+      "masks_sha256": "a008c404b85eb7aa6654dc6b8599653f88cabf90155b7360357ed57beccd5c26"
+    },
+    "2021-VAN": {
+      "retries": [],
+      "sha256": "dc688fb6c4c5528a2bfb8320b6b2a9eca863481706c8fbf86d1920ac455ad30f",
+      "target": 14150,
+      "background": 277689,
+      "valid": 994251,
+      "masks_sha256": "c60590a35930a90e61d80c8df0e8aef7ef315821c6a9dca27f73da59cc1ab51d"
+    },
+    "2021-VER": {
+      "retries": [],
+      "sha256": "413b5cc7311378a7cf5bf516cdfe03065cf995016340428b2429e9fa7cef2187",
+      "target": 168294,
+      "background": 6485,
+      "valid": 1001505,
+      "masks_sha256": "aa7b3d2a5b998a8399b08c97006f433c97af9561625231c0fc06b334d838a849"
+    },
+    "2021-VIN": {
+      "retries": [],
+      "sha256": "19ba2632d43b8c7f5059d0d54dd45bc79e607bd963a2bcae31e48913856bd994",
+      "target": 24690,
+      "background": 282465,
+      "valid": 994759,
+      "masks_sha256": "4060638e7a2acccfb5bcf8356aa335bb93150da8cb5456e68e4209debf71bae5"
+    },
+    "2021-WIN": {
+      "retries": [],
+      "sha256": "d648f5a31b357783a70305d59b40d90bbfe14a8a42b4a443871c1aeefdd2bc2b",
+      "target": 35206,
+      "background": 130280,
+      "valid": 993687,
+      "masks_sha256": "c28a785e64c359f86c3fe3a01c9ab8ee055e2af2f9a13f7d84f54331f14d6298"
+    },
+    "2021-YUM": {
+      "retries": [],
+      "sha256": "2fc69e0dcec28dc8d784101d9e9e3ecdfb6b54ac3cb7ac8708f167028147a6ad",
+      "target": 96440,
+      "background": 250663,
+      "valid": 1001527,
+      "masks_sha256": "27d271650b67df91225a8e80fa8fde022c908a3a051fd71fb1957f5537a3c9b2"
+    }
+  }
+}

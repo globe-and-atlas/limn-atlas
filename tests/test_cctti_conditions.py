@@ -93,3 +93,90 @@ class ConditionTests(unittest.TestCase):
         self.assertEqual(s['locations'], 2)
         self.assertEqual(s['split_pct'], 30.)
         self.assertEqual(s['strata']['lower_clay']['high']['n'], 2)
+
+    def test_within_site_compares_only_matching_locations(self):
+        rows = observations(.003, -.001)
+        rows[16].update(high=False, fraction=.2, delta=.002)
+        rows[24].update(high=True, fraction=.8, delta=-.002)
+        stats = study.within_site(rows[1:])
+        self.assertEqual(stats['sites'], 15)
+        self.assertEqual(stats['switched'], 1)
+        self.assertEqual(stats['switched_high_gain_larger'], 0)
+
+    def test_group_boundaries(self):
+        rows = [dict(delta=x) for x in (-.01, .01, .011, -.011, 0.)]
+        s = study.group(rows)
+        self.assertEqual((s['wins'], s['ties'], s['losses']), (1, 3, 1))
+        self.assertEqual((s['positive'], s['negative']), (2, 2))
+
+    def test_frozen_predictions(self):
+        frames = study.decisions()
+        for year in study.YEARS:
+            self.assertEqual(sum(m.get('high', False) for m in frames.values() if m['year'] == year), 10)
+        self.assertEqual(sum(m['high'] != frames['2021-' + m['code']]['high']
+                             for m in frames.values() if m['year'] == 2020), 4)
+
+    def test_each_year_gets_equal_weight(self):
+        rows = observations(.012, .004)
+        keep = [r for r in rows if not (r['year'] == 2021 and r['code'] == '3')]
+        for r in keep:
+            if r['year'] == 2021:
+                r['delta'] += .002
+        s = study.pooled(keep)
+        self.assertAlmostEqual(s['always_adjusted_vs_ndvi']['mean'], (.008 + (7 * .014 + 8 * .006) / 15) / 2)
+        self.assertAlmostEqual(s['high']['mean'], .013)
+        self.assertAlmostEqual(s['contrast']['mean'], .008)
+
+    def test_offline_study(self):
+        from cctti_clay import clay_sites
+        from plot_cctti_conditions import render
+        from xml.etree import ElementTree
+        rows = study.score_rows()
+        self.assertEqual(len(rows), 48)
+        with (study.OUT / 'scores.csv').open() as f:
+            stored = list(csv.DictReader(f))
+        self.assertEqual(len(rows), len(stored))
+        for r, expected in zip(rows, stored):
+            for key, value in r.items():
+                if isinstance(value, float):
+                    self.assertAlmostEqual(value, float(expected[key]), places=12)
+                else:
+                    self.assertEqual('' if value is None else str(value), expected[key])
+            if r['delta'] is not None:
+                self.assertEqual(r['chosen'], r['adjusted'] if r['high'] else r['ndvi'])
+                self.assertAlmostEqual(r['vs_ndvi'] - r['vs_adjusted'], r['delta'])
+        actual = study.summarize(rows, clay_sites())
+        stored = json.loads((study.OUT / 'summary.json').read_text())
+
+        def compare(a, b):
+            if isinstance(a, dict):
+                self.assertEqual(set(a), set(b))
+                for k in a:
+                    compare(a[k], b[k])
+            elif isinstance(a, (float, list)):
+                np.testing.assert_allclose(a, b, atol=1e-12, rtol=0.)
+            else:
+                self.assertEqual(a, b)
+
+        compare(actual, {k: v for k, v in stored.items() if not k.startswith('exploratory_without')})
+        subset = [r for r in rows if r['delta'] is not None and (r['year'], r['code']) != (2020, 'FIN')]
+        compare(study.pooled(subset), stored['exploratory_without_bucyrus_2020'])
+        svg = render(rows, study.CUTOFF)
+        self.assertEqual(svg, (study.OUT / 'conditions.svg').read_text())
+        circles = ElementTree.fromstring(svg).findall('{http://www.w3.org/2000/svg}circle')
+        self.assertEqual(len(circles), sum(r['delta'] is not None for r in rows))
+
+    def test_native_clip_grid_matches_cropscape(self):
+        from cctti_cdl_mirror import native_bounds
+        s = study.sites()['2021-BEL']
+        crs, bounds, _ = study.ref.frame_for(None, (s['lat'], s['lon']))
+        self.assertEqual(native_bounds(crs, bounds), (520935, 1720305, 543225, 1742955))
+
+    def test_source_inventory(self):
+        sources = json.loads((study.OUT / 'crop-sources.json').read_text())
+        self.assertEqual(set(sources), set(study.sites()))
+        self.assertEqual(sum('cropscape_agreement' in m for m in sources.values()), 11)
+        for k, m in sources.items():
+            if k.startswith('2021-'):
+                self.assertTrue(m['ids'])
+                self.assertTrue(all(t.startswith('cropland_2021_') for t in m['ids']))

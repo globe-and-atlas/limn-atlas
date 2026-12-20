@@ -219,9 +219,10 @@ def decisions() -> dict:
     return test
 
 
-def prepare(cache: Path) -> None:
+def prepare(cache: Path, wait_seconds: int = 0) -> None:
     """Create offline input files only after predictions exist, retaining even small classes."""
     frames = decisions()
+    until = time.monotonic() + wait_seconds
     (DATA / 'fields').mkdir(exist_ok=True, parents=True)
     manifest = {}
     for key, prediction in frames.items():
@@ -232,11 +233,18 @@ def prepare(cache: Path) -> None:
         if 'reason' in prediction:
             info['reason'] = prediction['reason']
             continue
+        source = folder / 'cdl.npz'
+        if prediction['year'] == 2021 and (folder / 'native.npz').exists():
+            source = folder / 'native.npz'
+        while not source.exists():
+            if time.monotonic() >= until:
+                raise FileNotFoundError(f'Missing crop input for {key}')
+            time.sleep(2)
         with np.load(folder / 'scene.npz') as z:
             bands = {k: z[k] for k in ref.ASSETS}
         if ref.bands_hash(bands) != prediction['bands_sha256']:
             raise ValueError(f'{key}: raw image mismatch')
-        with np.load(folder / 'cdl.npz') as z:
+        with np.load(source) as z:
             if str(z['protocol']) != PROTOCOL or str(z['key']) != key:
                 raise ValueError(f'{key}: unexpected crop layer')
             crop = z['cdl']
@@ -262,6 +270,7 @@ def score_rows() -> list[dict]:
     from cctti_clay import clay_sites
     predictions = decisions()
     inputs = read_json(OUT / 'inputs.json')
+    sources = read_json(OUT / 'crop-sources.json')
     if (inputs['predictions_sha256'] != digest(OUT / 'predictions.json')
             or set(predictions) != set(inputs['frames'])):
         raise ValueError('Frozen decisions differ from those used in preparation')
@@ -285,7 +294,10 @@ def score_rows() -> list[dict]:
         if digest(path) != meta['sha256']:
             raise ValueError(f'{key}: field checksum mismatch')
         with np.load(path) as z:
-            target, bg = ref.crop_classes(z['crop'], z['valid'], 3)
+            crop = z['crop']
+            if hashlib.sha256(crop.astype('<i2').tobytes()).hexdigest() != sources[key]['grid_sha256']:
+                raise ValueError(f'{key}: annual crop grid changed')
+            target, bg = ref.crop_classes(crop, z['valid'], 3)
             if (not np.array_equal(target, z['target']) or not np.array_equal(bg, z['background'])
                     or ref.masks_hash(target, bg) != meta['masks_sha256']
                     or z['valid'].sum() != meta['valid']):
@@ -353,15 +365,16 @@ def pooled(rows: list[dict]) -> dict:
     def effects(draws):
         d, h = delta[:, draws], high[:, draws]
         valid = np.isfinite(d)
-        def avg(mask):
-            num = np.where(mask, d, 0.).sum(axis=-1)
+        def avg(mask, values=d):
+            num = np.where(mask, values, 0.).sum(axis=-1)
             den = mask.sum(axis=-1)
             return np.divide(num, den, out=np.full_like(num, np.nan), where=den > 0)
         hi, lo = avg(valid & h), avg(valid & ~h)
         chosen = np.where(h, d, 0.)
         return dict(high=hi.mean(axis=0), low=lo.mean(axis=0), contrast=(hi - lo).mean(axis=0),
-                    vs_ndvi=np.nanmean(np.where(valid, chosen, np.nan), axis=-1).mean(axis=0),
-                    vs_adjusted=np.nanmean(chosen - d, axis=-1).mean(axis=0))
+                    always_adjusted_vs_ndvi=avg(valid).mean(axis=0),
+                    vs_ndvi=avg(valid, chosen).mean(axis=0),
+                    vs_adjusted=avg(valid, chosen - d).mean(axis=0))
 
     ids = np.arange(n)
     point = effects(ids[None, :])
@@ -393,6 +406,22 @@ def soil_diagnostic(rows: list[dict], clay: dict) -> dict:
                 strata=strata)
 
 
+def within_site(rows: list[dict]) -> dict:
+    """Post-protocol check for confounding by persistent differences between locations."""
+    index = {(r['year'], r['code']): r for r in rows}
+    sites_both = sorted(set.intersection(*[{r['code'] for r in rows if r['year'] == y} for y in YEARS]))
+    change, gain_change, flips = [], [], []
+    for code in sites_both:
+        a, b = [index[y, code] for y in YEARS]
+        change.append(b['fraction'] - a['fraction'])
+        gain_change.append(b['delta'] - a['delta'])
+        if a['high'] != b['high']:
+            flips.append(gain_change[-1] if b['high'] else -gain_change[-1])
+    return dict(sites=len(change), spearman=correlation(change, gain_change),
+                same_direction=sum(x * y > 0 for x, y in zip(change, gain_change)),
+                switched=len(flips), switched_high_gain_larger=sum(d > 0 for d in flips))
+
+
 def summarize(rows: list[dict], clay: dict) -> dict:
     keep = [r for r in rows if r['delta'] is not None]
     if any(sum(r['year'] == y for r in keep) < 2 for y in YEARS):
@@ -407,17 +436,24 @@ def summarize(rows: list[dict], clay: dict) -> dict:
                    practical_high=all(3 * a['high']['wins'] >= 2 * a['high']['n']
                                       for a in yearly.values()) if enough else None,
                    recommend_switch=all(supported(k) for k in ('vs_ndvi', 'vs_adjusted')) if enough else None)
-    return dict(annual=yearly, pooled=joint, verdict=verdict, clay=soil_diagnostic(keep, clay))
+    return dict(annual=yearly, pooled=joint, verdict=verdict, clay=soil_diagnostic(keep, clay),
+                exploratory_within_site=within_site(keep))
 
 
 def report(out: Path) -> None:
     from cctti_clay import clay_sites
+    from plot_cctti_conditions import render
     transfer.controls()
     rows = score_rows()
     stats = summarize(rows, clay_sites())
+    if 'annual' in stats:
+        clean = [r for r in rows if r['delta'] is not None and (r['year'], r['code']) != (2020, 'FIN')]
+        stats['exploratory_without_bucyrus_2020'] = pooled(clean)
     out.mkdir(exist_ok=True, parents=True)
     csv_table(out / 'scores.csv', rows)
     write_json(out / 'summary.json', stats)
+    if 'annual' in stats:
+        (out / 'conditions.svg').write_text(render(rows, CUTOFF))
     print(json.dumps(stats, indent=2))
 
 
@@ -427,6 +463,7 @@ def main() -> None:
     parser.add_argument('--cache', type=Path)
     parser.add_argument('--out', type=Path, default=OUT)
     parser.add_argument('--workers', type=int, default=4)
+    parser.add_argument('--wait-seconds', type=int, default=0, help='Wait for pending crop downloads in prepare')
     args = parser.parse_args()
     if args.action != 'score' and not args.cache:
         parser.error('Set --cache for data preparation')
@@ -435,7 +472,7 @@ def main() -> None:
     elif args.action == 'predict':
         predict(args.cache)
     elif args.action == 'prepare':
-        prepare(args.cache)
+        prepare(args.cache, args.wait_seconds)
     else:
         report(args.out)
 
