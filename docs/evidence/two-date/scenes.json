@@ -1,0 +1,1052 @@
+{
+  "plan": "ea7fc4581e86e88e9636dd053ddc733e0e9c9629aef11e8855ef6ef1a043e4be",
+  "roster": "cf74555d14b2d3fb557142777cc06c77ff824c7d1d2b43af15c99bc7071c43ae",
+  "sites": {
+    "T01": {
+      "early": {
+        "window": [
+          "2026-04-10",
+          "2026-05-10"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2C_19TCM_20260426_1_L2A",
+              "S2C_19TCM_20260426_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.94630625
+          }
+        ],
+        "raw_sha256": "9a61585fbf1b91ba5991e9504603c6a9cf38110bfd1de758ec88e897e02e00ca",
+        "ids": [
+          "S2C_19TCM_20260426_1_L2A"
+        ],
+        "sha256": "47e6b45c96eafea561c1ff7685c6fd01adce04801264665a8f1fa0e30f110a4d",
+        "bands_sha256": "9ced68b56ac8ab25502d895ee8be22b116eea52bff2197bb314085c1b60c7269"
+      },
+      "late": {
+        "window": [
+          "2026-05-26",
+          "2026-06-19"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2C_19TCM_20260526_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.547765625
+          },
+          {
+            "ids": [
+              "S2C_19TCM_20260615_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.59285
+          },
+          {
+            "ids": [
+              "S2C_19TCM_20260605_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.0
+          },
+          {
+            "ids": [
+              "S2A_19TCM_20260607_1_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.01795625
+          },
+          {
+            "ids": [
+              "S2B_19TCM_20260531_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.0
+          },
+          {
+            "ids": [
+              "S2B_19TCM_20260610_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.0
+          }
+        ],
+        "raw_sha256": "32fa6c226c36517bba883219e09e9791c2affeb90c67b7e2891aa5cb74f27ca8",
+        "reason": "No qualifying scene"
+      }
+    },
+    "T02": {
+      "early": {
+        "window": [
+          "2026-04-10",
+          "2026-05-10"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2A_18TYR_20260421_1_L2A"
+            ],
+            "coverage": 0.4728796875,
+            "kept": 0.0674796875
+          },
+          {
+            "ids": [
+              "S2B_18TYR_20260421_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.323921875
+          },
+          {
+            "ids": [
+              "S2C_18TYR_20260509_0_L2A"
+            ],
+            "coverage": 0.434084375,
+            "kept": 0.431225
+          },
+          {
+            "ids": [
+              "S2C_18TYR_20260426_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.96731875
+          }
+        ],
+        "raw_sha256": "149a1d8025f534f02ad9b78187d9096b7cbdb26b44b43650cf773912ba567933",
+        "ids": [
+          "S2C_18TYR_20260426_0_L2A"
+        ],
+        "sha256": "763a236b3d35f2d6be235261c88c0e972cc622f47387727c7c1eebf8ff59f566",
+        "bands_sha256": "d263af2435ce0d1ee3b14f01d07d02d59d5fa023568c975d32dc336b16215b48"
+      },
+      "late": {
+        "window": [
+          "2026-05-26",
+          "2026-06-19"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2B_18TYR_20260603_0_L2A"
+            ],
+            "coverage": 0.5571359375,
+            "kept": 0.5552734375
+          },
+          {
+            "ids": [
+              "S2C_18TYR_20260526_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.973115625
+          }
+        ],
+        "raw_sha256": "aa0ec044dd7f82fa0f8338cee94ae39ba40fe7b69a64ea329579857feb0419d9",
+        "ids": [
+          "S2C_18TYR_20260526_0_L2A"
+        ],
+        "sha256": "ca17448528c8d80ab560529e45808efd3ae996382c7df1c63dcb7267160c246b",
+        "bands_sha256": "3bc8ec7d83ea3e73dfd5507ec8517e18075a0d05dd0b3146899f24e076d9c944"
+      }
+    },
+    "T03": {
+      "early": {
+        "window": [
+          "2026-04-10",
+          "2026-05-10"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2C_19TDN_20260426_1_L2A",
+              "S2C_19TDN_20260426_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.9946984375
+          }
+        ],
+        "raw_sha256": "9f9f1b8b5a59f3603df7db6757c7c263f0cda332e510bd487f8eb24f02296d3b",
+        "ids": [
+          "S2C_19TDN_20260426_1_L2A"
+        ],
+        "sha256": "2d4365bcc16a7438b189af7c28fed0ce6d1d23410e7b78de281cfc11ed2a6ccd",
+        "bands_sha256": "3b7f046fa61275d72435f1a5d07baa1f97b49a7420842162b64df40bfe88075a"
+      },
+      "late": {
+        "window": [
+          "2026-05-26",
+          "2026-06-19"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2B_19TDN_20260617_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.993284375
+          }
+        ],
+        "raw_sha256": "8029a1fdca40e40362c64b0d0fb478827234107c42e3f9cb9930e78afc1693d0",
+        "ids": [
+          "S2B_19TDN_20260617_0_L2A"
+        ],
+        "sha256": "90713529fde53da8cd55819af2839d437cd80599f549233f1a3980504fec91bc",
+        "bands_sha256": "b3ad8a51183bbea17ca229ed500212c9699f598bd8597ae563aec2a1bc64829d"
+      }
+    },
+    "T04": {
+      "early": {
+        "window": [
+          "2026-04-10",
+          "2026-05-10"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2C_19UDP_20260426_0_L2A",
+              "S2C_19TDN_20260426_1_L2A",
+              "S2C_19TDN_20260426_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.9566046875
+          }
+        ],
+        "raw_sha256": "814bc45b2fdff8bec5993f88b41a8ae3ae03658eb4a557b23c54e9b1af9d7270",
+        "ids": [
+          "S2C_19UDP_20260426_0_L2A"
+        ],
+        "sha256": "075c2377b9c198438a5a071052e1a5fb749c91d5a275ca8ba25a1befe4fe4044",
+        "bands_sha256": "683e018f855223779ec400fd6ab198004e90b4b4bcd6ce889d9ada9daaba1f13"
+      },
+      "late": {
+        "window": [
+          "2026-05-26",
+          "2026-06-19"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2A_19UDP_20260607_1_L2A",
+              "S2A_19TDN_20260607_1_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.427403125
+          },
+          {
+            "ids": [
+              "S2B_19UDP_20260607_0_L2A",
+              "S2B_19TDN_20260607_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.36815625
+          },
+          {
+            "ids": [
+              "S2B_19TDN_20260617_0_L2A",
+              "S2B_19UDP_20260617_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.9534578125
+          }
+        ],
+        "raw_sha256": "c9c0b6938f66d538cd6f93a39895878f02f93d42b168c80905aa3020a8a7fafa",
+        "ids": [
+          "S2B_19TDN_20260617_0_L2A",
+          "S2B_19UDP_20260617_0_L2A"
+        ],
+        "sha256": "faedf3dc6f4536f20bc215b61cec268abaf10a66771db92c6dc951edcf304587",
+        "bands_sha256": "ee2e9ce3185bf04e1c8d3cedf87626066be61e7be3c31cb65ad1afb146bfa6f0"
+      }
+    },
+    "T05": {
+      "early": {
+        "window": [
+          "2023-04-10",
+          "2023-05-10"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2A_18TXR_20230415_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.9943359375
+          }
+        ],
+        "raw_sha256": "8080f390dbd5299da4e77a49fdffef36cb23f1ede6668e2f10008397de5602ae",
+        "ids": [
+          "S2A_18TXR_20230415_0_L2A"
+        ],
+        "sha256": "85f83dab12edcd7390734bc044681f9585ebc8b208cd180c9bf6b4572cba02f3",
+        "bands_sha256": "6df4d83d2fb6106d2d955e95e70e2a343a9e712253b7224f73f0cb830dba9a50"
+      },
+      "late": {
+        "window": [
+          "2023-05-26",
+          "2023-06-19"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2B_18TXR_20230530_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.99825
+          }
+        ],
+        "raw_sha256": "134aef01f409eb74ec1b64df285a7329f7acb5c8e5b708453d979e8271758b34",
+        "ids": [
+          "S2B_18TXR_20230530_0_L2A"
+        ],
+        "sha256": "b4bc92931aba4f930b95c92fcdd4d3c03368a067a67589f084e699660de2b5bc",
+        "bands_sha256": "d3f70c9db6b51bb61c8d22e3898cb903677b91f3368083c44a0e3e84accb1b78"
+      }
+    },
+    "T06": {
+      "early": {
+        "window": [
+          "2026-04-10",
+          "2026-05-10"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2C_19UEP_20260426_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.6284375
+          },
+          {
+            "ids": [
+              "S2A_19UEP_20260425_1_L2A",
+              "S2A_19UEP_20260425_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.543103125
+          },
+          {
+            "ids": [
+              "S2A_19UEP_20260428_1_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.759484375
+          },
+          {
+            "ids": [
+              "S2B_19UEP_20260428_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.7742609375
+          },
+          {
+            "ids": [
+              "S2B_19UEP_20260421_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.1040703125
+          },
+          {
+            "ids": [
+              "S2B_19UEP_20260418_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.3757578125
+          },
+          {
+            "ids": [
+              "S2B_19UEP_20260508_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.8250484375
+          }
+        ],
+        "raw_sha256": "c85db5c86e7f61d7ae283d42da346a7b2e9f728b441bb0fc98800bffa6bf58d6",
+        "ids": [
+          "S2B_19UEP_20260508_0_L2A"
+        ],
+        "sha256": "2fade4b40b147f2dfcbf2bf93d6333175ba5a3f4b39dfc7bd4feb606dbe00c4d",
+        "bands_sha256": "57c6542790c745b8120ea7f4155f5920ed7e6091da43c4e17fbd2a850bda91d4"
+      },
+      "late": {
+        "window": [
+          "2026-05-26",
+          "2026-06-19"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2B_19UEP_20260617_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.900090625
+          }
+        ],
+        "raw_sha256": "ae0e7eb5e6c5796a188e2ed2e605a3dbd2e06e09dac7ec694ced4dff37b854a0",
+        "ids": [
+          "S2B_19UEP_20260617_0_L2A"
+        ],
+        "sha256": "25679f9e6695b4ff7a71304677d03312e1e94c1823dbb6a0552d62c8bced9e9d",
+        "bands_sha256": "6cf62d72c76a4959a3ebb7b83c6bbb5acfe27469863429d9ab17d742c5af5cc4"
+      }
+    },
+    "T07": {
+      "early": {
+        "window": [
+          "2025-04-10",
+          "2025-05-10"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2C_18TXR_20250501_0_L2A"
+            ],
+            "coverage": 0.14585625,
+            "kept": 0.145578125
+          },
+          {
+            "ids": [
+              "S2C_18TXR_20250421_0_L2A"
+            ],
+            "coverage": 0.11894375,
+            "kept": 0.0163875
+          },
+          {
+            "ids": [
+              "S2A_18TXR_20250423_0_L2A"
+            ],
+            "coverage": 0.1105953125,
+            "kept": 0.06170625
+          },
+          {
+            "ids": [
+              "S2B_18TXR_20250429_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 3.125e-06
+          },
+          {
+            "ids": [
+              "S2B_18TXR_20250506_0_L2A"
+            ],
+            "coverage": 0.11545625,
+            "kept": 0.0
+          },
+          {
+            "ids": [
+              "S2A_18TXR_20250506_1_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.0
+          },
+          {
+            "ids": [
+              "S2C_18TXR_20250424_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.0
+          },
+          {
+            "ids": [
+              "S2C_18TXR_20250411_0_L2A"
+            ],
+            "coverage": 0.106528125,
+            "kept": 0.0
+          },
+          {
+            "ids": [
+              "S2C_18TXR_20250504_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.0
+          },
+          {
+            "ids": [
+              "S2B_18TXR_20250426_0_L2A"
+            ],
+            "coverage": 0.080571875,
+            "kept": 0.0
+          },
+          {
+            "ids": [
+              "S2B_18TXR_20250416_0_L2A"
+            ],
+            "coverage": 0.0992921875,
+            "kept": 0.0
+          },
+          {
+            "ids": [
+              "S2A_18TXR_20250416_1_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.0
+          },
+          {
+            "ids": [
+              "S2B_18TXR_20250419_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.0
+          },
+          {
+            "ids": [
+              "S2B_18TXR_20250509_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.0
+          }
+        ],
+        "raw_sha256": "6f4c479c45bb256923db0cbff765cfd0392b349af0a5f90b8f418796b3c12d55",
+        "reason": "No qualifying scene"
+      },
+      "late": {
+        "window": [
+          "2025-05-26",
+          "2025-06-19"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2B_18TXR_20250526_1_L2A"
+            ],
+            "coverage": 0.0736359375,
+            "kept": 0.0735890625
+          },
+          {
+            "ids": [
+              "S2A_18TXR_20250526_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.993090625
+          }
+        ],
+        "raw_sha256": "b0fe631a9f020b0a0392ae6008649c05005e7fb3874285b2c263a371bf781dc7",
+        "ids": [
+          "S2A_18TXR_20250526_0_L2A"
+        ],
+        "sha256": "7c71c4d4e1bf40131e7fac542e28c6d0bb23e3da3ecf5fa7cc57ba2a97d17169",
+        "bands_sha256": "2970b618dff438d651d5647445f24073ab5bf333abfa08f63a746212d03896e4"
+      }
+    },
+    "T08": {
+      "early": {
+        "window": [
+          "2026-04-10",
+          "2026-05-10"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2B_18TXS_20260424_0_L2A",
+              "S2B_18TYS_20260424_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.412215625
+          },
+          {
+            "ids": [
+              "S2C_18TYS_20260426_0_L2A",
+              "S2C_18TXS_20260426_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.98516875
+          }
+        ],
+        "raw_sha256": "5764ad8b9081b59bbec857a6b8c4dff82a9fe9110c4ab065d0a5916ee31a3308",
+        "ids": [
+          "S2C_18TYS_20260426_0_L2A",
+          "S2C_18TXS_20260426_0_L2A"
+        ],
+        "sha256": "2dfe05934c3564aae26177f7080c73ea919e35286582aee8c72960ef30044acf",
+        "bands_sha256": "45efb392e23ef2a2eeb5d709609a72b7c107d97696cbfdeac493ac6fc0489d62"
+      },
+      "late": {
+        "window": [
+          "2026-05-26",
+          "2026-06-19"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2B_18TYS_20260603_0_L2A",
+              "S2B_18TXS_20260603_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.9935640625
+          }
+        ],
+        "raw_sha256": "caab68490bada8fd75d5bcbe0f048f8fb9b4ea02f62235fe7c5a67a3ca31d96a",
+        "ids": [
+          "S2B_18TYS_20260603_0_L2A",
+          "S2B_18TXS_20260603_0_L2A"
+        ],
+        "sha256": "cfb6da4df4af9bc4fdbb46f85fa2a33f3da45825e332c7899253cc473bd1e456",
+        "bands_sha256": "5f5606e5be362b270455a11ecd84ceff182fc78018a9756cff838c0d169375b5"
+      }
+    },
+    "T09": {
+      "early": {
+        "window": [
+          "2025-04-10",
+          "2025-05-10"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2C_19TDN_20250428_0_L2A"
+            ],
+            "coverage": 0.1853625,
+            "kept": 0.175571875
+          },
+          {
+            "ids": [
+              "S2C_19TDN_20250421_0_L2A",
+              "S2C_19TCN_20250421_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.9013421875
+          }
+        ],
+        "raw_sha256": "794e55d6cdb2fc9229aeae02be73d8cb11d8d2b861ad3d8a71de14bd7426ebd7",
+        "ids": [
+          "S2C_19TDN_20250421_0_L2A"
+        ],
+        "sha256": "32166509fade83626a9f140250dfa08be420f915b5ccb4b4585a436958b1ecc4",
+        "bands_sha256": "4b80d45bb5cfe8e0928b58c299d4a53dd7f99aa091dd69f19cd2c987bef746cb"
+      },
+      "late": {
+        "window": [
+          "2025-05-26",
+          "2025-06-19"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2C_19TDN_20250528_0_L2A"
+            ],
+            "coverage": 0.1406109375,
+            "kept": 0.139690625
+          },
+          {
+            "ids": [
+              "S2B_19TDN_20250526_0_L2A",
+              "S2B_19TCN_20250526_1_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.8236125
+          }
+        ],
+        "raw_sha256": "7cd52bb06180c0cacbb79b456dda569b993172fb018c762dcfdc07bd5306ec16",
+        "ids": [
+          "S2B_19TDN_20250526_0_L2A"
+        ],
+        "sha256": "1c00c1a327093e2ac3bbb7cdb11126461b9286b86258994c2183c881d31d175d",
+        "bands_sha256": "364c5bd3ebde926653c3b3246147ce8db4bacd28dae58642769d6b0aebd16dfc"
+      }
+    },
+    "T10": {
+      "early": {
+        "window": [
+          "2025-04-10",
+          "2025-05-10"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2C_18TWR_20250424_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 5.9375e-05
+          },
+          {
+            "ids": [
+              "S2C_18TWR_20250504_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.0
+          },
+          {
+            "ids": [
+              "S2A_18TWR_20250506_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.0
+          },
+          {
+            "ids": [
+              "S2B_18TWR_20250429_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.0
+          },
+          {
+            "ids": [
+              "S2B_18TWR_20250419_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.0
+          },
+          {
+            "ids": [
+              "S2A_18TWR_20250416_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.0
+          },
+          {
+            "ids": [
+              "S2B_18TWR_20250509_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.0
+          }
+        ],
+        "raw_sha256": "f43b4ab062cc7a424312190960466ed1d7311bce3a285cc23c7769dcf3d9d4ed",
+        "reason": "No qualifying scene"
+      },
+      "late": {
+        "window": [
+          "2025-05-26",
+          "2025-06-19"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2B_18TWR_20250608_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.9995125
+          }
+        ],
+        "raw_sha256": "688fe28a8ec7c4fdca079475d00f9f248d527697416ac40860047ed261c0b53e",
+        "ids": [
+          "S2B_18TWR_20250608_0_L2A"
+        ],
+        "sha256": "eb9beea36b01b008f891e6aae42b0290b216107583e1b6a1258dd2a3c7a013e6",
+        "bands_sha256": "b1925463990be25d88f439a477f749db9d034d32b7163a14f87e1490388d34f9"
+      }
+    },
+    "T11": {
+      "early": {
+        "window": [
+          "2024-04-10",
+          "2024-05-10"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2A_18TYS_20240426_0_L2A",
+              "S2A_19TCM_20240426_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.99374375
+          }
+        ],
+        "raw_sha256": "0eb92bcc6f8213863079c8ff32cd99616e4d746bafc5500b518f388b4e4c1c90",
+        "ids": [
+          "S2A_18TYS_20240426_0_L2A"
+        ],
+        "sha256": "dd18a3a7103a71f71701ed536a61c55d30b19a3d9979a1b410a104a13686b7b2",
+        "bands_sha256": "6c9e3ca920ee4335df11a0f4db4f5d435528c47f43e574675453c0f0bad05129"
+      },
+      "late": {
+        "window": [
+          "2024-05-26",
+          "2024-06-19"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2B_18TYS_20240603_0_L2A",
+              "S2B_19TCM_20240603_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.9974109375
+          }
+        ],
+        "raw_sha256": "9e39d45d6a5743b989e758b3160a4b24e3ff80fe78c5c7973395de1ade320855",
+        "ids": [
+          "S2B_18TYS_20240603_0_L2A"
+        ],
+        "sha256": "97e8f4c6a54aa833b2d161e7c81144698b74363ba3f2ba7d0b0fb382c7801f39",
+        "bands_sha256": "a1268ef4c13eb56a556540d7e3f00a54004e304fec65fea81869f7bcf75b4c3c"
+      }
+    },
+    "T12": {
+      "early": {
+        "window": [
+          "2025-04-10",
+          "2025-05-10"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2C_18TYS_20250501_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.93790625
+          }
+        ],
+        "raw_sha256": "745deb9413f7b50054f7975c2718680ff2f1c3728814c750a02e9e0af7251109",
+        "ids": [
+          "S2C_18TYS_20250501_0_L2A"
+        ],
+        "sha256": "2a660ead269ef93f472c8a5e37d73290930b60f90158caf3f0f7a15c7c10003f",
+        "bands_sha256": "3eb56d8515b10039b0502f5e6becbe186be4c1a02150a088e0f25b93e355751b"
+      },
+      "late": {
+        "window": [
+          "2025-05-26",
+          "2025-06-19"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2A_18TYS_20250615_1_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.993378125
+          }
+        ],
+        "raw_sha256": "2d5812a8987381f60dc20367e1c877febfe6f1aa77285cd61d23c1356b17fab3",
+        "ids": [
+          "S2A_18TYS_20250615_1_L2A"
+        ],
+        "sha256": "3a24e5ac551908cd7237fe73cdf6cc6185df01544b95b643ebdab42892f753a8",
+        "bands_sha256": "7e652af61b668c3414935a11ba6068740810edcd5a4c0182acfe22cbecf1638e"
+      }
+    },
+    "T13": {
+      "early": {
+        "window": [
+          "2024-04-10",
+          "2024-05-10"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2B_18TWR_20240504_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.7708953125
+          },
+          {
+            "ids": [
+              "S2A_18TWR_20240509_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.2145078125
+          },
+          {
+            "ids": [
+              "S2B_18TWR_20240414_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 9.0625e-05
+          },
+          {
+            "ids": [
+              "S2B_18TWR_20240424_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.0
+          },
+          {
+            "ids": [
+              "S2A_18TWR_20240429_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.0
+          },
+          {
+            "ids": [
+              "S2A_18TWR_20240419_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.0
+          }
+        ],
+        "raw_sha256": "66b8e5648cae3465e14b1d14d24fc0d8ede15dafc6f61715e6bebed56cbbc818",
+        "reason": "No qualifying scene"
+      },
+      "late": {
+        "window": [
+          "2024-05-26",
+          "2024-06-19"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2B_18TWR_20240603_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.999221875
+          }
+        ],
+        "raw_sha256": "a59892fbaf50c35f57ad1f94710300727a04ecbcd7f5dd1ecc2f2ed8d9c63124",
+        "ids": [
+          "S2B_18TWR_20240603_0_L2A"
+        ],
+        "sha256": "ce0ead5ac6d5900e1dc87ec7520150312c6d17e89b2d3bc12fe604b671773400",
+        "bands_sha256": "7790cd30e6beb20c43b79afa07861ca095a84ae7bac14f170cff0dd285b5605d"
+      }
+    },
+    "T14": {
+      "early": {
+        "window": [
+          "2026-04-10",
+          "2026-05-10"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2B_18TWR_20260424_0_L2A",
+              "S2B_18TXR_20260424_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.9955484375
+          }
+        ],
+        "raw_sha256": "369b9565ba27befcb0770d8e6f50ab70705e48952be9ba4684e6b6ef65941d22",
+        "ids": [
+          "S2B_18TWR_20260424_0_L2A"
+        ],
+        "sha256": "fb535a6c8fa1cee21ce4b85b62aee36d3c421bfdaee718ae30bdad723a98ca1b",
+        "bands_sha256": "cd44a59be9716e9e9d810a8c303ab09b12cd93485b5b5e1124fc9b7d6bc3be60"
+      },
+      "late": {
+        "window": [
+          "2026-05-26",
+          "2026-06-19"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2B_18TWR_20260603_0_L2A",
+              "S2B_18TXR_20260603_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.9978578125
+          }
+        ],
+        "raw_sha256": "bd6971bdcb7b7e6677a919ed2d68805dfcd49f0f92cb85424bc0d039af88a416",
+        "ids": [
+          "S2B_18TWR_20260603_0_L2A"
+        ],
+        "sha256": "7833895ce63409d3c8ddc01859c5a5d6230586144ce02e2b2b5699c3d9dfacdd",
+        "bands_sha256": "cae9baf229c5b688888d29d961c288bfa001b1c24c7a3995e847a15b96f5263f"
+      }
+    },
+    "T15": {
+      "early": {
+        "window": [
+          "2026-04-10",
+          "2026-05-10"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2C_18TYS_20260426_0_L2A",
+              "S2C_19TCM_20260426_1_L2A",
+              "S2C_19TCM_20260426_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.9323171875
+          }
+        ],
+        "raw_sha256": "9e0f05b7a65f92c0f0700709b7b708871fc677cfbf334916d9e98fd46de9930f",
+        "ids": [
+          "S2C_18TYS_20260426_0_L2A"
+        ],
+        "sha256": "22a76686816ed036029120d0845cac602e6e3bac09aa9780cbe95b00d1171361",
+        "bands_sha256": "fa01034ab746325c786b1a6d818f539a2d9452665a58de4a624ac68026710728"
+      },
+      "late": {
+        "window": [
+          "2026-05-26",
+          "2026-06-19"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2B_19TCM_20260603_0_L2A",
+              "S2B_18TYS_20260603_0_L2A"
+            ],
+            "coverage": 0.8801421875,
+            "kept": 0.869334375
+          },
+          {
+            "ids": [
+              "S2C_18TYS_20260526_0_L2A",
+              "S2C_19TCM_20260526_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.9056875
+          }
+        ],
+        "raw_sha256": "3c360fc3d18596fa506be7ec470c4da7550756bc85168103235079758993ffe1",
+        "ids": [
+          "S2C_18TYS_20260526_0_L2A"
+        ],
+        "sha256": "eda9664a72d6e97f61f033ae8284a2b6ab533fc4f2893f78e4edd4081981da7d",
+        "bands_sha256": "010a4be45849b4ea224e01e6b0a35b5ade3aca79ae2ccca5a35e05eaaf78234f"
+      }
+    },
+    "T16": {
+      "early": {
+        "window": [
+          "2023-04-10",
+          "2023-05-10"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2A_17TNN_20230414_0_L2A",
+              "S2A_17TPN_20230414_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.086734375
+          },
+          {
+            "ids": [
+              "S2B_17TPN_20230509_0_L2A",
+              "S2B_17TNN_20230509_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.98536875
+          }
+        ],
+        "raw_sha256": "42f590783ade1af95deeb8649f7aea1a41e1f6b1f9cc932d5b9cf40a2ba83d31",
+        "ids": [
+          "S2B_17TPN_20230509_0_L2A"
+        ],
+        "sha256": "ad069058dc9c1ea07d0210077a750ae64ca5662033db7c8fa181a338afff8755",
+        "bands_sha256": "78213e3d2b8ec82bafa193810dea5335caf06466d282c97c1e3565b9895d56da"
+      },
+      "late": {
+        "window": [
+          "2023-05-26",
+          "2023-06-19"
+        ],
+        "passes": [
+          {
+            "ids": [
+              "S2B_17TNN_20230605_0_L2A",
+              "S2B_17TPN_20230605_0_L2A"
+            ],
+            "coverage": 1.0,
+            "kept": 0.968390625
+          }
+        ],
+        "raw_sha256": "e01c3bf11e63c81a6b18ae09c6ca42b5ab9a3b3ceb6361a01f606c8eee522869",
+        "ids": [
+          "S2B_17TNN_20230605_0_L2A",
+          "S2B_17TPN_20230605_0_L2A"
+        ],
+        "sha256": "ab969323ef452f014e4f5b1e5f9940118a785c1b63c766e9d80e566168b3dfa3",
+        "bands_sha256": "ef62f06ad61d45047c530335f042442cb3eecd026b9922a7e21f81e74e6d744f"
+      }
+    }
+  },
+  "predictions_sha256": "95d2731245746c4c654b7e8d5e03ef77908148c6ebc470a86811d36f68889791"
+}

@@ -30,14 +30,14 @@ def roster():
     return prior.read_json(OUT / 'sites.json')
 
 
-def fetch(task):
+def fetch(task, *, plan=PLAN, windows=WINDOWS):
     from cctti_ranges import open_band
     site, spec, stage, cache = task
     key = f'{site}-{stage}'
     path = cache / f'{key}.npz'
     if path.exists():
         with np.load(path) as z:
-            if str(z['plan']) != PLAN or str(z['key']) != key:
+            if str(z['plan']) != plan or str(z['key']) != key:
                 raise ValueError(f'{key}: incorrect cache')
         return True
     crs, bounds = spec['crs'], spec['bounds']
@@ -46,14 +46,14 @@ def fetch(task):
         audit = []
         try:
             try:
-                b, ids, _ = ref.pick_scene(WINDOWS[stage], crs, bounds, box, audit=audit, opener=open_band)
+                b, ids, _ = ref.pick_scene(windows[stage], crs, bounds, box, audit=audit, opener=open_band)
                 values = dict(**b, ids=ids)
             except RuntimeError as exc:
                 if 'no scene in' not in str(exc) or not audit:
                     raise
                 values = dict(reason='No qualifying scene')
             tmp = cache / f'{key}.part.npz'
-            np.savez_compressed(tmp, key=key, plan=PLAN, passes=json.dumps(audit), **values)
+            np.savez_compressed(tmp, key=key, plan=plan, passes=json.dumps(audit), **values)
             tmp.replace(path)
             print(key, len(audit), values.get('reason', 'OK'), flush=True)
             return True
@@ -73,8 +73,8 @@ def acquire(cache, workers):
         raise RuntimeError(f'{done.count(False)} outstanding catalog reads. Resume in the same cache.')
 
 
-def points(site: str, spec: dict):
-    path = DATA / f'{site}-points.npz'
+def points(site: str, spec: dict, *, data=DATA):
+    path = data / f'{site}-points.npz'
     if sha(path) != spec['sha256']:
         raise ValueError(f'{site}: point roster changed')
     with np.load(path) as z:
@@ -86,13 +86,13 @@ def points(site: str, spec: dict):
     return ids, pix, field
 
 
-def pack_scene(cache, site, stage, pix):
+def pack_scene(cache, site, stage, pix, *, plan=PLAN, windows=WINDOWS, data=DATA):
     key = f'{site}-{stage}'
     src = cache / f'{key}.npz'
     with np.load(src) as z:
-        if str(z['key']) != key or str(z['plan']) != PLAN:
+        if str(z['key']) != key or str(z['plan']) != plan:
             raise ValueError(f'{key}: wrong source')
-        m = dict(window=list(WINDOWS[stage]), passes=json.loads(str(z['passes'])), raw_sha256=sha(src))
+        m = dict(window=list(windows[stage]), passes=json.loads(str(z['passes'])), raw_sha256=sha(src))
         if 'reason' in z:
             m['reason'] = str(z['reason'])
         else:
@@ -102,7 +102,7 @@ def pack_scene(cache, site, stage, pix):
     if 'ids' in m:
         if any(b.shape != (WIDTH, WIDTH) for b in bands.values()):
             raise ValueError(f'{key}: wrong raster dimensions')
-        path = DATA / f'{key}.npz'
+        path = data / f'{key}.npz'
         sample = {k: b.ravel()[pix] for k, b in bands.items()}
         np.savez_compressed(path, **{k: v.astype('uint8') if k == 'SCL' else prior.pack(v)
                                      for k, v in sample.items()})
@@ -113,18 +113,18 @@ def pack_scene(cache, site, stage, pix):
     return m
 
 
-def load_samples(site, metadata, size):
-    if set(metadata) != set(WINDOWS):
+def load_samples(site, metadata, size, *, windows=WINDOWS, data=DATA):
+    if set(metadata) != set(windows):
         raise ValueError(f'{site}: missing window')
     samples = {}
-    for stage, window in WINDOWS.items():
+    for stage, window in windows.items():
         m = metadata[stage]
         if m['window'] != list(window):
             raise ValueError('Date protocol changed')
         rivals.check_passes(f'{site}-{stage}', m)
         if 'ids' not in m:
             continue
-        path = DATA / f'{site}-{stage}.npz'
+        path = data / f'{site}-{stage}.npz'
         if sha(path) != m['sha256']:
             raise ValueError(f'{path.name}: changed sample')
         with np.load(path) as z:
