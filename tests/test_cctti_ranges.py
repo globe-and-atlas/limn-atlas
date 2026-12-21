@@ -54,3 +54,13 @@ class RangeTests(unittest.TestCase):
         with patch.object(ranges, 'part', lambda path, a, b: (data[a:b+1], len(data), 'etag')):
             with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR'), ranges.open_band(self.url) as src:
                 np.testing.assert_array_equal(values, src.read(1))
+
+    def test_public_jp2_path(self):
+        path = '/tiles/16/R/BT/2021/1/15/0/R20m/SCL.jp2'
+        url = 's3://sentinel-s2-l2a'+path
+        with patch.object(rasterio, 'open') as reader:
+            ranges.open_band(url)
+            reader.assert_called_once_with('/vsicurl/https://sentinel-s2-l2a.s3.eu-central-1.amazonaws.com'+path)
+            for other in (url+'?x', url.replace('BT','..'),url.replace('l2a','other')):
+                with self.assertRaises(ValueError):
+                    ranges.open_band(other)

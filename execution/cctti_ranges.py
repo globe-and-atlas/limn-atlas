@@ -90,6 +90,15 @@ class RangeReader(io.RawIOBase):
 def open_band(href: str):
     """Rasterio opens the same bytes and calls its usual resampler."""
     import rasterio
+    # Some legacy Earth Search tiles have no COG. Read the exact public JP2.
+    if href.startswith('s3:'):
+        match = re.fullmatch(
+            r's3://sentinel-s2-l2a(/tiles/[0-9]{1,2}/[A-Z]/[A-Z]{2}/[0-9]{4}/[0-9]{1,2}/'
+            r'[0-9]{1,2}/[0-9]+/R(?:10|20|60)m/(?:SCL|B[0-9]{2}|B8A)\.jp2)', href)
+        if not match:
+            raise ValueError('Unexpected Sentinel-2 JP2 path')
+        return rasterio.open('/vsicurl/https://sentinel-s2-l2a.s3.eu-central-1.amazonaws.com'
+                             + match.group(1))
     name = Path(urlsplit(href).path).name
     unique = str(id(href)) + '-' + name
     def opener(path, mode='rb'):

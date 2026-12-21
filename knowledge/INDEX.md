@@ -5,7 +5,7 @@
 | [context.md](context.md) | domain | 2026-12-20 · Project identity and current offline scope |
 | [SESSION.md](SESSION.md) | log | 2026-12-21 · Direct SCL comparison, water failure prediction, adaptive and seasonal water guide and observation timing |
 | [DECISIONS.md](DECISIONS.md) | log | 2026-12-20 · Frozen experiments and public derived inputs |
-| [ERRORS.md](ERRORS.md) | log | 2026-12-20 · WRI cutoff ties, timeouts, mosaics and withdrawals |
+| [ERRORS.md](ERRORS.md) | log | 2026-12-21 · Public JP2 paths, WRI cutoff ties, timeouts, mosaics and withdrawals |
 | [domain/deps.md](domain/deps.md) | domain | 2026-12-20 · Numerical, raster and declaration import packages |
 | [domain/scientific_qc_2026_10_25.md](domain/scientific_qc_2026_10_25.md) | domain | 2026-10-25 full registry and live-overlay scientific QC limits |
 | [procedural/reference_map_scoring.md](procedural/reference_map_scoring.md) | procedural | 2026-12-21 · Direct SCL comparison, water failure prediction, adaptive and seasonal water recommendation replay, date selection, two-date replay, Q06, wheat forecasts and mapped soils |

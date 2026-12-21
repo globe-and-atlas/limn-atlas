@@ -2,6 +2,10 @@
 
 Record deterministic errors, root causes, and fixes here.
 
+## 2026-12-21 — Public Sentinel-2 JP2 in a COG search
+
+The Barataria Bay W02-Q1 search failed on a legacy Earth Search asset with an s3://sentinel-s2-l2a/tiles/ path. The equivalent COG was absent. execution/cctti_ranges.py now accepts the exact public JP2 key via the anonymous HTTPS endpoint after validating bucket, tile and band. Rasterio read the SCL grid at 20 m in EPSG:32616. The retry preserved pass order and selected pass four. See tests/test_cctti_ranges.py and procedural/reference_map_scoring.md.
+
 ## 2026-12-20 — Sentinel-2 reads and coastal grid checks
 
 - Earth Search range reads for some compressed blocks stalled or returned a RasterioIOError. An alternate archive held a different processing of the same scene. Keep the intended object, read smaller ranges with version and length checks, then use the original Rasterio warp. The 2020 Conrad scene matched all seven earlier arrays. See `execution/cctti_ranges.py` and `tests/test_cctti_ranges.py`.
