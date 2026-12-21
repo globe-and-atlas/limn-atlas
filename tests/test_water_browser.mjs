@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { extname, resolve } from 'node:path';
+import puppeteer from 'puppeteer-core';
+
+const docs = resolve(import.meta.dirname, '../docs');
+const executablePath = [
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/Applications/Chromium.app/Contents/MacOS/Chromium',
+].find(existsSync);
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg':'image/jpeg' };
+const server = createServer(async (request, response) => {
+  const file = resolve(docs, '.' + new URL(request.url, 'http://localhost').pathname);
+  try {
+    assert.ok(file.startsWith(docs + '/'));
+    response.writeHead(200, { 'Content-Type': types[extname(file)] }).end(await readFile(file));
+  } catch {
+    response.writeHead(404).end();
+  }
+});
+await new Promise(done => server.listen(0, '127.0.0.1', done));
+const shots = process.argv[2];
+let browser;
+try {
+  browser = await puppeteer.launch({ executablePath, headless: true });
+  for(const width of [1280,390]){
+    const page=await browser.newPage();
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    page.on('response',r=>{if(r.status()>=400) errors.push(r.url())});
+    await page.setViewport({width,height:940});
+    await page.goto('http://127.0.0.1:'+server.address().port+'/water.html',{waitUntil:'networkidle0'});
+    const pick=()=>page.$eval('#summary h2',el=>el.textContent);
+    assert.equal(await pick(),'NDWI');
+    assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
+    if(shots) await page.screenshot({path:resolve(shots,width+'.png')});
+    for(const [priority,key] of [['hit','WRI'],['falseAlarm','NDWI']]){
+      await page.select('#priority',priority);
+      assert.equal(await pick(),key);
+    }
+    assert.match(await page.$eval('#stability',el=>el.textContent),/2 of 3/);
+    await page.select('#bands','limited');
+    assert.equal((await page.$$('#ranking button:disabled')).length,2);
+    await page.select('#bands','all');
+    for(const key of ['NDWI','MNDWI','WRI']){
+      await page.click('[data-key="'+key+'"]');
+      for(const i of ['0','1','2']){
+        await page.select('#scene',i);
+        await page.evaluate(()=>Promise.all([...document.images].map(im=>im.decode())));
+        assert.ok((await page.$eval('#mask',el=>el.src)).endsWith('mepsi-'+i+'-'+key+'.png'));
+      }
+      const script=await page.$eval('#script',el=>el.textContent);
+      const [a,b]=await page.evaluate(source=>{
+        const f=Function(source+'\nreturn evaluatePixel')();
+        return [f({B03:.3,B04:.1,B08:.1,B11:.1})[0],f({B03:.1,B04:.1,B08:.3,B11:.3})[0]];
+      },script);
+      assert.deepEqual([a,b],[1,0]);
+    }
+    for(const goal of ['city','algae','flood','ice']){
+      await page.select('#goal',goal);
+      assert.equal(await page.$eval('#result',el=>el.hidden),true);
+      await page.click('#unsupported button');
+      assert.equal(await pick(),'NDWI');
+    }
+    assert.deepEqual(errors,[]);
+    console.log('Water guide passed',width);
+    await page.close();
+  }
+}finally{
+  await browser?.close();
+  server.close();
+}
