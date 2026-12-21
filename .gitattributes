@@ -30,3 +30,6 @@ evidence/two-date/answers.json -text
 docs/evidence/wheat-timing/* -text
 evidence/wheat-timing/*.npz binary
 evidence/wheat-timing/*.json -text
+evidence/water-seasons/*.npz binary
+docs/evidence/water-seasons/* -text
+docs/water/seasons/data.js -text
