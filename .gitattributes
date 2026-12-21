@@ -35,3 +35,5 @@ docs/evidence/water-seasons/* -text
 docs/water/seasons/data.js -text
 evidence/water-adaptive/*.npz binary
 docs/evidence/water-adaptive/*.csv -text
+evidence/water-choice/*.npz binary
+docs/evidence/water-choice/*.csv -text
