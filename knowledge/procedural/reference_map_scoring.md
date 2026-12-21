@@ -94,3 +94,7 @@ For blind studies, separate imagery and labels as in execution/water_choice.py. 
 ## 2026-12-21 Direct SCL benchmark
 
 Run python3 -B execution/score_water_scl.py --out .tmp/disposable/scl-replay and compare scores.csv and summary.json to docs/evidence/water-scl/. Shared water_choice helpers accept study-specific output paths and roster. SCL 6 is the direct water mask on valid pixels. Keep the pass change versus direct SCL separate from the increment versus fixed NDWI, even when ranking is correct.
+
+## 2026-12-21 Water warning study
+
+Replay score_water_warning.py, render_water_warning.py and water_warning_sensitivity.py as listed in docs/evidence/water-warning/README.md. Preserve separation of the post hoc unconditional control. Legacy Earth Search JP2 paths are read anonymously at the exact public object key with Rasterio JP2OpenJPEG. For diagnostic comparisons use the continuous score specific to each rule for AUROC.

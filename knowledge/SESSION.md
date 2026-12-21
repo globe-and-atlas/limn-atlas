@@ -1,5 +1,13 @@
 # Session Log
 
+## 2026-12-21 — Predict SCL failures
+Agent: OpenAI Codex
+Goal: predict when the supplied SCL water mask fails on fresh sites.
+Status: Local only. Protocol fe0d2a9, predictions 99f50e5. 28/35 failures caught, seven false warnings. Conditional removal improved 49 to 69 passes. Unconditional removal 75, post hoc. Independent raw-grid review confirmed results including corrected component AUROCs. Alignment and chart checked, four outputs byte-matched. Scratch duplicates removed.
+Handoff: docs/evidence/water-warning/README.md and private evidence/originals-water-warning-20261221/. No deployment.
+S.D.G.: Helps map users prioritize images likely to flag historically dry land as water.
+Feynman gap: Does unconditional removal still help when reference labels reflect the actual date?
+
 ## 2026-12-21 — Direct SCL benchmark
 Agent: OpenAI Codex
 Goal: measure added value over SCL on fresh sites.
@@ -643,3 +651,7 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-21 12:45 — commit: Freeze direct SCL comparison at eighteen new sites using the previous selector | docs/evidence/water-scl/protocol.md,execution/water_choice.py,execution/water_scl.py
 - 2026-12-21 12:47 — commit: Lock paired direct classification scoring and switching tests before reference acquisition | .gitattributes,execution/score_water_scl.py,tests/test_water_scl.py
 - 2026-12-21 12:51 — commit: Seal SCL masks and selector choices before fetching historical reference data | docs/evidence/water-scl/decisions.json,docs/evidence/water-scl/predictions.json,evidence/water-scl/W01-Q1.npz,evidence/water-scl/W01-Q2.npz,evidence/water-scl/W01-Q3.npz
+- 2026-12-21 12:53 — commit: Report selector versus direct Sentinel-2 classification on 71 held-out scenes | docs/evidence/README.md,docs/evidence/water-scl/README.md,docs/evidence/water-scl/references.json,docs/evidence/water-scl/scores.csv,docs/evidence/water-scl/summary.json
+- 2026-12-21 14:20 — commit: Freeze SCL warning rules and twenty-four new sites before imagery retrieval | docs/evidence/water-warning/protocol.md,execution/water_warning.py
+- 2026-12-21 14:24 — commit: Lock warning evaluation and support exact legacy Sentinel JP2 paths | .gitattributes,docs/evidence/water-warning/development.csv,execution/cctti_ranges.py,execution/score_water_warning.py,execution/water_warning_development.py
+- 2026-12-21 14:28 — commit: Seal SCL failure warnings and imagery before reference collection | docs/evidence/water-warning/predictions.json,docs/evidence/water-warning/warnings.json,evidence/water-warning/W01-Q1.npz,evidence/water-warning/W01-Q2.npz,evidence/water-warning/W01-Q3.npz

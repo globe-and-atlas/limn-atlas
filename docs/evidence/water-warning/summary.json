@@ -1,0 +1,715 @@
+{
+  "sites": [
+    "Indian River Lagoon, USA",
+    "Barataria Bay, USA",
+    "Laguna de T\u00e9rminos, Mexico",
+    "Ci\u00e9naga Grande, Colombia",
+    "Patos Lagoon, Brazil",
+    "Mar Menor, Spain",
+    "Venice Lagoon, Italy",
+    "Lake Bardawil, Egypt",
+    "Lagos Lagoon, Nigeria",
+    "Mekong estuary, Vietnam",
+    "Peel Inlet, Australia",
+    "Lake Havasu, USA",
+    "Lake Lanier, USA",
+    "Lake Arenal, Costa Rica",
+    "Lake Villarrica, Chile",
+    "Lake Jun\u00edn, Peru",
+    "Lake Neuch\u00e2tel, Switzerland",
+    "Lake Ohrid, North Macedonia",
+    "Lake Turkana, Kenya",
+    "Lake Volta, Ghana",
+    "Lake Taal, Philippines",
+    "Lake Inawashiro, Japan",
+    "Lake Wakatipu, New Zealand"
+  ],
+  "scenes": 84,
+  "excluded": {
+    "W10-Q1": {
+      "water": 247436,
+      "land": 0
+    },
+    "W10-Q2": {
+      "water": 247436,
+      "land": 0
+    },
+    "W10-Q3": {
+      "water": 225347,
+      "land": 0
+    },
+    "W10-Q4": {
+      "water": 247436,
+      "land": 0
+    },
+    "W11-Q2": "No qualifying scene",
+    "W11-Q3": "No qualifying scene",
+    "W11-Q4": "No qualifying scene",
+    "W15-Q2": "No qualifying scene",
+    "W21-Q4": {
+      "water": 0,
+      "land": 200869
+    },
+    "W22-Q1": "No qualifying scene",
+    "W22-Q3": "No qualifying scene",
+    "W23-Q1": "No qualifying scene"
+  },
+  "fail_sites": [
+    "Barataria Bay, USA",
+    "Ci\u00e9naga Grande, Colombia",
+    "Lagos Lagoon, Nigeria",
+    "Lake Bardawil, Egypt",
+    "Lake Jun\u00edn, Peru",
+    "Lake Lanier, USA",
+    "Lake Taal, Philippines",
+    "Lake Turkana, Kenya",
+    "Mar Menor, Spain",
+    "Patos Lagoon, Brazil",
+    "Peel Inlet, Australia",
+    "Venice Lagoon, Italy"
+  ],
+  "detected_sites": [
+    "Barataria Bay, USA",
+    "Ci\u00e9naga Grande, Colombia",
+    "Lagos Lagoon, Nigeria",
+    "Lake Bardawil, Egypt",
+    "Lake Jun\u00edn, Peru",
+    "Lake Lanier, USA",
+    "Mar Menor, Spain",
+    "Patos Lagoon, Brazil",
+    "Peel Inlet, Australia",
+    "Venice Lagoon, Italy"
+  ],
+  "miss_water": 0,
+  "excess_land": 35,
+  "rules": {
+    "warning": {
+      "tp": 28.0,
+      "fp": 7.0,
+      "fn": 7.0,
+      "tn": 42.0,
+      "precision": 0.8,
+      "prevalence": 0.4166666666666667,
+      "lift": 0.38333333333333336,
+      "recall": 0.8,
+      "fpr": 0.14285714285714285,
+      "specificity": 0.8571428571428571,
+      "auroc": 0.9137026239067055
+    },
+    "disagreement": {
+      "tp": 32.0,
+      "fp": 10.0,
+      "fn": 3.0,
+      "tn": 39.0,
+      "precision": 0.7619047619047619,
+      "prevalence": 0.4166666666666667,
+      "lift": 0.3452380952380952,
+      "recall": 0.9142857142857143,
+      "fpr": 0.20408163265306123,
+      "specificity": 0.7959183673469388,
+      "auroc": 0.9189504373177843
+    },
+    "boundary": {
+      "tp": 30.0,
+      "fp": 10.0,
+      "fn": 5.0,
+      "tn": 39.0,
+      "precision": 0.75,
+      "prevalence": 0.4166666666666667,
+      "lift": 0.3333333333333333,
+      "recall": 0.8571428571428571,
+      "fpr": 0.20408163265306123,
+      "specificity": 0.7959183673469388,
+      "auroc": 0.9043731778425655
+    }
+  },
+  "strata": {
+    "coastal": {
+      "tp": 22.0,
+      "fp": 6.0,
+      "fn": 3.0,
+      "tn": 10.0,
+      "precision": 0.7857142857142857,
+      "prevalence": 0.6097560975609756,
+      "lift": 0.1759581881533101,
+      "recall": 0.88,
+      "fpr": 0.375,
+      "specificity": 0.625,
+      "auroc": 0.9025
+    },
+    "inland": {
+      "tp": 6.0,
+      "fp": 1.0,
+      "fn": 4.0,
+      "tn": 32.0,
+      "precision": 0.8571428571428571,
+      "prevalence": 0.23255813953488372,
+      "lift": 0.6245847176079734,
+      "recall": 0.6,
+      "fpr": 0.030303030303030304,
+      "specificity": 0.9696969696969697,
+      "auroc": 0.8696969696969697
+    }
+  },
+  "intervals": {
+    "tp": {
+      "bounds": [
+        14.0,
+        43.0
+      ],
+      "undefined": 0
+    },
+    "fp": {
+      "bounds": [
+        0.0,
+        16.0
+      ],
+      "undefined": 0
+    },
+    "fn": {
+      "bounds": [
+        2.0,
+        13.0
+      ],
+      "undefined": 0
+    },
+    "tn": {
+      "bounds": [
+        25.0,
+        59.0
+      ],
+      "undefined": 0
+    },
+    "precision": {
+      "bounds": [
+        0.5833333333333334,
+        1.0
+      ],
+      "undefined": 0
+    },
+    "prevalence": {
+      "bounds": [
+        0.2345679012345679,
+        0.6046511627906976
+      ],
+      "undefined": 0
+    },
+    "lift": {
+      "bounds": [
+        0.19872691889335758,
+        0.6168699186991871
+      ],
+      "undefined": 0
+    },
+    "recall": {
+      "bounds": [
+        0.6136180351906159,
+        0.9411764705882353
+      ],
+      "undefined": 0
+    },
+    "fpr": {
+      "bounds": [
+        0.0,
+        0.3333333333333333
+      ],
+      "undefined": 0
+    },
+    "specificity": {
+      "bounds": [
+        0.6666666666666666,
+        1.0
+      ],
+      "undefined": 0
+    },
+    "auroc": {
+      "bounds": [
+        0.8204483594678953,
+        0.9803921568627451
+      ],
+      "undefined": 0
+    }
+  },
+  "omissions": {
+    "Indian River Lagoon, USA": {
+      "tp": 28.0,
+      "fp": 7.0,
+      "fn": 7.0,
+      "tn": 38.0,
+      "precision": 0.8,
+      "prevalence": 0.4375,
+      "lift": 0.36250000000000004,
+      "recall": 0.8,
+      "fpr": 0.15555555555555556,
+      "specificity": 0.8444444444444444,
+      "auroc": 0.9174603174603174
+    },
+    "Barataria Bay, USA": {
+      "tp": 24.0,
+      "fp": 7.0,
+      "fn": 7.0,
+      "tn": 42.0,
+      "precision": 0.7741935483870968,
+      "prevalence": 0.3875,
+      "lift": 0.38669354838709674,
+      "recall": 0.7741935483870968,
+      "fpr": 0.14285714285714285,
+      "specificity": 0.8571428571428571,
+      "auroc": 0.9025674786043449
+    },
+    "Laguna de T\u00e9rminos, Mexico": {
+      "tp": 28.0,
+      "fp": 7.0,
+      "fn": 7.0,
+      "tn": 38.0,
+      "precision": 0.8,
+      "prevalence": 0.4375,
+      "lift": 0.36250000000000004,
+      "recall": 0.8,
+      "fpr": 0.15555555555555556,
+      "specificity": 0.8444444444444444,
+      "auroc": 0.9098412698412699
+    },
+    "Ci\u00e9naga Grande, Colombia": {
+      "tp": 24.0,
+      "fp": 7.0,
+      "fn": 7.0,
+      "tn": 42.0,
+      "precision": 0.7741935483870968,
+      "prevalence": 0.3875,
+      "lift": 0.38669354838709674,
+      "recall": 0.7741935483870968,
+      "fpr": 0.14285714285714285,
+      "specificity": 0.8571428571428571,
+      "auroc": 0.9052007899934167
+    },
+    "Patos Lagoon, Brazil": {
+      "tp": 27.0,
+      "fp": 4.0,
+      "fn": 7.0,
+      "tn": 42.0,
+      "precision": 0.8709677419354839,
+      "prevalence": 0.425,
+      "lift": 0.4459677419354839,
+      "recall": 0.7941176470588235,
+      "fpr": 0.08695652173913043,
+      "specificity": 0.9130434782608695,
+      "auroc": 0.9245524296675192
+    },
+    "Mar Menor, Spain": {
+      "tp": 27.0,
+      "fp": 4.0,
+      "fn": 7.0,
+      "tn": 42.0,
+      "precision": 0.8709677419354839,
+      "prevalence": 0.425,
+      "lift": 0.4459677419354839,
+      "recall": 0.7941176470588235,
+      "fpr": 0.08695652173913043,
+      "specificity": 0.9130434782608695,
+      "auroc": 0.9239130434782609
+    },
+    "Venice Lagoon, Italy": {
+      "tp": 24.0,
+      "fp": 7.0,
+      "fn": 7.0,
+      "tn": 42.0,
+      "precision": 0.7741935483870968,
+      "prevalence": 0.3875,
+      "lift": 0.38669354838709674,
+      "recall": 0.7741935483870968,
+      "fpr": 0.14285714285714285,
+      "specificity": 0.8571428571428571,
+      "auroc": 0.9032258064516129
+    },
+    "Lake Bardawil, Egypt": {
+      "tp": 24.0,
+      "fp": 7.0,
+      "fn": 7.0,
+      "tn": 42.0,
+      "precision": 0.7741935483870968,
+      "prevalence": 0.3875,
+      "lift": 0.38669354838709674,
+      "recall": 0.7741935483870968,
+      "fpr": 0.14285714285714285,
+      "specificity": 0.8571428571428571,
+      "auroc": 0.9058591178406846
+    },
+    "Lagos Lagoon, Nigeria": {
+      "tp": 26.0,
+      "fp": 7.0,
+      "fn": 5.0,
+      "tn": 42.0,
+      "precision": 0.7878787878787878,
+      "prevalence": 0.3875,
+      "lift": 0.40037878787878783,
+      "recall": 0.8387096774193549,
+      "fpr": 0.14285714285714285,
+      "specificity": 0.8571428571428571,
+      "auroc": 0.9210006583278473
+    },
+    "Mekong estuary, Vietnam": {
+      "tp": 28.0,
+      "fp": 7.0,
+      "fn": 7.0,
+      "tn": 41.0,
+      "precision": 0.8,
+      "prevalence": 0.42168674698795183,
+      "lift": 0.3783132530120482,
+      "recall": 0.8,
+      "fpr": 0.14583333333333334,
+      "specificity": 0.8541666666666666,
+      "auroc": 0.9125
+    },
+    "Peel Inlet, Australia": {
+      "tp": 26.0,
+      "fp": 7.0,
+      "fn": 6.0,
+      "tn": 41.0,
+      "precision": 0.7878787878787878,
+      "prevalence": 0.4,
+      "lift": 0.3878787878787878,
+      "recall": 0.8125,
+      "fpr": 0.14583333333333334,
+      "specificity": 0.8541666666666666,
+      "auroc": 0.91796875
+    },
+    "Lake Havasu, USA": {
+      "tp": 28.0,
+      "fp": 7.0,
+      "fn": 7.0,
+      "tn": 38.0,
+      "precision": 0.8,
+      "prevalence": 0.4375,
+      "lift": 0.36250000000000004,
+      "recall": 0.8,
+      "fpr": 0.15555555555555556,
+      "specificity": 0.8444444444444444,
+      "auroc": 0.9092063492063492
+    },
+    "Lake Lanier, USA": {
+      "tp": 25.0,
+      "fp": 7.0,
+      "fn": 6.0,
+      "tn": 42.0,
+      "precision": 0.78125,
+      "prevalence": 0.3875,
+      "lift": 0.39375,
+      "recall": 0.8064516129032258,
+      "fpr": 0.14285714285714285,
+      "specificity": 0.8571428571428571,
+      "auroc": 0.9104674127715603
+    },
+    "Lake Arenal, Costa Rica": {
+      "tp": 28.0,
+      "fp": 7.0,
+      "fn": 7.0,
+      "tn": 39.0,
+      "precision": 0.8,
+      "prevalence": 0.43209876543209874,
+      "lift": 0.3679012345679013,
+      "recall": 0.8,
+      "fpr": 0.15217391304347827,
+      "specificity": 0.8478260869565217,
+      "auroc": 0.9099378881987578
+    },
+    "Lake Villarrica, Chile": {
+      "tp": 28.0,
+      "fp": 7.0,
+      "fn": 7.0,
+      "tn": 38.0,
+      "precision": 0.8,
+      "prevalence": 0.4375,
+      "lift": 0.36250000000000004,
+      "recall": 0.8,
+      "fpr": 0.15555555555555556,
+      "specificity": 0.8444444444444444,
+      "auroc": 0.9085714285714286
+    },
+    "Lake Jun\u00edn, Peru": {
+      "tp": 25.0,
+      "fp": 6.0,
+      "fn": 7.0,
+      "tn": 42.0,
+      "precision": 0.8064516129032258,
+      "prevalence": 0.4,
+      "lift": 0.40645161290322573,
+      "recall": 0.78125,
+      "fpr": 0.125,
+      "specificity": 0.875,
+      "auroc": 0.921875
+    },
+    "Lake Neuch\u00e2tel, Switzerland": {
+      "tp": 28.0,
+      "fp": 7.0,
+      "fn": 7.0,
+      "tn": 38.0,
+      "precision": 0.8,
+      "prevalence": 0.4375,
+      "lift": 0.36250000000000004,
+      "recall": 0.8,
+      "fpr": 0.15555555555555556,
+      "specificity": 0.8444444444444444,
+      "auroc": 0.9085714285714286
+    },
+    "Lake Ohrid, North Macedonia": {
+      "tp": 28.0,
+      "fp": 7.0,
+      "fn": 7.0,
+      "tn": 38.0,
+      "precision": 0.8,
+      "prevalence": 0.4375,
+      "lift": 0.36250000000000004,
+      "recall": 0.8,
+      "fpr": 0.15555555555555556,
+      "specificity": 0.8444444444444444,
+      "auroc": 0.9085714285714286
+    },
+    "Lake Turkana, Kenya": {
+      "tp": 28.0,
+      "fp": 7.0,
+      "fn": 6.0,
+      "tn": 39.0,
+      "precision": 0.8,
+      "prevalence": 0.425,
+      "lift": 0.37500000000000006,
+      "recall": 0.8235294117647058,
+      "fpr": 0.15217391304347827,
+      "specificity": 0.8478260869565217,
+      "auroc": 0.9367007672634271
+    },
+    "Lake Volta, Ghana": {
+      "tp": 28.0,
+      "fp": 7.0,
+      "fn": 7.0,
+      "tn": 39.0,
+      "precision": 0.8,
+      "prevalence": 0.43209876543209874,
+      "lift": 0.3679012345679013,
+      "recall": 0.8,
+      "fpr": 0.15217391304347827,
+      "specificity": 0.8478260869565217,
+      "auroc": 0.9099378881987578
+    },
+    "Lake Taal, Philippines": {
+      "tp": 28.0,
+      "fp": 7.0,
+      "fn": 5.0,
+      "tn": 42.0,
+      "precision": 0.8,
+      "prevalence": 0.4024390243902439,
+      "lift": 0.3975609756097561,
+      "recall": 0.8484848484848485,
+      "fpr": 0.14285714285714285,
+      "specificity": 0.8571428571428571,
+      "auroc": 0.9251700680272109
+    },
+    "Lake Inawashiro, Japan": {
+      "tp": 28.0,
+      "fp": 7.0,
+      "fn": 7.0,
+      "tn": 39.0,
+      "precision": 0.8,
+      "prevalence": 0.43209876543209874,
+      "lift": 0.3679012345679013,
+      "recall": 0.8,
+      "fpr": 0.15217391304347827,
+      "specificity": 0.8478260869565217,
+      "auroc": 0.9099378881987578
+    },
+    "Lake Wakatipu, New Zealand": {
+      "tp": 28.0,
+      "fp": 7.0,
+      "fn": 7.0,
+      "tn": 38.0,
+      "precision": 0.8,
+      "prevalence": 0.4375,
+      "lift": 0.36250000000000004,
+      "recall": 0.8,
+      "fpr": 0.15555555555555556,
+      "specificity": 0.8444444444444444,
+      "auroc": 0.9085714285714286
+    }
+  },
+  "methods": {
+    "scl": {
+      "passes": 49,
+      "means": {
+        "passed": 0.5978260869565217,
+        "balanced": 0.9920541092289714,
+        "recall": 0.9992079987820456,
+        "fpr": 0.015099780324102401
+      },
+      "changes": {
+        "passed": 0.0,
+        "balanced": 0.0,
+        "recall": 0.0,
+        "fpr": 0.0
+      },
+      "intervals": {
+        "passed": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "undefined": 0
+        },
+        "balanced": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "undefined": 0
+        },
+        "recall": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "undefined": 0
+        },
+        "fpr": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "undefined": 0
+        }
+      },
+      "saved": [],
+      "lost": []
+    },
+    "remove": {
+      "passes": 69,
+      "means": {
+        "passed": 0.8152173913043478,
+        "balanced": 0.9961809980401304,
+        "recall": 0.9986694381319682,
+        "fpr": 0.006307442051707197
+      },
+      "changes": {
+        "passed": 0.21739130434782608,
+        "balanced": 0.004126888811158906,
+        "recall": -0.0005385606500774021,
+        "fpr": -0.00879233827239521
+      },
+      "intervals": {
+        "passed": {
+          "bounds": [
+            0.09782608695652174,
+            0.358695652173913
+          ],
+          "undefined": 0
+        },
+        "balanced": {
+          "bounds": [
+            0.00151751103074131,
+            0.0073582185138867965
+          ],
+          "undefined": 0
+        },
+        "recall": {
+          "bounds": [
+            -0.0009630162824531946,
+            -0.00019426494103226338
+          ],
+          "undefined": 0
+        },
+        "fpr": {
+          "bounds": [
+            -0.015336484188890984,
+            -0.003472650649952697
+          ],
+          "undefined": 0
+        }
+      },
+      "saved": [
+        "W02-Q2",
+        "W02-Q3",
+        "W05-Q3",
+        "W06-Q4",
+        "W07-Q1",
+        "W07-Q2",
+        "W07-Q3",
+        "W07-Q4",
+        "W08-Q1",
+        "W08-Q2",
+        "W08-Q3",
+        "W08-Q4",
+        "W09-Q1",
+        "W12-Q2",
+        "W12-Q3",
+        "W14-Q1",
+        "W14-Q4",
+        "W17-Q1",
+        "W17-Q2",
+        "W17-Q3"
+      ],
+      "lost": []
+    },
+    "ndwi": {
+      "passes": 63,
+      "means": {
+        "passed": 0.75,
+        "balanced": 0.9935292445720172,
+        "recall": 0.9946069000453098,
+        "fpr": 0.007548410901275354
+      },
+      "changes": {
+        "passed": 0.15217391304347827,
+        "balanced": 0.0014751353430456685,
+        "recall": -0.004601098736735691,
+        "fpr": -0.007551369422827051
+      },
+      "intervals": {
+        "passed": {
+          "bounds": [
+            0.06521739130434782,
+            0.2608695652173913
+          ],
+          "undefined": 0
+        },
+        "balanced": {
+          "bounds": [
+            -0.00035502544106420607,
+            0.003947445101012853
+          ],
+          "undefined": 0
+        },
+        "recall": {
+          "bounds": [
+            -0.010425266036452758,
+            -0.0009502787487889064
+          ],
+          "undefined": 0
+        },
+        "fpr": {
+          "bounds": [
+            -0.013976662497970268,
+            -0.002302156369798454
+          ],
+          "undefined": 0
+        }
+      },
+      "saved": [
+        "W02-Q3",
+        "W05-Q3",
+        "W06-Q4",
+        "W07-Q2",
+        "W08-Q1",
+        "W08-Q2",
+        "W08-Q3",
+        "W08-Q4",
+        "W09-Q1",
+        "W12-Q3",
+        "W14-Q4",
+        "W17-Q1",
+        "W17-Q2",
+        "W17-Q3"
+      ],
+      "lost": []
+    }
+  },
+  "promising": true,
+  "automatic_removal": true
+}

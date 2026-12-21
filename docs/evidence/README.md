@@ -4,6 +4,10 @@ The registry has 16 live records. The scene gallery shows the 15 Sentinel-2 over
 
 These are exploratory tests, not independent validation. Every record stays below V1.
 
+## December 21 SCL failure prediction
+
+[Warning study and per-site chart](water-warning/README.md). On 84 scored images the warning caught 28 of 35 historical-reference failures. All failures were excess land alarms. The unconditional correction comparison was post hoc.
+
 ## December 21 direct Sentinel-2 comparison
 
 [Direct SCL versus the water selector](water-scl/README.md). The supplied class passed 67 of 71 images versus 66 for the selector. No evidence of an improvement over SCL.

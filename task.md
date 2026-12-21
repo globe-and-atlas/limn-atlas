@@ -1,3 +1,17 @@
+# Predict SCL failures · 2026-12-21
+Use execution/water_warning.py per reference_map_scoring.md. Local only. Scratch .tmp/disposable/water-warning/.
+- [x] Separate development sites.
+- [x] Freeze warning before new acquisition.
+- [x] Commit forecasts before JRC.
+- [x] Count missed failures.
+- [x] Count false warnings.
+- [x] Compare acting on warnings to keeping SCL.
+- [x] Inspect reference alignment.
+- [x] Verify offline replay.
+- [x] Run tests.
+- [x] Complete fresh review.
+- [x] Clear duplicate scratch.
+
 # Direct SCL benchmark · 2026-12-21
 Use execution/water_scl.py per reference_map_scoring.md. Scratch .tmp/disposable/water-scl/. Local only.
 - [x] Freeze sites before retrieval.

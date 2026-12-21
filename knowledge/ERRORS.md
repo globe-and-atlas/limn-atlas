@@ -2,6 +2,10 @@
 
 Record deterministic errors, root causes, and fixes here.
 
+## 2026-12-21 — Component ranking checks
+
+A common score field produced identical AUROCs for the two individual signals and the combined rule even though the threshold counts were correct. Use the individual ratios for their own rankings. A regression test now reverses their order on two observations. Independent review confirmed the recomputed ranks. See procedural/reference_map_scoring.md.
+
 ## 2026-12-21 — Public Sentinel-2 JP2 in a COG search
 
 The Barataria Bay W02-Q1 search failed on a legacy Earth Search asset with an s3://sentinel-s2-l2a/tiles/ path. The equivalent COG was absent. execution/cctti_ranges.py now accepts the exact public JP2 key via the anonymous HTTPS endpoint after validating bucket, tile and band. Rasterio read the SCL grid at 20 m in EPSG:32616. The retry preserved pass order and selected pass four. See tests/test_cctti_ranges.py and procedural/reference_map_scoring.md.

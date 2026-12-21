@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="636" viewBox="0 0 1000 636" role="img" aria-labelledby="title desc">
+<title id="title">Sentinel-2 water warnings by location</title>
+<desc id="desc">Each cell compares the image-only warning with a historical water reference. Full results are in scores.csv.</desc>
+<rect width="1000" height="636" fill="#ffffff"/>
+<g font-family="system-ui,sans-serif" fill="#183344">
+<text x="22" y="37" font-size="26" font-weight="650" fill="#183344" text-anchor="start">Did the warning catch the failure?</text>
+<text x="22" y="65" font-size="15" font-weight="400" fill="#183344" text-anchor="start">2021  /  Sentinel-2 scene classification compared with persistent water and dry land</text>
+<rect x="22" y="84" width="54" height="26" rx="4" fill="#c1eadb"/>
+<text x="49" y="102" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<text x="84" y="102" font-size="13" font-weight="400" fill="#183344" text-anchor="start">Caught failure</text>
+<rect x="216" y="84" width="54" height="26" rx="4" fill="#ffe6ae"/>
+<text x="243" y="102" font-size="13" font-weight="650" fill="#754000" text-anchor="middle">False</text>
+<text x="278" y="102" font-size="13" font-weight="400" fill="#183344" text-anchor="start">False warning</text>
+<rect x="410" y="84" width="54" height="26" rx="4" fill="#f8c9c2"/>
+<text x="437" y="102" font-size="13" font-weight="650" fill="#802e28" text-anchor="middle">Miss</text>
+<text x="472" y="102" font-size="13" font-weight="400" fill="#183344" text-anchor="start">Missed failure</text>
+<rect x="604" y="84" width="54" height="26" rx="4" fill="#e4ebf1"/>
+<text x="631" y="102" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<text x="666" y="102" font-size="13" font-weight="400" fill="#183344" text-anchor="start">Correct silence</text>
+<rect x="798" y="84" width="54" height="26" rx="4" fill="#f5f7f8"/>
+<text x="825" y="102" font-size="13" font-weight="650" fill="#56606b" text-anchor="middle">—</text>
+<text x="860" y="102" font-size="13" font-weight="400" fill="#183344" text-anchor="start">No score</text>
+<text x="22" y="150" font-size="17" font-weight="650" fill="#183344" text-anchor="start">Coastal sites</text>
+<text x="270" y="150" font-size="14" font-weight="650" fill="#183344" text-anchor="middle">Q1</text>
+<text x="330" y="150" font-size="14" font-weight="650" fill="#183344" text-anchor="middle">Q2</text>
+<text x="390" y="150" font-size="14" font-weight="650" fill="#183344" text-anchor="middle">Q3</text>
+<text x="450" y="150" font-size="14" font-weight="650" fill="#183344" text-anchor="middle">Q4</text>
+<text x="512" y="150" font-size="17" font-weight="650" fill="#183344" text-anchor="start">Inland sites</text>
+<text x="760" y="150" font-size="14" font-weight="650" fill="#183344" text-anchor="middle">Q1</text>
+<text x="820" y="150" font-size="14" font-weight="650" fill="#183344" text-anchor="middle">Q2</text>
+<text x="880" y="150" font-size="14" font-weight="650" fill="#183344" text-anchor="middle">Q3</text>
+<text x="940" y="150" font-size="14" font-weight="650" fill="#183344" text-anchor="middle">Q4</text>
+<text x="22" y="186" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Indian River Lagoon</text>
+<rect x="242" y="165" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="270" y="186" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="302" y="165" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="330" y="186" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="362" y="165" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="390" y="186" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="422" y="165" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="450" y="186" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<text x="22" y="224" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Barataria Bay</text>
+<rect x="242" y="203" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="270" y="224" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="302" y="203" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="330" y="224" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="362" y="203" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="390" y="224" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="422" y="203" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="450" y="224" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<text x="22" y="262" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Laguna de Términos</text>
+<rect x="242" y="241" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="270" y="262" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="302" y="241" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="330" y="262" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="362" y="241" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="390" y="262" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="422" y="241" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="450" y="262" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<text x="22" y="300" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Ciénaga Grande</text>
+<rect x="242" y="279" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="270" y="300" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="302" y="279" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="330" y="300" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="362" y="279" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="390" y="300" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="422" y="279" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="450" y="300" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<text x="22" y="338" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Patos Lagoon</text>
+<rect x="242" y="317" width="56" height="32" rx="4" fill="#ffe6ae"/>
+<text x="270" y="338" font-size="13" font-weight="650" fill="#754000" text-anchor="middle">False</text>
+<rect x="302" y="317" width="56" height="32" rx="4" fill="#ffe6ae"/>
+<text x="330" y="338" font-size="13" font-weight="650" fill="#754000" text-anchor="middle">False</text>
+<rect x="362" y="317" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="390" y="338" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="422" y="317" width="56" height="32" rx="4" fill="#ffe6ae"/>
+<text x="450" y="338" font-size="13" font-weight="650" fill="#754000" text-anchor="middle">False</text>
+<text x="22" y="376" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Mar Menor</text>
+<rect x="242" y="355" width="56" height="32" rx="4" fill="#ffe6ae"/>
+<text x="270" y="376" font-size="13" font-weight="650" fill="#754000" text-anchor="middle">False</text>
+<rect x="302" y="355" width="56" height="32" rx="4" fill="#ffe6ae"/>
+<text x="330" y="376" font-size="13" font-weight="650" fill="#754000" text-anchor="middle">False</text>
+<rect x="362" y="355" width="56" height="32" rx="4" fill="#ffe6ae"/>
+<text x="390" y="376" font-size="13" font-weight="650" fill="#754000" text-anchor="middle">False</text>
+<rect x="422" y="355" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="450" y="376" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<text x="22" y="414" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Venice Lagoon</text>
+<rect x="242" y="393" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="270" y="414" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="302" y="393" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="330" y="414" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="362" y="393" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="390" y="414" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="422" y="393" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="450" y="414" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<text x="22" y="452" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Lake Bardawil</text>
+<rect x="242" y="431" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="270" y="452" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="302" y="431" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="330" y="452" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="362" y="431" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="390" y="452" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="422" y="431" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="450" y="452" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<text x="22" y="490" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Lagos Lagoon</text>
+<rect x="242" y="469" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="270" y="490" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="302" y="469" width="56" height="32" rx="4" fill="#f8c9c2"/>
+<text x="330" y="490" font-size="13" font-weight="650" fill="#802e28" text-anchor="middle">Miss</text>
+<rect x="362" y="469" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="390" y="490" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="422" y="469" width="56" height="32" rx="4" fill="#f8c9c2"/>
+<text x="450" y="490" font-size="13" font-weight="650" fill="#802e28" text-anchor="middle">Miss</text>
+<text x="22" y="528" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Chilika Lagoon</text>
+<rect x="242" y="507" width="56" height="32" rx="4" fill="#f5f7f8"/>
+<text x="270" y="528" font-size="13" font-weight="650" fill="#56606b" text-anchor="middle">—</text>
+<rect x="302" y="507" width="56" height="32" rx="4" fill="#f5f7f8"/>
+<text x="330" y="528" font-size="13" font-weight="650" fill="#56606b" text-anchor="middle">—</text>
+<rect x="362" y="507" width="56" height="32" rx="4" fill="#f5f7f8"/>
+<text x="390" y="528" font-size="13" font-weight="650" fill="#56606b" text-anchor="middle">—</text>
+<rect x="422" y="507" width="56" height="32" rx="4" fill="#f5f7f8"/>
+<text x="450" y="528" font-size="13" font-weight="650" fill="#56606b" text-anchor="middle">—</text>
+<text x="22" y="566" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Mekong estuary</text>
+<rect x="242" y="545" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="270" y="566" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="302" y="545" width="56" height="32" rx="4" fill="#f5f7f8"/>
+<text x="330" y="566" font-size="13" font-weight="650" fill="#56606b" text-anchor="middle">—</text>
+<rect x="362" y="545" width="56" height="32" rx="4" fill="#f5f7f8"/>
+<text x="390" y="566" font-size="13" font-weight="650" fill="#56606b" text-anchor="middle">—</text>
+<rect x="422" y="545" width="56" height="32" rx="4" fill="#f5f7f8"/>
+<text x="450" y="566" font-size="13" font-weight="650" fill="#56606b" text-anchor="middle">—</text>
+<text x="22" y="604" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Peel Inlet</text>
+<rect x="242" y="583" width="56" height="32" rx="4" fill="#f8c9c2"/>
+<text x="270" y="604" font-size="13" font-weight="650" fill="#802e28" text-anchor="middle">Miss</text>
+<rect x="302" y="583" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="330" y="604" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="362" y="583" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="390" y="604" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="422" y="583" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="450" y="604" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<text x="512" y="186" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Lake Havasu</text>
+<rect x="732" y="165" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="760" y="186" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="792" y="165" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="820" y="186" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="852" y="165" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="880" y="186" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="912" y="165" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="940" y="186" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<text x="512" y="224" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Lake Lanier</text>
+<rect x="732" y="203" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="760" y="224" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="792" y="203" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="820" y="224" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="852" y="203" width="56" height="32" rx="4" fill="#f8c9c2"/>
+<text x="880" y="224" font-size="13" font-weight="650" fill="#802e28" text-anchor="middle">Miss</text>
+<rect x="912" y="203" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="940" y="224" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<text x="512" y="262" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Lake Arenal</text>
+<rect x="732" y="241" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="760" y="262" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="792" y="241" width="56" height="32" rx="4" fill="#f5f7f8"/>
+<text x="820" y="262" font-size="13" font-weight="650" fill="#56606b" text-anchor="middle">—</text>
+<rect x="852" y="241" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="880" y="262" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="912" y="241" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="940" y="262" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<text x="512" y="300" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Lake Villarrica</text>
+<rect x="732" y="279" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="760" y="300" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="792" y="279" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="820" y="300" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="852" y="279" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="880" y="300" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="912" y="279" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="940" y="300" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<text x="512" y="338" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Lake Junín</text>
+<rect x="732" y="317" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="760" y="338" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="792" y="317" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="820" y="338" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="852" y="317" width="56" height="32" rx="4" fill="#c1eadb"/>
+<text x="880" y="338" font-size="13" font-weight="650" fill="#0d503f" text-anchor="middle">Hit</text>
+<rect x="912" y="317" width="56" height="32" rx="4" fill="#ffe6ae"/>
+<text x="940" y="338" font-size="13" font-weight="650" fill="#754000" text-anchor="middle">False</text>
+<text x="512" y="376" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Lake Neuchâtel</text>
+<rect x="732" y="355" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="760" y="376" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="792" y="355" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="820" y="376" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="852" y="355" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="880" y="376" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="912" y="355" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="940" y="376" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<text x="512" y="414" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Lake Ohrid</text>
+<rect x="732" y="393" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="760" y="414" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="792" y="393" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="820" y="414" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="852" y="393" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="880" y="414" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="912" y="393" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="940" y="414" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<text x="512" y="452" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Lake Turkana</text>
+<rect x="732" y="431" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="760" y="452" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="792" y="431" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="820" y="452" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="852" y="431" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="880" y="452" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="912" y="431" width="56" height="32" rx="4" fill="#f8c9c2"/>
+<text x="940" y="452" font-size="13" font-weight="650" fill="#802e28" text-anchor="middle">Miss</text>
+<text x="512" y="490" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Lake Volta</text>
+<rect x="732" y="469" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="760" y="490" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="792" y="469" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="820" y="490" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="852" y="469" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="880" y="490" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="912" y="469" width="56" height="32" rx="4" fill="#f5f7f8"/>
+<text x="940" y="490" font-size="13" font-weight="650" fill="#56606b" text-anchor="middle">—</text>
+<text x="512" y="528" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Lake Taal</text>
+<rect x="732" y="507" width="56" height="32" rx="4" fill="#f5f7f8"/>
+<text x="760" y="528" font-size="13" font-weight="650" fill="#56606b" text-anchor="middle">—</text>
+<rect x="792" y="507" width="56" height="32" rx="4" fill="#f8c9c2"/>
+<text x="820" y="528" font-size="13" font-weight="650" fill="#802e28" text-anchor="middle">Miss</text>
+<rect x="852" y="507" width="56" height="32" rx="4" fill="#f5f7f8"/>
+<text x="880" y="528" font-size="13" font-weight="650" fill="#56606b" text-anchor="middle">—</text>
+<rect x="912" y="507" width="56" height="32" rx="4" fill="#f8c9c2"/>
+<text x="940" y="528" font-size="13" font-weight="650" fill="#802e28" text-anchor="middle">Miss</text>
+<text x="512" y="566" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Lake Inawashiro</text>
+<rect x="732" y="545" width="56" height="32" rx="4" fill="#f5f7f8"/>
+<text x="760" y="566" font-size="13" font-weight="650" fill="#56606b" text-anchor="middle">—</text>
+<rect x="792" y="545" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="820" y="566" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="852" y="545" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="880" y="566" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="912" y="545" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="940" y="566" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<text x="512" y="604" font-size="14" font-weight="400" fill="#183344" text-anchor="start">Lake Wakatipu</text>
+<rect x="732" y="583" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="760" y="604" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="792" y="583" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="820" y="604" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="852" y="583" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="880" y="604" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+<rect x="912" y="583" width="56" height="32" rx="4" fill="#e4ebf1"/>
+<text x="940" y="604" font-size="13" font-weight="650" fill="#415466" text-anchor="middle">Clear</text>
+</g></svg>

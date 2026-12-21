@@ -56,3 +56,10 @@ class WarningTest(unittest.TestCase):
             self.assertEqual(sum(r[k] for k in ['tp','fp','tn','fn']),s['scenes'])
         for v in s['methods'].values():
             self.assertEqual(v['passes']-s['methods']['scl']['passes'],len(v['saved'])-len(v['lost']))
+
+    def test_each_component_has_its_own_ranking(self):
+        rows = [dict(site='a',failure=True,land=10,disputed=2,edges=1,disagreement=True,boundary=True),
+                dict(site='b',failure=False,land=10,disputed=1,edges=2,disagreement=True,boundary=True)]
+        for rule,value in [('disagreement',1),('boundary',0)]:
+            result = study.diagnostics(rows,['a','b'],np.ones((1,2)),rule)
+            self.assertEqual(result['auroc'][0],value)

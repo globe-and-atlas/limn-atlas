@@ -88,7 +88,11 @@ def diagnostics(rows,sites,weights,rule='warning'):
     membership = np.array([[r['site']==s for r in rows] for s in sites],dtype=float)
     y = np.array([r['failure'] for r in rows],dtype=bool)
     flag = np.array([r[rule] for r in rows],dtype=bool)
-    score = np.array([r['risk'] for r in rows])
+    if rule=='warning':
+        score = np.array([r['risk'] for r in rows])
+    else:
+        feature = {'disagreement':'disputed','boundary':'edges'}[rule]
+        score = np.array([r[feature]/max(1,r['land']) for r in rows])
     cases,controls = membership[:,y],membership[:,~y]
     delta = score[y,None]-score[None,~y]
     wins = cases @ ((delta>0)+.5*(delta==0)) @ controls.T
