@@ -1,5 +1,13 @@
 # Session Log
 
+## 2026-12-21 — Adaptive water
+Agent: OpenAI Codex
+Goal: test Peru rescue separately from generalization.
+Status: Local only. Protocol 2a2a48c, scoring ffcc3ec. Ten new sites × four quarters. Adaptive NDWI lost 2.11 points balanced accuracy. Independent verification matched 287 rows. Replay matched byte for byte. 155 Python tests passed. Duplicate scratch removed.
+Handoff: docs/evidence/water-adaptive/README.md. Private acquisition in evidence/originals-water-adaptive-20261221/. Keep guide defaults unchanged.
+S.D.G.: Helps water mappers avoid accepting a dramatic recall gain that floods the map with false positives.
+Feynman gap: Can image-only disagreement identify which fixed index failed before inspecting reference labels?
+
 ## 2026-12-21 — Water transfer
 Agent: OpenAI Codex
 Goal: test the three water recommendations outside the pilot.
@@ -608,3 +616,6 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-21 10:23 — commit: Preserve the original three-site water guide and threshold checks | docs/index.html,docs/water.html,docs/water/data.js,docs/water/guide.js,docs/water/mepsi-0-MNDWI.png
 - 2026-12-21 10:24 — commit: Freeze ten external water sites and seasonal comparisons before acquisition | docs/evidence/water-seasons/protocol.md,execution/water_seasons.py
 - 2026-12-21 10:27 — commit: Freeze the seasonal sample grids and scoring procedure before comparison | .gitattributes,docs/evidence/water-seasons/inventory.json,docs/water/seasons/W01-Q1.jpg,docs/water/seasons/W01-Q2.jpg,docs/water/seasons/W01-Q3.jpg
+- 2026-12-21 10:32 — commit: Compare water priorities across nine sites and four quarters with replay and sensitivity checks | docs/evidence/README.md,docs/evidence/water-seasons/README.md,docs/evidence/water-seasons/common.json,docs/evidence/water-seasons/scores.csv,docs/evidence/water-seasons/summary.json
+- 2026-12-21 10:58 — commit: Freeze adaptive water rules and ten new locations before acquisition | docs/evidence/water-adaptive/protocol.md,execution/water_adaptive.py,execution/water_seasons.py
+- 2026-12-21 11:00 — commit: Lock histogram and paired error calculations before new-site scoring | .gitattributes,execution/score_water_adaptive.py,tests/test_water_adaptive.py

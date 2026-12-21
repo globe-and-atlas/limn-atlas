@@ -1,3 +1,14 @@
+# Adaptive water · 2026-12-21
+Use execution/water_adaptive.py per reference_map_scoring.md. Scratch .tmp/disposable/water-adaptive/. Local only.
+- [x] Freeze sites before acquisition.
+- [x] Derive thresholds without labels.
+- [x] Reproduce Peru fixed counts.
+- [x] Report new-site errors separately.
+- [x] Check replay bytes.
+- [x] Run water tests.
+- [x] Obtain independent review.
+- [x] Clear duplicate scratch.
+
 # Water transfer · 2026-12-21
 Scope execution/water_seasons.py, docs/water, knowledge/procedural/reference_map_scoring.md. Scratch .tmp/disposable/water-seasons/. No publication.
 

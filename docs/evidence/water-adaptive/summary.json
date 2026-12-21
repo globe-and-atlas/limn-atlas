@@ -1,0 +1,314 @@
+{
+  "sites": [
+    "Lake Ontario, Canada",
+    "Lake Garda, Italy",
+    "Lake Atitl\u00e1n, Guatemala",
+    "Lake Llanquihue, Chile",
+    "Lake Tana, Ethiopia",
+    "Lake Kivu, Rwanda",
+    "Lake Qarun, Egypt",
+    "Lake Pichola, India",
+    "Lake Toba, Indonesia",
+    "Lake Macquarie, Australia"
+  ],
+  "scenes": 40,
+  "methods": {
+    "NDWI": {
+      "means": {
+        "recall": 0.983457721452641,
+        "fpr": 0.002886945320513874,
+        "balanced": 0.9902853880660636
+      },
+      "intervals_vs_fixed_ndwi": {
+        "recall": [
+          0.0,
+          0.0
+        ],
+        "fpr": [
+          0.0,
+          0.0
+        ],
+        "balanced": [
+          0.0,
+          0.0
+        ]
+      },
+      "worst_omission_gain": 0.0,
+      "severe": [
+        "W07-Q4"
+      ],
+      "rescued": [],
+      "new_severe": []
+    },
+    "MNDWI": {
+      "means": {
+        "recall": 0.974669976117287,
+        "fpr": 0.004035544648243084,
+        "balanced": 0.9853172157345218
+      },
+      "intervals_vs_fixed_ndwi": {
+        "recall": [
+          -0.057707532543653316,
+          0.03189489523625377
+        ],
+        "fpr": [
+          0.00014868671430992724,
+          0.002374684722649941
+        ],
+        "balanced": [
+          -0.02928114672029521,
+          0.015170023565094828
+        ]
+      },
+      "worst_omission_gain": -0.011383879641446444,
+      "severe": [
+        "W08-Q2"
+      ],
+      "rescued": [
+        "W07-Q4"
+      ],
+      "new_severe": [
+        "W08-Q2"
+      ]
+    },
+    "WRI": {
+      "means": {
+        "recall": 0.9693614145246615,
+        "fpr": 0.002610125407726625,
+        "balanced": 0.9833756445584674
+      },
+      "intervals_vs_fixed_ndwi": {
+        "recall": [
+          -0.04799104433122325,
+          0.007241414869414856
+        ],
+        "fpr": [
+          -0.0006726453846660136,
+          0.00020749534850409985
+        ],
+        "balanced": [
+          -0.023871182382242895,
+          0.003746096051621097
+        ]
+      },
+      "worst_omission_gain": -0.009336694675659883,
+      "severe": [
+        "W08-Q2"
+      ],
+      "rescued": [],
+      "new_severe": [
+        "W08-Q2"
+      ]
+    },
+    "Otsu NDWI": {
+      "means": {
+        "recall": 0.9852255373586054,
+        "fpr": 0.04689697798238416,
+        "balanced": 0.9691642796881107
+      },
+      "intervals_vs_fixed_ndwi": {
+        "recall": [
+          0.00016407736454558287,
+          0.0037614243793725696
+        ],
+        "fpr": [
+          0.0035765089107324195,
+          0.11045777539513932
+        ],
+        "balanced": [
+          -0.05371156367233506,
+          -0.0011190848356404613
+        ]
+      },
+      "worst_omission_gain": -0.0238192296351577,
+      "severe": [],
+      "rescued": [],
+      "new_severe": []
+    },
+    "Otsu MNDWI": {
+      "means": {
+        "recall": 0.9935477687709987,
+        "fpr": 0.02523890314004889,
+        "balanced": 0.9841544328154749
+      },
+      "intervals_vs_fixed_ndwi": {
+        "recall": [
+          -0.0017905988159011787,
+          0.03149069966254137
+        ],
+        "fpr": [
+          -0.0010353928638797657,
+          0.06724415399148632
+        ],
+        "balanced": [
+          -0.03258215729694924,
+          0.014852480127092465
+        ]
+      },
+      "worst_omission_gain": -0.012577644131710648,
+      "severe": [],
+      "rescued": [],
+      "new_severe": []
+    },
+    "Guarded": {
+      "means": {
+        "recall": 0.9847080296216939,
+        "fpr": 0.003398296224700827,
+        "balanced": 0.9906548666984966
+      },
+      "intervals_vs_fixed_ndwi": {
+        "recall": [
+          0.0003298045567674785,
+          0.0027917573792525575
+        ],
+        "fpr": [
+          0.00013259244470934883,
+          0.0010787947438758525
+        ],
+        "balanced": [
+          -0.00023820005338375165,
+          0.0012417642647795499
+        ]
+      },
+      "worst_omission_gain": -1.1862006353231042e-05,
+      "severe": [],
+      "rescued": [],
+      "new_severe": []
+    },
+    "Union": {
+      "means": {
+        "recall": 0.9955343506760711,
+        "fpr": 0.005536137669047322,
+        "balanced": 0.994999106503512
+      },
+      "intervals_vs_fixed_ndwi": {
+        "recall": [
+          0.000761098211328961,
+          0.03418655415302895
+        ],
+        "fpr": [
+          0.0008939554040229813,
+          0.0053046833577319605
+        ],
+        "balanced": [
+          -0.0018128127048025397,
+          0.016088961640297852
+        ]
+      },
+      "worst_omission_gain": -0.0007286536853368602,
+      "severe": [],
+      "rescued": [
+        "W07-Q4"
+      ],
+      "new_severe": []
+    }
+  },
+  "switch": false,
+  "puno": [
+    {
+      "scene": "Peru-Q1",
+      "site": "Puno Bay, Peru",
+      "quarter": "Q1",
+      "method": "NDWI",
+      "otsu_ndwi": -0.19921875,
+      "otsu_mndwi": -0.07421875,
+      "water": 37044,
+      "land": 109909,
+      "hits": 3166,
+      "alarms": 3,
+      "recall": 0.08546593240470791,
+      "fpr": 2.7295307936565704e-05,
+      "balanced": 0.5427193185483857
+    },
+    {
+      "scene": "Peru-Q1",
+      "site": "Puno Bay, Peru",
+      "quarter": "Q1",
+      "method": "MNDWI",
+      "otsu_ndwi": -0.19921875,
+      "otsu_mndwi": -0.07421875,
+      "water": 37044,
+      "land": 109909,
+      "hits": 33999,
+      "alarms": 101,
+      "recall": 0.9178004535147393,
+      "fpr": 0.0009189420338643787,
+      "balanced": 0.9584407557404374
+    },
+    {
+      "scene": "Peru-Q1",
+      "site": "Puno Bay, Peru",
+      "quarter": "Q1",
+      "method": "WRI",
+      "otsu_ndwi": -0.19921875,
+      "otsu_mndwi": -0.07421875,
+      "water": 37044,
+      "land": 109909,
+      "hits": 15191,
+      "alarms": 13,
+      "recall": 0.4100799049778642,
+      "fpr": 0.00011827966772511805,
+      "balanced": 0.7049808126550696
+    },
+    {
+      "scene": "Peru-Q1",
+      "site": "Puno Bay, Peru",
+      "quarter": "Q1",
+      "method": "Otsu NDWI",
+      "otsu_ndwi": -0.19921875,
+      "otsu_mndwi": -0.07421875,
+      "water": 37044,
+      "land": 109909,
+      "hits": 36867,
+      "alarms": 17065,
+      "recall": 0.9952218982831228,
+      "fpr": 0.1552648099791646,
+      "balanced": 0.9199785441519792
+    },
+    {
+      "scene": "Peru-Q1",
+      "site": "Puno Bay, Peru",
+      "quarter": "Q1",
+      "method": "Otsu MNDWI",
+      "otsu_ndwi": -0.19921875,
+      "otsu_mndwi": -0.07421875,
+      "water": 37044,
+      "land": 109909,
+      "hits": 36894,
+      "alarms": 665,
+      "recall": 0.9959507612568838,
+      "fpr": 0.006050459925938731,
+      "balanced": 0.9949501506654725
+    },
+    {
+      "scene": "Peru-Q1",
+      "site": "Puno Bay, Peru",
+      "quarter": "Q1",
+      "method": "Guarded",
+      "otsu_ndwi": -0.19921875,
+      "otsu_mndwi": -0.07421875,
+      "water": 37044,
+      "land": 109909,
+      "hits": 33846,
+      "alarms": 88,
+      "recall": 0.9136702299967606,
+      "fpr": 0.0008006623661392607,
+      "balanced": 0.9564347838153107
+    },
+    {
+      "scene": "Peru-Q1",
+      "site": "Puno Bay, Peru",
+      "quarter": "Q1",
+      "method": "Union",
+      "otsu_ndwi": -0.19921875,
+      "otsu_mndwi": -0.07421875,
+      "water": 37044,
+      "land": 109909,
+      "hits": 33999,
+      "alarms": 101,
+      "recall": 0.9178004535147393,
+      "fpr": 0.0009189420338643787,
+      "balanced": 0.9584407557404374
+    }
+  ]
+}

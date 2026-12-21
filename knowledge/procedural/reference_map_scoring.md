@@ -82,3 +82,7 @@ Use strict thresholds of zero for NDWI and MNDWI, one for WRI. Compute WRI sums 
 ## 2026-12-21 Water comparison
 
 Run python3 -B execution/water_transfer.py and python3 -B execution/water_common.py with --out pointing to the same fresh scratch directory. Compare 108 overlays plus data.js with docs/water/seasons and scores.csv, summary.json and common.json with docs/evidence/water-seasons. Keep pilot frames separate. Resample sites as whole units. Inspect high AUC paired with low recall before interpreting a threshold as transferable. See Puno W06-Q1.
+
+## 2026-12-21 Adaptive water
+
+Use python3 -B execution/score_water_adaptive.py --out .tmp/disposable/adaptive-replay from the root. Compare scores.csv and summary.json to docs/evidence/water-adaptive/. Histograms must include valid class-zero pixels. The earlier seasonal samples dropped these, so the Puno diagnostic required its private raw grid. W06-Q1 in the new roster is Kivu. Use Peru-Q1 for the old Puno image.

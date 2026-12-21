@@ -4,6 +4,10 @@ The registry has 16 live records. The scene gallery shows the 15 Sentinel-2 over
 
 These are exploratory tests, not independent validation. Every record stays below V1.
 
+## December 21 adaptive water thresholds
+
+[Adaptive vs fixed on 40 new scenes](water-adaptive/README.md). Otsu NDWI reduced balanced accuracy by 2.11 percentage points. Fixed MNDWI rescued the known Puno miss and a new miss in Egypt, but failed in India.
+
 ## December 21 water comparison
 
 [Compare water methods](../water.html) · [Nine-site results and replay](water-seasons/README.md)

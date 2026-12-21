@@ -1,0 +1,1180 @@
+{
+  "plan": "570ef8d15d4cb26366437142bd416199ad9e64887fa8f1f4c4e3113057ec897b",
+  "sites": {
+    "W01": {
+      "site": "Lake Ontario, Canada",
+      "crs": "EPSG:32617",
+      "bounds": [
+        626460,
+        4828180,
+        636460,
+        4838180
+      ]
+    },
+    "W02": {
+      "site": "Lake Garda, Italy",
+      "crs": "EPSG:32632",
+      "bounds": [
+        620840,
+        5031420,
+        630840,
+        5041420
+      ]
+    },
+    "W03": {
+      "site": "Lake Atitl\u00e1n, Guatemala",
+      "crs": "EPSG:32615",
+      "bounds": [
+        693080,
+        1625360,
+        703080,
+        1635360
+      ]
+    },
+    "W04": {
+      "site": "Lake Llanquihue, Chile",
+      "crs": "EPSG:32718",
+      "bounds": [
+        664920,
+        5419840,
+        674920,
+        5429840
+      ]
+    },
+    "W05": {
+      "site": "Lake Tana, Ethiopia",
+      "crs": "EPSG:32637",
+      "bounds": [
+        318920,
+        1280020,
+        328920,
+        1290020
+      ]
+    },
+    "W06": {
+      "site": "Lake Kivu, Rwanda",
+      "crs": "EPSG:32735",
+      "bounds": [
+        745320,
+        9805840,
+        755320,
+        9815840
+      ]
+    },
+    "W07": {
+      "site": "Lake Qarun, Egypt",
+      "crs": "EPSG:32636",
+      "bounds": [
+        266140,
+        3257360,
+        276140,
+        3267360
+      ]
+    },
+    "W08": {
+      "site": "Lake Pichola, India",
+      "crs": "EPSG:32643",
+      "bounds": [
+        361320,
+        2712960,
+        371320,
+        2722960
+      ]
+    },
+    "W09": {
+      "site": "Lake Toba, Indonesia",
+      "crs": "EPSG:32647",
+      "bounds": [
+        487200,
+        289000,
+        497200,
+        299000
+      ]
+    },
+    "W10": {
+      "site": "Lake Macquarie, Australia",
+      "crs": "EPSG:32756",
+      "bounds": [
+        366120,
+        6338420,
+        376120,
+        6348420
+      ]
+    }
+  },
+  "files": {
+    "W01.npz": "4c55f2cde4ec747fecb6b3f211bac7cf0abb38ceb61453415d50c9423d223fd0",
+    "W01-Q1.npz": "01b35f3e8672634c190b7ae2e7d8d96af1a5200488cf32e84aabc438729e3422",
+    "W01-Q2.npz": "1f4edca2f80574ff0a49ae6cd1d4c5d3723c250ede5c9e5ac560bb94eb843c6e",
+    "W01-Q3.npz": "3c0feeff87411a4149b0e9c0a20198c1bc22282f229c66775a8836917b5e2c28",
+    "W01-Q4.npz": "c38ac2f334397eb56d30c1c9b898dfae65185f6402640ab6a970874d74e3b005",
+    "W02.npz": "1496f4577108a2a01cd9693790683d4e0753e6f02bc7baeb540ac71bb2bbceae",
+    "W02-Q1.npz": "905ce7e2d462a5497ff5020720c12fd127d6f30b7d5df09882bbd00d4904bc47",
+    "W02-Q2.npz": "40c0122900277cf57399315088823316198f7f819374676cc07940bb2f67fd9e",
+    "W02-Q3.npz": "80a5e11586279af7e5a373bef7f985609e4a33a26478e7365ecd6bded084fd7c",
+    "W02-Q4.npz": "e6eaea9e676a28ce33568c264ae8e27a84e606168cfb036445834862783d0d06",
+    "W03.npz": "acde3d286cfa1b0ffe310d5e9171bfcd664faf366186d631772b486f6e7ef780",
+    "W03-Q1.npz": "cea54988662656969781363fdc716af685f8ae00d6c888ad4e58a22bf4bdba6d",
+    "W03-Q2.npz": "a3f1bf6a24efc0e5e8a9c3300fce5c0a2a9371e93dd63ab9fa8dfb69d935467a",
+    "W03-Q3.npz": "02ab6b24973c6bfa66dea999fd3b6e0eb75efb50bddff68055669ee569fa0f76",
+    "W03-Q4.npz": "44f450fcd7fd9797bb02742c821a51e685334d8b3162d5e7723c938472daaef3",
+    "W04.npz": "a6a48f3dea45ac459f1495a6e6420aa53b57b4cd95bdef05752416b2cd32021b",
+    "W04-Q1.npz": "16b6d2d4d3e5086f7a3511a03b0235c5144241f79f93420d4e260d04bbe8f05c",
+    "W04-Q2.npz": "e1c23ff26bb9b11b714f340c462b2f89834a7708494854f664138bb33022cae9",
+    "W04-Q3.npz": "ff5778732642d3fd2b24a574b7c1ba7939614157220038f9740717f3a1ee0210",
+    "W04-Q4.npz": "52be6a1e4222dae85ee78e4eb0f2c7c015254d81833b35289dd9417813c5c699",
+    "W05.npz": "81b556614bf8920c5df1c427368c1c5ecafdd531214ff477a85bfd4cebb7bb40",
+    "W05-Q1.npz": "4c00faa23397f3c15141d90c987827dc4e3e6b1671b812540ade1119855c3e56",
+    "W05-Q2.npz": "3db02118d4ad3ccaf02d31cdfdb61e541324d0cd4ede60ad79f0673fbec7fd36",
+    "W05-Q3.npz": "dce5d31583464a6595ffbe52d0e0dd4669507b8df21171f1447fd06b1acee56c",
+    "W05-Q4.npz": "9797d08e8784f4ea3f5df664c1145acba73822c48bacdd53da05fbee019a821a",
+    "W06.npz": "c671323c5c3e415b7f7f7b1a9bb9c2ff1811fa6270f7e9168fa081881905eec9",
+    "W06-Q1.npz": "605f09dc419552d3e52126432dae1c4c544dba8876315f13a87375a40ed9003f",
+    "W06-Q2.npz": "06c802ad0a47121321c7c73989c50146606ea9f005c26a7a55b848b1852a1227",
+    "W06-Q3.npz": "f916cddb9be7c6c7b53459bc2907378466dffec4aa40203e8359248289dea623",
+    "W06-Q4.npz": "33f83a6c7783cc14f2e11827386055f973bc09aa0bdf11b78ad129a557680fd1",
+    "W07.npz": "789d59d17408f2c5c2aa7f65760db2f8073f8b81de561e55835e86423ee45e95",
+    "W07-Q1.npz": "e3fcc02131dc17d053ec30ca584e7aa7c424d93db59e85c2334865401ccb053a",
+    "W07-Q2.npz": "285837afbe93bcd9f441b8f4c30de5fbce382ffba51c0d66321d92bad5c9a150",
+    "W07-Q3.npz": "3ac585480f7f5d9530e6a72a000995f4a88abc0805a134b0c5e3cd420af66e06",
+    "W07-Q4.npz": "21fb36a700ffa56b11748c4511a177c93080e54d69e11e2d100400c80da64371",
+    "W08.npz": "2b428b78bcadce42515d74e7acdf04161e0fcacc989af4523f9fc0fa4e75ae0f",
+    "W08-Q1.npz": "f3193deca684427212de73cd202cd360eb1ea59e8858e677062ad2bac3a628ee",
+    "W08-Q2.npz": "a9846e4a64583a73af1d06ba454a77c860f15f6777ba2265758e1201ef8c4d64",
+    "W08-Q3.npz": "145dc805d67328b0876cf2063a5852bbe4dc3cc57a2466c00f8be9e9c207dc29",
+    "W08-Q4.npz": "49f68996b322bdafad1bed6e8d50a3e01a13c004e5dc6d6945a788f0ee44e51c",
+    "W09.npz": "d0c030a9b7dc29510078652d53fb4ce19afac00dd18ad2e8fe585b25ed500513",
+    "W09-Q1.npz": "cd2cbf189871b1959032e25685154c135697afe055526870b2ef16cd08fa9708",
+    "W09-Q2.npz": "45911b42c3cdfe103305cec6f76fbfa76a03f1a19ea039ae07b1de03c535c2d6",
+    "W09-Q3.npz": "dd11ec6430ba88f7ac15d48a3543046eb10e79bf6183a4f03f8ce771ae994e90",
+    "W09-Q4.npz": "f039ef194cb9e878a242f03d19ab9d25d2e51f77af08105e1a3de385964976f9",
+    "W10.npz": "007366750df33176ff2b50965da6eb5e8e28d97f7163bcab7bf16f0b429436fb",
+    "W10-Q1.npz": "0fd90542d38ec3c93bccf749bc547f52778f76d52e62c75fc96c962d38c8810c",
+    "W10-Q2.npz": "ad156fb64e2de7dcb5249c491bc161b9c736e76262fa4b3d16e9b590ba3b5aa6",
+    "W10-Q3.npz": "21acdd37d42378ea4820c262842b753fafd8efd1a081c80473f0c00b27472bb1",
+    "W10-Q4.npz": "e4318bc0aebe51d608093a648f973c1bd0c308c2bf0ffb9c312abb48d333f633",
+    "pilot/W06.npz": "511ea553534130698aa1e84c5a6c4a9e8e3031bfb84a74fe1af61728bfa97116",
+    "pilot/W06-Q1.npz": "f4dc9366914d5b04f630f8239e4d42fb50d12597efaf952919f8440b888148bb"
+  },
+  "scenes": {
+    "W01-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_17TPJ_20210312_1_L2A",
+            "S2A_17TPJ_20210312_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.997776
+        }
+      ],
+      "ids": [
+        "S2A_17TPJ_20210312_1_L2A"
+      ],
+      "water": 103754,
+      "land": 132989,
+      "valid": 249444,
+      "digest": "b7daa82076c306441774fd988026cebb90fe04e3f8a3363acd127c962302dc32"
+    },
+    "W01-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_17TPJ_20210615_1_L2A",
+            "S2B_17TPJ_20210615_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.994812
+        }
+      ],
+      "ids": [
+        "S2B_17TPJ_20210615_1_L2A"
+      ],
+      "water": 103767,
+      "land": 132722,
+      "valid": 248703,
+      "digest": "0a80165db6b2e9bebd4bddba1f4fccc6675838d38dca19f34b1bafea426dd27e"
+    },
+    "W01-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_17TPJ_20210824_1_L2A",
+            "S2B_17TPJ_20210824_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.992876
+        }
+      ],
+      "ids": [
+        "S2B_17TPJ_20210824_1_L2A"
+      ],
+      "water": 103805,
+      "land": 132243,
+      "valid": 248219,
+      "digest": "dafc3aaefb5f04697634981d7ae08719915213a55e5b808734daf1c4c3752ae6"
+    },
+    "W01-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_17TPJ_20211212_1_L2A",
+            "S2B_17TPJ_20211212_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.990468
+        }
+      ],
+      "ids": [
+        "S2B_17TPJ_20211212_1_L2A"
+      ],
+      "water": 103701,
+      "land": 131337,
+      "valid": 247617,
+      "digest": "bb63f1b388baa852419c10a67520ae79d92171af6aa1703b639cd9eba73b9aac"
+    },
+    "W02-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_32TPR_20210324_1_L2A",
+            "S2A_32TPR_20210324_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.999436
+        }
+      ],
+      "ids": [
+        "S2A_32TPR_20210324_1_L2A"
+      ],
+      "water": 143271,
+      "land": 103435,
+      "valid": 249859,
+      "digest": "89754b1a56ce3b523d8cccc15328adbb5c1c10c99e8ce0aff1d42b74647ab835"
+    },
+    "W02-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_32TPR_20210408_1_L2A",
+            "S2B_32TPR_20210408_2_L2A",
+            "S2B_32TPR_20210408_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.998496
+        }
+      ],
+      "ids": [
+        "S2B_32TPR_20210408_1_L2A"
+      ],
+      "water": 143286,
+      "land": 103337,
+      "valid": 249624,
+      "digest": "fb24fdb134c82c5bfabc7a3d4921f026b6b9eb4996c21d6c9da9e35a37d569b4"
+    },
+    "W02-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_32TPR_20210814_0_L2A",
+            "S2A_32TPR_20210814_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.989936
+        }
+      ],
+      "ids": [
+        "S2A_32TPR_20210814_0_L2A"
+      ],
+      "water": 143334,
+      "land": 101734,
+      "valid": 247484,
+      "digest": "8ef704316388f80366281225415e7b35c5d6820d45434894671cc7997984fe60"
+    },
+    "W02-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_32TPR_20211018_1_L2A",
+            "S2B_32TPR_20211018_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.999704
+        }
+      ],
+      "ids": [
+        "S2B_32TPR_20211018_1_L2A"
+      ],
+      "water": 143263,
+      "land": 103492,
+      "valid": 249926,
+      "digest": "dc0a8d0bac2a75b64d383ea8452716a5c2c66c6bee41f0ef5dbb7f9d3bb8dc43"
+    },
+    "W03-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_15PXS_20210129_1_L2A",
+            "S2B_15PYS_20210129_1_L2A",
+            "S2B_15PXS_20210129_0_L2A",
+            "S2B_15PYS_20210129_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.993172
+        }
+      ],
+      "ids": [
+        "S2B_15PXS_20210129_1_L2A"
+      ],
+      "water": 95478,
+      "land": 150725,
+      "valid": 248293,
+      "digest": "01c277f81541cb4be6fdb89f04a94efeb21c394aaebb8ce75e54d274b5a3f02c"
+    },
+    "W03-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_15PXS_20210404_0_L2A",
+            "S2A_15PYS_20210404_1_L2A",
+            "S2A_15PXS_20210404_1_L2A",
+            "S2A_15PYS_20210404_2_L2A",
+            "S2A_15PXS_20210404_2_L2A",
+            "S2A_15PYS_20210404_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.98964
+        }
+      ],
+      "ids": [
+        "S2A_15PXS_20210404_0_L2A"
+      ],
+      "water": 95488,
+      "land": 149895,
+      "valid": 247410,
+      "digest": "ff8ede0ddf6ce9ab6b3fd335a4d9021d49a9fa0f59ce762a250a63a2d43d000f"
+    },
+    "W03-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_15PXS_20210919_0_L2A"
+          ],
+          "coverage": 0.00132,
+          "kept": 0.00132
+        },
+        {
+          "ids": [
+            "S2B_15PXS_20210906_0_L2A",
+            "S2B_15PXS_20210906_1_L2A",
+            "S2B_15PYS_20210906_1_L2A",
+            "S2B_15PYS_20210906_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.973428
+        }
+      ],
+      "ids": [
+        "S2B_15PXS_20210906_0_L2A"
+      ],
+      "water": 95325,
+      "land": 145987,
+      "valid": 243357,
+      "digest": "f99ab25b00755e14aea5998a7fc77944e940c6e210a21a25f58e078ccc852a80"
+    },
+    "W03-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_15PXS_20211130_1_L2A",
+            "S2A_15PYS_20211130_1_L2A",
+            "S2A_15PXS_20211130_0_L2A",
+            "S2A_15PYS_20211130_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.99668
+        }
+      ],
+      "ids": [
+        "S2A_15PXS_20211130_1_L2A"
+      ],
+      "water": 95473,
+      "land": 151580,
+      "valid": 249170,
+      "digest": "b3eeed739dfddab18deac0e0fe694846aa5496ede5dbe48aa15e032bb099ec1d"
+    },
+    "W04-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_18GXV_20210207_1_L2A",
+            "S2A_18GXV_20210207_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.997732
+        }
+      ],
+      "ids": [
+        "S2A_18GXV_20210207_1_L2A"
+      ],
+      "water": 83356,
+      "land": 163675,
+      "valid": 249433,
+      "digest": "939d48d0f9845488de7dd9e1ebfac78da2e8491775562f8911e0035b8d0e98aa"
+    },
+    "W04-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_18GXV_20210617_1_L2A",
+            "S2A_18GXV_20210617_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.993368
+        }
+      ],
+      "ids": [
+        "S2A_18GXV_20210617_1_L2A"
+      ],
+      "water": 83342,
+      "land": 162491,
+      "valid": 248342,
+      "digest": "2756775bda77ff886acc8a1d59011fb3f5b8f227fdb22b5081a7415b5e90ab08"
+    },
+    "W04-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_18GXV_20210808_0_L2A",
+            "S2B_18GXV_20210808_1_L2A"
+          ],
+          "coverage": 0.630736,
+          "kept": 0.522364
+        },
+        {
+          "ids": [
+            "S2B_18GXV_20210801_1_L2A",
+            "S2B_18GXV_20210801_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.40074
+        },
+        {
+          "ids": [
+            "S2B_18GXV_20210907_0_L2A",
+            "S2B_18GXV_20210907_1_L2A"
+          ],
+          "coverage": 0.522036,
+          "kept": 0.490964
+        },
+        {
+          "ids": [
+            "S2B_18GXV_20210811_0_L2A",
+            "S2B_18GXV_20210811_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.917064
+        }
+      ],
+      "ids": [
+        "S2B_18GXV_20210811_0_L2A",
+        "S2B_18GXV_20210811_1_L2A"
+      ],
+      "water": 83348,
+      "land": 143742,
+      "valid": 229266,
+      "digest": "0bacf6683d2374b99a8a67d0040555685a3c3d6ca42bbb97e0ec6aeaf9795cf9"
+    },
+    "W04-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_18GXV_20211007_1_L2A",
+            "S2B_18GXV_20211007_0_L2A"
+          ],
+          "coverage": 0.701836,
+          "kept": 0.698204
+        },
+        {
+          "ids": [
+            "S2B_18GXV_20211209_1_L2A",
+            "S2B_18GXV_20211209_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.998236
+        }
+      ],
+      "ids": [
+        "S2B_18GXV_20211209_1_L2A"
+      ],
+      "water": 83350,
+      "land": 163849,
+      "valid": 249559,
+      "digest": "b571d9ef04a9cec1a71f147d2a683a75260af2189829b328266cf3bc5d2fe7b9"
+    },
+    "W05-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_37PCN_20210131_1_L2A",
+            "S2A_37PCN_20210131_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.98982
+        }
+      ],
+      "ids": [
+        "S2A_37PCN_20210131_1_L2A"
+      ],
+      "water": 113124,
+      "land": 121013,
+      "valid": 247455,
+      "digest": "20cb019b239d150b88ca5d10536b3727a711cd073ea8f65012d0478f8d076cb7"
+    },
+    "W05-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_37PCN_20210610_0_L2A",
+            "S2A_37PCN_20210610_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9399
+        }
+      ],
+      "ids": [
+        "S2A_37PCN_20210610_0_L2A"
+      ],
+      "water": 112911,
+      "land": 109756,
+      "valid": 234975,
+      "digest": "580d88a618d7f60a00f00bcf812c1d6780f38fcff8e579f0102572f7fff01b66"
+    },
+    "W05-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_37PCN_20210928_0_L2A",
+            "S2A_37PCN_20210928_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.911204
+        }
+      ],
+      "ids": [
+        "S2A_37PCN_20210928_0_L2A"
+      ],
+      "water": 109727,
+      "land": 107378,
+      "valid": 227801,
+      "digest": "5bbca82b7a25a2b9d23d183a6ffb426b93d307f6f24e4cf673fd2bbb91f585af"
+    },
+    "W05-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_37PCN_20211207_1_L2A",
+            "S2A_37PCN_20211207_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.988724
+        }
+      ],
+      "ids": [
+        "S2A_37PCN_20211207_1_L2A"
+      ],
+      "water": 113135,
+      "land": 120715,
+      "valid": 247181,
+      "digest": "53c713d1e603ab7dba2bc1a63f617568423b1b46a319c7d2626d8a87d59aaa2f"
+    },
+    "W06-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_35MQU_20210127_0_L2A",
+            "S2A_35MQU_20210127_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.889088
+        }
+      ],
+      "ids": [
+        "S2A_35MQU_20210127_0_L2A"
+      ],
+      "water": 116981,
+      "land": 102708,
+      "valid": 222272,
+      "digest": "b863c0520e8324c7cd50f4230ed28152226710d7e20c5b456b66c03b19c6700d"
+    },
+    "W06-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_35MQU_20210611_0_L2A",
+            "S2B_35MQU_20210611_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.979292
+        }
+      ],
+      "ids": [
+        "S2B_35MQU_20210611_0_L2A"
+      ],
+      "water": 119004,
+      "land": 122788,
+      "valid": 244823,
+      "digest": "2fa15cfcfcda9cb14b812b4301d2b191211cf420145ed5075376acf41ec94283"
+    },
+    "W06-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_35MQU_20210825_0_L2A",
+            "S2A_35MQU_20210825_1_L2A",
+            "S2A_35MQU_20210825_2_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.98448
+        }
+      ],
+      "ids": [
+        "S2A_35MQU_20210825_0_L2A"
+      ],
+      "water": 119008,
+      "land": 124304,
+      "valid": 246120,
+      "digest": "e259804cf19795b16482db62b9f8bc6bb489bbdfadd7b1117f60f9c7602a5cf3"
+    },
+    "W06-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_35MQU_20211123_0_L2A",
+            "S2A_35MQU_20211123_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.915456
+        }
+      ],
+      "ids": [
+        "S2A_35MQU_20211123_0_L2A"
+      ],
+      "water": 106256,
+      "land": 120171,
+      "valid": 228864,
+      "digest": "75d93495504d534f99d3f592eba066e0540e069b6cd477b1d43755b29637f3a3"
+    },
+    "W07-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_36RTT_20210111_1_L2A",
+            "S2B_36RTT_20210111_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.999684
+        }
+      ],
+      "ids": [
+        "S2B_36RTT_20210111_1_L2A"
+      ],
+      "water": 186685,
+      "land": 46056,
+      "valid": 249921,
+      "digest": "1e401e4ea7458007c3ef6c3a97e94f491df082fb9e1e83b147a5419e27c8f71e"
+    },
+    "W07-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_36RTT_20210518_1_L2A",
+            "S2B_36RTT_20210518_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.99388
+        }
+      ],
+      "ids": [
+        "S2B_36RTT_20210518_1_L2A"
+      ],
+      "water": 186619,
+      "land": 45725,
+      "valid": 248470,
+      "digest": "56674a17a9d560bea76929ecd84f006e466aee1b8881b2f1206252ee8fbbcaf7"
+    },
+    "W07-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_36RTT_20210707_1_L2A",
+            "S2B_36RTT_20210707_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.994524
+        }
+      ],
+      "ids": [
+        "S2B_36RTT_20210707_1_L2A"
+      ],
+      "water": 186661,
+      "land": 45703,
+      "valid": 248631,
+      "digest": "1279ac062de58ac3bfeed0cfb5dc567cf4e79e6b7e604b1b7e98313687128c69"
+    },
+    "W07-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_36RTT_20211127_1_L2A",
+            "S2B_36RTT_20211127_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.999636
+        }
+      ],
+      "ids": [
+        "S2B_36RTT_20211127_1_L2A"
+      ],
+      "water": 186678,
+      "land": 46065,
+      "valid": 249909,
+      "digest": "61448f89620620a271e54d173866380f37b8e7bd31a8879ab9918005a4a32211"
+    },
+    "W08-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_43RCH_20210313_1_L2A",
+            "S2A_43RCH_20210313_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.976844
+        }
+      ],
+      "ids": [
+        "S2A_43RCH_20210313_1_L2A"
+      ],
+      "water": 2362,
+      "land": 233513,
+      "valid": 244211,
+      "digest": "142a133d63aac2c90778b5402b961f0c6fb2d349bedb66c65f1f318ea5b36025"
+    },
+    "W08-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_43RCH_20210422_2_L2A",
+            "S2A_43RCH_20210422_3_L2A",
+            "S2A_43RCH_20210422_1_L2A",
+            "S2A_43RCH_20210422_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.979432
+        }
+      ],
+      "ids": [
+        "S2A_43RCH_20210422_2_L2A"
+      ],
+      "water": 2362,
+      "land": 233735,
+      "valid": 244858,
+      "digest": "90bf458f53ef0d1a37667ee10326f0367f3f25461f36a6cd03470e4d22892cfc"
+    },
+    "W08-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_43RCH_20210716_0_L2A",
+            "S2B_43RCH_20210716_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.688076
+        },
+        {
+          "ids": [
+            "S2B_43RCH_20210706_0_L2A",
+            "S2B_43RCH_20210706_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.854472
+        }
+      ],
+      "ids": [
+        "S2B_43RCH_20210706_0_L2A"
+      ],
+      "water": 2363,
+      "land": 203857,
+      "valid": 213618,
+      "digest": "d7b6b315c95f957d2f4f5c19cbcaf6ffccc85f6148a358b7d4cebddcfac2a30a"
+    },
+    "W08-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_43RCH_20211223_1_L2A",
+            "S2B_43RCH_20211223_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.999192
+        }
+      ],
+      "ids": [
+        "S2B_43RCH_20211223_1_L2A"
+      ],
+      "water": 2362,
+      "land": 234163,
+      "valid": 249798,
+      "digest": "e1b25fbccf93ad779b435ba6182a8bfa74f3bb2b39e09b67c6d858a5f30724cc"
+    },
+    "W09-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_47NMC_20210302_0_L2A",
+            "S2B_47NMD_20210302_1_L2A",
+            "S2B_47NMC_20210302_1_L2A",
+            "S2B_47NMC_20210302_2_L2A",
+            "S2B_47NMD_20210302_2_L2A",
+            "S2B_47NMD_20210302_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.880272
+        }
+      ],
+      "ids": [
+        "S2B_47NMC_20210302_0_L2A"
+      ],
+      "water": 99510,
+      "land": 117955,
+      "valid": 220068,
+      "digest": "98485bdb844332030f6e46d4be426da7cd080b57d41ffeb9df0a60c2cb9dfc19"
+    },
+    "W09-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_47NMD_20210630_1_L2A",
+            "S2B_47NMC_20210630_1_L2A",
+            "S2B_47NMD_20210630_0_L2A",
+            "S2B_47NMC_20210630_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.99394
+        }
+      ],
+      "ids": [
+        "S2B_47NMD_20210630_1_L2A",
+        "S2B_47NMC_20210630_1_L2A"
+      ],
+      "water": 99471,
+      "land": 146167,
+      "valid": 248485,
+      "digest": "523833b14cddddef7c0c32ffe58aa11d16c08ab6b0fec97231e50556f21b6e50"
+    },
+    "W09-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_47NMD_20210923_0_L2A",
+            "S2A_47NMD_20210923_1_L2A",
+            "S2A_47NMC_20210923_1_L2A",
+            "S2A_47NMC_20210923_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9209
+        }
+      ],
+      "ids": [
+        "S2A_47NMD_20210923_0_L2A",
+        "S2A_47NMC_20210923_1_L2A"
+      ],
+      "water": 99465,
+      "land": 128112,
+      "valid": 230225,
+      "digest": "cf5d61d44eeb9c51f2512836f0acec460664839fce1cd83415dd607ab0d9b1a1"
+    },
+    "W09-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_47NMC_20211003_0_L2A",
+            "S2A_47NMC_20211003_1_L2A",
+            "S2A_47NMD_20211003_1_L2A",
+            "S2A_47NMD_20211003_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.994236
+        }
+      ],
+      "ids": [
+        "S2A_47NMC_20211003_0_L2A",
+        "S2A_47NMC_20211003_1_L2A"
+      ],
+      "water": 99485,
+      "land": 146334,
+      "valid": 248559,
+      "digest": "f45375766d39f981aa07d30d96fdecc61149f3cd646854b2f30d6c155bb695aa"
+    },
+    "W10-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_56HLJ_20210125_1_L2A",
+            "S2B_56HLJ_20210125_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.996468
+        }
+      ],
+      "ids": [
+        "S2B_56HLJ_20210125_1_L2A"
+      ],
+      "water": 114495,
+      "land": 123143,
+      "valid": 249117,
+      "digest": "03d81bf0f5e3b88cba1a0e04392645b93eb76392762218d81075c2d77e4ca894"
+    },
+    "W10-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_56HLJ_20210419_2_L2A",
+            "S2B_56HLJ_20210419_1_L2A",
+            "S2B_56HLJ_20210419_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.999508
+        }
+      ],
+      "ids": [
+        "S2B_56HLJ_20210419_2_L2A"
+      ],
+      "water": 114434,
+      "land": 123232,
+      "valid": 249877,
+      "digest": "564bcf6a4fe5ac5e1d21a82c5b3e1879bcdd002bf70fbb828020903ddac37d66"
+    },
+    "W10-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_56HLJ_20210813_1_L2A",
+            "S2B_56HLJ_20210813_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.99982
+        }
+      ],
+      "ids": [
+        "S2B_56HLJ_20210813_1_L2A"
+      ],
+      "water": 114478,
+      "land": 123216,
+      "valid": 249955,
+      "digest": "eddabd986a967d811cebec94f681159efcca8d3a99943bddccb5392c31994488"
+    },
+    "W10-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_56HLJ_20211022_1_L2A",
+            "S2B_56HLJ_20211022_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.995124
+        }
+      ],
+      "ids": [
+        "S2B_56HLJ_20211022_1_L2A"
+      ],
+      "water": 114500,
+      "land": 123038,
+      "valid": 248781,
+      "digest": "3d49948536b79c3a4def1b2f5814ea120f36927af828cc11b407161c8ce6f511"
+    },
+    "Peru-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_19LCC_20210210_1_L2A",
+            "S2A_19LCC_20210210_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.963956
+        }
+      ],
+      "ids": [
+        "S2A_19LCC_20210210_1_L2A"
+      ],
+      "water": 37044,
+      "land": 109909,
+      "valid": 240989,
+      "digest": "24e8715ab04dc416bae13361df102c5c8e68b52a054d7b9fdd75fcf187f8e74c"
+    }
+  }
+}
