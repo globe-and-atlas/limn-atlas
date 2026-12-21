@@ -7,6 +7,7 @@
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="water/style.css">
 <script defer src="water/data.js"></script>
+<script defer src="water/seasons/data.js"></script>
 <script defer src="water/guide.js"></script>
 </head>
 <body>
@@ -21,12 +22,19 @@
 <label>What matters most?<select id="priority"><option value="auc">Separate water from land</option><option value="hit">Miss less water</option><option value="falseAlarm">Avoid false alarms</option></select></label>
 <label>Available bands<select id="bands"><option value="all">Visible, NIR + SWIR</option><option value="limited">Visible + NIR only</option></select></label>
 </section>
+<section class="periods" aria-label="Benchmark scope">
+<label for="period">Test set</label>
+<select id="period"><option value="all">New sites · Full year</option>
+<option value="Q1">Q1 · Jan–Mar</option><option value="Q2">Q2 · Apr–Jun</option>
+<option value="Q3">Q3 · Jul–Sep</option><option value="Q4">Q4 · Oct–Dec</option>
+<option value="pilot">Original three sites</option></select>
+<span id="scope"></span><a href="#how">Study details ↓</a></section>
 <section id="unsupported" hidden role="status"><h2>Outside this benchmark</h2><p></p><button type="button">Back to open water</button></section>
 <div id="result">
 <div class="grid">
 <section class="decision" aria-label="Recommendation">
 <div aria-live="polite" id="summary"></div>
-<div class="labels"><span>Compare methods</span><span>Mean across 3 sites</span></div>
+<div class="labels"><span>Compare methods</span><span id="average"></span></div>
 <div id="ranking"></div>
 <p class="muted" id="explain"></p><p id="stability"></p>
 </section>
@@ -43,17 +51,24 @@
 </section>
 </div>
 <section class="detail">
+<small>Seasonal comparison · 2021</small><h2>Does the same method lead?</h2>
+<p class="muted">First by mean score for your priority in each test set. Select a period to inspect it. Calendar quarters span different local seasons.</p>
+<div id="leaders"></div>
+</section>
+<section class="detail">
 <small id="inspecting"></small><h2>Evidence by site</h2>
-<p class="muted">One image per site. The ranking above averages the three sites. Select a site below to inspect it.</p>
+<p class="muted">The ranking averages available quarters within each site, then weights sites equally. Select a site below to inspect it.</p>
 <div class="scroll"><table><thead><tr><th>Site</th><th>AUC</th><th>Water found</th><th>False alarms on land</th><th>Missed pixels</th><th>False pixels</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="code"><div><h3 id="formula"></h3><p id="expression"></p></div><button id="copy">Copy Sentinel Hub script</button><button id="csv">Download scores ↓</button></div>
 <details><summary>View classification script</summary><pre id="script"></pre></details>
 </section>
 </div>
 <section id="how"><h2>How to read this guide</h2>
-<p><strong>What was tested.</strong> Three 2021 Sentinel-2 L2A scenes on a 20 m grid against <a href="https://global-surface-water.appspot.com/">JRC Global Surface Water</a> occurrence from 1984–2020. Water means at least 90% historical occurrence. Land means 0%. We excluded intermediate values and pixels within 40 m of the opposite class. These maps cannot confirm water on the exact day.</p>
+<p><strong>Only one pilot lead held.</strong> NDWI kept the highest average AUC. MNDWI found the most mapped water, but NDWI led in three quarters. WRI flagged the least land in four quarters. No method cleared the full robustness test for its goal. <a href="evidence/water-seasons/summary.json">See uncertainty estimates</a> · <a href="evidence/water-seasons/README.md">Study report</a></p>
+<p><strong>Try Puno Bay, Peru in Q1.</strong> NDWI ranked water above land very well (0.996 AUC), yet its fixed cutoff found just 8.5% of mapped water. MNDWI found 91.8%. This single image changes which method leads for water found across the year.</p>
+<p><strong>What was tested.</strong> Nine of ten new locations qualified in each quarter of 2021. Hyderabad had only 393 mapped water pixels, below the minimum of 500. The three original images remain separate. Sentinel-2 L2A on a 20 m grid against <a href="https://global-surface-water.appspot.com/">JRC Global Surface Water</a> occurrence from 1984–2020. Water means at least 90% historical occurrence. Land means 0%. We excluded intermediate values and pixels within 40 m of a valid pixel in the opposite class. These maps cannot confirm water on the exact day.</p>
 <p><strong>How we choose.</strong> Each site gets one vote of equal weight. AUC measures how often a water pixel scores above a land pixel, with half credit for ties. Water found is the share of reference water flagged. False alarms are the share of reference land flagged. We compare fixed cutoffs without local tuning. AUC uses the full range of scores.</p>
-<p><strong>How far to trust it.</strong> These are exploratory rankings on three selected landscapes. Small gaps can change with season, threshold or location. The site rows show that variation. Preview colors are downsampled. Dark areas outside the test have no score. The script provides the spectral rule alone. NDWI and MNDWI include the Atlas denominator offset of 0.001. WRI compares sums at 0.0001 reflectance precision. Reproducing the comparison also requires the same masks and grid.</p>
-<p>Contains modified Copernicus Sentinel data (2021) and JRC Global Surface Water data. <a href="evidence/reference-maps-rules.md">Original site rules</a> · <a href="https://www.mdpi.com/2072-4292/18/21/3821">Index definitions</a> · <a href="evidence/reference-scenes.json">Scene inventory</a></p>
+<p><strong>How far to trust it.</strong> These are exploratory rankings on selected landscapes. Small gaps can change with season, threshold or location. The site rows show that variation. Preview colors are downsampled. Dark areas outside the test have no score. The script provides the spectral rule alone. NDWI and MNDWI include the Atlas denominator offset of 0.001. WRI compares sums at 0.0001 reflectance precision. Reproducing the comparison also requires the same masks and grid.</p>
+<p>Contains modified Copernicus Sentinel data (2021) and JRC Global Surface Water data. <a href="evidence/water-seasons/protocol.md">Transfer rules</a> · <a href="evidence/water-seasons/scores.csv">Site data</a> · <a href="evidence/water-seasons/inventory.json">Acquisition log</a> · <a href="https://www.mdpi.com/2072-4292/18/21/3821">Index definitions</a> · <a href="evidence/reference-scenes.json">Scene inventory</a></p>
 </section>
 </main></body></html>

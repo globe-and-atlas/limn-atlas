@@ -98,3 +98,11 @@ h2{font-size:32px}
  td:nth-child(5):before{content:"Missed pixels"}
  td:nth-child(6):before{content:"False pixels"}
 }
+
+.periods{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--dim);margin:14px 0}
+.periods select{width:auto;margin:0}
+.periods a{margin-left:auto}
+#leaders{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:18px}
+#leaders button{font:14px/1.5 system-ui;padding:14px 5px}
+#leaders strong{display:block;font-size:18px;margin:4px 0}
+@media(max-width:760px){#leaders{grid-template-columns:repeat(3,1fr)}.periods{gap:8px}.periods select{flex:1}.periods span{width:50%}}

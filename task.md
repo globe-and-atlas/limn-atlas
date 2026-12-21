@@ -1,3 +1,30 @@
+# Water transfer · 2026-12-21
+Scope execution/water_seasons.py, docs/water, knowledge/procedural/reference_map_scoring.md. Scratch .tmp/disposable/water-seasons/. No publication.
+
+- [x] Freeze sites before scoring.
+- [x] Report excluded quarters.
+- [x] Compare rankings outside the pilot.
+- [x] Resample entire sites.
+- [x] Verify offline replay.
+- [x] Verify guide controls.
+- [x] Obtain independent review.
+- [x] Preserve raw observations privately.
+- [x] Remove verified scratch.
+
+# Water recommendations · 2026-12-20
+Local only. Use execution/build_water.py, docs/water.html and the archived MEPSI frames. Scratch .tmp/disposable/water-guide/.
+
+- [x] Reproduce three NDWI controls.
+- [x] Match water and land counts to the published CSV.
+- [x] Rank methods from equal-site metrics.
+- [x] Explain the cost of each priority.
+- [x] Withhold unsupported recommendations.
+- [x] Show the spatial errors for each scene.
+- [x] Verify the desktop workflow.
+- [x] Verify the mobile workflow.
+- [x] Obtain independent review.
+- [x] Keep private captures out of docs.
+
 # Predicting the observation date · 2026-12-20
 Scope: knowledge/procedural/reference_map_scoring.md, execution/wheat_timing*.py, execution/plot_wheat_timing.py, tests/test_wheat_timing.py, docs/evidence/wheat-timing/, evidence/wheat-timing/. Scratch .tmp/disposable/wheat-timing-20261220/. No credentials, live formula changes, publication or push.
 

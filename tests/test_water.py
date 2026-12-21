@@ -39,3 +39,22 @@ class WaterTest(unittest.TestCase):
                 self.assertTrue(0<=v["hit"]<=site["water"])
                 self.assertTrue(0<=v["falseAlarm"]<=site["land"])
                 self.assertTrue((water.OUT/(site["id"]+"-"+k+".png")).is_file())
+
+
+class WaterTransferTest(unittest.TestCase):
+    def test_transfer(self):
+        import water_transfer as study
+        rows = json.loads((study.WEB/'data.js').read_text().split(' = ', 1)[1].strip()[:-1])
+        self.assertEqual(len(rows), 36)
+        self.assertEqual({(r['site'], r['quarter']) for r in rows},
+                         {(s, q) for s in {r['site'] for r in rows} for q in ('Q1','Q2','Q3','Q4')})
+        results = json.loads(json.dumps(study.summary(rows)))
+        self.assertEqual(results, json.loads((study.OUT/'summary.json').read_text()))
+        common = json.loads((study.OUT/'common.json').read_text())['summary']
+        for metric, leader in [('auc','NDWI'), ('hit','MNDWI'), ('falseAlarm','WRI')]:
+            self.assertEqual(results[metric]['leader'], leader)
+            self.assertEqual(common[metric]['leader'], leader)
+            self.assertFalse(results[metric]['robust'])
+        without_puno_q1 = [r for r in rows if r['id'] != 'seasons/W06-Q1']
+        np.testing.assert_allclose(study.matrix(without_puno_q1, 'hit').mean(0),
+                                   [0.98384648, 0.96494499, 0.96381041], atol=1e-7)

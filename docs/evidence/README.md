@@ -4,6 +4,12 @@ The registry has 16 live records. The scene gallery shows the 15 Sentinel-2 over
 
 These are exploratory tests, not independent validation. Every record stays below V1.
 
+## December 21 water comparison
+
+[Compare water methods](../water.html) · [Nine-site results and replay](water-seasons/README.md)
+
+Only the NDWI separation lead repeated in the 36 new images. No lead passed the full robustness rule.
+
 ## December 20 replication and component study
 
 [Explore 29 site comparisons](https://globe-and-atlas.github.io/limn-atlas/evidence/components.html) · [Offline replay instructions and input credits](../../evidence/replay/README.md) · [Original scene inventory](reference-scenes.json)

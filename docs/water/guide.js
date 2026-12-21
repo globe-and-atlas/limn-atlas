@@ -1,6 +1,12 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const scenes = window.waterScenes;
+const pilot = window.waterScenes;
+const seasonal = window.seasonalWater;
+const groups = {pilot,all:seasonal};
+for(const q of ['Q1','Q2','Q3','Q4']) groups[q]=seasonal.filter(s=>s.quarter===q);
+let scenes;
+const sites = rows=>[...new Set(rows.map(s=>s.site))];
+const title = s=>s.site+(s.quarter?' · '+s.quarter:'');
 const names = {
   NDWI: ['Normalized Difference Water Index','(B03 - B08) / (B03 + B08 + 0.001)',0],
   MNDWI: ['Modified Normalized Difference Water Index','(B03 - B11) / (B03 + B11 + 0.001)',0],
@@ -8,7 +14,7 @@ const names = {
 };
 const gaps = {
   flood:'A flood requires evidence of change. The comparison excludes seasonal water and has no before-and-after flood labels.',
-  city:'These three landscapes lack an urban test separating water from building shadows.',
+  city:'The study includes urban areas but has no separate labels for building shadows.',
   algae:'These labels identify where water occurs. Testing blooms requires observations of algae or pigments.',
   ice:'The reference records historical water occurrence. We have no date-matched ice or snow labels here.'
 };
@@ -21,7 +27,13 @@ const pct = x => (100*x).toFixed(3)+'%';
 const num = n => n.toLocaleString('en-US');
 const display = (v,p) => p==='auc' ? v.toFixed(4) : pct(v);
 const rate = (s,k,p) => s.scores[k][p] / (p==='auc'?1:p==='hit'?s.water:s.land);
-const mean = (k,p,set=scenes) => set.reduce((a,s)=>a+rate(s,k,p),0)/set.length;
+function mean(k,p,set=scenes) {
+  const locations=sites(set);
+  return locations.reduce((total,name)=>{
+    const block=set.filter(s=>s.site===name);
+    return total+block.reduce((a,s)=>a+rate(s,k,p),0)/block.length;
+  },0)/locations.length;
+}
 let selected;
 function inspect(k) {
   selected=k;
@@ -35,7 +47,7 @@ function inspect(k) {
   $('inspecting').textContent='Inspecting '+k;
   $('rows').innerHTML=scenes.map((r,i)=>{
     const a=r.scores[k];
-    return `<tr class="${r===s?'active':''}"><td><button data-index="${i}">${r.site}</button></td><td>${display(a.auc,'auc')}</td><td>${pct(a.hit/r.water)}</td><td>${pct(a.falseAlarm/r.land)}</td><td>${num(r.water-a.hit)}</td><td>${num(a.falseAlarm)}</td></tr>`;
+    return `<tr class="${r===s?'active':''}"><td><button data-index="${i}">${title(r)}</button></td><td>${display(a.auc,'auc')}</td><td>${pct(a.hit/r.water)}</td><td>${pct(a.falseAlarm/r.land)}</td><td>${num(r.water-a.hit)}</td><td>${num(a.falseAlarm)}</td></tr>`;
   }).join('');
   const [name,expr,limit]=names[k];
   $('formula').textContent=k+' · '+name;
@@ -53,20 +65,38 @@ function evaluatePixel({${bands.join(', ')}}) {
   $('copy').textContent='Copy Sentinel Hub script';
 }
 function recommend() {
+  const period=$('period').value;
+  const changed=scenes!==groups[period];
+  scenes=groups[period];
+  if(changed){
+    $('scene').replaceChildren(...scenes.map((s,i)=>new Option(title(s),i)));
+    $('scene').value=period==='pilot'?'1':'0';
+  }
+  const locations=sites(scenes);
+  $('scope').textContent=locations.length+' sites · '+scenes.length+' images';
+  $('average').textContent='Mean across '+locations.length+' sites';
   const reason=gaps[$('goal').value];
   $('unsupported').hidden=!reason;
   $('result').hidden=!!reason;
-  $('priority').disabled=$('bands').disabled=!!reason;
+  $('priority').disabled=$('bands').disabled=$('period').disabled=!!reason;
   if(reason){ $('unsupported').querySelector('p').textContent=reason; return; }
   const p=$('priority').value, [label,direction,note]=priorities[p];
   const limited=$('bands').value==='limited';
   const rank=set=>Object.keys(names).sort((a,b)=>(mean(b,p,set)-mean(a,p,set))*(direction==='higher'?1:-1));
   const order=rank(scenes);
   const top=limited?'NDWI':order[0];
-  const stable=scenes.filter(site=>rank(scenes.filter(other=>other!==site))[0]===top).length;
+  const stable=locations.filter(site=>{
+    const rest=scenes.filter(s=>s.site!==site);
+    return order.slice(1).every(k=>direction==='higher'?mean(top,p,rest)>mean(k,p,rest):mean(top,p,rest)<mean(k,p,rest));
+  }).length;
+  $('leaders').innerHTML=Object.entries(groups).map(([id,set])=>{
+    const k=limited?'NDWI':rank(set)[0];
+    const name=({pilot:'Pilot',all:'Full year'})[id]||id;
+    return `<button data-period="${id}" aria-pressed="${id===period}">${name}<strong>${k}</strong>${display(mean(k,p,set),p)}</button>`;
+  }).join('');
   $('stability').textContent=limited?'No compatible alternative in this test.':
-    top+' stays first in '+stable+' of 3 checks when we omit one site at a time.';
-  $('summary').innerHTML=`<small>${limited?'Only compatible method':'First choice · 3 scenes'}</small>
+    top+' stays first in '+stable+' of '+locations.length+' checks when we omit one site at a time.';
+  $('summary').innerHTML=`<small>${limited?'Only compatible method':'Top mean · '+scenes.length+' scenes'}</small>
     <h2>${top}</h2><h3>${names[top][0]}</h3>
     <p>${limited?'The other two methods require B11, a shortwave infrared band.':note}</p>`;
   $('ranking').innerHTML=order.map(k=>{
@@ -78,8 +108,11 @@ function recommend() {
   $('explain').textContent=stats(top)+(limited?'': ' '+stats(alt))+' Select a method to inspect it.';
   inspect(top);
 }
-scenes.forEach((s,i)=>$('scene').add(new Option(s.site,i)));
-$('scene').value='1';
+$('period').onchange=recommend;
+$('leaders').onclick=e=>{
+  const button=e.target.closest('button');
+  if(button){ $('period').value=button.dataset.period; recommend(); $('period').focus(); }
+};
 $('scene').onchange=()=>inspect(selected);
 $('rows').onclick=e=>{
   const b=e.target.closest('button');
@@ -97,9 +130,9 @@ $('copy').onclick=async()=>{
   catch { $('script').parentElement.open=true; $('copy').textContent='Select script below'; }
 };
 $('csv').onclick=()=>{
-  const lines=['site,tiles,index,cutoff_gt,water_pixels,land_pixels,hits,false_alarms,auc'];
+  const lines=['site,quarter,tiles,index,cutoff_gt,water_pixels,land_pixels,hits,false_alarms,auc'];
   for(const s of scenes) for(const [k,a] of Object.entries(s.scores))
-    lines.push([`"${s.site}"`,s.tiles.join(' '),k,names[k][2],s.water,s.land,a.hit,a.falseAlarm,a.auc].join(','));
+    lines.push([`"${s.site}"`,s.quarter||"pilot",s.tiles.join(' '),k,names[k][2],s.water,s.land,a.hit,a.falseAlarm,a.auc].join(','));
   const a=document.createElement('a');
   a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(lines.join('\n'));
   a.download='limn-water.csv'; a.click();

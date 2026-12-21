@@ -1,5 +1,23 @@
 # Session Log
 
+## 2026-12-21 — Water transfer
+Agent: OpenAI Codex
+Goal: test the three water recommendations outside the pilot.
+Status: Local guide at docs/water.html. Protocol fc7f0a9. Nine sites qualified in four quarters. Hyderabad failed the class minimum. The original NDWI AUC lead repeated. No robust lead. Independent raw-grid check matched 108 scores and masks. Offline replay matched 112 files. Browser checks passed at 390 and 1280 px. Scratch duplicates removed.
+Handoff: docs/evidence/water-seasons/README.md. Private grids in evidence/originals-water-seasons-20261221/.
+S.D.G.: Helps mapmakers see how local cutoffs change which water pixels they miss.
+Feynman gap: February at Puno changed the recall lead. We lack date-matched labels to explain why.
+
+## 2026-12-20 — Water recommendation prototype
+Agent: OpenAI Codex
+Goal: help users choose a method for persistent surface water.
+Status: preserved locally in 3dc1355. Open docs/water.html directly or use the loopback preview on port 4319. No publication.
+NDWI leads on mean AUC. WRI finds more mapped water at fixed thresholds. NDWI has fewer mean false alarms but loses that lead without Alaska. The archived JRC classes do not establish same-day extent.
+Independent review checked the nine comparisons. Fixed 207 WRI cutoff ties using integer sums. Offline replay matched ten outputs. Three Python checks, npm test, 1280 and 390 Chrome runs passed. Direct file and preview slider and CSV verified. Only the marker remains under .tmp/disposable/water-guide/.
+
+S.D.G.: Atlas readers can inspect the misses behind a water recommendation.
+Feynman gap: Three selected landscapes cannot resolve transfer to new regions or flooding.
+
 ## 2026-12-20 — Predicting the observation date
 Agent: OpenAI Codex
 Handoff-from: OpenAI Codex
@@ -586,3 +604,7 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-20 17:03 — commit: Report blind two-date wheat trial against both images and mean NDVI | docs/evidence/README.md,docs/evidence/two-date/README.md,docs/evidence/two-date/comparisons.svg,docs/evidence/two-date/fields.csv,docs/evidence/two-date/influence.csv
 - 2026-12-20 17:13 — commit: Freeze site-specific spring targets, controls and masked roster before optical search | .gitattributes,docs/evidence/wheat-timing/forecast.json,docs/evidence/wheat-timing/protocol.md,docs/evidence/wheat-timing/sites.json,evidence/wheat-timing/D01-points.npz
 - 2026-12-20 17:21 — commit: Seal date selections and common-field CCTTI scores before reading wheat declarations | docs/evidence/wheat-timing/choices.csv,docs/evidence/wheat-timing/predictions.csv,docs/evidence/wheat-timing/replay.md,docs/evidence/wheat-timing/scenes.json,evidence/wheat-timing/D01-early.npz
+- 2026-12-20 17:24 — commit: Report held-out CCTTI timing trial and limits of local heat predictions | docs/evidence/README.md,docs/evidence/wheat-timing/README.md,docs/evidence/wheat-timing/dates.svg,docs/evidence/wheat-timing/fields.csv,docs/evidence/wheat-timing/scores.csv
+- 2026-12-21 10:23 — commit: Preserve the original three-site water guide and threshold checks | docs/index.html,docs/water.html,docs/water/data.js,docs/water/guide.js,docs/water/mepsi-0-MNDWI.png
+- 2026-12-21 10:24 — commit: Freeze ten external water sites and seasonal comparisons before acquisition | docs/evidence/water-seasons/protocol.md,execution/water_seasons.py
+- 2026-12-21 10:27 — commit: Freeze the seasonal sample grids and scoring procedure before comparison | .gitattributes,docs/evidence/water-seasons/inventory.json,docs/water/seasons/W01-Q1.jpg,docs/water/seasons/W01-Q2.jpg,docs/water/seasons/W01-Q3.jpg

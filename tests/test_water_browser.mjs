@@ -33,9 +33,25 @@ try {
     await page.setViewport({width,height:940});
     await page.goto('http://127.0.0.1:'+server.address().port+'/water.html',{waitUntil:'networkidle0'});
     const pick=()=>page.$eval('#summary h2',el=>el.textContent);
-    assert.equal(await pick(),'NDWI');
+    const report=JSON.parse(await readFile(resolve(docs,'evidence/water-seasons/summary.json'),'utf8'));
+    for(const priority of ['auc','hit','falseAlarm']){
+      await page.select('#priority',priority);
+      for(const period of ['all','Q1','Q2','Q3','Q4']){
+        await page.select('#period',period);
+        const record=report[priority];
+        const means=period==='all'?record.means:record.quarters[period].means;
+        const best=(priority==='falseAlarm'?Math.min:Math.max)(...means);
+        assert.equal(await pick(),record.order[means.indexOf(best)]);
+        assert.equal((await page.$$('#rows tr')).length,await page.$$eval('#scene option',a=>a.length));
+        await page.evaluate(()=>Promise.all([...document.images].map(im=>im.decode())));
+      }
+    }
+    await page.select('#priority','auc');
+    await page.click('[data-period="all"]');
+    await page.evaluate(()=>scrollTo(0,0));
     assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
     if(shots) await page.screenshot({path:resolve(shots,width+'.png')});
+    await page.select('#period','pilot');
     for(const [priority,key] of [['hit','WRI'],['falseAlarm','NDWI']]){
       await page.select('#priority',priority);
       assert.equal(await pick(),key);

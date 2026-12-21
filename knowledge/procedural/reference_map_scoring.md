@@ -73,3 +73,12 @@ Established 2026-12-17 with `execution/score_reference_maps.py` (MEPSI, CCTTI).
 - Refit the prior-site model and confirm actual date selections with `python3 -B execution/wheat_timing.py replay`. Use `python3 -B execution/wheat_timing_score.py --out .tmp/disposable/timing-replay` to regenerate fields.csv, scores.csv, summary.json and dates.svg. The input credits and private source reconstruction steps are in docs/evidence/wheat-timing/replay.md.
 - Fix target days before retrieving site imagery. Lock actual image choices before joining field codes. Compare a common set of centers across qualifying passes. Record the number of different picks as well as their mean scores. Calendar targets that all map to the same images cannot identify a unique optimum.
 - Keep a central fixed target alongside a fitted calendar control. Here the April 19 fit always selected the earliest pass, while May 12 kept the typical weather target without varying by location. A later test should hold out a full season and consider more clear observations around mid-May.
+
+## 2026-12-20 · Water recommendations
+
+Open docs/water.html with a file URL. The gallery links to it. Run `python3 -B execution/build_water.py --out .tmp/disposable/water-rebuild` for the nine classification previews and data.js. Compare to docs/water/. The original MEPSI replay samples omit SWIR. evidence/water adds masked B11 in the same order and hashes. Only the initial import uses --capture evidence/originals-20261217 to recover B11 and the three true-color JPGs. Keep that archive private.
+Use strict thresholds of zero for NDWI and MNDWI, one for WRI. Compute WRI sums in original integer units to preserve ties. The three priorities use equal scene weights, never pixel pooling. Recheck site dependence when increasing coverage. Run python3 -B -m unittest discover -s tests -p 'test_water.py' and node tests/test_water_browser.mjs.
+
+## 2026-12-21 Water comparison
+
+Run python3 -B execution/water_transfer.py and python3 -B execution/water_common.py with --out pointing to the same fresh scratch directory. Compare 108 overlays plus data.js with docs/water/seasons and scores.csv, summary.json and common.json with docs/evidence/water-seasons. Keep pilot frames separate. Resample sites as whole units. Inspect high AUC paired with low recall before interpreting a threshold as transferable. See Puno W06-Q1.
