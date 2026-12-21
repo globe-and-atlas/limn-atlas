@@ -1,5 +1,13 @@
 # Session Log
 
+## 2026-12-21 — Direct SCL benchmark
+Agent: OpenAI Codex
+Goal: measure added value over SCL on fresh sites.
+Status: Local. Protocol 3370a88. Predictions f3a6374 before JRC. Direct SCL passed 67/71, selector 66/71. Higher balanced accuracy on 8/8 flagged index comparisons. Independent review confirmed counts and intervals. 164 Python tests passed. Both replays byte-identical. Checked reference alignment, removed scratch copies.
+Handoff: docs/evidence/water-scl/README.md. Private originals in evidence/originals-water-scl-20261221/. No deployment.
+S.D.G.: Gives water mappers a tested reason to start with the supplied Sentinel-2 classification.
+Feynman gap: SCL failed only at Manzala. Can we identify errors at new sites before switching away from SCL?
+
 ## 2026-12-21 — Water failure prediction
 Agent: OpenAI Codex
 Goal: identify NDWI or MNDWI failures from new imagery before reference access.
@@ -631,3 +639,7 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-21 12:29 — commit: Freeze scene-only water failure predictions and sixteen new locations | docs/evidence/water-choice/protocol.md,execution/water_choice.py
 - 2026-12-21 12:31 — commit: Lock paired selector evaluation and failure counts before reference retrieval | .gitattributes,execution/score_water_choice.py,tests/test_water_choice.py
 - 2026-12-21 12:41 — commit: Seal sixty-two forecasts and two rejected windows before collecting occurrence maps | docs/evidence/water-choice/predictions.json,evidence/water-choice/W01-Q1.npz,evidence/water-choice/W01-Q2.npz,evidence/water-choice/W01-Q3.npz,evidence/water-choice/W01-Q4.npz
+- 2026-12-21 12:43 — commit: Report blind water selection across sixteen sites and separate ranking from failure diagnosis | docs/evidence/README.md,docs/evidence/water-choice/README.md,docs/evidence/water-choice/references.json,docs/evidence/water-choice/scores.csv,docs/evidence/water-choice/summary.json
+- 2026-12-21 12:45 — commit: Freeze direct SCL comparison at eighteen new sites using the previous selector | docs/evidence/water-scl/protocol.md,execution/water_choice.py,execution/water_scl.py
+- 2026-12-21 12:47 — commit: Lock paired direct classification scoring and switching tests before reference acquisition | .gitattributes,execution/score_water_scl.py,tests/test_water_scl.py
+- 2026-12-21 12:51 — commit: Seal SCL masks and selector choices before fetching historical reference data | docs/evidence/water-scl/decisions.json,docs/evidence/water-scl/predictions.json,evidence/water-scl/W01-Q1.npz,evidence/water-scl/W01-Q2.npz,evidence/water-scl/W01-Q3.npz

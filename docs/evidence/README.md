@@ -4,6 +4,10 @@ The registry has 16 live records. The scene gallery shows the 15 Sentinel-2 over
 
 These are exploratory tests, not independent validation. Every record stays below V1.
 
+## December 21 direct Sentinel-2 comparison
+
+[Direct SCL versus the water selector](water-scl/README.md). The supplied class passed 67 of 71 images versus 66 for the selector. No evidence of an improvement over SCL.
+
 ## December 21 image-only failure predictions
 
 [Blind water selector test](water-choice/README.md). Four of eight calls correctly named a sole failing index. Switching rescued three scenes out of 62. The gain remains uncertain.

@@ -1,3 +1,16 @@
+# Direct SCL benchmark · 2026-12-21
+Use execution/water_scl.py per reference_map_scoring.md. Scratch .tmp/disposable/water-scl/. Local only.
+- [x] Freeze sites before retrieval.
+- [x] Lock selector masks before reference acquisition.
+- [x] Compare directly to SCL.
+- [x] Isolate switching versus NDWI.
+- [x] Verify prior replay unchanged.
+- [x] Inspect alignment previews.
+- [x] Check offline replay.
+- [x] Run water tests.
+- [x] Complete independent review.
+- [x] Clear scratch copies.
+
 # Water failure prediction · 2026-12-21
 Use execution/water_choice.py per reference_map_scoring.md. Scratch .tmp/disposable/water-choice/. Local only.
 - [x] Freeze prediction rules before new acquisition.

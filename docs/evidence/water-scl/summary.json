@@ -1,0 +1,274 @@
+{
+  "sites": [
+    "Lake Okeechobee, USA",
+    "Lake Tahoe, USA",
+    "Lake Champlain, USA",
+    "Lake Chapala, Mexico",
+    "Lake Nicaragua, Nicaragua",
+    "Lake Valencia, Venezuela",
+    "Lake Gua\u00edba, Brazil",
+    "Lake Constance, Germany",
+    "Lake Trasimeno, Italy",
+    "Lake Van, T\u00fcrkiye",
+    "Lake Ziway, Ethiopia",
+    "Lake Tanganyika, Tanzania",
+    "Lake Kariba, Zimbabwe",
+    "Lake Manzala, Egypt",
+    "Lake Bhopal, India",
+    "Lake Kasumigaura, Japan",
+    "Songkhla Lake, Thailand",
+    "Lake Illawarra, Australia"
+  ],
+  "scenes": 71,
+  "excluded": {
+    "W15-Q3": "No qualifying scene"
+  },
+  "methods": {
+    "SCL": {
+      "passes": 67,
+      "means": {
+        "passed": 0.9444444444444444,
+        "balanced": 0.9979871204467597,
+        "recall": 0.9991489719663154,
+        "fpr": 0.0031747310727956828
+      },
+      "site_pass_rates": {
+        "Lake Okeechobee, USA": 1.0,
+        "Lake Tahoe, USA": 1.0,
+        "Lake Champlain, USA": 1.0,
+        "Lake Chapala, Mexico": 1.0,
+        "Lake Nicaragua, Nicaragua": 1.0,
+        "Lake Valencia, Venezuela": 1.0,
+        "Lake Gua\u00edba, Brazil": 1.0,
+        "Lake Constance, Germany": 1.0,
+        "Lake Trasimeno, Italy": 1.0,
+        "Lake Van, T\u00fcrkiye": 1.0,
+        "Lake Ziway, Ethiopia": 1.0,
+        "Lake Tanganyika, Tanzania": 1.0,
+        "Lake Kariba, Zimbabwe": 1.0,
+        "Lake Manzala, Egypt": 0.0,
+        "Lake Bhopal, India": 1.0,
+        "Lake Kasumigaura, Japan": 1.0,
+        "Songkhla Lake, Thailand": 1.0,
+        "Lake Illawarra, Australia": 1.0
+      }
+    },
+    "NDWI": {
+      "passes": 64,
+      "means": {
+        "passed": 0.9027777777777778,
+        "balanced": 0.9789765691179235,
+        "recall": 0.9612216946937971,
+        "fpr": 0.0032685564579494055
+      },
+      "site_pass_rates": {
+        "Lake Okeechobee, USA": 0.5,
+        "Lake Tahoe, USA": 0.5,
+        "Lake Champlain, USA": 1.0,
+        "Lake Chapala, Mexico": 1.0,
+        "Lake Nicaragua, Nicaragua": 1.0,
+        "Lake Valencia, Venezuela": 1.0,
+        "Lake Gua\u00edba, Brazil": 1.0,
+        "Lake Constance, Germany": 1.0,
+        "Lake Trasimeno, Italy": 1.0,
+        "Lake Van, T\u00fcrkiye": 0.75,
+        "Lake Ziway, Ethiopia": 1.0,
+        "Lake Tanganyika, Tanzania": 1.0,
+        "Lake Kariba, Zimbabwe": 1.0,
+        "Lake Manzala, Egypt": 1.0,
+        "Lake Bhopal, India": 1.0,
+        "Lake Kasumigaura, Japan": 0.5,
+        "Songkhla Lake, Thailand": 1.0,
+        "Lake Illawarra, Australia": 1.0
+      }
+    },
+    "MNDWI": {
+      "passes": 62,
+      "means": {
+        "passed": 0.875,
+        "balanced": 0.9839628484186318,
+        "recall": 0.9767650171851885,
+        "fpr": 0.008839320347924874
+      },
+      "site_pass_rates": {
+        "Lake Okeechobee, USA": 1.0,
+        "Lake Tahoe, USA": 0.5,
+        "Lake Champlain, USA": 0.75,
+        "Lake Chapala, Mexico": 1.0,
+        "Lake Nicaragua, Nicaragua": 1.0,
+        "Lake Valencia, Venezuela": 0.75,
+        "Lake Gua\u00edba, Brazil": 1.0,
+        "Lake Constance, Germany": 1.0,
+        "Lake Trasimeno, Italy": 1.0,
+        "Lake Van, T\u00fcrkiye": 0.75,
+        "Lake Ziway, Ethiopia": 1.0,
+        "Lake Tanganyika, Tanzania": 1.0,
+        "Lake Kariba, Zimbabwe": 1.0,
+        "Lake Manzala, Egypt": 1.0,
+        "Lake Bhopal, India": 1.0,
+        "Lake Kasumigaura, Japan": 0.25,
+        "Songkhla Lake, Thailand": 1.0,
+        "Lake Illawarra, Australia": 0.75
+      }
+    },
+    "selector": {
+      "passes": 66,
+      "means": {
+        "passed": 0.9305555555555556,
+        "balanced": 0.9879973069041732,
+        "recall": 0.9793464337452745,
+        "fpr": 0.0033518199369278645
+      },
+      "site_pass_rates": {
+        "Lake Okeechobee, USA": 1.0,
+        "Lake Tahoe, USA": 0.5,
+        "Lake Champlain, USA": 1.0,
+        "Lake Chapala, Mexico": 1.0,
+        "Lake Nicaragua, Nicaragua": 1.0,
+        "Lake Valencia, Venezuela": 1.0,
+        "Lake Gua\u00edba, Brazil": 1.0,
+        "Lake Constance, Germany": 1.0,
+        "Lake Trasimeno, Italy": 1.0,
+        "Lake Van, T\u00fcrkiye": 0.75,
+        "Lake Ziway, Ethiopia": 1.0,
+        "Lake Tanganyika, Tanzania": 1.0,
+        "Lake Kariba, Zimbabwe": 1.0,
+        "Lake Manzala, Egypt": 1.0,
+        "Lake Bhopal, India": 1.0,
+        "Lake Kasumigaura, Japan": 0.5,
+        "Songkhla Lake, Thailand": 1.0,
+        "Lake Illawarra, Australia": 1.0
+      }
+    }
+  },
+  "tests": {
+    "selector_vs_SCL": {
+      "saved": [
+        "W14-Q1",
+        "W14-Q2",
+        "W14-Q3",
+        "W14-Q4"
+      ],
+      "lost": [
+        "W02-Q1",
+        "W02-Q2",
+        "W10-Q1",
+        "W16-Q1",
+        "W16-Q3"
+      ],
+      "change": {
+        "passed": -0.013888888888888888,
+        "balanced": -0.00998981354258641,
+        "recall": -0.01980253822104065,
+        "fpr": 0.0001770888641321817
+      },
+      "intervals": {
+        "passed": [
+          -0.1388888888888889,
+          0.1388888888888889
+        ],
+        "balanced": [
+          -0.024935908008510473,
+          -0.0019329109707403457
+        ],
+        "recall": [
+          -0.04958157994471376,
+          -0.0037315605984160967
+        ],
+        "fpr": [
+          -0.0016078286116791172,
+          0.0021968772347821736
+        ]
+      },
+      "worst_omission": -0.07352941176470588,
+      "meets_bar": false
+    },
+    "selector_vs_NDWI": {
+      "saved": [
+        "W01-Q1",
+        "W01-Q2"
+      ],
+      "lost": [],
+      "change": {
+        "passed": 0.027777777777777776,
+        "balanced": 0.009020737786249554,
+        "recall": 0.018124739051477576,
+        "fpr": 8.326347897845903e-05
+      },
+      "intervals": {
+        "passed": [
+          0.0,
+          0.08333333333333333
+        ],
+        "balanced": [
+          0.0,
+          0.026540878206238034
+        ],
+        "recall": [
+          0.0,
+          0.05323852987025954
+        ],
+        "fpr": [
+          0.0,
+          0.0002283855941220655
+        ]
+      },
+      "worst_omission": 0.0,
+      "meets_bar": false
+    },
+    "SCL_vs_NDWI": {
+      "saved": [
+        "W01-Q1",
+        "W01-Q2",
+        "W02-Q1",
+        "W02-Q2",
+        "W10-Q1",
+        "W16-Q1",
+        "W16-Q3"
+      ],
+      "lost": [
+        "W14-Q1",
+        "W14-Q2",
+        "W14-Q3",
+        "W14-Q4"
+      ],
+      "change": {
+        "passed": 0.041666666666666664,
+        "balanced": 0.019010551328835962,
+        "recall": 0.037927277272518226,
+        "fpr": -9.38253851537227e-05
+      },
+      "intervals": {
+        "passed": [
+          -0.1111111111111111,
+          0.18055555555555555
+        ],
+        "balanced": [
+          0.0025610629167681777,
+          0.04303566356079739
+        ],
+        "recall": [
+          0.004709033299910938,
+          0.08585494530053375
+        ],
+        "fpr": [
+          -0.002168011290621566,
+          0.0018143807015598406
+        ]
+      },
+      "worst_omission": 0.014705882352941176,
+      "meets_bar": false
+    }
+  },
+  "switches": [
+    "W01-Q1",
+    "W01-Q2",
+    "W14-Q2",
+    "W15-Q2"
+  ],
+  "flags": 8,
+  "decisions": 8,
+  "higher": 8,
+  "ties": 0,
+  "recommend": false
+}
