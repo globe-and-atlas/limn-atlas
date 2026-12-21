@@ -37,3 +37,5 @@ evidence/water-adaptive/*.npz binary
 docs/evidence/water-adaptive/*.csv -text
 evidence/water-choice/*.npz binary
 docs/evidence/water-choice/*.csv -text
+evidence/water-scl/*.npz binary
+docs/evidence/water-scl/*.csv -text
