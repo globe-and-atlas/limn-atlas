@@ -1,5 +1,13 @@
 # Session Log
 
+## 2026-12-21 — Water failure prediction
+Agent: OpenAI Codex
+Goal: identify NDWI or MNDWI failures from new imagery before reference access.
+Status: Local only. Protocol fad421e, forecasts aac1ec4 before references. Four of eight calls diagnosed the sole failure. Three rescues, zero lost passes. No deployment. Fresh review confirmed 62 scenes. Offline replay byte-identical. 160 Python tests passed. Scratch duplicates removed.
+Handoff: docs/evidence/water-choice/README.md and private evidence/originals-water-choice-20261221/. The 8/8 higher balanced accuracy preference is post hoc, with four Dal Lake images.
+S.D.G.: Helps water mappers tell a preference between maps from evidence that a map passes.
+Feynman gap: Can a new sample confirm the ranking and detect when both indices fail together?
+
 ## 2026-12-21 — Adaptive water
 Agent: OpenAI Codex
 Goal: test Peru rescue separately from generalization.
@@ -619,3 +627,7 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-21 10:32 — commit: Compare water priorities across nine sites and four quarters with replay and sensitivity checks | docs/evidence/README.md,docs/evidence/water-seasons/README.md,docs/evidence/water-seasons/common.json,docs/evidence/water-seasons/scores.csv,docs/evidence/water-seasons/summary.json
 - 2026-12-21 10:58 — commit: Freeze adaptive water rules and ten new locations before acquisition | docs/evidence/water-adaptive/protocol.md,execution/water_adaptive.py,execution/water_seasons.py
 - 2026-12-21 11:00 — commit: Lock histogram and paired error calculations before new-site scoring | .gitattributes,execution/score_water_adaptive.py,tests/test_water_adaptive.py
+- 2026-12-21 11:03 — commit: Report adaptive water threshold failures and paired fixed controls across 40 fresh scenes | docs/evidence/README.md,docs/evidence/water-adaptive/README.md,docs/evidence/water-adaptive/inventory.json,docs/evidence/water-adaptive/scores.csv,docs/evidence/water-adaptive/summary.json
+- 2026-12-21 12:29 — commit: Freeze scene-only water failure predictions and sixteen new locations | docs/evidence/water-choice/protocol.md,execution/water_choice.py
+- 2026-12-21 12:31 — commit: Lock paired selector evaluation and failure counts before reference retrieval | .gitattributes,execution/score_water_choice.py,tests/test_water_choice.py
+- 2026-12-21 12:41 — commit: Seal sixty-two forecasts and two rejected windows before collecting occurrence maps | docs/evidence/water-choice/predictions.json,evidence/water-choice/W01-Q1.npz,evidence/water-choice/W01-Q2.npz,evidence/water-choice/W01-Q3.npz,evidence/water-choice/W01-Q4.npz

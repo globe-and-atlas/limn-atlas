@@ -4,6 +4,10 @@ The registry has 16 live records. The scene gallery shows the 15 Sentinel-2 over
 
 These are exploratory tests, not independent validation. Every record stays below V1.
 
+## December 21 image-only failure predictions
+
+[Blind water selector test](water-choice/README.md). Four of eight calls correctly named a sole failing index. Switching rescued three scenes out of 62. The gain remains uncertain.
+
 ## December 21 adaptive water thresholds
 
 [Adaptive vs fixed on 40 new scenes](water-adaptive/README.md). Otsu NDWI reduced balanced accuracy by 2.11 percentage points. Fixed MNDWI rescued the known Puno miss and a new miss in Egypt, but failed in India.

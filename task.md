@@ -1,3 +1,15 @@
+# Water failure prediction · 2026-12-21
+Use execution/water_choice.py per reference_map_scoring.md. Scratch .tmp/disposable/water-choice/. Local only.
+- [x] Freeze prediction rules before new acquisition.
+- [x] Lock imagery predictions before JRC retrieval.
+- [x] Score exclusive failures.
+- [x] Measure switching against fixed NDWI.
+- [x] Report abstentions.
+- [x] Reproduce outputs offline.
+- [x] Run water tests.
+- [x] Obtain fresh review.
+- [x] Clear replay duplicates.
+
 # Adaptive water · 2026-12-21
 Use execution/water_adaptive.py per reference_map_scoring.md. Scratch .tmp/disposable/water-adaptive/. Local only.
 - [x] Freeze sites before acquisition.

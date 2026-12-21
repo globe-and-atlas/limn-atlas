@@ -1,0 +1,443 @@
+{
+  "sites": [
+    "Lake Erie, USA",
+    "Salton Sea, USA",
+    "Lake Winnipeg, Canada",
+    "Lake Managua, Nicaragua",
+    "Lake Maracaibo, Venezuela",
+    "Laguna de Bay, Philippines",
+    "Lake Tai, China",
+    "Dal Lake, India",
+    "Lake Balkhash, Kazakhstan",
+    "Lake Burullus, Egypt",
+    "Lake Naivasha, Kenya",
+    "Lake Malawi, Malawi",
+    "Lake Balaton, Hungary",
+    "Lake IJssel, Netherlands",
+    "Lake Alexandrina, Australia",
+    "Lake Rotorua, New Zealand"
+  ],
+  "scenes": 62,
+  "excluded": {
+    "W03-Q1": "No qualifying scene",
+    "W10-Q3": "No qualifying scene"
+  },
+  "failures": {
+    "NDWI": 4,
+    "MNDWI": 8,
+    "both": 11,
+    "neither": 39
+  },
+  "flags": {
+    "NDWI": 3,
+    "MNDWI": 1,
+    "both": 3,
+    "neither": 1
+  },
+  "rules": {
+    "primary": {
+      "calls": 8,
+      "sites": 5,
+      "abstain": 54,
+      "correct": 4,
+      "directions": {
+        "NDWI": 3,
+        "MNDWI": 1
+      },
+      "constant": {
+        "NDWI": 3,
+        "MNDWI": 1
+      },
+      "precision": 0.5,
+      "coverage": 0.3333333333333333,
+      "promising": false,
+      "confusion": {
+        "NDWI": {
+          "NDWI": 3,
+          "MNDWI": 0,
+          "abstain": 1
+        },
+        "MNDWI": {
+          "NDWI": 0,
+          "MNDWI": 1,
+          "abstain": 7
+        },
+        "both": {
+          "NDWI": 0,
+          "MNDWI": 3,
+          "abstain": 8
+        },
+        "neither": {
+          "NDWI": 1,
+          "MNDWI": 0,
+          "abstain": 38
+        }
+      }
+    },
+    "area": {
+      "calls": 8,
+      "sites": 5,
+      "abstain": 54,
+      "correct": 3,
+      "directions": {
+        "NDWI": 3,
+        "MNDWI": 0
+      },
+      "constant": {
+        "NDWI": 3,
+        "MNDWI": 1
+      },
+      "precision": 0.375,
+      "coverage": 0.25,
+      "promising": false,
+      "confusion": {
+        "NDWI": {
+          "NDWI": 3,
+          "MNDWI": 0,
+          "abstain": 1
+        },
+        "MNDWI": {
+          "NDWI": 1,
+          "MNDWI": 0,
+          "abstain": 7
+        },
+        "both": {
+          "NDWI": 1,
+          "MNDWI": 2,
+          "abstain": 8
+        },
+        "neither": {
+          "NDWI": 1,
+          "MNDWI": 0,
+          "abstain": 38
+        }
+      }
+    },
+    "ungated_scl": {
+      "calls": 61,
+      "sites": 16,
+      "abstain": 1,
+      "correct": 11,
+      "directions": {
+        "NDWI": 4,
+        "MNDWI": 7
+      },
+      "constant": {
+        "NDWI": 4,
+        "MNDWI": 8
+      },
+      "precision": 0.18032786885245902,
+      "coverage": 0.9166666666666666,
+      "promising": false,
+      "confusion": {
+        "NDWI": {
+          "NDWI": 4,
+          "MNDWI": 0,
+          "abstain": 0
+        },
+        "MNDWI": {
+          "NDWI": 1,
+          "MNDWI": 7,
+          "abstain": 0
+        },
+        "both": {
+          "NDWI": 6,
+          "MNDWI": 5,
+          "abstain": 0
+        },
+        "neither": {
+          "NDWI": 25,
+          "MNDWI": 13,
+          "abstain": 1
+        }
+      }
+    },
+    "ungated_area": {
+      "calls": 62,
+      "sites": 16,
+      "abstain": 0,
+      "correct": 4,
+      "directions": {
+        "NDWI": 4,
+        "MNDWI": 0
+      },
+      "constant": {
+        "NDWI": 4,
+        "MNDWI": 8
+      },
+      "precision": 0.06451612903225806,
+      "coverage": 0.3333333333333333,
+      "promising": false,
+      "confusion": {
+        "NDWI": {
+          "NDWI": 4,
+          "MNDWI": 0,
+          "abstain": 0
+        },
+        "MNDWI": {
+          "NDWI": 8,
+          "MNDWI": 0,
+          "abstain": 0
+        },
+        "both": {
+          "NDWI": 9,
+          "MNDWI": 2,
+          "abstain": 0
+        },
+        "neither": {
+          "NDWI": 22,
+          "MNDWI": 17,
+          "abstain": 0
+        }
+      }
+    }
+  },
+  "policies": {
+    "NDWI": {
+      "passed": 47,
+      "rate": 0.7604166666666666,
+      "balanced": 0.9871046311715639,
+      "gain": [
+        0.0,
+        0.0
+      ],
+      "intervals": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "saved": [],
+      "lost": []
+    },
+    "MNDWI": {
+      "passed": 43,
+      "rate": 0.6927083333333333,
+      "balanced": 0.986424634333861,
+      "gain": [
+        -0.06770833333333333,
+        -0.0006799968377029161
+      ],
+      "intervals": [
+        [
+          -0.19270833333333331,
+          0.03125
+        ],
+        [
+          -0.012636521546583979,
+          0.009599892646001286
+        ]
+      ],
+      "saved": [
+        "W05-Q2",
+        "W06-Q1",
+        "W07-Q2",
+        "W08-Q3"
+      ],
+      "lost": [
+        "W01-Q1",
+        "W07-Q4",
+        "W08-Q2",
+        "W09-Q1",
+        "W10-Q1",
+        "W14-Q1",
+        "W14-Q2",
+        "W14-Q4"
+      ]
+    },
+    "union": {
+      "passed": 34,
+      "rate": 0.5520833333333333,
+      "balanced": 0.9914519254544985,
+      "gain": [
+        -0.20833333333333334,
+        0.004347294282934636
+      ],
+      "intervals": [
+        [
+          -0.375,
+          -0.0625
+        ],
+        [
+          5.1742310183136074e-05,
+          0.009653451458349869
+        ]
+      ],
+      "saved": [
+        "W07-Q2",
+        "W08-Q3",
+        "W16-Q2"
+      ],
+      "lost": [
+        "W01-Q1",
+        "W01-Q2",
+        "W01-Q3",
+        "W01-Q4",
+        "W04-Q2",
+        "W04-Q3",
+        "W04-Q4",
+        "W07-Q4",
+        "W08-Q2",
+        "W09-Q1",
+        "W10-Q1",
+        "W14-Q1",
+        "W14-Q2",
+        "W14-Q4",
+        "W16-Q1",
+        "W16-Q3"
+      ]
+    },
+    "primary": {
+      "passed": 50,
+      "rate": 0.8072916666666666,
+      "balanced": 0.9915754703881403,
+      "gain": [
+        0.046875,
+        0.004470839216576476
+      ],
+      "intervals": [
+        [
+          0.0,
+          0.09375
+        ],
+        [
+          0.0,
+          0.009505758354961813
+        ]
+      ],
+      "saved": [
+        "W06-Q1",
+        "W07-Q2",
+        "W08-Q3"
+      ],
+      "lost": []
+    },
+    "area": {
+      "passed": 49,
+      "rate": 0.7916666666666666,
+      "balanced": 0.9911294179997894,
+      "gain": [
+        0.03125,
+        0.00402478682822547
+      ],
+      "intervals": [
+        [
+          0.0,
+          0.078125
+        ],
+        [
+          0.0,
+          0.008612921573963012
+        ]
+      ],
+      "saved": [
+        "W06-Q1",
+        "W07-Q2",
+        "W08-Q3"
+      ],
+      "lost": [
+        "W08-Q2"
+      ]
+    },
+    "ungated_scl": {
+      "passed": 50,
+      "rate": 0.8072916666666666,
+      "balanced": 0.9932500598863271,
+      "gain": [
+        0.046875,
+        0.0061454287147631875
+      ],
+      "intervals": [
+        [
+          -0.015625,
+          0.109375
+        ],
+        [
+          0.0007761206647774624,
+          0.013013380075406655
+        ]
+      ],
+      "saved": [
+        "W05-Q2",
+        "W06-Q1",
+        "W07-Q2",
+        "W08-Q3"
+      ],
+      "lost": [
+        "W14-Q4"
+      ]
+    },
+    "ungated_area": {
+      "passed": 43,
+      "rate": 0.6927083333333333,
+      "balanced": 0.9921536075123518,
+      "gain": [
+        -0.06770833333333333,
+        0.005048976340788026
+      ],
+      "intervals": [
+        [
+          -0.19270833333333331,
+          0.03125
+        ],
+        [
+          1.0208074681014453e-05,
+          0.011812150907337095
+        ]
+      ],
+      "saved": [
+        "W05-Q2",
+        "W06-Q1",
+        "W07-Q2",
+        "W08-Q3"
+      ],
+      "lost": [
+        "W01-Q1",
+        "W07-Q4",
+        "W08-Q2",
+        "W09-Q1",
+        "W10-Q1",
+        "W14-Q1",
+        "W14-Q2",
+        "W14-Q4"
+      ]
+    },
+    "oracle": {
+      "passed": 51,
+      "rate": 0.8229166666666666,
+      "balanced": 0.9933789609049691,
+      "gain": [
+        0.0625,
+        0.00627432973340529
+      ],
+      "intervals": [
+        [
+          0.015625,
+          0.125
+        ],
+        [
+          0.0009372718654142468,
+          0.013101966525501952
+        ]
+      ],
+      "saved": [
+        "W05-Q2",
+        "W06-Q1",
+        "W07-Q2",
+        "W08-Q3"
+      ],
+      "lost": []
+    }
+  },
+  "severe": {
+    "NDWI": [],
+    "MNDWI": [
+      "W12-Q4"
+    ]
+  },
+  "deploy": false
+}

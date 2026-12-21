@@ -86,3 +86,7 @@ Run python3 -B execution/water_transfer.py and python3 -B execution/water_common
 ## 2026-12-21 Adaptive water
 
 Use python3 -B execution/score_water_adaptive.py --out .tmp/disposable/adaptive-replay from the root. Compare scores.csv and summary.json to docs/evidence/water-adaptive/. Histograms must include valid class-zero pixels. The earlier seasonal samples dropped these, so the Puno diagnostic required its private raw grid. W06-Q1 in the new roster is Kivu. Use Peru-Q1 for the old Puno image.
+
+## 2026-12-21 Water failure selector
+
+For blind studies, separate imagery and labels as in execution/water_choice.py. Commit predictions before retrieving JRC. Replay via python3 -B execution/score_water_choice.py --out .tmp/disposable/choice-replay and compare scores.csv plus summary.json to docs/evidence/water-choice/. In predictions.json closer is the favored method. In scores.csv primary is the method called a failure, or abstain. Joint failures count against exclusive diagnosis.
