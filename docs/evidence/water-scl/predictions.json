@@ -1,0 +1,2870 @@
+{
+  "plan": "87fbc2413bbd06e0ed2957100b913d4ae9c262cccdbfaa2c24385cda18400dff",
+  "sites": {
+    "W01": {
+      "site": "Lake Okeechobee, USA",
+      "crs": "EPSG:32617",
+      "bounds": [
+        528780,
+        2961540,
+        538780,
+        2971540
+      ]
+    },
+    "W02": {
+      "site": "Lake Tahoe, USA",
+      "crs": "EPSG:32611",
+      "bounds": [
+        237640,
+        4311520,
+        247640,
+        4321520
+      ]
+    },
+    "W03": {
+      "site": "Lake Champlain, USA",
+      "crs": "EPSG:32618",
+      "bounds": [
+        635780,
+        4920600,
+        645780,
+        4930600
+      ]
+    },
+    "W04": {
+      "site": "Lake Chapala, Mexico",
+      "crs": "EPSG:32613",
+      "bounds": [
+        682960,
+        2238480,
+        692960,
+        2248480
+      ]
+    },
+    "W05": {
+      "site": "Lake Nicaragua, Nicaragua",
+      "crs": "EPSG:32616",
+      "bounds": [
+        611520,
+        1311820,
+        621520,
+        1321820
+      ]
+    },
+    "W06": {
+      "site": "Lake Valencia, Venezuela",
+      "crs": "EPSG:32619",
+      "bounds": [
+        635220,
+        1117260,
+        645220,
+        1127260
+      ]
+    },
+    "W07": {
+      "site": "Lake Gua\u00edba, Brazil",
+      "crs": "EPSG:32722",
+      "bounds": [
+        471860,
+        6669540,
+        481860,
+        6679540
+      ]
+    },
+    "W08": {
+      "site": "Lake Constance, Germany",
+      "crs": "EPSG:32632",
+      "bounds": [
+        509260,
+        5273520,
+        519260,
+        5283520
+      ]
+    },
+    "W09": {
+      "site": "Lake Trasimeno, Italy",
+      "crs": "EPSG:32633",
+      "bounds": [
+        255860,
+        4774440,
+        265860,
+        4784440
+      ]
+    },
+    "W10": {
+      "site": "Lake Van, T\u00fcrkiye",
+      "crs": "EPSG:32638",
+      "bounds": [
+        347640,
+        4258740,
+        357640,
+        4268740
+      ]
+    },
+    "W11": {
+      "site": "Lake Ziway, Ethiopia",
+      "crs": "EPSG:32637",
+      "bounds": [
+        466340,
+        871560,
+        476340,
+        881560
+      ]
+    },
+    "W12": {
+      "site": "Lake Tanganyika, Tanzania",
+      "crs": "EPSG:32735",
+      "bounds": [
+        785580,
+        9453920,
+        795580,
+        9463920
+      ]
+    },
+    "W13": {
+      "site": "Lake Kariba, Zimbabwe",
+      "crs": "EPSG:32735",
+      "bounds": [
+        683880,
+        8166600,
+        693880,
+        8176600
+      ]
+    },
+    "W14": {
+      "site": "Lake Manzala, Egypt",
+      "crs": "EPSG:32636",
+      "bounds": [
+        420740,
+        3454780,
+        430740,
+        3464780
+      ]
+    },
+    "W15": {
+      "site": "Lake Bhopal, India",
+      "crs": "EPSG:32643",
+      "bounds": [
+        735420,
+        2568140,
+        745420,
+        2578140
+      ]
+    },
+    "W16": {
+      "site": "Lake Kasumigaura, Japan",
+      "crs": "EPSG:32654",
+      "bounds": [
+        426560,
+        3986960,
+        436560,
+        3996960
+      ]
+    },
+    "W17": {
+      "site": "Songkhla Lake, Thailand",
+      "crs": "EPSG:32647",
+      "bounds": [
+        668360,
+        788940,
+        678360,
+        798940
+      ]
+    },
+    "W18": {
+      "site": "Lake Illawarra, Australia",
+      "crs": "EPSG:32756",
+      "bounds": [
+        297700,
+        6170860,
+        307700,
+        6180860
+      ]
+    }
+  },
+  "scenes": {
+    "W01-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_17RNK_20210105_1_L2A",
+            "S2A_17RNK_20210105_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.999956
+        }
+      ],
+      "source": "c772b9520a0a2b987d3248b2993f682383859748be0532301475e929711b4b8c",
+      "ids": [
+        "S2A_17RNK_20210105_1_L2A"
+      ],
+      "digest": "026601f459270a3d69f8ae84da0fd3f03d330d08adde4f44b63fcd8be10552ed",
+      "prediction": {
+        "valid": 249989,
+        "ndwi": 5171,
+        "mndwi": 96031,
+        "scl": 96386,
+        "union": 96071,
+        "different": 90940,
+        "flag": true,
+        "ndwi_errors": 91253,
+        "mndwi_errors": 517,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W01-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_17RNK_20210413_2_L2A",
+            "S2B_17RNK_20210413_1_L2A",
+            "S2B_17RNK_20210413_0_L2A"
+          ],
+          "coverage": 0.999952,
+          "kept": 0.679408
+        },
+        {
+          "ids": [
+            "S2A_17RNK_20210408_0_L2A",
+            "S2A_17RNK_20210408_1_L2A",
+            "S2A_17RNK_20210408_2_L2A"
+          ],
+          "coverage": 0.999996,
+          "kept": 0.939268
+        }
+      ],
+      "source": "89f4fc56362b2c9a115d820eaafe9c2799189ddbb4201e6d8bc0d84941cf5907",
+      "ids": [
+        "S2A_17RNK_20210408_0_L2A"
+      ],
+      "digest": "9cb8d6fc57ada0011f090d28ef5e5f40184c8fcf8d68f3b91dd3c4642c76b4ee",
+      "prediction": {
+        "valid": 234817,
+        "ndwi": 66725,
+        "mndwi": 92670,
+        "scl": 94620,
+        "union": 93645,
+        "different": 27895,
+        "flag": true,
+        "ndwi_errors": 28105,
+        "mndwi_errors": 2174,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W01-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_17RNK_20210927_1_L2A",
+            "S2B_17RNK_20210927_2_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.911732
+        }
+      ],
+      "source": "3cc465b68d95dd6d09c1b5e7fe1806fae6fc83857007f37f2592973e3735d0c9",
+      "ids": [
+        "S2B_17RNK_20210927_1_L2A"
+      ],
+      "digest": "69807e2a2f5df0e2131e10c4f0624d5384e51c014c719d6ad7eef6aedb70db20",
+      "prediction": {
+        "valid": 227933,
+        "ndwi": 95440,
+        "mndwi": 95140,
+        "scl": 95951,
+        "union": 95551,
+        "different": 522,
+        "flag": false,
+        "ndwi_errors": 573,
+        "mndwi_errors": 895,
+        "closer": "NDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W01-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_17RNK_20211126_1_L2A",
+            "S2B_17RNK_20211126_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.998584
+        }
+      ],
+      "source": "2e769ea064255e9255ba71a8d81c2cdfd8240c743ebef8deec7ed27fc3b229aa",
+      "ids": [
+        "S2B_17RNK_20211126_1_L2A"
+      ],
+      "digest": "b93b62560c00e98ef11ff045d48862a99e066fcd9630ad5a2f5960c9739a2142",
+      "prediction": {
+        "valid": 249646,
+        "ndwi": 94506,
+        "mndwi": 96334,
+        "scl": 96297,
+        "union": 96844,
+        "different": 2848,
+        "flag": false,
+        "ndwi_errors": 2477,
+        "mndwi_errors": 1477,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W02-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_11SKD_20210116_1_L2A",
+            "S2A_10SGJ_20210116_1_L2A",
+            "S2A_11SKD_20210116_0_L2A",
+            "S2A_10SGJ_20210116_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.861068
+        }
+      ],
+      "source": "ccb0d6f23ec9c2fe6aa908b5bb3f757cc5937f6146aee126fe6d79ffdfffafa3",
+      "ids": [
+        "S2A_11SKD_20210116_1_L2A"
+      ],
+      "digest": "8374c7164bd6a7304197f49a66fcc75f407e71ede60a7979a9ce4b5b4a7d95a1",
+      "prediction": {
+        "valid": 215267,
+        "ndwi": 23665,
+        "mndwi": 40983,
+        "scl": 111680,
+        "union": 41402,
+        "different": 18156,
+        "flag": true,
+        "ndwi_errors": 89421,
+        "mndwi_errors": 107071,
+        "closer": "NDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W02-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_11SKD_20210504_1_L2A",
+            "S2B_10SGJ_20210504_1_L2A",
+            "S2B_11SKD_20210504_0_L2A",
+            "S2B_10SGJ_20210504_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.926524
+        }
+      ],
+      "source": "7c76a3ebe5687eca88ad090c439420a95f44fbf852c848b899e30f4427bb0d6c",
+      "ids": [
+        "S2B_11SKD_20210504_1_L2A"
+      ],
+      "digest": "5f13eab7d3ff11c1653d593d91b40b61dd0b68cb6ea83208c43d555bdae48516",
+      "prediction": {
+        "valid": 231631,
+        "ndwi": 83806,
+        "mndwi": 57489,
+        "scl": 110203,
+        "union": 85646,
+        "different": 29997,
+        "flag": true,
+        "ndwi_errors": 28137,
+        "mndwi_errors": 56716,
+        "closer": "NDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W02-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_10SGJ_20210809_1_L2A",
+            "S2B_11SKD_20210809_1_L2A",
+            "S2B_10SGJ_20210809_0_L2A",
+            "S2B_11SKD_20210809_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.992516
+        }
+      ],
+      "source": "cf3b80ae9ba6d33ec7a751f06faa86f57b6ba5a6c96c30765153071ba5009ae6",
+      "ids": [
+        "S2B_10SGJ_20210809_1_L2A"
+      ],
+      "digest": "0b8dd35a32b1f0737073434dbf18b52faa1d0dbabb947c48a9b1fa1821b8bafb",
+      "prediction": {
+        "valid": 248129,
+        "ndwi": 110065,
+        "mndwi": 109909,
+        "scl": 110198,
+        "union": 110822,
+        "different": 1670,
+        "flag": false,
+        "ndwi_errors": 1007,
+        "mndwi_errors": 1839,
+        "closer": "NDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W02-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_10SGJ_20211016_1_L2A",
+            "S2A_11SKD_20211016_1_L2A",
+            "S2A_11SKD_20211016_0_L2A",
+            "S2A_10SGJ_20211016_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.998984
+        }
+      ],
+      "source": "462af144a18c11e800a0ccc55a8e8d3f46f939ff63101d16272fff286a2c8707",
+      "ids": [
+        "S2A_10SGJ_20211016_1_L2A"
+      ],
+      "digest": "243ce6978f739aaa899ee6c8b74a495bd51d2c3fbbc46825dd10c48a401ca06a",
+      "prediction": {
+        "valid": 249746,
+        "ndwi": 109554,
+        "mndwi": 110601,
+        "scl": 110083,
+        "union": 111060,
+        "different": 1965,
+        "flag": false,
+        "ndwi_errors": 1195,
+        "mndwi_errors": 2334,
+        "closer": "NDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W03-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_18TXQ_20210321_1_L2A",
+            "S2B_18TXQ_20210321_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9859
+        }
+      ],
+      "source": "f6934897794d1e35cf96c504f54332af1128d0d8df4643a34a17a6110f36fb67",
+      "ids": [
+        "S2B_18TXQ_20210321_1_L2A"
+      ],
+      "digest": "e7c9cae69f9bfd6e88af9b60e23521abe33b865db429dc2a32fec17a4cd84d5f",
+      "prediction": {
+        "valid": 246475,
+        "ndwi": 108931,
+        "mndwi": 106811,
+        "scl": 112834,
+        "union": 110721,
+        "different": 5700,
+        "flag": false,
+        "ndwi_errors": 5907,
+        "mndwi_errors": 10587,
+        "closer": "NDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W03-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_18TXQ_20210410_0_L2A",
+            "S2B_18TXQ_20210410_1_L2A",
+            "S2B_18TXQ_20210410_2_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.962136
+        }
+      ],
+      "source": "2bd8686bcc9339206bc1d7b84fdb63050359e859a2c13236ba2ee7e36f9d9848",
+      "ids": [
+        "S2B_18TXQ_20210410_0_L2A"
+      ],
+      "digest": "fd462ecac456e785818a81fa37e2200fc7951dc9c6b1ad602a0f8e0d2706cb80",
+      "prediction": {
+        "valid": 240534,
+        "ndwi": 114295,
+        "mndwi": 114634,
+        "scl": 115231,
+        "union": 115121,
+        "different": 1313,
+        "flag": false,
+        "ndwi_errors": 1068,
+        "mndwi_errors": 2275,
+        "closer": "NDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W03-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_18TXQ_20210919_0_L2A",
+            "S2A_18TXQ_20210919_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.977812
+        }
+      ],
+      "source": "be3930b818b3560a75e37196a709a041c38c22ba303228bbe4d4111e9b07937f",
+      "ids": [
+        "S2A_18TXQ_20210919_0_L2A"
+      ],
+      "digest": "ac3930ac71bde6521dd2e9931349115fa09e96b9df26c5a862c9f1a625b09e2d",
+      "prediction": {
+        "valid": 244453,
+        "ndwi": 113191,
+        "mndwi": 113767,
+        "scl": 114404,
+        "union": 114272,
+        "different": 1586,
+        "flag": false,
+        "ndwi_errors": 1455,
+        "mndwi_errors": 2549,
+        "closer": "NDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W03-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_18TXQ_20211029_1_L2A",
+            "S2A_18TXQ_20211029_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.999832
+        }
+      ],
+      "source": "922e790e7358785946a848d3458806d0a3447a9b61505dc45a903e9246321be9",
+      "ids": [
+        "S2A_18TXQ_20211029_1_L2A"
+      ],
+      "digest": "85f32397ebbe42f613b2cb30aa6d1d88f1a166f743d5ca14e2a1f9bfc2253f8d",
+      "prediction": {
+        "valid": 249958,
+        "ndwi": 113742,
+        "mndwi": 113705,
+        "scl": 115291,
+        "union": 115225,
+        "different": 3003,
+        "flag": false,
+        "ndwi_errors": 1963,
+        "mndwi_errors": 4354,
+        "closer": "NDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W04-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_13QFC_20210221_1_L2A",
+            "S2A_13QFC_20210221_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.998256
+        }
+      ],
+      "source": "2e5f147345ba0bc913d562eb3107d2432909bb06c4cb307481d819fd8894a65c",
+      "ids": [
+        "S2A_13QFC_20210221_1_L2A"
+      ],
+      "digest": "9d4b346d7d9fb15298253b5b3b31c3500fd8666926a6a18ff82d5ef9e5ea28d1",
+      "prediction": {
+        "valid": 249564,
+        "ndwi": 161330,
+        "mndwi": 161451,
+        "scl": 160770,
+        "union": 161499,
+        "different": 217,
+        "flag": false,
+        "ndwi_errors": 708,
+        "mndwi_errors": 813,
+        "closer": "NDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W04-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_13QFC_20210407_2_L2A",
+            "S2B_13QFC_20210407_1_L2A",
+            "S2B_13QFC_20210407_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.997428
+        }
+      ],
+      "source": "95db31c4bfc81a05bb3f7de5b6dcae260590b8dc9c36b98522e0a0bd480a2efd",
+      "ids": [
+        "S2B_13QFC_20210407_2_L2A"
+      ],
+      "digest": "beb79656b8f503469eea641a716d662f5c721977d6df71dbcd38e7c8d827fb7c",
+      "prediction": {
+        "valid": 249357,
+        "ndwi": 160282,
+        "mndwi": 160371,
+        "scl": 155667,
+        "union": 160408,
+        "different": 163,
+        "flag": false,
+        "ndwi_errors": 4719,
+        "mndwi_errors": 4786,
+        "closer": "NDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W04-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_13QFC_20210726_1_L2A",
+            "S2B_13QFC_20210726_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.491472
+        },
+        {
+          "ids": [
+            "S2B_13QFC_20210924_0_L2A",
+            "S2B_13QFC_20210924_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.809868
+        }
+      ],
+      "source": "04cbf2364e87bb1214fdb4eab2645b5585c05cf630c93758cb8e5cf3ad2e902e",
+      "ids": [
+        "S2B_13QFC_20210924_0_L2A"
+      ],
+      "digest": "bcbc826af3d84eeddb7678a06eb909d28ffcde3012fe67de927f9404de6bc402",
+      "prediction": {
+        "valid": 202467,
+        "ndwi": 147752,
+        "mndwi": 148472,
+        "scl": 148029,
+        "union": 148481,
+        "different": 738,
+        "flag": false,
+        "ndwi_errors": 313,
+        "mndwi_errors": 483,
+        "closer": "NDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W04-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_13QFC_20211208_1_L2A",
+            "S2A_13QFC_20211208_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 1.0
+        }
+      ],
+      "source": "da0c01f2977d206eabcf98653f097a0d4024f2a049edc1e67b70c3d4e770358d",
+      "ids": [
+        "S2A_13QFC_20211208_1_L2A"
+      ],
+      "digest": "deffbca37facf0a1aa1fae6d1986e3e61e297a5aab050d16f68a906835219014",
+      "prediction": {
+        "valid": 250000,
+        "ndwi": 162016,
+        "mndwi": 162609,
+        "scl": 161607,
+        "union": 162669,
+        "different": 713,
+        "flag": false,
+        "ndwi_errors": 553,
+        "mndwi_errors": 1102,
+        "closer": "NDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W05-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_16PFU_20210304_0_L2A",
+            "S2B_16PFU_20210304_2_L2A",
+            "S2B_16PFU_20210304_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.993852
+        }
+      ],
+      "source": "636d1432749f604fc9b3219d2b51a85e12f91779268c77bd3266444e1f3040c7",
+      "ids": [
+        "S2B_16PFU_20210304_0_L2A"
+      ],
+      "digest": "cb67efb418529e6535ea7ec139ab2e4d964a24f69a11492339737863e5bbaf3a",
+      "prediction": {
+        "valid": 248463,
+        "ndwi": 109191,
+        "mndwi": 110357,
+        "scl": 111197,
+        "union": 110497,
+        "different": 1446,
+        "flag": false,
+        "ndwi_errors": 2096,
+        "mndwi_errors": 1526,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W05-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_16PFU_20210423_1_L2A",
+            "S2B_16PFU_20210423_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.929176
+        }
+      ],
+      "source": "6081e09c9bc7d6eb4650a24066b08c80a9d43a7b89b3b6f6c357a12a9507e36d",
+      "ids": [
+        "S2B_16PFU_20210423_1_L2A"
+      ],
+      "digest": "a4bba38f8c7dd7863e0357732297b6ee2044540c2a6d1b33182c2ce421de3fa1",
+      "prediction": {
+        "valid": 232294,
+        "ndwi": 93304,
+        "mndwi": 94186,
+        "scl": 94472,
+        "union": 94282,
+        "different": 1074,
+        "flag": false,
+        "ndwi_errors": 2178,
+        "mndwi_errors": 1668,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W05-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_16PFU_20210816_0_L2A",
+            "S2A_16PFU_20210816_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.96238
+        }
+      ],
+      "source": "ee194b3bfb82561db9fd0840c32a0f26ea39c309ca9fc6c7945b066540d28ebb",
+      "ids": [
+        "S2A_16PFU_20210816_0_L2A"
+      ],
+      "digest": "a1a7303afaa12bcb55dc458adc22a4f62292e93743520ef75fae486fac7697fc",
+      "prediction": {
+        "valid": 240595,
+        "ndwi": 105944,
+        "mndwi": 106874,
+        "scl": 109491,
+        "union": 107361,
+        "different": 1904,
+        "flag": false,
+        "ndwi_errors": 3671,
+        "mndwi_errors": 3111,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W05-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_16PFU_20211224_0_L2A",
+            "S2A_16PFU_20211224_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.992852
+        }
+      ],
+      "source": "88e40bfd836d1685a88e4d52133db19d0a90969d694d9612e527d1c21b216c66",
+      "ids": [
+        "S2A_16PFU_20211224_0_L2A"
+      ],
+      "digest": "edd3cde3dae87ea6e65d345aafc12d3d42f3ecca0f9511ef6f308bd2099474cb",
+      "prediction": {
+        "valid": 248213,
+        "ndwi": 108897,
+        "mndwi": 109430,
+        "scl": 110695,
+        "union": 109749,
+        "different": 1171,
+        "flag": false,
+        "ndwi_errors": 1888,
+        "mndwi_errors": 1753,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W06-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_19PFM_20210211_0_L2A",
+            "S2B_19PFM_20210211_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.99546
+        }
+      ],
+      "source": "564f62afb8c29d1e3ac7737c59760d9824c597c2991600af730b7b313cbc082b",
+      "ids": [
+        "S2B_19PFM_20210211_0_L2A"
+      ],
+      "digest": "390d2656948a67d256945a6e601b2136cac2b66cb7568c39252fc94d7f0138ef",
+      "prediction": {
+        "valid": 248865,
+        "ndwi": 206030,
+        "mndwi": 205966,
+        "scl": 206330,
+        "union": 206066,
+        "different": 136,
+        "flag": false,
+        "ndwi_errors": 300,
+        "mndwi_errors": 372,
+        "closer": "NDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W06-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_19PFM_20210422_0_L2A",
+            "S2B_19PFM_20210422_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.957668
+        }
+      ],
+      "source": "e3cd89618ad07fc329f0e6a2fa20c3f33418c192d417078d48dceb7ee2ffd757",
+      "ids": [
+        "S2B_19PFM_20210422_0_L2A"
+      ],
+      "digest": "6a8bdb66f7d49a5281d30266bdb6c6158902d66f1cebdf702df99eead78def9e",
+      "prediction": {
+        "valid": 239417,
+        "ndwi": 196209,
+        "mndwi": 203508,
+        "scl": 203598,
+        "union": 203526,
+        "different": 7335,
+        "flag": false,
+        "ndwi_errors": 7419,
+        "mndwi_errors": 282,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W06-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_19PFM_20210929_0_L2A",
+            "S2B_19PFM_20210929_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.97856
+        }
+      ],
+      "source": "b84cb5d1c89a26a86676737b7e3d4e40427505e7d3f670d4cbfa77cecbb7d20c",
+      "ids": [
+        "S2B_19PFM_20210929_0_L2A"
+      ],
+      "digest": "860451be5a0e3229bc8b9c6cd1f0cd213d245fc0aef8fa3e4878e3da9ff714c6",
+      "prediction": {
+        "valid": 244640,
+        "ndwi": 203303,
+        "mndwi": 203829,
+        "scl": 203423,
+        "union": 203842,
+        "different": 552,
+        "flag": false,
+        "ndwi_errors": 120,
+        "mndwi_errors": 482,
+        "closer": "NDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W06-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_19PFM_20211208_0_L2A",
+            "S2B_19PFM_20211208_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.996904
+        }
+      ],
+      "source": "71ae44345e6fdf2c43eeb2e0c2aefef99668d84c82b0f05f8bc71ff55b32a5f6",
+      "ids": [
+        "S2B_19PFM_20211208_0_L2A"
+      ],
+      "digest": "59a8bb6a4c03c0233435fa197302cd2a0bb9df206b3280e1b09645ec314f37cf",
+      "prediction": {
+        "valid": 249226,
+        "ndwi": 206225,
+        "mndwi": 206286,
+        "scl": 206387,
+        "union": 206313,
+        "different": 115,
+        "flag": false,
+        "ndwi_errors": 162,
+        "mndwi_errors": 163,
+        "closer": "NDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W07-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_22JDM_20210320_1_L2A",
+            "S2B_22JDM_20210320_2_L2A",
+            "S2B_22JDM_20210320_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.994884
+        }
+      ],
+      "source": "2f8cb701eb50476dd76973cefe8303cefa62d252daa792a600583c779611024c",
+      "ids": [
+        "S2B_22JDM_20210320_1_L2A"
+      ],
+      "digest": "da523356b52b745504b8597b6cea63e88a982017a57f1b2cea0490852b016700",
+      "prediction": {
+        "valid": 248721,
+        "ndwi": 102716,
+        "mndwi": 103568,
+        "scl": 103149,
+        "union": 104079,
+        "different": 1874,
+        "flag": false,
+        "ndwi_errors": 2191,
+        "mndwi_errors": 1541,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W07-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_22JDM_20210502_1_L2A",
+            "S2B_22JDM_20210502_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.99976
+        }
+      ],
+      "source": "134fd7a064410e2b4665f12e8d705f4f5adaf79972b17dd275c65e4160a95bce",
+      "ids": [
+        "S2B_22JDM_20210502_1_L2A"
+      ],
+      "digest": "a0bce5ae1ff755702b82db75bc99fd5cdc4c9cf123b0d24a4302bffbd55174f3",
+      "prediction": {
+        "valid": 249940,
+        "ndwi": 102320,
+        "mndwi": 103489,
+        "scl": 103259,
+        "union": 103904,
+        "different": 1999,
+        "flag": false,
+        "ndwi_errors": 2255,
+        "mndwi_errors": 1780,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W07-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_22JDM_20210830_1_L2A",
+            "S2B_22JDM_20210830_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.999864
+        }
+      ],
+      "source": "6c4aeb18d68b6d5d511b34bfd90d72ac15d28ec93b0cb69abe48387530318161",
+      "ids": [
+        "S2B_22JDM_20210830_1_L2A"
+      ],
+      "digest": "19efb89e875df57b49565825e0743c6056d5f345cba7c8c2a1c2743b029619ed",
+      "prediction": {
+        "valid": 249966,
+        "ndwi": 103402,
+        "mndwi": 104060,
+        "scl": 104030,
+        "union": 104382,
+        "different": 1302,
+        "flag": false,
+        "ndwi_errors": 1924,
+        "mndwi_errors": 1618,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W07-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_22JDM_20211120_1_L2A",
+            "S2A_22JDM_20211120_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.998832
+        }
+      ],
+      "source": "13d0f5bf72a88e763615296ec83deb44c797f134215d73c8d1278ae67c570952",
+      "ids": [
+        "S2A_22JDM_20211120_1_L2A"
+      ],
+      "digest": "8030d47f861c546e98b5635c8be0d60c8218666b85d32fc05fc48449ab4e4836",
+      "prediction": {
+        "valid": 249708,
+        "ndwi": 100024,
+        "mndwi": 102284,
+        "scl": 103055,
+        "union": 102549,
+        "different": 2790,
+        "flag": false,
+        "ndwi_errors": 4105,
+        "mndwi_errors": 2409,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W08-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_32TNT_20210223_1_L2A",
+            "S2B_32TMT_20210223_1_L2A",
+            "S2B_32TMT_20210223_0_L2A",
+            "S2B_32TNT_20210223_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9988
+        }
+      ],
+      "source": "803ce8f8fa28f07984e79db65c6a69efa7f7cf8a63d8df56f5bde5af00af74e3",
+      "ids": [
+        "S2B_32TNT_20210223_1_L2A"
+      ],
+      "digest": "073e927d29cc2852e98a831b55a925ad60961cc6e625a16dc5eae99330a67a00",
+      "prediction": {
+        "valid": 249700,
+        "ndwi": 81059,
+        "mndwi": 84931,
+        "scl": 86452,
+        "union": 85066,
+        "different": 4142,
+        "flag": false,
+        "ndwi_errors": 6045,
+        "mndwi_errors": 3211,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W08-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_32TMT_20210404_1_L2A",
+            "S2B_32TNT_20210404_1_L2A",
+            "S2B_32TMT_20210404_0_L2A",
+            "S2B_32TNT_20210404_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.994724
+        }
+      ],
+      "source": "c59c09395de1385c9d0a7ae2da0ecf3d3039d9ee1dea5fab801c647eb1f8c686",
+      "ids": [
+        "S2B_32TMT_20210404_1_L2A",
+        "S2B_32TNT_20210404_1_L2A"
+      ],
+      "digest": "da2fde89a5894d7338accd6191ddf84cfef3866cb5c62db5bc37cca32dfb54e2",
+      "prediction": {
+        "valid": 248681,
+        "ndwi": 84807,
+        "mndwi": 84048,
+        "scl": 85765,
+        "union": 85287,
+        "different": 1719,
+        "flag": false,
+        "ndwi_errors": 1562,
+        "mndwi_errors": 2503,
+        "closer": "NDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W08-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_32TMT_20210814_0_L2A",
+            "S2A_32TNT_20210814_1_L2A",
+            "S2A_32TMT_20210814_1_L2A",
+            "S2A_32TNT_20210814_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.99714
+        }
+      ],
+      "source": "7405343c06bfd64225c0a1f16790cf93949ffbf19a0cd7409cb4b6b8d55f340d",
+      "ids": [
+        "S2A_32TMT_20210814_0_L2A",
+        "S2A_32TNT_20210814_1_L2A"
+      ],
+      "digest": "e62e58acbc3209b4210f9077c37685f891f76467d19ba7e6119b00e9ec421699",
+      "prediction": {
+        "valid": 249285,
+        "ndwi": 84544,
+        "mndwi": 84370,
+        "scl": 84883,
+        "union": 84826,
+        "different": 738,
+        "flag": false,
+        "ndwi_errors": 1215,
+        "mndwi_errors": 1295,
+        "closer": "NDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W08-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_32TNT_20211023_1_L2A",
+            "S2A_32TMT_20211023_2_L2A",
+            "S2A_32TNT_20211023_2_L2A",
+            "S2A_32TMT_20211023_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.926864
+        }
+      ],
+      "source": "2c9da2fd2169886914f4fbdf7f65677f01bee41a2ed26bf65e7d7c89c94824db",
+      "ids": [
+        "S2A_32TNT_20211023_1_L2A"
+      ],
+      "digest": "a41b7009ab0f356d2d1284bcdb63495c2445494b9253cda5a265c8d51867570c",
+      "prediction": {
+        "valid": 231716,
+        "ndwi": 84047,
+        "mndwi": 83595,
+        "scl": 85597,
+        "union": 84662,
+        "different": 1682,
+        "flag": false,
+        "ndwi_errors": 1922,
+        "mndwi_errors": 2728,
+        "closer": "NDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W09-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_32TQN_20210331_1_L2A",
+            "S2A_32TQN_20210331_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.9977
+        }
+      ],
+      "source": "74877653abe8f9e41a0c1b9160b6515727861a1bbe948dedc7eba6db6bd2dc4a",
+      "ids": [
+        "S2A_32TQN_20210331_1_L2A"
+      ],
+      "digest": "37a7697f8bf6856d69173a7a1852a29702495b260dee115a998552b09e960405",
+      "prediction": {
+        "valid": 249425,
+        "ndwi": 153003,
+        "mndwi": 152907,
+        "scl": 152769,
+        "union": 153048,
+        "different": 186,
+        "flag": false,
+        "ndwi_errors": 476,
+        "mndwi_errors": 440,
+        "closer": "MNDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W09-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_32TQN_20210622_0_L2A",
+            "S2A_32TQN_20210622_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.993284
+        }
+      ],
+      "source": "de760eedb182a3811ea64fbd44bd5d2c05922f51242cac2feab31eb6f1eddbed",
+      "ids": [
+        "S2A_32TQN_20210622_0_L2A"
+      ],
+      "digest": "32f05a3f4f5d151766777b1ddfd09d9c1067b259d0600e0dd76bd24a0d7e2907",
+      "prediction": {
+        "valid": 248321,
+        "ndwi": 150967,
+        "mndwi": 151456,
+        "scl": 151633,
+        "union": 151487,
+        "different": 551,
+        "flag": false,
+        "ndwi_errors": 670,
+        "mndwi_errors": 217,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W09-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_32TQN_20210912_1_L2A",
+            "S2B_32TQN_20210912_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.997832
+        }
+      ],
+      "source": "1db95bcbbba5835a48ae05d366ccc0b49ff3593c07b83088a955cd2d362da001",
+      "ids": [
+        "S2B_32TQN_20210912_1_L2A"
+      ],
+      "digest": "6459c2605d78b3cac9041c9eb449e6432dd3da486f9b3696a77c5df250217877",
+      "prediction": {
+        "valid": 249458,
+        "ndwi": 151192,
+        "mndwi": 151688,
+        "scl": 151847,
+        "union": 151717,
+        "different": 554,
+        "flag": false,
+        "ndwi_errors": 799,
+        "mndwi_errors": 451,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W09-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_32TQN_20211219_1_L2A",
+            "S2A_32TQN_20211219_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.999516
+        }
+      ],
+      "source": "c48f9deca74421b1183ef2e886a57d9661a7322bde2aac081d7ca845bef58cc1",
+      "ids": [
+        "S2A_32TQN_20211219_1_L2A"
+      ],
+      "digest": "20f086021d4d324e4155c6f160e38d10f66581ac9f0735fe6157bcc32035ce3d",
+      "prediction": {
+        "valid": 249879,
+        "ndwi": 152025,
+        "mndwi": 152347,
+        "scl": 152307,
+        "union": 152410,
+        "different": 448,
+        "flag": false,
+        "ndwi_errors": 592,
+        "mndwi_errors": 618,
+        "closer": "NDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W10-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_38SLH_20210109_1_L2A",
+            "S2B_38SLH_20210109_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.900656
+        }
+      ],
+      "source": "1e6cc1369f56b161d0cad1ee0c62adad37bc78a05fca40e76276893470c74b9c",
+      "ids": [
+        "S2B_38SLH_20210109_1_L2A"
+      ],
+      "digest": "e2107ba5fcaa2e269504086ad980f46fad700fb2afc34f4d5e7cf491d3eedd52",
+      "prediction": {
+        "valid": 225164,
+        "ndwi": 145669,
+        "mndwi": 154068,
+        "scl": 144252,
+        "union": 155634,
+        "different": 11531,
+        "flag": false,
+        "ndwi_errors": 3211,
+        "mndwi_errors": 10910,
+        "closer": "NDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W10-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_38SLH_20210519_1_L2A",
+            "S2B_38SLH_20210519_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.999388
+        }
+      ],
+      "source": "1dc20a309d77abcf2941bf87e27aaf077b0d5a231ba849c03ff95a38942feeb2",
+      "ids": [
+        "S2B_38SLH_20210519_1_L2A"
+      ],
+      "digest": "37c65ea33d0b749b58305e60e4c5301e69eec1ad76dfd21c77f1a517491f7b70",
+      "prediction": {
+        "valid": 249847,
+        "ndwi": 144517,
+        "mndwi": 143714,
+        "scl": 144103,
+        "union": 144958,
+        "different": 1685,
+        "flag": false,
+        "ndwi_errors": 2008,
+        "mndwi_errors": 1429,
+        "closer": "MNDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W10-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_38SLH_20210827_1_L2A",
+            "S2B_38SLH_20210827_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.999536
+        }
+      ],
+      "source": "5f1e417297c7f20c8c20b4945be96e11dc25e2dc8c5ccde0f4cf28fc56dcae1d",
+      "ids": [
+        "S2B_38SLH_20210827_1_L2A"
+      ],
+      "digest": "5a5fbfd86106a0789fab349a1f28ee329fc9f196321c77741a6979ee9c0d5d53",
+      "prediction": {
+        "valid": 249884,
+        "ndwi": 142695,
+        "mndwi": 142593,
+        "scl": 143610,
+        "union": 143286,
+        "different": 1284,
+        "flag": false,
+        "ndwi_errors": 2077,
+        "mndwi_errors": 1407,
+        "closer": "MNDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W10-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_38SLH_20211008_1_L2A",
+            "S2A_38SLH_20211008_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.999864
+        }
+      ],
+      "source": "f39669b295bf1318f59b1995337d32d9cf850362713d22130d24cbc7c0a90bf5",
+      "ids": [
+        "S2A_38SLH_20211008_1_L2A"
+      ],
+      "digest": "35f795526cbd12595de32683c206025ae7db9b48ebfaee63ce0c377417c890ec",
+      "prediction": {
+        "valid": 249966,
+        "ndwi": 142225,
+        "mndwi": 142414,
+        "scl": 143813,
+        "union": 143213,
+        "different": 1787,
+        "flag": false,
+        "ndwi_errors": 3268,
+        "mndwi_errors": 2261,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W11-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_37NDJ_20210324_1_L2A",
+            "S2B_37NDJ_20210324_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.998812
+        }
+      ],
+      "source": "ed7c88c69a8fb3bba5cc8eef048a8be214986d4ce77a7c1798e0e956939676cc",
+      "ids": [
+        "S2B_37NDJ_20210324_1_L2A"
+      ],
+      "digest": "007a3730589695529e3e52404c1caa78a397c3c2044ad813912e462c054fd77a",
+      "prediction": {
+        "valid": 249703,
+        "ndwi": 128233,
+        "mndwi": 129169,
+        "scl": 127085,
+        "union": 129173,
+        "different": 944,
+        "flag": false,
+        "ndwi_errors": 2028,
+        "mndwi_errors": 2440,
+        "closer": "NDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W11-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_37NDJ_20210408_1_L2A",
+            "S2A_37NDJ_20210408_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.998748
+        }
+      ],
+      "source": "b18b1047ea0d0482a425170ef584192a584f15e4e062af8e628ba920120cccda",
+      "ids": [
+        "S2A_37NDJ_20210408_1_L2A"
+      ],
+      "digest": "e5609fac3132cf9075194b39fe2e232d08e928034e85fe2ef52b3e9b6b4f7a56",
+      "prediction": {
+        "valid": 249687,
+        "ndwi": 127965,
+        "mndwi": 128686,
+        "scl": 126822,
+        "union": 128690,
+        "different": 729,
+        "flag": false,
+        "ndwi_errors": 2103,
+        "mndwi_errors": 2332,
+        "closer": "NDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W11-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_37NDJ_20210826_0_L2A",
+            "S2A_37NDJ_20210826_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.937392
+        }
+      ],
+      "source": "26328e29c68ba917293e56dc45679b4b656517665e2836648ef0a95181969c18",
+      "ids": [
+        "S2A_37NDJ_20210826_0_L2A"
+      ],
+      "digest": "9ac2e35fbd15ffdde7dce69cf029da31e525e604d1d2cdf6030e066c307403f1",
+      "prediction": {
+        "valid": 234348,
+        "ndwi": 127713,
+        "mndwi": 127864,
+        "scl": 127933,
+        "union": 127993,
+        "different": 409,
+        "flag": false,
+        "ndwi_errors": 490,
+        "mndwi_errors": 117,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W11-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_37NDJ_20211030_1_L2A",
+            "S2B_37NDJ_20211030_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.996428
+        }
+      ],
+      "source": "b1b8be6230a6085a76b017cd19f493c3c930d18b9720546789b284144cb8da5f",
+      "ids": [
+        "S2B_37NDJ_20211030_1_L2A"
+      ],
+      "digest": "920162f72d954ef60877a093c5fe6761fb03d051abbe35e51d1a8e5609d17f73",
+      "prediction": {
+        "valid": 249107,
+        "ndwi": 129111,
+        "mndwi": 130443,
+        "scl": 128811,
+        "union": 130472,
+        "different": 1390,
+        "flag": false,
+        "ndwi_errors": 996,
+        "mndwi_errors": 1756,
+        "closer": "NDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W12-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_35MQQ_20210226_0_L2A",
+            "S2A_35MQQ_20210226_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.930956
+        }
+      ],
+      "source": "c0b7ab01b0bae1ea01a3a967442986eb8eb8ae0183a1f8ca834f0d2419022697",
+      "ids": [
+        "S2A_35MQQ_20210226_0_L2A"
+      ],
+      "digest": "3e72ec3062c092cca90cabcd84a2be86104be58d137568e40d8e706d4b9dd47f",
+      "prediction": {
+        "valid": 232739,
+        "ndwi": 138040,
+        "mndwi": 138733,
+        "scl": 138824,
+        "union": 138841,
+        "different": 909,
+        "flag": false,
+        "ndwi_errors": 912,
+        "mndwi_errors": 1437,
+        "closer": "NDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W12-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_35MQQ_20210626_0_L2A",
+            "S2A_35MQQ_20210626_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.942984
+        }
+      ],
+      "source": "91054fa02a00f7a1eef0371157a34ed8b720ae4f53c285cae6927cb616bf7579",
+      "ids": [
+        "S2A_35MQQ_20210626_0_L2A"
+      ],
+      "digest": "313bac1c70b2369d64bb05c52bceb2aaef3a23885d33e96ce745b50a699a3b81",
+      "prediction": {
+        "valid": 235746,
+        "ndwi": 137540,
+        "mndwi": 137147,
+        "scl": 138315,
+        "union": 137751,
+        "different": 815,
+        "flag": false,
+        "ndwi_errors": 971,
+        "mndwi_errors": 1356,
+        "closer": "NDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W12-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_35MQQ_20210825_0_L2A",
+            "S2A_35MQQ_20210825_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.988708
+        }
+      ],
+      "source": "0422b88fe817d09029eec5814533bdd57edae7f129debf83d3b38977c8e8659e",
+      "ids": [
+        "S2A_35MQQ_20210825_0_L2A"
+      ],
+      "digest": "e05c09ea6fc5e47e035f7f5b41141fba8ccae434ad62246205199542743313be",
+      "prediction": {
+        "valid": 247177,
+        "ndwi": 137996,
+        "mndwi": 137858,
+        "scl": 138541,
+        "union": 138024,
+        "different": 194,
+        "flag": false,
+        "ndwi_errors": 735,
+        "mndwi_errors": 837,
+        "closer": "NDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W12-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_35MQQ_20211029_1_L2A",
+            "S2B_35MQQ_20211029_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.999064
+        }
+      ],
+      "source": "2098cc4580b3e564e65739b8383e54789c84444b62746d0196fa91d8c7c8fdad",
+      "ids": [
+        "S2B_35MQQ_20211029_1_L2A"
+      ],
+      "digest": "9dbaaab7fcb985581628569df74a1cf968105a915cfbdf4dff190ac5fdc9e607",
+      "prediction": {
+        "valid": 249766,
+        "ndwi": 137190,
+        "mndwi": 128532,
+        "scl": 138216,
+        "union": 138415,
+        "different": 11108,
+        "flag": false,
+        "ndwi_errors": 4680,
+        "mndwi_errors": 13084,
+        "closer": "NDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W13-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_35KPB_20210310_0_L2A",
+            "S2B_35KPB_20210310_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.98916
+        }
+      ],
+      "source": "a9157e609280f17a4dd5960539e5cef5e20c23ce6d41ec9292b6a6d498cb7b9e",
+      "ids": [
+        "S2B_35KPB_20210310_0_L2A"
+      ],
+      "digest": "3f7f06087873e72c54e8fb33ecaf430d0a1ac2a42c4915066cd7ff2ffe8f579d",
+      "prediction": {
+        "valid": 247290,
+        "ndwi": 112990,
+        "mndwi": 112666,
+        "scl": 113406,
+        "union": 113034,
+        "different": 412,
+        "flag": false,
+        "ndwi_errors": 490,
+        "mndwi_errors": 832,
+        "closer": "NDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W13-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_35KPB_20210529_1_L2A",
+            "S2B_35KPB_20210529_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 1.0
+        }
+      ],
+      "source": "73074f95163b43c2966660b0300bffb5a4ca0612df5802c9a2a4f7c7b5ed3e2f",
+      "ids": [
+        "S2B_35KPB_20210529_1_L2A"
+      ],
+      "digest": "1ebbf1821116aabab857fb9011de23ced477e70bee530e5c2307a971929c2dd1",
+      "prediction": {
+        "valid": 250000,
+        "ndwi": 114033,
+        "mndwi": 113206,
+        "scl": 114002,
+        "union": 114098,
+        "different": 957,
+        "flag": false,
+        "ndwi_errors": 1221,
+        "mndwi_errors": 1434,
+        "closer": "NDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W13-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_35KPB_20210713_1_L2A",
+            "S2A_35KPB_20210713_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.999472
+        }
+      ],
+      "source": "18bc7cb5010c5dc232f0f094c4c108959ecab7a59f76114810e465279e62c920",
+      "ids": [
+        "S2A_35KPB_20210713_1_L2A"
+      ],
+      "digest": "d24ff8acae755ef27c9d038e568c7519e7655288ed4f82742eb2cba784f02f9a",
+      "prediction": {
+        "valid": 249868,
+        "ndwi": 113669,
+        "mndwi": 111211,
+        "scl": 114051,
+        "union": 113710,
+        "different": 2540,
+        "flag": false,
+        "ndwi_errors": 1238,
+        "mndwi_errors": 2996,
+        "closer": "NDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W13-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_35KPB_20211016_1_L2A",
+            "S2B_35KPB_20211016_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.99066
+        }
+      ],
+      "source": "2d90e1e428461f02703c44e123a07955828ec65b42efa27505a357bbd6eddb09",
+      "ids": [
+        "S2B_35KPB_20211016_1_L2A"
+      ],
+      "digest": "1525ba58ecf3fe461b3977e9e9f8fd14e3147995a2ed2d3ba484920e23bea45d",
+      "prediction": {
+        "valid": 247665,
+        "ndwi": 111832,
+        "mndwi": 110707,
+        "scl": 111451,
+        "union": 111851,
+        "different": 1163,
+        "flag": false,
+        "ndwi_errors": 1349,
+        "mndwi_errors": 1790,
+        "closer": "NDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W14-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_36RVV_20210123_0_L2A",
+            "S2A_36RVV_20210123_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.900236
+        }
+      ],
+      "source": "3e445d799192a7655c55e2f1c6ad14ff99adef4b136a3c75c822c7b6861c94fc",
+      "ids": [
+        "S2A_36RVV_20210123_0_L2A"
+      ],
+      "digest": "03c55419af9a7f0db0acb34113bd1de1f0526d8a720ae926c1d7110781b776c5",
+      "prediction": {
+        "valid": 225059,
+        "ndwi": 166587,
+        "mndwi": 175551,
+        "scl": 188542,
+        "union": 176567,
+        "different": 10996,
+        "flag": false,
+        "ndwi_errors": 22061,
+        "mndwi_errors": 13457,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W14-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_36RVV_20210413_1_L2A",
+            "S2A_36RVV_20210413_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.971476
+        }
+      ],
+      "source": "c862226a7dd5248807ba123cf86168b2e5918036ad5edc41656c01edbcc475da",
+      "ids": [
+        "S2A_36RVV_20210413_1_L2A"
+      ],
+      "digest": "577ec1a95d3d36bcf4973b656bb9d99387a2fb4c81ea5b5d0193b48ade40fe55",
+      "prediction": {
+        "valid": 242869,
+        "ndwi": 157546,
+        "mndwi": 182124,
+        "scl": 185461,
+        "union": 182498,
+        "different": 25326,
+        "flag": true,
+        "ndwi_errors": 29149,
+        "mndwi_errors": 7123,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W14-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_36RVV_20210920_2_L2A",
+            "S2A_36RVV_20210920_1_L2A",
+            "S2A_36RVV_20210920_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.968704
+        }
+      ],
+      "source": "5cceef26aa338e284d0819eae0e1cc853745801d247542cb3f0a309621737d32",
+      "ids": [
+        "S2A_36RVV_20210920_2_L2A"
+      ],
+      "digest": "85f8012d2f8f79222249d9f38c9a9a9947d34591a3d2a9f7082d595fe600e5eb",
+      "prediction": {
+        "valid": 242176,
+        "ndwi": 181956,
+        "mndwi": 183490,
+        "scl": 186165,
+        "union": 184376,
+        "different": 3306,
+        "flag": false,
+        "ndwi_errors": 8291,
+        "mndwi_errors": 7413,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W14-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_36RVV_20211010_2_L2A",
+            "S2A_36RVV_20211010_1_L2A",
+            "S2A_36RVV_20211010_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.977444
+        }
+      ],
+      "source": "028c5609e6f21ab13d4b87b095e668031f4e96f9b0956b1ad6ecee403b0c1cdb",
+      "ids": [
+        "S2A_36RVV_20211010_2_L2A"
+      ],
+      "digest": "8f03a6dd63b800e391172136c40aaa8575909db2cc53db55038c0e7c9b2eca84",
+      "prediction": {
+        "valid": 244361,
+        "ndwi": 181905,
+        "mndwi": 183990,
+        "scl": 187809,
+        "union": 184758,
+        "different": 3621,
+        "flag": false,
+        "ndwi_errors": 7532,
+        "mndwi_errors": 6581,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W15-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_43QGF_20210116_2_L2A",
+            "S2A_43QGF_20210116_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.999456
+        }
+      ],
+      "source": "7aef3317c4c17078a9a53b231e3034e9d25a0d1322d0cb8106c8d149c55f1ab6",
+      "ids": [
+        "S2A_43QGF_20210116_2_L2A"
+      ],
+      "digest": "7b7bbd89e5a9ea43858ab5648d317e95f3f4242b859d6af3b40ac4ecff4cec5e",
+      "prediction": {
+        "valid": 249864,
+        "ndwi": 56259,
+        "mndwi": 62334,
+        "scl": 60303,
+        "union": 62455,
+        "different": 6317,
+        "flag": true,
+        "ndwi_errors": 7008,
+        "mndwi_errors": 7203,
+        "closer": "NDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W15-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_43QGF_20210406_2_L2A",
+            "S2A_43QGF_20210406_1_L2A",
+            "S2A_43QGF_20210406_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.97828
+        }
+      ],
+      "source": "4d35a83257a22bd67daca5bb6e0ac97f366d147a7e5ed188cb903e4d42c91827",
+      "ids": [
+        "S2A_43QGF_20210406_2_L2A"
+      ],
+      "digest": "c4f48fa7ed539a2b82a40e9ffbe938b8846c966844d0900d2bbbbbdd491b48bd",
+      "prediction": {
+        "valid": 244570,
+        "ndwi": 37855,
+        "mndwi": 54316,
+        "scl": 54999,
+        "union": 54485,
+        "different": 16799,
+        "flag": true,
+        "ndwi_errors": 18360,
+        "mndwi_errors": 4039,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W15-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_43QGF_20210705_0_L2A",
+            "S2A_43QGF_20210705_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.716164
+        },
+        {
+          "ids": [
+            "S2A_43QGF_20210923_0_L2A",
+            "S2A_43QGF_20210923_1_L2A",
+            "S2A_43QGF_20210923_2_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.325212
+        },
+        {
+          "ids": [
+            "S2A_43QGF_20210903_0_L2A",
+            "S2A_43QGF_20210903_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.441072
+        },
+        {
+          "ids": [
+            "S2B_43QGF_20210829_0_L2A",
+            "S2B_43QGF_20210829_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.28474
+        },
+        {
+          "ids": [
+            "S2A_43QGF_20210814_0_L2A",
+            "S2A_43QGF_20210814_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.316584
+        },
+        {
+          "ids": [
+            "S2A_43QGF_20210913_0_L2A",
+            "S2A_43QGF_20210913_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.0019
+        },
+        {
+          "ids": [
+            "S2A_43QGF_20210715_0_L2A",
+            "S2A_43QGF_20210715_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.335808
+        },
+        {
+          "ids": [
+            "S2B_43QGF_20210710_1_L2A",
+            "S2B_43QGF_20210710_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.00224
+        },
+        {
+          "ids": [
+            "S2B_43QGF_20210928_0_L2A",
+            "S2B_43QGF_20210928_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.05958
+        },
+        {
+          "ids": [
+            "S2B_43QGF_20210908_0_L2A",
+            "S2B_43QGF_20210908_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.0
+        },
+        {
+          "ids": [
+            "S2A_43QGF_20210824_0_L2A",
+            "S2A_43QGF_20210824_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.0
+        },
+        {
+          "ids": [
+            "S2B_43QGF_20210918_0_L2A",
+            "S2B_43QGF_20210918_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.0
+        },
+        {
+          "ids": [
+            "S2B_43QGF_20210720_0_L2A",
+            "S2B_43QGF_20210720_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.0
+        },
+        {
+          "ids": [
+            "S2A_43QGF_20210804_0_L2A",
+            "S2A_43QGF_20210804_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.0
+        },
+        {
+          "ids": [
+            "S2B_43QGF_20210809_0_L2A",
+            "S2B_43QGF_20210809_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.0
+        },
+        {
+          "ids": [
+            "S2A_43QGF_20210725_0_L2A",
+            "S2A_43QGF_20210725_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.0
+        },
+        {
+          "ids": [
+            "S2B_43QGF_20210819_0_L2A",
+            "S2B_43QGF_20210819_1_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.0
+        },
+        {
+          "ids": [
+            "S2B_43QGF_20210730_1_L2A",
+            "S2B_43QGF_20210730_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.0
+        }
+      ],
+      "source": "d82ec578d1924e16bc2fa2fcd9472e9f332401157ca3c50dcd95f175f68c7bdb",
+      "reason": "No qualifying scene"
+    },
+    "W15-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_43QGF_20211222_1_L2A",
+            "S2A_43QGF_20211222_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.999864
+        }
+      ],
+      "source": "a468125eeae98f33c21dd5c9049da22646738c691e07759fb22013928cfdf955",
+      "ids": [
+        "S2A_43QGF_20211222_1_L2A"
+      ],
+      "digest": "83ffe3b0abd309aee4fef43585e98a86bb483905f76494f5c8230f3caf19c208",
+      "prediction": {
+        "valid": 249966,
+        "ndwi": 53890,
+        "mndwi": 59209,
+        "scl": 57376,
+        "union": 59273,
+        "different": 5447,
+        "flag": false,
+        "ndwi_errors": 4552,
+        "mndwi_errors": 3981,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W16-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_54SVE_20210114_1_L2A",
+            "S2A_54SVE_20210114_0_L2A"
+          ],
+          "coverage": 0.005168,
+          "kept": 0.00492
+        },
+        {
+          "ids": [
+            "S2B_54SVE_20210221_1_L2A",
+            "S2B_54SVF_20210221_1_L2A",
+            "S2B_54SVF_20210221_0_L2A",
+            "S2B_54SVE_20210221_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.999844
+        }
+      ],
+      "source": "fae5e12738be06013b174cc42e7eb97ea3df1a1a249689673b3833fc24f3ef80",
+      "ids": [
+        "S2B_54SVE_20210221_1_L2A"
+      ],
+      "digest": "50ddb2ad3f3ed60542ccb2e4194a7a64956e2e11ccf4ee2e00d62d95698d6052",
+      "prediction": {
+        "valid": 249961,
+        "ndwi": 65544,
+        "mndwi": 70608,
+        "scl": 64964,
+        "union": 71880,
+        "different": 7608,
+        "flag": true,
+        "ndwi_errors": 3258,
+        "mndwi_errors": 7594,
+        "closer": "NDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W16-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_54SVE_20210407_4_L2A",
+            "S2A_54SVE_20210407_3_L2A",
+            "S2A_54SVE_20210407_2_L2A",
+            "S2A_54SVF_20210407_1_L2A",
+            "S2A_54SVE_20210407_1_L2A",
+            "S2A_54SVE_20210407_0_L2A",
+            "S2A_54SVF_20210407_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.932628
+        }
+      ],
+      "source": "cee9ac6774b00429d374d60a727d180fbd19ed6528386edd024d4098e0fd39b1",
+      "ids": [
+        "S2A_54SVE_20210407_4_L2A"
+      ],
+      "digest": "3867a356807c70146a79131b8a5915f6b1636c3c0df7f285b6a369c309b06630",
+      "prediction": {
+        "valid": 233157,
+        "ndwi": 63599,
+        "mndwi": 65093,
+        "scl": 63717,
+        "union": 65556,
+        "different": 2420,
+        "flag": false,
+        "ndwi_errors": 1642,
+        "mndwi_errors": 3012,
+        "closer": "NDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W16-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_54SVE_20210810_1_L2A",
+            "S2B_54SVF_20210810_1_L2A",
+            "S2B_54SVF_20210810_0_L2A",
+            "S2B_54SVE_20210810_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.997328
+        }
+      ],
+      "source": "38c4ec8ded35810bbb43187b83885f0de4a56ff6a5e8ecbf4b5844612adc5abf",
+      "ids": [
+        "S2B_54SVE_20210810_1_L2A"
+      ],
+      "digest": "c036a9348e2b5383d791cd71abeaf1215c3455ef8d48ace3b652505741b9dc0f",
+      "prediction": {
+        "valid": 249332,
+        "ndwi": 64796,
+        "mndwi": 63828,
+        "scl": 62974,
+        "union": 65233,
+        "different": 1842,
+        "flag": false,
+        "ndwi_errors": 2888,
+        "mndwi_errors": 1846,
+        "closer": "MNDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W16-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_54SVE_20211223_1_L2A",
+            "S2A_54SVF_20211223_1_L2A",
+            "S2A_54SVF_20211223_0_L2A",
+            "S2A_54SVE_20211223_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.999608
+        }
+      ],
+      "source": "37840602e36086106f8cd54e5f5a67afa4e484932916ab2a3690352cce832d12",
+      "ids": [
+        "S2A_54SVE_20211223_1_L2A"
+      ],
+      "digest": "73cb69184de62e5acc9788f1523fba7696fc91b61606cd4dbbc57178310c7320",
+      "prediction": {
+        "valid": 249902,
+        "ndwi": 64532,
+        "mndwi": 67387,
+        "scl": 65063,
+        "union": 68296,
+        "different": 4673,
+        "flag": false,
+        "ndwi_errors": 2833,
+        "mndwi_errors": 4986,
+        "closer": "NDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W17-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_47NPH_20210215_0_L2A",
+            "S2A_47NPH_20210215_1_L2A",
+            "S2A_47NPJ_20210215_1_L2A",
+            "S2A_47NPJ_20210215_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.932532
+        }
+      ],
+      "source": "2b4cad06b373b97b92810b8bbe1e6ac95a65b90320e0a22cbcd92258da881941",
+      "ids": [
+        "S2A_47NPH_20210215_0_L2A"
+      ],
+      "digest": "0dd178f3d579e263c706d085f8313a37f3bd64a86f76b8e28a8f9162954d51c2",
+      "prediction": {
+        "valid": 233133,
+        "ndwi": 107595,
+        "mndwi": 107817,
+        "scl": 108479,
+        "union": 108175,
+        "different": 938,
+        "flag": false,
+        "ndwi_errors": 1514,
+        "mndwi_errors": 1320,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W17-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_47NPJ_20210531_0_L2A",
+            "S2B_47NPH_20210531_1_L2A",
+            "S2B_47NPJ_20210531_1_L2A",
+            "S2B_47NPH_20210531_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.491896
+        },
+        {
+          "ids": [
+            "S2B_47NPJ_20210630_0_L2A",
+            "S2B_47NPH_20210630_1_L2A",
+            "S2B_47NPJ_20210630_1_L2A",
+            "S2B_47NPH_20210630_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.871456
+        }
+      ],
+      "source": "217eb52f0f1607264f6256240bf87f453b70ab0c3069e10623c7ad0f4e7ba70a",
+      "ids": [
+        "S2B_47NPJ_20210630_0_L2A",
+        "S2B_47NPH_20210630_1_L2A"
+      ],
+      "digest": "efe55e2a976696a525a5288ce4db1b66accdd3b984193f8c254d9b6b3e2f7076",
+      "prediction": {
+        "valid": 217864,
+        "ndwi": 108124,
+        "mndwi": 107508,
+        "scl": 109228,
+        "union": 108582,
+        "different": 1532,
+        "flag": false,
+        "ndwi_errors": 2308,
+        "mndwi_errors": 1974,
+        "closer": "MNDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W17-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_47NPH_20210918_0_L2A",
+            "S2B_47NPH_20210918_1_L2A",
+            "S2B_47NPJ_20210918_1_L2A",
+            "S2B_47NPJ_20210918_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.679544
+        },
+        {
+          "ids": [
+            "S2B_47NPH_20210720_0_L2A",
+            "S2B_47NPH_20210720_1_L2A",
+            "S2B_47NPJ_20210720_1_L2A",
+            "S2B_47NPJ_20210720_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.484536
+        },
+        {
+          "ids": [
+            "S2B_47NPJ_20210809_0_L2A",
+            "S2B_47NPJ_20210809_1_L2A",
+            "S2B_47NPH_20210809_1_L2A",
+            "S2B_47NPH_20210809_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.936144
+        }
+      ],
+      "source": "92c246558aa81fc9a31012ddd8b64979ba8eeeca3225242950ad8d5d75c7446c",
+      "ids": [
+        "S2B_47NPJ_20210809_0_L2A",
+        "S2B_47NPH_20210809_1_L2A"
+      ],
+      "digest": "394b345b2e8aebc21069ee33017f75a0b7040814cacca8dcbcfc3f1a248d8373",
+      "prediction": {
+        "valid": 234036,
+        "ndwi": 104420,
+        "mndwi": 103523,
+        "scl": 104009,
+        "union": 104907,
+        "different": 1871,
+        "flag": false,
+        "ndwi_errors": 3179,
+        "mndwi_errors": 2482,
+        "closer": "MNDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W17-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_47NPH_20211107_0_L2A",
+            "S2B_47NPJ_20211107_1_L2A",
+            "S2B_47NPH_20211107_1_L2A",
+            "S2B_47NPJ_20211107_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.869128
+        }
+      ],
+      "source": "7d2db3da907cb8b0d44d0ebbfa9d352ca9c61c90f6081e31fbfbca5d9c284f71",
+      "ids": [
+        "S2B_47NPH_20211107_0_L2A"
+      ],
+      "digest": "3bc631b6cc8f92342e605a5db9c08acc5f230143260a6eb8b14a13d3fde86650",
+      "prediction": {
+        "valid": 217282,
+        "ndwi": 103723,
+        "mndwi": 103229,
+        "scl": 104400,
+        "union": 104173,
+        "different": 1394,
+        "flag": false,
+        "ndwi_errors": 1887,
+        "mndwi_errors": 1611,
+        "closer": "MNDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W18-Q1": {
+      "window": [
+        "2021-01-01",
+        "2021-03-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_56HLG_20210124_1_L2A",
+            "S2A_56HKG_20210124_1_L2A",
+            "S2A_56HLG_20210124_0_L2A",
+            "S2A_56HKG_20210124_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.994556
+        }
+      ],
+      "source": "29a864853317f856bcda79459c62611ef5875b1624270b38c626e101d80ac79b",
+      "ids": [
+        "S2A_56HLG_20210124_1_L2A",
+        "S2A_56HKG_20210124_1_L2A"
+      ],
+      "digest": "a17d26df6d7390c5ee27db20efbae80f6492fdaa9e5d4372af1a5a3151e9c924",
+      "prediction": {
+        "valid": 248639,
+        "ndwi": 135934,
+        "mndwi": 134964,
+        "scl": 138547,
+        "union": 138705,
+        "different": 6512,
+        "flag": false,
+        "ndwi_errors": 5271,
+        "mndwi_errors": 6665,
+        "closer": "NDWI",
+        "larger": "NDWI"
+      }
+    },
+    "W18-Q2": {
+      "window": [
+        "2021-04-01",
+        "2021-06-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_56HLG_20210519_1_L2A",
+            "S2B_56HKG_20210519_1_L2A",
+            "S2B_56HLG_20210519_0_L2A",
+            "S2B_56HKG_20210519_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.995628
+        }
+      ],
+      "source": "0046fc410da1096f22c5999e9917e625fea4d816067be88c241dc8e62e298c57",
+      "ids": [
+        "S2B_56HLG_20210519_1_L2A",
+        "S2B_56HKG_20210519_1_L2A"
+      ],
+      "digest": "1a1353d563bf241d33a32a03e8a129f97acdbce946ff98afd052007769e1d46e",
+      "prediction": {
+        "valid": 248907,
+        "ndwi": 134569,
+        "mndwi": 138558,
+        "scl": 138800,
+        "union": 138808,
+        "different": 4489,
+        "flag": false,
+        "ndwi_errors": 5221,
+        "mndwi_errors": 3262,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W18-Q3": {
+      "window": [
+        "2021-07-01",
+        "2021-09-30"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2A_56HLG_20210911_1_L2A",
+            "S2A_56HKG_20210911_1_L2A",
+            "S2A_56HLG_20210911_0_L2A",
+            "S2A_56HKG_20210911_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.99864
+        }
+      ],
+      "source": "9af5c830d10282dced8eda78f444f29405d470884b624bee9384c73cc9be32f4",
+      "ids": [
+        "S2A_56HLG_20210911_1_L2A",
+        "S2A_56HKG_20210911_1_L2A"
+      ],
+      "digest": "3371f95fe292e930a190e3a7030a4fcafa847a35c6a6d12de38828c3327c9ae6",
+      "prediction": {
+        "valid": 249660,
+        "ndwi": 137051,
+        "mndwi": 139073,
+        "scl": 139795,
+        "union": 139509,
+        "different": 2894,
+        "flag": false,
+        "ndwi_errors": 3922,
+        "mndwi_errors": 3248,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    },
+    "W18-Q4": {
+      "window": [
+        "2021-10-01",
+        "2021-12-31"
+      ],
+      "passes": [
+        {
+          "ids": [
+            "S2B_56HLG_20211215_3_L2A",
+            "S2B_56HKG_20211215_1_L2A",
+            "S2B_56HLG_20211215_1_L2A",
+            "S2B_56HKG_20211215_0_L2A"
+          ],
+          "coverage": 1.0,
+          "kept": 0.99322
+        }
+      ],
+      "source": "a33cb78819161d2118c12ff6d8c86de9075170221372289aeb18ee01907d4dc8",
+      "ids": [
+        "S2B_56HLG_20211215_3_L2A",
+        "S2B_56HKG_20211215_1_L2A"
+      ],
+      "digest": "cc96d139c2d03918d5207ce480d8980415925208d764c32685462bfa3385f60d",
+      "prediction": {
+        "valid": 248305,
+        "ndwi": 134898,
+        "mndwi": 137880,
+        "scl": 138418,
+        "union": 138218,
+        "different": 3658,
+        "flag": false,
+        "ndwi_errors": 5536,
+        "mndwi_errors": 3534,
+        "closer": "MNDWI",
+        "larger": "MNDWI"
+      }
+    }
+  }
+}
