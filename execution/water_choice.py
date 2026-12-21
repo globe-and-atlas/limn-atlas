@@ -34,9 +34,9 @@ ROSTER = seasons.roster(SITES)
 N, M = 'NDWI', 'MNDWI'
 
 
-def plan():
-    return hashlib.sha256((OUT/'protocol.md').read_bytes() +
-                          json.dumps([ROSTER,WINDOWS]).encode()).hexdigest()
+def plan(out=OUT, roster=ROSTER):
+    return hashlib.sha256((out/'protocol.md').read_bytes() +
+                          json.dumps([roster,WINDOWS]).encode()).hexdigest()
 
 
 def predict(n, m, scl):
@@ -51,27 +51,27 @@ def predict(n, m, scl):
                 closer=favor(md,nd), larger=favor(n.sum(),m.sum()))
 
 
-def fetch(cache, labels=False):
+def fetch(cache, labels=False, *, out=OUT, data=DATA, roster=ROSTER):
     cache.mkdir(exist_ok=True,parents=True)
     w.transfer.configure_remote()
-    lock = plan()
+    lock = plan(out,roster)
     with ThreadPoolExecutor(4 if labels else 10) as pool:
         if labels:
-            verify()
-            jobs = [pool.submit(seasons.reference,(k,s,cache,lock)) for k,s in ROSTER.items()]
+            verify(out,data,roster)
+            jobs = [pool.submit(seasons.reference,(k,s,cache,lock)) for k,s in roster.items()]
         else:
             jobs = [pool.submit(w.fetch,(k,s,q,cache),plan=lock,windows=WINDOWS)
-                    for q in WINDOWS for k,s in ROSTER.items()]
+                    for q in WINDOWS for k,s in roster.items()]
         if not all([j.result() for j in jobs]):
             raise RuntimeError('Resume in same cache')
 
 
-def freeze(cache):
-    if (OUT/'predictions.json').exists():
+def freeze(cache, *, out=OUT, data=DATA, roster=ROSTER):
+    if (out/'predictions.json').exists():
         raise FileExistsError('Predictions sealed')
-    DATA.mkdir(exist_ok=True,parents=True)
-    inv = dict(plan=plan(),sites=ROSTER,scenes={})
-    for k in ROSTER:
+    data.mkdir(exist_ok=True,parents=True)
+    inv = dict(plan=plan(out,roster),sites=roster,scenes={})
+    for k in roster:
         for q,window in WINDOWS.items():
             name = k+'-'+q
             path = cache/(name+'.npz')
@@ -90,16 +90,16 @@ def freeze(cache):
                 valid = np.isin(scl,w.ref.KEEP_SCL)
                 for a in w.ref.ASSETS:
                     valid &= z[a]>0
-                dest = DATA/(name+'.npz')
+                dest = data/(name+'.npz')
                 np.savez_compressed(dest,valid=valid,scl=scl[valid]==6,
                                     **{a:w.prior.pack(z[a][valid]) for a in ('B03','B08','B11')})
                 item['digest'] = w.sha(dest)
-                item['prediction'] = inspect(name,item)[-1]
-    w.prior.write_json(OUT/'predictions.json',inv)
+                item['prediction'] = inspect(name,item,data)[-1]
+    w.prior.write_json(out/'predictions.json',inv)
 
 
-def inspect(name,item):
-    path = DATA/(name+'.npz')
+def inspect(name,item,data=DATA):
+    path = data/(name+'.npz')
     if w.sha(path)!=item['digest']:
         raise ValueError(name)
     with np.load(path) as z:
@@ -109,15 +109,15 @@ def inspect(name,item):
         return valid,n,m,predict(n,m,z['scl'])
 
 
-def verify():
-    inv = w.prior.read_json(OUT/'predictions.json')
-    if inv['plan']!=plan() or inv['sites']!=ROSTER or set(inv['scenes'])!={k+'-'+q for k in ROSTER for q in WINDOWS}:
+def verify(out=OUT,data=DATA,roster=ROSTER):
+    inv = w.prior.read_json(out/'predictions.json')
+    if inv['plan']!=plan(out,roster) or inv['sites']!=roster or set(inv['scenes'])!={k+'-'+q for k in roster for q in WINDOWS}:
         raise ValueError('Changed plan')
     for name,item in inv['scenes'].items():
         if item['window']!=list(WINDOWS[name.split('-')[1]]):
             raise ValueError(name)
         w.rivals.check_passes(name,item)
-        if 'reason' not in item and inspect(name,item)[-1]!=item['prediction']:
+        if 'reason' not in item and inspect(name,item,data)[-1]!=item['prediction']:
             raise ValueError(name)
     return inv
 
