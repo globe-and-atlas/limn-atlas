@@ -1,0 +1,803 @@
+{
+  "W01-Q1": {
+    "land": 139083,
+    "disputed": 2456,
+    "edges": 5549,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.8829260225908271
+  },
+  "W01-Q2": {
+    "land": 140034,
+    "disputed": 2146,
+    "edges": 4645,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.7662424839681792
+  },
+  "W01-Q3": {
+    "land": 119438,
+    "disputed": 1664,
+    "edges": 3149,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.6591285855422897
+  },
+  "W01-Q4": {
+    "land": 139694,
+    "disputed": 2031,
+    "edges": 5847,
+    "disagreement": false,
+    "boundary": true,
+    "warning": false,
+    "risk": 0.7269460391999656
+  },
+  "W02-Q1": {
+    "land": 5132,
+    "disputed": 2472,
+    "edges": 1771,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 8.627240841777086
+  },
+  "W02-Q2": {
+    "land": 7801,
+    "disputed": 2159,
+    "edges": 2448,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 7.84514805794129
+  },
+  "W02-Q3": {
+    "land": 6125,
+    "disputed": 2159,
+    "edges": 1360,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 5.551020408163265
+  },
+  "W02-Q4": {
+    "land": 8780,
+    "disputed": 2480,
+    "edges": 2890,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 8.22892938496583
+  },
+  "W03-Q1": {
+    "land": 66734,
+    "disputed": 567,
+    "edges": 2213,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.4248209308598316
+  },
+  "W03-Q2": {
+    "land": 66646,
+    "disputed": 706,
+    "edges": 2077,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.5296641959007292
+  },
+  "W03-Q3": {
+    "land": 66762,
+    "disputed": 708,
+    "edges": 2035,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.5302417542913633
+  },
+  "W03-Q4": {
+    "land": 51964,
+    "disputed": 362,
+    "edges": 1405,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.34831806635362944
+  },
+  "W04-Q1": {
+    "land": 12929,
+    "disputed": 1022,
+    "edges": 1828,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 3.5346894578080286
+  },
+  "W04-Q2": {
+    "land": 12945,
+    "disputed": 726,
+    "edges": 1291,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 2.4932406334492083
+  },
+  "W04-Q3": {
+    "land": 12297,
+    "disputed": 1008,
+    "edges": 1551,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 3.153208099536472
+  },
+  "W04-Q4": {
+    "land": 8904,
+    "disputed": 566,
+    "edges": 834,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 2.341644204851752
+  },
+  "W05-Q1": {
+    "land": 81796,
+    "disputed": 2570,
+    "edges": 3453,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 1.055369455719106
+  },
+  "W05-Q2": {
+    "land": 82649,
+    "disputed": 2781,
+    "edges": 4580,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 1.385376713571852
+  },
+  "W05-Q3": {
+    "land": 82776,
+    "disputed": 2813,
+    "edges": 4737,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 1.4306683096549724
+  },
+  "W05-Q4": {
+    "land": 81693,
+    "disputed": 1925,
+    "edges": 3753,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 1.148507216040542
+  },
+  "W06-Q1": {
+    "land": 34567,
+    "disputed": 807,
+    "edges": 1555,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 1.1246275349321608
+  },
+  "W06-Q2": {
+    "land": 35133,
+    "disputed": 782,
+    "edges": 1745,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 1.1129137847607662
+  },
+  "W06-Q3": {
+    "land": 34987,
+    "disputed": 831,
+    "edges": 1618,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 1.1561437105210506
+  },
+  "W06-Q4": {
+    "land": 34468,
+    "disputed": 999,
+    "edges": 1646,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 1.1938609724962284
+  },
+  "W07-Q1": {
+    "land": 44126,
+    "disputed": 6205,
+    "edges": 8215,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 4.654285455287132
+  },
+  "W07-Q2": {
+    "land": 42647,
+    "disputed": 2704,
+    "edges": 3357,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 1.9678992660679533
+  },
+  "W07-Q3": {
+    "land": 43946,
+    "disputed": 3977,
+    "edges": 7796,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 4.434988394848223
+  },
+  "W07-Q4": {
+    "land": 41395,
+    "disputed": 6558,
+    "edges": 8013,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 4.839352578813866
+  },
+  "W08-Q1": {
+    "land": 27088,
+    "disputed": 1511,
+    "edges": 1669,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 1.5403499704666272
+  },
+  "W08-Q2": {
+    "land": 28271,
+    "disputed": 2277,
+    "edges": 1841,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 1.6279933500760497
+  },
+  "W08-Q3": {
+    "land": 27025,
+    "disputed": 1048,
+    "edges": 1546,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 1.4301572617946345
+  },
+  "W08-Q4": {
+    "land": 26632,
+    "disputed": 1551,
+    "edges": 1380,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 1.2954340642835687
+  },
+  "W09-Q1": {
+    "land": 87834,
+    "disputed": 7465,
+    "edges": 3690,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 1.0502766582416831
+  },
+  "W09-Q2": {
+    "land": 71635,
+    "disputed": 2483,
+    "edges": 2175,
+    "disagreement": true,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.7590563272143506
+  },
+  "W09-Q3": {
+    "land": 51313,
+    "disputed": 2144,
+    "edges": 3219,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 1.5683160212811569
+  },
+  "W09-Q4": {
+    "land": 89863,
+    "disputed": 8062,
+    "edges": 2634,
+    "disagreement": true,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.732782123899714
+  },
+  "W10-Q1": {
+    "land": 829,
+    "disputed": 503,
+    "edges": 440,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 13.268998793727382
+  },
+  "W10-Q2": {
+    "land": 822,
+    "disputed": 608,
+    "edges": 452,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 13.746958637469586
+  },
+  "W10-Q3": {
+    "land": 13,
+    "disputed": 500,
+    "edges": 26,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 50.0
+  },
+  "W10-Q4": {
+    "land": 291,
+    "disputed": 485,
+    "edges": 288,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 24.742268041237114
+  },
+  "W11-Q1": {
+    "land": 110402,
+    "disputed": 320,
+    "edges": 7282,
+    "disagreement": false,
+    "boundary": true,
+    "warning": false,
+    "risk": 0.1449249107806018
+  },
+  "W12-Q1": {
+    "land": 87044,
+    "disputed": 1476,
+    "edges": 4598,
+    "disagreement": false,
+    "boundary": true,
+    "warning": false,
+    "risk": 0.8478470658517532
+  },
+  "W12-Q2": {
+    "land": 87512,
+    "disputed": 1842,
+    "edges": 5285,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 1.052427095712588
+  },
+  "W12-Q3": {
+    "land": 88265,
+    "disputed": 3466,
+    "edges": 5682,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 1.6093581827451424
+  },
+  "W12-Q4": {
+    "land": 86752,
+    "disputed": 1433,
+    "edges": 4157,
+    "disagreement": false,
+    "boundary": true,
+    "warning": false,
+    "risk": 0.8259175580966434
+  },
+  "W13-Q1": {
+    "land": 178373,
+    "disputed": 1597,
+    "edges": 3765,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.4476574369439321
+  },
+  "W13-Q2": {
+    "land": 177633,
+    "disputed": 1331,
+    "edges": 3041,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.37464885466101455
+  },
+  "W13-Q3": {
+    "land": 178262,
+    "disputed": 1472,
+    "edges": 2927,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.41049129932346773
+  },
+  "W13-Q4": {
+    "land": 178120,
+    "disputed": 1729,
+    "edges": 3615,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.4853469571075679
+  },
+  "W14-Q1": {
+    "land": 131640,
+    "disputed": 4146,
+    "edges": 11506,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 1.5747493163172288
+  },
+  "W14-Q2": {
+    "land": 124651,
+    "disputed": 3758,
+    "edges": 7506,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 1.5054030854144773
+  },
+  "W14-Q3": {
+    "land": 131506,
+    "disputed": 2031,
+    "edges": 9425,
+    "disagreement": false,
+    "boundary": true,
+    "warning": false,
+    "risk": 0.7722081121773912
+  },
+  "W14-Q4": {
+    "land": 134117,
+    "disputed": 4390,
+    "edges": 11427,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 1.6366307030428655
+  },
+  "W15-Q1": {
+    "land": 200143,
+    "disputed": 868,
+    "edges": 1480,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.18486781950905104
+  },
+  "W15-Q3": {
+    "land": 167066,
+    "disputed": 331,
+    "edges": 888,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.09906264590042259
+  },
+  "W15-Q4": {
+    "land": 186178,
+    "disputed": 2377,
+    "edges": 1379,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.18517225450912567
+  },
+  "W16-Q1": {
+    "land": 116472,
+    "disputed": 732,
+    "edges": 1866,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.31423861528951164
+  },
+  "W16-Q2": {
+    "land": 113378,
+    "disputed": 908,
+    "edges": 1419,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.3128913898639948
+  },
+  "W16-Q3": {
+    "land": 116212,
+    "disputed": 888,
+    "edges": 2250,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.3820603724228135
+  },
+  "W16-Q4": {
+    "land": 117061,
+    "disputed": 541,
+    "edges": 1839,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.23107610562014677
+  },
+  "W17-Q1": {
+    "land": 25039,
+    "disputed": 3530,
+    "edges": 3269,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 3.263908303047246
+  },
+  "W17-Q2": {
+    "land": 20010,
+    "disputed": 3522,
+    "edges": 2145,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 2.679910044977511
+  },
+  "W17-Q3": {
+    "land": 24500,
+    "disputed": 3060,
+    "edges": 3237,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 3.303061224489796
+  },
+  "W17-Q4": {
+    "land": 32114,
+    "disputed": 2842,
+    "edges": 5124,
+    "disagreement": true,
+    "boundary": true,
+    "warning": true,
+    "risk": 3.988914492121816
+  },
+  "W18-Q1": {
+    "land": 95948,
+    "disputed": 907,
+    "edges": 1716,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.44711718847709175
+  },
+  "W18-Q2": {
+    "land": 94545,
+    "disputed": 748,
+    "edges": 1471,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.3889682161933471
+  },
+  "W18-Q3": {
+    "land": 95662,
+    "disputed": 815,
+    "edges": 1633,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.425978967615145
+  },
+  "W18-Q4": {
+    "land": 95744,
+    "disputed": 1083,
+    "edges": 1817,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.47444226270053474
+  },
+  "W19-Q1": {
+    "land": 124139,
+    "disputed": 232,
+    "edges": 893,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.09344363979087958
+  },
+  "W19-Q2": {
+    "land": 125392,
+    "disputed": 5678,
+    "edges": 433,
+    "disagreement": true,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.08632927140487431
+  },
+  "W19-Q3": {
+    "land": 126326,
+    "disputed": 270,
+    "edges": 781,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.10686636163576778
+  },
+  "W19-Q4": {
+    "land": 120326,
+    "disputed": 421,
+    "edges": 361,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.07500457091567907
+  },
+  "W20-Q1": {
+    "land": 175098,
+    "disputed": 28,
+    "edges": 3176,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.007995522507395858
+  },
+  "W20-Q2": {
+    "land": 174487,
+    "disputed": 22,
+    "edges": 852,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.006304194581831311
+  },
+  "W20-Q3": {
+    "land": 173875,
+    "disputed": 16,
+    "edges": 284,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.004601006470165349
+  },
+  "W20-Q4": {
+    "land": 153861,
+    "disputed": 13,
+    "edges": 184,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.00422459232684046
+  },
+  "W21-Q1": {
+    "land": 200460,
+    "disputed": 660,
+    "edges": 1076,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.13419135987229372
+  },
+  "W21-Q2": {
+    "land": 199278,
+    "disputed": 6306,
+    "edges": 1352,
+    "disagreement": true,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.1696123004044601
+  },
+  "W21-Q3": {
+    "land": 193290,
+    "disputed": 5879,
+    "edges": 1879,
+    "disagreement": true,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.24302860986083089
+  },
+  "W21-Q4": {
+    "land": 202483,
+    "disputed": 364,
+    "edges": 344,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.04247270141197039
+  },
+  "W22-Q2": {
+    "land": 72694,
+    "disputed": 1651,
+    "edges": 1402,
+    "disagreement": true,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.4821580873249512
+  },
+  "W22-Q4": {
+    "land": 72052,
+    "disputed": 1457,
+    "edges": 1671,
+    "disagreement": true,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.5797895964025981
+  },
+  "W23-Q2": {
+    "land": 124500,
+    "disputed": 211,
+    "edges": 774,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.08473895582329317
+  },
+  "W23-Q3": {
+    "land": 140920,
+    "disputed": 641,
+    "edges": 1548,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.22743400510928186
+  },
+  "W23-Q4": {
+    "land": 148296,
+    "disputed": 828,
+    "edges": 1349,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.22741678804553056
+  },
+  "W24-Q1": {
+    "land": 144108,
+    "disputed": 285,
+    "edges": 1014,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.09888417020567908
+  },
+  "W24-Q2": {
+    "land": 131823,
+    "disputed": 377,
+    "edges": 2094,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.14299477329449337
+  },
+  "W24-Q3": {
+    "land": 105332,
+    "disputed": 536,
+    "edges": 2058,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.2544336004253218
+  },
+  "W24-Q4": {
+    "land": 143470,
+    "disputed": 437,
+    "edges": 1562,
+    "disagreement": false,
+    "boundary": false,
+    "warning": false,
+    "risk": 0.1522966473827281
+  }
+}
