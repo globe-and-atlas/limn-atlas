@@ -1,3 +1,17 @@
+# Matched water · 2026-12-21
+Use execution/water_date.py per reference_map_scoring.md. Scratch .tmp/disposable/water-date/. Local only.
+- [x] Lock new sites before search.
+- [x] Seal forecasts before water reference retrieval.
+- [x] Verify acquisition time differences.
+- [x] Score unconditional removal.
+- [x] Compare the frozen warning rule.
+- [x] Test boundary sensitivity.
+- [x] Review image alignment.
+- [x] Verify offline replay.
+- [x] Run tests.
+- [x] Obtain independent review.
+- [x] Clear scratch copies.
+
 # Predict SCL failures · 2026-12-21
 Use execution/water_warning.py per reference_map_scoring.md. Local only. Scratch .tmp/disposable/water-warning/.
 - [x] Separate development sites.

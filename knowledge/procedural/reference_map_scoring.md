@@ -98,3 +98,7 @@ Run python3 -B execution/score_water_scl.py --out .tmp/disposable/scl-replay and
 ## 2026-12-21 Water warning study
 
 Replay score_water_warning.py, render_water_warning.py and water_warning_sensitivity.py as listed in docs/evidence/water-warning/README.md. Preserve separation of the post hoc unconditional control. Legacy Earth Search JP2 paths are read anonymously at the exact public object key with Rasterio JP2OpenJPEG. For diagnostic comparisons use the continuous score specific to each rule for AUROC.
+
+## 2026-12-21 Same-day DEA reference
+
+Use the commands in docs/evidence/water-date/README.md. Keep acquisition separate from scoring. DEA STAC timestamps are UTC, so Australian morning overpasses can straddle midnight UTC. Use exact timestamps and check local date. Score only 128 (clear wet) and 0 (clear dry), leaving 1 as no data. Catalog intersection alone did not guarantee scene coverage. Nine frames returned only no data. Keep coverage and exclusion logs. No replacement after reference access.

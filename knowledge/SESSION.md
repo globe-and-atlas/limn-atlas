@@ -1,5 +1,13 @@
 # Session Log
 
+## 2026-12-21 — Matched water
+Agent: OpenAI Codex
+Goal: compare SCL and both corrections with Landsat DEA water within one hour.
+Status: Local only. Protocol fcd8c97 and predictions 74bf37f. 30 eligible pairs at 19 sites. Neither correction cleared the criteria. Independent raw-grid check matched. 174 tests passed, three replay files identical. Previews reviewed, scratch duplicates removed.
+Handoff: docs/evidence/water-date/README.md and evidence/originals-water-date-20261221/ (123 MiB, private). Only two warnings scored. Site-weighted pass gain for unconditional removal was zero with the 40 m buffer.
+S.D.G.: Helps mapmakers avoid discarding water that a second satellite also detected.
+Feynman gap: Did the lost pixels represent actual water at Derwent and St Georges Basin? A separate optical classifier cannot settle that.
+
 ## 2026-12-21 — Predict SCL failures
 Agent: OpenAI Codex
 Goal: predict when the supplied SCL water mask fails on fresh sites.
@@ -655,3 +663,7 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-21 14:20 — commit: Freeze SCL warning rules and twenty-four new sites before imagery retrieval | docs/evidence/water-warning/protocol.md,execution/water_warning.py
 - 2026-12-21 14:24 — commit: Lock warning evaluation and support exact legacy Sentinel JP2 paths | .gitattributes,docs/evidence/water-warning/development.csv,execution/cctti_ranges.py,execution/score_water_warning.py,execution/water_warning_development.py
 - 2026-12-21 14:28 — commit: Seal SCL failure warnings and imagery before reference collection | docs/evidence/water-warning/predictions.json,docs/evidence/water-warning/warnings.json,evidence/water-warning/W01-Q1.npz,evidence/water-warning/W01-Q2.npz,evidence/water-warning/W01-Q3.npz
+- 2026-12-21 14:32 — commit: Report held-out SCL warning performance and separate post hoc correction control | docs/evidence/README.md,docs/evidence/water-warning/README.md,docs/evidence/water-warning/references.json,docs/evidence/water-warning/scores.csv,docs/evidence/water-warning/sensitivity.json
+- 2026-12-21 18:56 — commit: Freeze 24 Australian locations and one-hour Landsat comparison before retrieval | docs/evidence/water-date/protocol.md,execution/water_date.py
+- 2026-12-21 18:58 — commit: Lock paired scores and shoreline sensitivity before acquiring Landsat masks | .gitattributes,execution/score_water_date.py,tests/test_water_date.py
+- 2026-12-21 18:59 — commit: Seal 47 paired Sentinel decisions before Landsat classification retrieval | docs/evidence/water-date/predictions.json,evidence/water-date/W01-H1.npz,evidence/water-date/W01-H2.npz,evidence/water-date/W02-H1.npz,evidence/water-date/W02-H2.npz

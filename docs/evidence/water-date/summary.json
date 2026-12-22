@@ -1,0 +1,430 @@
+{
+  "sites": [
+    "Shark Bay",
+    "Swan estuary",
+    "Princess Royal Harbour",
+    "Coffin Bay",
+    "Port Adelaide",
+    "Western Port",
+    "Gippsland Lakes",
+    "Derwent estuary",
+    "St Georges Basin",
+    "Moreton Bay",
+    "Darwin Harbour",
+    "Lake Dumbleyung",
+    "Lake Bonney",
+    "Lake Victoria",
+    "Lake Hume",
+    "Lake Jindabyne",
+    "Lake Keepit",
+    "Lake Wivenhoe",
+    "Lake Tinaroo"
+  ],
+  "scenes": 30,
+  "excluded": {
+    "W04-H2": {
+      "coverage": 0.089928,
+      "water": 21757,
+      "land": 432
+    },
+    "W05-H2": {
+      "coverage": 0.319952,
+      "water": 64872,
+      "land": 10188
+    },
+    "W06-H2": {
+      "coverage": 0.0,
+      "water": 0,
+      "land": 0
+    },
+    "W08-H1": {
+      "coverage": 0.0,
+      "water": 0,
+      "land": 0
+    },
+    "W09-H2": {
+      "coverage": 0.0,
+      "water": 0,
+      "land": 0
+    },
+    "W10-H1": {
+      "coverage": 0.0,
+      "water": 0,
+      "land": 0
+    },
+    "W10-H2": {
+      "coverage": 0.0592,
+      "water": 3680,
+      "land": 10011
+    },
+    "W13-H1": {
+      "coverage": 0.044568,
+      "water": 9905,
+      "land": 348
+    },
+    "W13-H2": {
+      "coverage": 0.296436,
+      "water": 57651,
+      "land": 10404
+    },
+    "W14-H1": {
+      "coverage": 0.0,
+      "water": 0,
+      "land": 0
+    },
+    "W14-H2": {
+      "coverage": 0.0,
+      "water": 0,
+      "land": 0
+    },
+    "W16-H1": {
+      "coverage": 0.0,
+      "water": 0,
+      "land": 0
+    },
+    "W17-H1": {
+      "coverage": 0.0,
+      "water": 0,
+      "land": 0
+    },
+    "W19-H1": {
+      "coverage": 0.343468,
+      "water": 30632,
+      "land": 51288
+    },
+    "W19-H2": "No qualifying pair",
+    "W21-H1": {
+      "coverage": 0.0,
+      "water": 0,
+      "land": 0
+    },
+    "W21-H2": {
+      "coverage": 0.387988,
+      "water": 43301,
+      "land": 50292
+    },
+    "W24-H1": {
+      "coverage": 0.321888,
+      "water": 12660,
+      "land": 63035
+    }
+  },
+  "gap_minutes": [
+    9.874528583333333,
+    17.25385519166667,
+    23.465962633333334
+  ],
+  "full": {
+    "methods": {
+      "scl": {
+        "passes": 15,
+        "means": {
+          "passed": 0.5263157894736842,
+          "balanced": 0.9864183375910602,
+          "recall": 0.9896980510339122,
+          "fpr": 0.016861375851791524
+        },
+        "wet_removed": 0,
+        "dry_removed": 0
+      },
+      "conditional": {
+        "passes": 15,
+        "means": {
+          "passed": 0.5263157894736842,
+          "balanced": 0.9874531878900956,
+          "recall": 0.9892033086804607,
+          "fpr": 0.014296932900269331
+        },
+        "wet_removed": 1531,
+        "dry_removed": 6674
+      },
+      "always": {
+        "passes": 26,
+        "means": {
+          "passed": 0.8421052631578947,
+          "balanced": 0.9840582563883841,
+          "recall": 0.976012043087049,
+          "fpr": 0.007895530310280535
+        },
+        "wet_removed": 25843,
+        "dry_removed": 31242
+      }
+    },
+    "contrasts": {
+      "always_vs_scl": {
+        "change": {
+          "passed": 0.3157894736842105,
+          "balanced": -0.0023600812026760972,
+          "recall": -0.013686007946863196,
+          "fpr": -0.008965845541510992
+        },
+        "intervals": {
+          "passed": [
+            0.13157894736842105,
+            0.5263157894736842
+          ],
+          "balanced": [
+            -0.010276471027106635,
+            0.0035342268484501167
+          ],
+          "recall": [
+            -0.030055359793028844,
+            -0.002686112087240338
+          ],
+          "fpr": [
+            -0.012853247247171188,
+            -0.00565163595897779
+          ]
+        },
+        "worst_omission": 0.2777777777777778,
+        "saved": [
+          "W02-H1",
+          "W02-H2",
+          "W06-H1",
+          "W07-H1",
+          "W07-H2",
+          "W11-H1",
+          "W12-H1",
+          "W12-H2",
+          "W15-H1",
+          "W23-H1",
+          "W23-H2"
+        ],
+        "lost": [],
+        "supported": false
+      },
+      "conditional_vs_scl": {
+        "change": {
+          "passed": 0.0,
+          "balanced": 0.001034850299035372,
+          "recall": -0.0004947423534514419,
+          "fpr": -0.002564442951522191
+        },
+        "intervals": {
+          "passed": [
+            0.0,
+            0.0
+          ],
+          "balanced": [
+            0.0,
+            0.0027180297224591587
+          ],
+          "recall": [
+            -0.0013694146095956795,
+            0.0
+          ],
+          "fpr": [
+            -0.0068054740545140085,
+            0.0
+          ]
+        },
+        "worst_omission": 0.0,
+        "saved": [],
+        "lost": [],
+        "supported": false
+      },
+      "always_vs_conditional": {
+        "change": {
+          "passed": 0.3157894736842105,
+          "balanced": -0.003394931501711469,
+          "recall": -0.013191265593411754,
+          "fpr": -0.0064014025899888
+        },
+        "intervals": {
+          "passed": [
+            0.13157894736842105,
+            0.5263157894736842
+          ],
+          "balanced": [
+            -0.011146543277554124,
+            0.0021149299703755813
+          ],
+          "recall": [
+            -0.029684140428417966,
+            -0.0021361039905397764
+          ],
+          "fpr": [
+            -0.008893906100754122,
+            -0.004102143777056185
+          ]
+        },
+        "worst_omission": 0.2777777777777778,
+        "saved": [
+          "W02-H1",
+          "W02-H2",
+          "W06-H1",
+          "W07-H1",
+          "W07-H2",
+          "W11-H1",
+          "W12-H1",
+          "W12-H2",
+          "W15-H1",
+          "W23-H1",
+          "W23-H2"
+        ],
+        "lost": [],
+        "supported": false
+      }
+    },
+    "warning": {
+      "hits": 2,
+      "false": 0,
+      "missed": 13
+    }
+  },
+  "interior": {
+    "methods": {
+      "scl": {
+        "passes": 26,
+        "means": {
+          "passed": 0.868421052631579,
+          "balanced": 0.9961043217949903,
+          "recall": 0.999079920751386,
+          "fpr": 0.006871277161405682
+        },
+        "wet_removed": 0,
+        "dry_removed": 0
+      },
+      "conditional": {
+        "passes": 27,
+        "means": {
+          "passed": 0.8947368421052632,
+          "balanced": 0.9967643844386066,
+          "recall": 0.9989705101498229,
+          "fpr": 0.005441741272610126
+        },
+        "wet_removed": 281,
+        "dry_removed": 3365
+      },
+      "always": {
+        "passes": 27,
+        "means": {
+          "passed": 0.868421052631579,
+          "balanced": 0.9926556391882722,
+          "recall": 0.9889117885435184,
+          "fpr": 0.0036005101669742776
+        },
+        "wet_removed": 16951,
+        "dry_removed": 11035
+      }
+    },
+    "contrasts": {
+      "always_vs_scl": {
+        "change": {
+          "passed": 0.0,
+          "balanced": -0.0034486826067180046,
+          "recall": -0.010168132207867381,
+          "fpr": -0.0032707669944314023
+        },
+        "intervals": {
+          "passed": [
+            -0.13157894736842105,
+            0.10526315789473684
+          ],
+          "balanced": [
+            -0.011031801286344038,
+            0.0019501908430928573
+          ],
+          "recall": [
+            -0.025516725186878114,
+            -0.0002548335897662815
+          ],
+          "fpr": [
+            -0.0060939369507404155,
+            -0.0011412829007256145
+          ]
+        },
+        "worst_omission": -0.027777777777777776,
+        "saved": [
+          "W11-H2",
+          "W15-H1"
+        ],
+        "lost": [
+          "W08-H2"
+        ],
+        "supported": false
+      },
+      "conditional_vs_scl": {
+        "change": {
+          "passed": 0.02631578947368421,
+          "balanced": 0.0006600626436161889,
+          "recall": -0.00010941060156317923,
+          "fpr": -0.0014295358887955552
+        },
+        "intervals": {
+          "passed": [
+            0.0,
+            0.07894736842105263
+          ],
+          "balanced": [
+            0.0,
+            0.0018467846908360131
+          ],
+          "recall": [
+            -0.00031232452069599636,
+            0.0
+          ],
+          "fpr": [
+            -0.004005893902368024,
+            0.0
+          ]
+        },
+        "worst_omission": 0.0,
+        "saved": [
+          "W11-H2"
+        ],
+        "lost": [],
+        "supported": false
+      },
+      "always_vs_conditional": {
+        "change": {
+          "passed": -0.02631578947368421,
+          "balanced": -0.004108745250334193,
+          "recall": -0.010058721606304201,
+          "fpr": -0.0018412311056358467
+        },
+        "intervals": {
+          "passed": [
+            -0.15789473684210525,
+            0.07894736842105263
+          ],
+          "balanced": [
+            -0.011531712456369112,
+            0.001007581941385833
+          ],
+          "recall": [
+            -0.025461457998193972,
+            -0.00010456396801368548
+          ],
+          "fpr": [
+            -0.0035260262690624718,
+            -0.0006228270147088786
+          ]
+        },
+        "worst_omission": -0.05555555555555555,
+        "saved": [
+          "W15-H1"
+        ],
+        "lost": [
+          "W08-H2"
+        ],
+        "supported": false
+      }
+    },
+    "warning": {
+      "hits": 2,
+      "false": 0,
+      "missed": 2
+    }
+  },
+  "edge": {
+    "always": {
+      "wet_removed": 8892,
+      "dry_removed": 20207
+    },
+    "conditional": {
+      "wet_removed": 1250,
+      "dry_removed": 3309
+    }
+  }
+}

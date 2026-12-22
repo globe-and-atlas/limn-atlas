@@ -4,6 +4,10 @@ The registry has 16 live records. The scene gallery shows the 15 Sentinel-2 over
 
 These are exploratory tests, not independent validation. Every record stays below V1.
 
+## December 21 same-day Landsat comparison
+
+[Same-day water test and maps](water-date/README.md). On 30 matched pairs, unconditional removal reduced wet recall beyond the allowed margin. Only two warnings qualified for scoring. Keep the original SCL mask as the default.
+
 ## December 21 SCL failure prediction
 
 [Warning study and per-site chart](water-warning/README.md). On 84 scored images the warning caught 28 of 35 historical-reference failures. All failures were excess land alarms. The unconditional correction comparison was post hoc.
