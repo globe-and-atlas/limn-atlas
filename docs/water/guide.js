@@ -39,6 +39,9 @@ function inspect(k) {
   selected=k;
   for(const b of $('ranking').children) b.setAttribute('aria-pressed',b.dataset.key===k);
   const s=scenes[$('scene').value], d=s.tiles[0].split('_')[2];
+  $('sceneRates').innerHTML=Object.keys(names).map(key=>
+    '<button data-method="'+key+'" aria-pressed="'+(key===k)+'" '+($('bands').value==='limited'&&key!=='NDWI'?'disabled':'')+'>'+key+' '+(100*s.scores[key].hit/s.water).toFixed(1)+'%</button>'
+  ).join('');
   $('photo').src='water/'+s.id+'.jpg';
   $('mask').src='water/'+s.id+'-'+k+'.png';
   $('mask').alt=k+' errors in '+s.site;
@@ -64,6 +67,23 @@ function evaluatePixel({${bands.join(', ')}}) {
 }`;
   $('copy').textContent='Copy Sentinel Hub script';
 }
+$('sceneRates').onclick=e=>{
+  const key=e.target.dataset.method;
+  if(key){inspect(key); $('sceneRates').querySelector('[aria-pressed=true]').focus({preventScroll:true});}
+};
+function openPuno(event) {
+  event.preventDefault();
+  $('goal').value='water';
+  $('period').value='Q1';
+  $('bands').value='all';
+  $('priority').value='hit';
+  recommend();
+  $('scene').selectedIndex=scenes.findIndex(s=>s.site==='Puno Bay, Peru');
+  inspect('NDWI');
+  $('scene').focus({preventScroll:true});
+  document.querySelector('.viewer').scrollIntoView();
+}
+$('puno').onclick=$('example').onclick=openPuno;
 function recommend() {
   const period=$('period').value;
   const changed=scenes!==groups[period];
@@ -96,7 +116,7 @@ function recommend() {
   }).join('');
   $('stability').textContent=limited?'No compatible alternative in this test.':
     top+' stays first in '+stable+' of '+locations.length+' checks when we omit one site at a time.';
-  $('summary').innerHTML=`<small>${limited?'Only compatible method':'Top mean · '+scenes.length+' scenes'}</small>
+  $('summary').innerHTML=`<small>${limited?'Only compatible method':'Index leader · '+scenes.length+' scenes'}</small>
     <h2>${top}</h2><h3>${names[top][0]}</h3>
     <p>${limited?'The other two methods require B11, a shortwave infrared band.':note}</p>`;
   $('ranking').innerHTML=order.map(k=>{

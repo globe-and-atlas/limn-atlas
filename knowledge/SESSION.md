@@ -1,5 +1,13 @@
 # Session Log
 
+## 2026-12-21 — Consolidate Atlas
+Agent: OpenAI Codex
+Goal: close research expansion, finish guide, draft Globe & Atlas case study.
+Status: research expansion closed. Guide and gallery updated locally. npm, 30 water tests, HTTP and file browser checks at 390 and 1280 passed. Fresh review corrections applied. Temporary previews removed.
+Handoff: editorial/globe-and-atlas-limn.md is a private first-person draft outside docs. Confirm voice and public links before publication. No changes to raw inputs, findings or live site. This supersedes suggestions below to expand the trials.
+S.D.G.: Gives map readers a clear starting point and the evidence to question it.
+Feynman gap: No field validation. The draft and guide have not been published.
+
 ## 2026-12-21 — Predict water loss
 Agent: OpenAI Codex
 Goal: diagnose Derwent and St Georges losses and test advance warnings.
@@ -680,3 +688,4 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-21 19:16 — commit: Seal damage forecasts and original case bands before same-day reference retrieval | .gitattributes,docs/evidence/water-loss/case-sources.json,docs/evidence/water-loss/predictions.json,evidence/water-loss/W01-H1.npz,evidence/water-loss/W05-H1.npz
 - 2026-12-21 19:18 — commit: Freeze unchanged temporal replication for 2025 after initial geography results | .gitattributes,docs/evidence/water-loss-2025/protocol.md,execution/score_water_loss.py,execution/water_date.py,execution/water_loss.py
 - 2026-12-21 19:21 — commit: Seal second-year predictions before collecting any 2025 Landsat labels | docs/evidence/water-loss-2025/predictions.json,evidence/water-loss-2025/W01-H1.npz,evidence/water-loss-2025/W02-H1.npz,evidence/water-loss-2025/W02-H2.npz,evidence/water-loss-2025/W05-H1.npz
+- 2026-12-21 19:24 — commit: Trace water loss through Sentinel processing and test image warnings across two years | docs/evidence/README.md,docs/evidence/water-loss-2025/README.md,docs/evidence/water-loss-2025/references.json,docs/evidence/water-loss-2025/scores.csv,docs/evidence/water-loss-2025/summary.json

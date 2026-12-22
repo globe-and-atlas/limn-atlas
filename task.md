@@ -1,3 +1,15 @@
+# Consolidation · 2026-12-21
+Scope docs, README, private editorial draft. Follow knowledge/procedural/reference_map_scoring.md. Use tests/test_water_browser.mjs. Scratch .tmp/disposable/atlas-close/. No publication.
+- [x] Gallery leads to the final study conclusions.
+- [x] Guide distinguishes SCL from the index rankings.
+- [x] Puno example opens the scored image.
+- [x] Case study traces the original hypothesis to a decision.
+- [x] Browser tests pass at mobile width.
+- [x] Browser tests pass at desktop width.
+- [x] npm test passes.
+- [x] Fresh review confirms the evidence.
+- [x] Research inputs remain unchanged.
+
 # Predict water loss · 2026-12-21
 Use execution/water_loss.py per reference_map_scoring.md. Scratch .tmp/disposable/water-loss/. Local only.
 - [x] Trace both historical failures.

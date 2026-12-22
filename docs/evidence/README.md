@@ -4,6 +4,17 @@ The registry has 16 live records. The scene gallery shows the 15 Sentinel-2 over
 
 These are exploratory tests, not independent validation. Every record stays below V1.
 
+## Conclusions by question
+
+| Question | Finding | Evidence |
+|---|---|---|
+| Did the custom formulas improve on the basics? | No consistent advantage among the seven measured proposals. The other records remain outside that comparison. | [Formula comparisons](../rivals.html) · [Withdrawals illustrated](../failed.html) |
+| Did simplifying the crop formula settle the question? | The simplified version and NDVI were nearly tied on average in the Québec wheat comparison. Results varied by site and date. | [465 fields](wheat-blind/README.md) · [Two dates](two-date/README.md) |
+| What should I use for persistent open water? | Start with Sentinel-2 SCL class 6 on clear imagery. The index rankings answer a separate question. | [Guide](../water.html) · [Direct comparison](water-scl/README.md) |
+| Should I automatically delete disputed water? | No. The correction can erase water also detected by Landsat. | [Same-day pairs](water-date/README.md) · [Failure maps](water-loss/stages.svg) |
+
+The dated entries below preserve earlier decisions. For current water advice use the guide above. Each report gives its own sample and reference. Counts across studies can overlap.
+
 ## December 21 water correction failures
 
 [Derwent and St Georges Basin diagnosis with two years of warnings](water-loss/README.md). Interior deletions flagged severe damage more consistently than darkness alone. The review rule needs fresh geographic testing.

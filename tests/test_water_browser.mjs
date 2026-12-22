@@ -31,7 +31,23 @@ try {
     page.on('pageerror',e=>errors.push(e.message));
     page.on('response',r=>{if(r.status()>=400) errors.push(r.url())});
     await page.setViewport({width,height:940});
-    await page.goto('http://127.0.0.1:'+server.address().port+'/water.html',{waitUntil:'networkidle0'});
+    const base='http://127.0.0.1:'+server.address().port;
+    await page.goto(base+'/index.html',{waitUntil:'networkidle0'});
+    assert.equal((await page.$$('#gallery article')).length,15);
+    assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
+    await page.click('.levels summary');
+    assert.ok(await page.$('details[open].levels'));
+    await Promise.all([page.waitForNavigation(),page.click('.levels a[href="./water.html"]')]);
+    assert.match(await page.$eval('#default',e=>e.textContent),/supplied water mask/);
+    await page.select('#goal','flood');
+    await page.click('#puno');
+    assert.match(await page.$eval('#scene',e=>e.selectedOptions[0].textContent),/Puno Bay.*Q1/);
+    for(const [key,value] of [['NDWI','8.5%'],['MNDWI','91.8%']]){
+      await page.click('[data-method="'+key+'"]');
+      assert.equal(await page.$eval('#sceneRates [aria-pressed=true]',e=>e.textContent),key+' '+value);
+      assert.ok((await page.$eval('#mask',e=>e.src)).endsWith('-'+key+'.png'));
+    }
+    await page.select('#period','all');
     const pick=()=>page.$eval('#summary h2',el=>el.textContent);
     const report=JSON.parse(await readFile(resolve(docs,'evidence/water-seasons/summary.json'),'utf8'));
     for(const priority of ['auc','hit','falseAlarm']){
@@ -80,6 +96,10 @@ try {
       await page.click('#unsupported button');
       assert.equal(await pick(),'NDWI');
     }
+    await page.goto(new URL('../docs/water.html',import.meta.url).href);
+    await page.click('#puno');
+    await page.$eval('#mask',e=>e.decode());
+    assert.match(await page.$eval('#mask',e=>e.src),/W06-Q1-NDWI.png$/);
     assert.deepEqual(errors,[]);
     console.log('Water guide passed',width);
     await page.close();

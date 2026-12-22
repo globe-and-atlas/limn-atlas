@@ -5,7 +5,7 @@ timestamp: "2026-12-21T12:52:48-06:00"
 
 # Does the water selector beat direct Sentinel-2 classification?
 
-**Use direct SCL first for this task.** The selector ranked the two indices correctly on eight warnings but added no demonstrated value over using the supplied water class. It improved on fixed NDWI in two images at one site. Neither comparison cleared the [decision rule](protocol.md). The existing guide has not been changed.
+**Use direct SCL first for this task.** The selector ranked the two indices correctly on eight warnings but added no demonstrated value over using the supplied water class. It improved on fixed NDWI in two images at one site. Neither comparison cleared the [decision rule](protocol.md). The [water guide](../../water.html) now distinguishes this comparison from the separate index rankings.
 
 ## Held-out results
 

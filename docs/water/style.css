@@ -106,3 +106,27 @@ h2{font-size:32px}
 #leaders button{font:14px/1.5 system-ui;padding:14px 5px}
 #leaders strong{display:block;font-size:18px;margin:4px 0}
 @media(max-width:760px){#leaders{grid-template-columns:repeat(3,1fr)}.periods{gap:8px}.periods select{flex:1}.periods span{width:50%}}
+
+.start,.bench{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(16px,4vw,65px);align-items:center}
+.start{background:var(--panel);padding:clamp(18px,3vw,34px);border-left:3px solid var(--a)}
+.start p,.bench p,#checks p{color:var(--dim)}
+.start p+p,#checks p{margin-top:12px}
+.counts{border-left:1px solid var(--line);padding-left:28px}
+.counts dl{display:grid;grid-template-columns:1fr auto;gap:7px;font-variant-numeric:tabular-nums}
+.counts dd{margin:0 0 0 8px}
+.counts :is(dt,dd):first-of-type{color:var(--a);font-weight:bold}
+.counts p{font-size:14px}
+.bench{grid-template-columns:1fr auto;margin:36px 0 20px}
+.bench h2{margin:0 0 7px}
+#checks{max-width:76ch;margin:48px 0}
+#checks strong{color:var(--ink)}
+#compare,#checks,.viewer{scroll-margin-top:20px}
+@media(max-width:850px){
+.start,.bench{grid-template-columns:100%;justify-items:start}
+.counts{border:0;border-top:1px solid var(--line);padding:15px 0 0;width:100%}
+}
+
+#sceneRates{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:10px 0}
+#sceneRates:before{content:"Mapped water found in this scene";grid-column:1/-1;color:var(--dim);font-size:14px}
+#sceneRates button{font-size:14px;padding:8px 2px;font-variant-numeric:tabular-nums}
+#sceneRates [aria-pressed=true]{background:var(--a);color:#08141e}

@@ -11,11 +11,30 @@
 <script defer src="water/guide.js"></script>
 </head>
 <body>
-<header><div class="wrap bar"><a href="index.html"><img src="mark.svg" alt="" width="27">Limn Atlas</a><span>Water guide &nbsp; / &nbsp; Prototype</span><a href="#how">Methods ↓</a></div></header>
+<header><div class="wrap bar"><a href="index.html"><img src="mark.svg" alt="" width="27">Limn Atlas</a><span>Water detection guide</span><a href="#how">Methods ↓</a></div></header>
 <main class="wrap">
 <div class="intro"><div><small>Sentinel-2 &nbsp; / &nbsp; Surface reflectance</small>
 <h1>Map surface water<span>.</span></h1></div>
-<p>Compare three indices against mapped water and land. Choose what matters, then inspect the errors.</p></div>
+<p>For persistent open water on clear Sentinel-2 images. A single image cannot establish persistence. Check other dates before calling a feature permanent.</p></div>
+<section class="start" aria-labelledby="default">
+<div><small>Start here · Level-2A</small>
+<h2 id="default">Use the supplied water mask first.</h2>
+<p>Open the scene classification layer (SCL) and select class 6 for water. Our comparison treated classes 4 and 5 as land and left other classes unscored. Keep cloud, shadow and missing pixels separate from dry land.</p>
+<p>Check the outline against true color and another clear date. If an index would erase a large patch inside a lake, inspect it before changing the mask. <a href="#checks">See what went wrong ↓</a></p>
+</div>
+<div class="counts"><small>Scenes passing · 18 sites</small>
+<dl>
+<dt>SCL class 6</dt><dd>67 / 71</dd>
+<dt>Automatic index choice</dt><dd>66 / 71</dd>
+<dt>Fixed NDWI</dt><dd>64 / 71</dd>
+<dt>Fixed MNDWI</dt><dd>62 / 71</dd>
+</dl>
+<p>A pass found ≥90% of historically mapped water and flagged ≤1% of mapped land. The one-scene lead over automatic selection is uncertain. <a href="evidence/water-scl/README.md">Read the comparison</a></p>
+</div></section>
+<section class="bench" aria-labelledby="compare">
+<div><h2 id="compare">Compare three spectral indices</h2>
+<p>Use this separate test if you lack SCL or want to check it. Rankings compare indices only. Choose a priority, then inspect the errors at individual sites.</p></div>
+<button id="puno">Explore Puno Bay ↓</button></section>
 <section class="filters" aria-label="Choose requirements">
 <label>What are you looking for?<select id="goal">
 <option value="water">Persistent open water</option><option value="flood">Flood extent</option><option value="city">Water in urban areas</option><option value="algae">Algal blooms</option><option value="ice">Snow or ice</option></select></label>
@@ -24,7 +43,7 @@
 </section>
 <section class="periods" aria-label="Benchmark scope">
 <label for="period">Test set</label>
-<select id="period"><option value="all">New sites · Full year</option>
+<select id="period"><option value="all">2021 · Four quarters</option>
 <option value="Q1">Q1 · Jan–Mar</option><option value="Q2">Q2 · Apr–Jun</option>
 <option value="Q3">Q3 · Jul–Sep</option><option value="Q4">Q4 · Oct–Dec</option>
 <option value="pilot">Original three sites</option></select>
@@ -32,7 +51,7 @@
 <section id="unsupported" hidden role="status"><h2>Outside this benchmark</h2><p></p><button type="button">Back to open water</button></section>
 <div id="result">
 <div class="grid">
-<section class="decision" aria-label="Recommendation">
+<section class="decision" aria-label="Index ranking">
 <div aria-live="polite" id="summary"></div>
 <div class="labels"><span>Compare methods</span><span id="average"></span></div>
 <div id="ranking"></div>
@@ -40,6 +59,7 @@
 </section>
 <section class="viewer" aria-label="Compare imagery with errors">
 <div class="scenehead"><label for="scene">Inspect a scene</label><select id="scene"></select></div>
+<div id="sceneRates" aria-label="Mapped water found in this scene"></div>
 <div class="map">
 <img id="photo" alt="Sentinel-2 true color">
 <img id="mask" alt="Classification compared with reference labels">
@@ -63,12 +83,16 @@
 <details><summary>View classification script</summary><pre id="script"></pre></details>
 </section>
 </div>
-<section id="how"><h2>How to read this guide</h2>
-<p><strong>Only one pilot lead held.</strong> NDWI kept the highest average AUC. MNDWI found the most mapped water, but NDWI led in three quarters. WRI flagged the least land in four quarters. No method cleared the full robustness test for its goal. <a href="evidence/water-seasons/summary.json">See uncertainty estimates</a> · <a href="evidence/water-seasons/README.md">Study report</a></p>
-<p><strong>Try Puno Bay, Peru in Q1.</strong> NDWI ranked water above land very well (0.996 AUC), yet its fixed cutoff found just 8.5% of mapped water. MNDWI found 91.8%. This single image changes which method leads for water found across the year.</p>
+<section id="checks"><h2>When maps disagree</h2>
+<p><strong>Check the cutoff.</strong> An index can rank water above land yet miss most water at a fixed cutoff. In <a href="#compare" id="example">Puno Bay, Peru in Q1</a>, NDWI scored 0.996 AUC but found only 8.5% of mapped water. Switch to MNDWI to see 91.8%. Choosing a cutoff automatically <a href="evidence/water-adaptive/README.md">increased false alarms on other sites</a>.</p>
+<p><strong>Check the date.</strong> A <a href="evidence/water-warning/README.md">warning caught 28 of 35 disagreements</a> with historical land and water maps. A shoreline may have moved. In a separate <a href="evidence/water-date/README.md">30-pair Australian comparison with same-day Landsat</a>, always deleting SCL water when both indices disagreed reduced site-weighted water recall away from shore from 99.91% to 98.89%.</p>
+<p><strong>Check the interior.</strong> Very dark water can lose the contrast these indices need. At Derwent the correction removed 9,867 cells also marked wet by Landsat, even after excluding a 40 m shoreline buffer. <a href="evidence/water-loss/stages.svg">See the processing stages</a>. A warning about large interior deletions caught 4 of 4 cases with at least a one-point drop in water recall away from shore in <a href="evidence/water-loss/README.md">2024</a> and 6 of 6 in <a href="evidence/water-loss-2025/README.md">2025</a>, with five and two false alarms respectively. Results weakened near shores in 2024. Use this as a reason to look closer. Neither satellite provides field verification.</p></section>
+<section id="how"><h2>How the index comparison works</h2>
+<p><strong>The annual leader depends on the goal.</strong> NDWI kept the highest average AUC. MNDWI found the most mapped water, but NDWI led in three quarters. WRI flagged the least land in four quarters. No method cleared the full robustness test for its goal. <a href="evidence/water-seasons/summary.json">See uncertainty estimates</a> · <a href="evidence/water-seasons/README.md">Study report</a></p>
+
 <p><strong>What was tested.</strong> Nine of ten new locations qualified in each quarter of 2021. Hyderabad had only 393 mapped water pixels, below the minimum of 500. The three original images remain separate. Sentinel-2 L2A on a 20 m grid against <a href="https://global-surface-water.appspot.com/">JRC Global Surface Water</a> occurrence from 1984–2020. Water means at least 90% historical occurrence. Land means 0%. We excluded intermediate values and pixels within 40 m of a valid pixel in the opposite class. These maps cannot confirm water on the exact day.</p>
 <p><strong>How we choose.</strong> Each site gets one vote of equal weight. AUC measures how often a water pixel scores above a land pixel, with half credit for ties. Water found is the share of reference water flagged. False alarms are the share of reference land flagged. We compare fixed cutoffs without local tuning. AUC uses the full range of scores.</p>
 <p><strong>How far to trust it.</strong> These are exploratory rankings on selected landscapes. Small gaps can change with season, threshold or location. The site rows show that variation. Preview colors are downsampled. Dark areas outside the test have no score. The script provides the spectral rule alone. NDWI and MNDWI include the Atlas denominator offset of 0.001. WRI compares sums at 0.0001 reflectance precision. Reproducing the comparison also requires the same masks and grid.</p>
-<p>Contains modified Copernicus Sentinel data (2021) and JRC Global Surface Water data. <a href="evidence/water-seasons/protocol.md">Transfer rules</a> · <a href="evidence/water-seasons/scores.csv">Site data</a> · <a href="evidence/water-seasons/inventory.json">Acquisition log</a> · <a href="https://www.mdpi.com/2072-4292/18/21/3821">Index definitions</a> · <a href="evidence/reference-scenes.json">Scene inventory</a></p>
+<p>Contains modified Copernicus Sentinel data (2021, 2024–25), JRC Global Surface Water data and adapted <a href="https://knowledge.dea.ga.gov.au/data/product/dea-water-observations-landsat/">DEA Water Observations</a> from Geoscience Australia (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). <a href="evidence/water-seasons/protocol.md">Transfer rules</a> · <a href="evidence/water-seasons/scores.csv">Site data</a> · <a href="evidence/water-seasons/inventory.json">Acquisition log</a> · <a href="https://www.mdpi.com/2072-4292/18/21/3821">Index definitions</a> · <a href="evidence/reference-scenes.json">Scene inventory</a></p>
 </section>
 </main></body></html>

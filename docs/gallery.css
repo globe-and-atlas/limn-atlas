@@ -75,3 +75,6 @@ footer { padding-block: 1.25rem; color: var(--secondary); font-size: .8rem; }
   .frame { width: calc(100% - 32px); }
   .gallery { grid-template-columns: minmax(0, 1fr); }
 }
+
+.levels summary {cursor:pointer;color:var(--text)}
+.levels[open] p {margin-top:.5rem}

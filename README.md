@@ -2,7 +2,13 @@
 
 A browser-based registry and rendering surface for **91 proposed environmental remote-sensing index specifications** across twelve domains, organized into 24 capability families.
 
-Atlas is not a detector catalogue. It is a **hypothesis registry**: every record states what it actually computes, what it cannot establish, how mature the implementation is, and what evidence would be required to promote it. Records that fail, get superseded, or are retired stay visible rather than disappearing.
+**Study conclusion.** Seven original proposals received quantitative comparisons. None demonstrated a consistent advantage over a simple baseline. The registry preserves the hypotheses and the withdrawals. Live means an overlay can render. No record has independent validation.
+
+- [Browse the gallery](docs/index.html) to see what the formulas highlight.
+- [Use the water detection guide](docs/water.html) to choose a starting mask for persistent open water. Open it directly in a browser after cloning. The supplied Sentinel-2 water class remains the default for this task.
+- [Follow the evidence](docs/evidence/README.md) for the original tests, wheat follow-ups, water comparisons and offline replay instructions.
+
+The research series closes here. Follow-up studies answer narrower questions and leave the original results intact.
 
 The [GSIA v3 preprint](https://doi.org/10.22541/essoar.15004217/v3) describes the original 37 live implementations. The v4.9 registry supplement records 21 withdrawals since v3. Explore the [scene gallery](https://globe-and-atlas.github.io/limn-atlas/), [comparisons](https://globe-and-atlas.github.io/limn-atlas/rivals.html) and [withdrawn examples](https://globe-and-atlas.github.io/limn-atlas/failed.html) without an account, or run the viewer locally.
 
