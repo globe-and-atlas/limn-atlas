@@ -1,0 +1,552 @@
+{
+  "W08-H2": {
+    "other": {
+      "scene": "W08-H1",
+      "valid_water": 9477,
+      "retained": 9274,
+      "green_median": 99.0
+    },
+    "lost": {
+      "count": 9867,
+      "median_distance_m": 377.3592452822641,
+      "beyond_100m": 9122,
+      "used": {
+        "medians": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rejected": 9867,
+        "green_nonpositive": 0,
+        "green_one": 9604,
+        "all_tied": 6149,
+        "all_one": 6149
+      },
+      "toa": {
+        "medians": [
+          605.75,
+          188.75,
+          32.0
+        ],
+        "rejected": 0,
+        "green_nonpositive": 0,
+        "green_one": 0,
+        "all_tied": 0,
+        "all_one": 0
+      },
+      "surface": {
+        "medians": [
+          -15.25,
+          -37.5,
+          -2.0
+        ],
+        "rejected": 629,
+        "green_nonpositive": 9665,
+        "green_one": 2,
+        "all_tied": 0,
+        "all_one": 0
+      },
+      "floor": {
+        "medians": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rejected": 8807,
+        "green_nonpositive": 0,
+        "green_one": 8548,
+        "all_tied": 5382,
+        "all_one": 5382
+      },
+      "archive": {
+        "medians": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rejected": 8807,
+        "green_nonpositive": 0,
+        "green_one": 8548,
+        "all_tied": 5382,
+        "all_one": 5382,
+        "max_grid_difference": 0.5
+      },
+      "native_checks": {
+        "B03": {
+          "count": 39468,
+          "nodata": 13,
+          "matches_floor": 39455,
+          "nonpositive": 36780,
+          "mapped_to_one": 36780
+        },
+        "B08": {
+          "count": 39468,
+          "nodata": 1,
+          "matches_floor": 39467,
+          "nonpositive": 38379,
+          "mapped_to_one": 38379
+        },
+        "B11": {
+          "count": 9867,
+          "nodata": 0,
+          "matches_floor": 9867,
+          "nonpositive": 5892,
+          "mapped_to_one": 5892
+        }
+      }
+    },
+    "kept": {
+      "count": 77854,
+      "median_distance_m": 817.0679286326198,
+      "beyond_100m": 74887,
+      "used": {
+        "medians": [
+          19.0,
+          1.0,
+          1.0
+        ],
+        "rejected": 0,
+        "green_nonpositive": 0,
+        "green_one": 0,
+        "all_tied": 0,
+        "all_one": 0
+      },
+      "toa": {
+        "medians": [
+          621.0,
+          189.75,
+          30.0
+        ],
+        "rejected": 0,
+        "green_nonpositive": 0,
+        "green_one": 0,
+        "all_tied": 0,
+        "all_one": 0
+      },
+      "surface": {
+        "medians": [
+          19.0,
+          -20.75,
+          -2.0
+        ],
+        "rejected": 99,
+        "green_nonpositive": 9874,
+        "green_one": 301,
+        "all_tied": 0,
+        "all_one": 0
+      },
+      "floor": {
+        "medians": [
+          19.5,
+          1.0,
+          1.0
+        ],
+        "rejected": 1,
+        "green_nonpositive": 0,
+        "green_one": 0,
+        "all_tied": 0,
+        "all_one": 0
+      },
+      "archive": {
+        "medians": [
+          19.5,
+          1.0,
+          1.0
+        ],
+        "rejected": 1,
+        "green_nonpositive": 0,
+        "green_one": 0,
+        "all_tied": 0,
+        "all_one": 0,
+        "max_grid_difference": 0.5
+      },
+      "native_checks": {
+        "B03": {
+          "count": 311416,
+          "nodata": 20,
+          "matches_floor": 311396,
+          "nonpositive": 57027,
+          "mapped_to_one": 57027
+        },
+        "B08": {
+          "count": 311416,
+          "nodata": 17,
+          "matches_floor": 311399,
+          "nonpositive": 286689,
+          "mapped_to_one": 286689
+        },
+        "B11": {
+          "count": 77854,
+          "nodata": 0,
+          "matches_floor": 77854,
+          "nonpositive": 49916,
+          "mapped_to_one": 49916
+        }
+      }
+    },
+    "dry": {
+      "count": 537,
+      "median_distance_m": 20.0,
+      "beyond_100m": 0,
+      "used": {
+        "medians": [
+          857.0,
+          1183.0,
+          1308.0
+        ],
+        "rejected": 537,
+        "green_nonpositive": 0,
+        "green_one": 0,
+        "all_tied": 0,
+        "all_one": 0
+      },
+      "toa": {
+        "medians": [
+          1165.75,
+          1180.5,
+          1237.0
+        ],
+        "rejected": 176,
+        "green_nonpositive": 0,
+        "green_one": 0,
+        "all_tied": 0,
+        "all_one": 0
+      },
+      "surface": {
+        "medians": [
+          856.75,
+          1182.5,
+          1308.0
+        ],
+        "rejected": 537,
+        "green_nonpositive": 0,
+        "green_one": 0,
+        "all_tied": 0,
+        "all_one": 0
+      },
+      "floor": {
+        "medians": [
+          856.75,
+          1182.5,
+          1308.0
+        ],
+        "rejected": 537,
+        "green_nonpositive": 0,
+        "green_one": 0,
+        "all_tied": 0,
+        "all_one": 0
+      },
+      "archive": {
+        "medians": [
+          856.75,
+          1182.5,
+          1308.0
+        ],
+        "rejected": 537,
+        "green_nonpositive": 0,
+        "green_one": 0,
+        "all_tied": 0,
+        "all_one": 0,
+        "max_grid_difference": 0.5
+      },
+      "native_checks": {
+        "B03": {
+          "count": 2148,
+          "nodata": 0,
+          "matches_floor": 2148,
+          "nonpositive": 8,
+          "mapped_to_one": 8
+        },
+        "B08": {
+          "count": 2148,
+          "nodata": 0,
+          "matches_floor": 2148,
+          "nonpositive": 2,
+          "mapped_to_one": 2
+        },
+        "B11": {
+          "count": 537,
+          "nodata": 0,
+          "matches_floor": 537,
+          "nonpositive": 0,
+          "mapped_to_one": 0
+        }
+      }
+    }
+  },
+  "W09-H1": {
+    "other": {
+      "scene": "W09-H2",
+      "valid_water": 6176,
+      "retained": 6171,
+      "green_median": 168.0
+    },
+    "lost": {
+      "count": 6182,
+      "median_distance_m": 172.04650534085255,
+      "beyond_100m": 4461,
+      "used": {
+        "medians": [
+          1.0,
+          6.0,
+          10.0
+        ],
+        "rejected": 6182,
+        "green_nonpositive": 0,
+        "green_one": 3139,
+        "all_tied": 586,
+        "all_one": 551
+      },
+      "toa": {
+        "medians": [
+          513.5,
+          182.0,
+          35.0
+        ],
+        "rejected": 0,
+        "green_nonpositive": 0,
+        "green_one": 0,
+        "all_tied": 0,
+        "all_one": 0
+      },
+      "surface": {
+        "medians": [
+          -4.0,
+          5.25,
+          10.0
+        ],
+        "rejected": 4966,
+        "green_nonpositive": 3958,
+        "green_one": 49,
+        "all_tied": 0,
+        "all_one": 0
+      },
+      "floor": {
+        "medians": [
+          1.5,
+          6.25,
+          10.0
+        ],
+        "rejected": 5634,
+        "green_nonpositive": 0,
+        "green_one": 2626,
+        "all_tied": 445,
+        "all_one": 443
+      },
+      "archive": {
+        "medians": [
+          1.5,
+          6.25,
+          10.0
+        ],
+        "rejected": 5634,
+        "green_nonpositive": 0,
+        "green_one": 2626,
+        "all_tied": 445,
+        "all_one": 443,
+        "max_grid_difference": 0.5
+      },
+      "native_checks": {
+        "B03": {
+          "count": 24728,
+          "nodata": 16,
+          "matches_floor": 24712,
+          "nonpositive": 15678,
+          "mapped_to_one": 15678
+        },
+        "B08": {
+          "count": 24728,
+          "nodata": 6,
+          "matches_floor": 24722,
+          "nonpositive": 9783,
+          "mapped_to_one": 9783
+        },
+        "B11": {
+          "count": 6182,
+          "nodata": 0,
+          "matches_floor": 6182,
+          "nonpositive": 777,
+          "mapped_to_one": 777
+        }
+      }
+    },
+    "kept": {
+      "count": 79045,
+      "median_distance_m": 500.0,
+      "beyond_100m": 73009,
+      "used": {
+        "medians": [
+          21.0,
+          8.0,
+          1.0
+        ],
+        "rejected": 0,
+        "green_nonpositive": 0,
+        "green_one": 0,
+        "all_tied": 0,
+        "all_one": 0
+      },
+      "toa": {
+        "medians": [
+          521.5,
+          165.75,
+          24.0
+        ],
+        "rejected": 0,
+        "green_nonpositive": 0,
+        "green_one": 0,
+        "all_tied": 0,
+        "all_one": 0
+      },
+      "surface": {
+        "medians": [
+          21.25,
+          8.0,
+          1.0
+        ],
+        "rejected": 1129,
+        "green_nonpositive": 2659,
+        "green_one": 183,
+        "all_tied": 0,
+        "all_one": 0
+      },
+      "floor": {
+        "medians": [
+          21.25,
+          8.25,
+          1.0
+        ],
+        "rejected": 6,
+        "green_nonpositive": 0,
+        "green_one": 0,
+        "all_tied": 0,
+        "all_one": 0
+      },
+      "archive": {
+        "medians": [
+          21.25,
+          8.25,
+          1.0
+        ],
+        "rejected": 6,
+        "green_nonpositive": 0,
+        "green_one": 0,
+        "all_tied": 0,
+        "all_one": 0,
+        "max_grid_difference": 0.5
+      },
+      "native_checks": {
+        "B03": {
+          "count": 316180,
+          "nodata": 20,
+          "matches_floor": 316160,
+          "nonpositive": 24243,
+          "mapped_to_one": 24243
+        },
+        "B08": {
+          "count": 316180,
+          "nodata": 92,
+          "matches_floor": 316088,
+          "nonpositive": 93177,
+          "mapped_to_one": 93177
+        },
+        "B11": {
+          "count": 79045,
+          "nodata": 0,
+          "matches_floor": 79045,
+          "nonpositive": 38691,
+          "mapped_to_one": 38691
+        }
+      }
+    },
+    "dry": {
+      "count": 32,
+      "median_distance_m": 20.0,
+      "beyond_100m": 0,
+      "used": {
+        "medians": [
+          653.5,
+          1595.0,
+          1174.0
+        ],
+        "rejected": 32,
+        "green_nonpositive": 0,
+        "green_one": 1,
+        "all_tied": 0,
+        "all_one": 0
+      },
+      "toa": {
+        "medians": [
+          963.25,
+          1536.75,
+          1132.5
+        ],
+        "rejected": 23,
+        "green_nonpositive": 0,
+        "green_one": 0,
+        "all_tied": 0,
+        "all_one": 0
+      },
+      "surface": {
+        "medians": [
+          653.5,
+          1594.75,
+          1174.0
+        ],
+        "rejected": 32,
+        "green_nonpositive": 1,
+        "green_one": 0,
+        "all_tied": 0,
+        "all_one": 0
+      },
+      "floor": {
+        "medians": [
+          653.5,
+          1594.75,
+          1174.0
+        ],
+        "rejected": 32,
+        "green_nonpositive": 0,
+        "green_one": 1,
+        "all_tied": 0,
+        "all_one": 0
+      },
+      "archive": {
+        "medians": [
+          653.5,
+          1594.75,
+          1174.0
+        ],
+        "rejected": 32,
+        "green_nonpositive": 0,
+        "green_one": 1,
+        "all_tied": 0,
+        "all_one": 0,
+        "max_grid_difference": 0.5
+      },
+      "native_checks": {
+        "B03": {
+          "count": 128,
+          "nodata": 0,
+          "matches_floor": 128,
+          "nonpositive": 3,
+          "mapped_to_one": 3
+        },
+        "B08": {
+          "count": 128,
+          "nodata": 0,
+          "matches_floor": 128,
+          "nonpositive": 0,
+          "mapped_to_one": 0
+        },
+        "B11": {
+          "count": 32,
+          "nodata": 0,
+          "matches_floor": 32,
+          "nonpositive": 0,
+          "mapped_to_one": 0
+        }
+      }
+    }
+  }
+}

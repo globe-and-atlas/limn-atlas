@@ -1,3 +1,16 @@
+# Predict water loss · 2026-12-21
+Use execution/water_loss.py per reference_map_scoring.md. Scratch .tmp/disposable/water-loss/. Local only.
+- [x] Trace both historical failures.
+- [x] Test an alternative processing level if accessible.
+- [x] Freeze a risk rule before new retrieval.
+- [x] Lock predictions before Landsat masks.
+- [x] Measure held-out error.
+- [x] Check spatial alignment.
+- [x] Verify replay bytes.
+- [x] Pass tests.
+- [x] Obtain fresh review.
+- [x] Clear temporary copies.
+
 # Matched water · 2026-12-21
 Use execution/water_date.py per reference_map_scoring.md. Scratch .tmp/disposable/water-date/. Local only.
 - [x] Lock new sites before search.

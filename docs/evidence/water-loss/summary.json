@@ -1,0 +1,846 @@
+{
+  "sites": [
+    "Port Davey",
+    "Great Lake",
+    "Tamar estuary",
+    "Great Oyster Bay",
+    "Norfolk Bay",
+    "D\u2019Entrecasteaux Channel",
+    "Mallacoota Inlet",
+    "Corio Bay",
+    "Port Phillip",
+    "Lake Eucumbene",
+    "Twofold Bay",
+    "Batemans Bay",
+    "Lake Conjola",
+    "Tuggerah Lake",
+    "Port Stephens",
+    "Lake Glenbawn",
+    "Boston Bay",
+    "King George Sound",
+    "Esperance Bay"
+  ],
+  "scenes": 29,
+  "excluded": {
+    "W01-H2": "No qualifying pair",
+    "W02-H1": "No qualifying pair",
+    "W02-H2": "No qualifying pair",
+    "W03-H1": "No qualifying pair",
+    "W03-H2": "No qualifying pair",
+    "W04-H1": "No qualifying pair",
+    "W04-H2": "No qualifying pair",
+    "W05-H1": {
+      "joint": 0.095648,
+      "wet": 0,
+      "dry": 23912
+    },
+    "W06-H1": "No qualifying pair",
+    "W06-H2": "No qualifying pair",
+    "W08-H1": {
+      "joint": 0.061084,
+      "wet": 5050,
+      "dry": 9725
+    },
+    "W08-H2": {
+      "joint": 0.138228,
+      "wet": 6823,
+      "dry": 26381
+    },
+    "W10-H1": {
+      "joint": 0.345592,
+      "wet": 41487,
+      "dry": 41949
+    },
+    "W11-H1": "No qualifying pair",
+    "W11-H2": {
+      "joint": 0.0,
+      "wet": 0,
+      "dry": 0
+    },
+    "W12-H1": "No qualifying pair",
+    "W13-H1": {
+      "joint": 0.99778,
+      "wet": 246651,
+      "dry": 147
+    },
+    "W13-H2": "No qualifying pair",
+    "W15-H1": {
+      "joint": 0.0,
+      "wet": 0,
+      "dry": 0
+    },
+    "W17-H1": "No qualifying pair",
+    "W17-H2": {
+      "joint": 0.0,
+      "wet": 0,
+      "dry": 0
+    },
+    "W18-H1": {
+      "joint": 0.36818,
+      "wet": 46499,
+      "dry": 44030
+    },
+    "W18-H2": {
+      "joint": 0.354216,
+      "wet": 43510,
+      "dry": 44334
+    },
+    "W20-H1": {
+      "joint": 0.436276,
+      "wet": 33686,
+      "dry": 72885
+    },
+    "W20-H2": {
+      "joint": 0.434104,
+      "wet": 34067,
+      "dry": 72853
+    },
+    "W21-H1": {
+      "joint": 0.0,
+      "wet": 0,
+      "dry": 0
+    },
+    "W23-H1": {
+      "joint": 0.0,
+      "wet": 0,
+      "dry": 0
+    },
+    "W23-H2": {
+      "joint": 0.453696,
+      "wet": 74100,
+      "dry": 37781
+    },
+    "W26-H2": {
+      "joint": 0.0,
+      "wet": 0,
+      "dry": 0
+    },
+    "W27-H1": {
+      "joint": 0.007884,
+      "wet": 0,
+      "dry": 1971
+    },
+    "W30-H2": {
+      "joint": 0.0,
+      "wet": 0,
+      "dry": 0
+    }
+  },
+  "interior": {
+    "harm": 4,
+    "severe": 2,
+    "affected": [
+      "D\u2019Entrecasteaux Channel",
+      "Port Davey",
+      "Port Stephens",
+      "Tamar estuary"
+    ],
+    "promising": false,
+    "rules": {
+      "dark": {
+        "tp": 3.0,
+        "fp": 0.0,
+        "fn": 1.0,
+        "tn": 25.0,
+        "precision": 1.0,
+        "recall": 0.75,
+        "fpr": 0.0,
+        "auc": 0.95,
+        "intervals": {
+          "precision": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "undefined": 802
+          },
+          "recall": {
+            "bounds": [
+              0.0,
+              1.0
+            ],
+            "undefined": 236
+          },
+          "fpr": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "undefined": 0
+          },
+          "auc": {
+            "bounds": [
+              0.8055555555555556,
+              1.0
+            ],
+            "undefined": 236
+          }
+        },
+        "severe_caught": 1
+      },
+      "anywhere": {
+        "tp": 4.0,
+        "fp": 15.0,
+        "fn": 0.0,
+        "tn": 10.0,
+        "precision": 0.21052631578947367,
+        "recall": 1.0,
+        "fpr": 0.6,
+        "auc": 0.96,
+        "intervals": {
+          "precision": {
+            "bounds": [
+              0.047619047619047616,
+              0.42857142857142855
+            ],
+            "undefined": 0
+          },
+          "recall": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "undefined": 236
+          },
+          "fpr": {
+            "bounds": [
+              0.3448275862068966,
+              0.8518518518518519
+            ],
+            "undefined": 0
+          },
+          "auc": {
+            "bounds": [
+              0.8571428571428571,
+              1.0
+            ],
+            "undefined": 236
+          }
+        },
+        "severe_caught": 2
+      },
+      "deep": {
+        "tp": 4.0,
+        "fp": 5.0,
+        "fn": 0.0,
+        "tn": 20.0,
+        "precision": 0.4444444444444444,
+        "recall": 1.0,
+        "fpr": 0.2,
+        "auc": 1.0,
+        "intervals": {
+          "precision": {
+            "bounds": [
+              0.1111111111111111,
+              0.8571428571428571
+            ],
+            "undefined": 2
+          },
+          "recall": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "undefined": 236
+          },
+          "fpr": {
+            "bounds": [
+              0.04,
+              0.391304347826087
+            ],
+            "undefined": 0
+          },
+          "auc": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "undefined": 236
+          }
+        },
+        "severe_caught": 2
+      },
+      "floor": {
+        "tp": 3.0,
+        "fp": 0.0,
+        "fn": 1.0,
+        "tn": 25.0,
+        "precision": 1.0,
+        "recall": 0.75,
+        "fpr": 0.0,
+        "auc": 0.835,
+        "intervals": {
+          "precision": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "undefined": 802
+          },
+          "recall": {
+            "bounds": [
+              0.0,
+              1.0
+            ],
+            "undefined": 236
+          },
+          "fpr": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "undefined": 0
+          },
+          "auc": {
+            "bounds": [
+              0.39681034482758637,
+              1.0
+            ],
+            "undefined": 236
+          }
+        },
+        "severe_caught": 1
+      }
+    },
+    "methods": {
+      "scl": {
+        "passes": 22,
+        "means": {
+          "passed": 0.7631578947368421,
+          "balanced": 0.9902930803346294,
+          "recall": 0.9987944390009794,
+          "fpr": 0.018208278331721343
+        },
+        "gain": {
+          "passed": 0.0,
+          "balanced": 0.0,
+          "recall": 0.0,
+          "fpr": 0.0
+        },
+        "intervals": {
+          "passed": [
+            0.0,
+            0.0
+          ],
+          "balanced": [
+            0.0,
+            0.0
+          ],
+          "recall": [
+            0.0,
+            0.0
+          ],
+          "fpr": [
+            0.0,
+            0.0
+          ]
+        },
+        "supported": false
+      },
+      "always": {
+        "passes": 25,
+        "means": {
+          "passed": 0.868421052631579,
+          "balanced": 0.9683364091858793,
+          "recall": 0.9436592987602486,
+          "fpr": 0.006986480388490105
+        },
+        "gain": {
+          "passed": 0.10526315789473684,
+          "balanced": -0.021956671148749954,
+          "recall": -0.05513514024073103,
+          "fpr": -0.011221797943231243
+        },
+        "intervals": {
+          "passed": [
+            0.0,
+            0.2631578947368421
+          ],
+          "balanced": [
+            -0.06925931382253482,
+            0.004205827474622505
+          ],
+          "recall": [
+            -0.154592897840765,
+            -0.0026252827057289094
+          ],
+          "fpr": [
+            -0.020682683435572096,
+            -0.0034226109128405405
+          ]
+        },
+        "supported": false
+      },
+      "dark": {
+        "passes": 25,
+        "means": {
+          "passed": 0.868421052631579,
+          "balanced": 0.992481832950078,
+          "recall": 0.9955657046877455,
+          "fpr": 0.010602038787589895
+        },
+        "gain": {
+          "passed": 0.10526315789473684,
+          "balanced": 0.002188752615448661,
+          "recall": -0.0032287343132340225,
+          "fpr": -0.007606239544131451
+        },
+        "intervals": {
+          "passed": [
+            0.0,
+            0.2631578947368421
+          ],
+          "balanced": [
+            -0.001305793729734368,
+            0.006165077349698773
+          ],
+          "recall": [
+            -0.008335706915557285,
+            -0.0004253380436407451
+          ],
+          "fpr": [
+            -0.01473832088697223,
+            -0.0021799953260907617
+          ]
+        },
+        "supported": false
+      },
+      "anywhere": {
+        "passes": 22,
+        "means": {
+          "passed": 0.7631578947368421,
+          "balanced": 0.9906527028956035,
+          "recall": 0.9987476903383651,
+          "fpr": 0.01744228454715832
+        },
+        "gain": {
+          "passed": 0.0,
+          "balanced": 0.00035962256097429136,
+          "recall": -4.6748662614407753e-05,
+          "fpr": -0.000765993784563022
+        },
+        "intervals": {
+          "passed": [
+            0.0,
+            0.0
+          ],
+          "balanced": [
+            7.901440562458077e-05,
+            0.0007034520944452153
+          ],
+          "recall": [
+            -0.00010228195734461159,
+            -5.9712089798970665e-06
+          ],
+          "fpr": [
+            -0.001468202510135236,
+            -0.0001935006027815444
+          ]
+        },
+        "supported": false
+      },
+      "old_warning": {
+        "passes": 23,
+        "means": {
+          "passed": 0.8157894736842105,
+          "balanced": 0.9687726454158386,
+          "recall": 0.9484868641161196,
+          "fpr": 0.010941573284442415
+        },
+        "gain": {
+          "passed": 0.05263157894736842,
+          "balanced": -0.021520434918790573,
+          "recall": -0.05030757488486004,
+          "fpr": -0.0072667050472789325
+        },
+        "intervals": {
+          "passed": [
+            0.0,
+            0.15789473684210525
+          ],
+          "balanced": [
+            -0.06816911338550576,
+            0.0036305494158455193
+          ],
+          "recall": [
+            -0.14905990141501696,
+            -2.4254028049409155e-05
+          ],
+          "fpr": [
+            -0.016653417102895116,
+            -0.0005181163236321439
+          ]
+        },
+        "supported": false
+      }
+    },
+    "auc_gain": {
+      "bounds": [
+        -0.18518518518518512,
+        0.1333333333333333
+      ],
+      "undefined": 236
+    },
+    "incremental": false
+  },
+  "full": {
+    "harm": 8,
+    "severe": 2,
+    "affected": [
+      "D\u2019Entrecasteaux Channel",
+      "Lake Conjola",
+      "Lake Eucumbene",
+      "Mallacoota Inlet",
+      "Port Davey",
+      "Port Stephens",
+      "Tamar estuary"
+    ],
+    "promising": false,
+    "rules": {
+      "dark": {
+        "tp": 3.0,
+        "fp": 0.0,
+        "fn": 5.0,
+        "tn": 21.0,
+        "precision": 1.0,
+        "recall": 0.375,
+        "fpr": 0.0,
+        "auc": 0.8511904761904762,
+        "intervals": {
+          "precision": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "undefined": 802
+          },
+          "recall": {
+            "bounds": [
+              0.0,
+              0.8
+            ],
+            "undefined": 1
+          },
+          "fpr": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "undefined": 0
+          },
+          "auc": {
+            "bounds": [
+              0.6590909090909091,
+              1.0
+            ],
+            "undefined": 1
+          }
+        },
+        "severe_caught": 1
+      },
+      "anywhere": {
+        "tp": 8.0,
+        "fp": 11.0,
+        "fn": 0.0,
+        "tn": 10.0,
+        "precision": 0.42105263157894735,
+        "recall": 1.0,
+        "fpr": 0.5238095238095238,
+        "auc": 0.9583333333333334,
+        "intervals": {
+          "precision": {
+            "bounds": [
+              0.2,
+              0.65
+            ],
+            "undefined": 0
+          },
+          "recall": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "undefined": 1
+          },
+          "fpr": {
+            "bounds": [
+              0.2631578947368421,
+              0.8095238095238095
+            ],
+            "undefined": 0
+          },
+          "auc": {
+            "bounds": [
+              0.8765432098765432,
+              1.0
+            ],
+            "undefined": 1
+          }
+        },
+        "severe_caught": 2
+      },
+      "deep": {
+        "tp": 5.0,
+        "fp": 4.0,
+        "fn": 3.0,
+        "tn": 17.0,
+        "precision": 0.5555555555555556,
+        "recall": 0.625,
+        "fpr": 0.19047619047619047,
+        "auc": 0.8928571428571429,
+        "intervals": {
+          "precision": {
+            "bounds": [
+              0.2,
+              1.0
+            ],
+            "undefined": 2
+          },
+          "recall": {
+            "bounds": [
+              0.3333333333333333,
+              1.0
+            ],
+            "undefined": 1
+          },
+          "fpr": {
+            "bounds": [
+              0.0,
+              0.4
+            ],
+            "undefined": 0
+          },
+          "auc": {
+            "bounds": [
+              0.7656196120689656,
+              0.9895833333333334
+            ],
+            "undefined": 1
+          }
+        },
+        "severe_caught": 2
+      },
+      "floor": {
+        "tp": 3.0,
+        "fp": 0.0,
+        "fn": 5.0,
+        "tn": 21.0,
+        "precision": 1.0,
+        "recall": 0.375,
+        "fpr": 0.0,
+        "auc": 0.7470238095238095,
+        "intervals": {
+          "precision": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "undefined": 802
+          },
+          "recall": {
+            "bounds": [
+              0.0,
+              0.8
+            ],
+            "undefined": 1
+          },
+          "fpr": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "undefined": 0
+          },
+          "auc": {
+            "bounds": [
+              0.4974449516648765,
+              1.0
+            ],
+            "undefined": 1
+          }
+        },
+        "severe_caught": 1
+      }
+    },
+    "methods": {
+      "scl": {
+        "passes": 8,
+        "means": {
+          "passed": 0.23684210526315788,
+          "balanced": 0.9756636889618634,
+          "recall": 0.9888296823801426,
+          "fpr": 0.03750230445641609
+        },
+        "gain": {
+          "passed": 0.0,
+          "balanced": 0.0,
+          "recall": 0.0,
+          "fpr": 0.0
+        },
+        "intervals": {
+          "passed": [
+            0.0,
+            0.0
+          ],
+          "balanced": [
+            0.0,
+            0.0
+          ],
+          "recall": [
+            0.0,
+            0.0
+          ],
+          "fpr": [
+            0.0,
+            0.0
+          ]
+        },
+        "supported": false
+      },
+      "always": {
+        "passes": 20,
+        "means": {
+          "passed": 0.6842105263157895,
+          "balanced": 0.9578468850221881,
+          "recall": 0.9310309847381952,
+          "fpr": 0.015337214693819145
+        },
+        "gain": {
+          "passed": 0.4473684210526316,
+          "balanced": -0.017816803939675212,
+          "recall": -0.05779869764194739,
+          "fpr": -0.022165089762596943
+        },
+        "intervals": {
+          "passed": [
+            0.2631578947368421,
+            0.631578947368421
+          ],
+          "balanced": [
+            -0.061639547243254246,
+            0.006838943263582257
+          ],
+          "recall": [
+            -0.15576385457415393,
+            -0.005859633937731466
+          ],
+          "fpr": [
+            -0.036684948908842566,
+            -0.011390703313692447
+          ]
+        },
+        "supported": false
+      },
+      "dark": {
+        "passes": 18,
+        "means": {
+          "passed": 0.5789473684210527,
+          "balanced": 0.9796500637346763,
+          "recall": 0.9826099194408706,
+          "fpr": 0.023309791971518175
+        },
+        "gain": {
+          "passed": 0.34210526315789475,
+          "balanced": 0.0039863747728130445,
+          "recall": -0.006219762939271851,
+          "fpr": -0.014192512484897916
+        },
+        "intervals": {
+          "passed": [
+            0.18421052631578946,
+            0.5
+          ],
+          "balanced": [
+            -0.000145995105815468,
+            0.008518693624793041
+          ],
+          "recall": [
+            -0.012424764479178224,
+            -0.0024430280594340487
+          ],
+          "fpr": [
+            -0.022310478910438636,
+            -0.0076981189364332065
+          ]
+        },
+        "supported": false
+      },
+      "anywhere": {
+        "passes": 11,
+        "means": {
+          "passed": 0.34210526315789475,
+          "balanced": 0.9770610968758362,
+          "recall": 0.9882828901820969,
+          "fpr": 0.03416069643042459
+        },
+        "gain": {
+          "passed": 0.10526315789473684,
+          "balanced": 0.0013974079139728386,
+          "recall": -0.0005467921980457938,
+          "fpr": -0.0033416080259915
+        },
+        "intervals": {
+          "passed": [
+            0.0,
+            0.23684210526315788
+          ],
+          "balanced": [
+            0.00032744285908885794,
+            0.002712730263796384
+          ],
+          "recall": [
+            -0.0010422434640069732,
+            -0.0001451232372622814
+          ],
+          "fpr": [
+            -0.0061853321585262,
+            -0.0009737009757368207
+          ]
+        },
+        "supported": false
+      },
+      "old_warning": {
+        "passes": 10,
+        "means": {
+          "passed": 0.3157894736842105,
+          "balanced": 0.9572468804062901,
+          "recall": 0.938688818996647,
+          "fpr": 0.024195058184066864
+        },
+        "gain": {
+          "passed": 0.07894736842105263,
+          "balanced": -0.018416808555573105,
+          "recall": -0.05014086338349542,
+          "fpr": -0.013307246272349223
+        },
+        "intervals": {
+          "passed": [
+            0.0,
+            0.21052631578947367
+          ],
+          "balanced": [
+            -0.06168759841851479,
+            0.005366097596648318
+          ],
+          "recall": [
+            -0.14748541777022642,
+            -0.00029132746055809077
+          ],
+          "fpr": [
+            -0.029066067062578017,
+            -0.0020504993852601488
+          ]
+        },
+        "supported": false
+      }
+    },
+    "auc_gain": {
+      "bounds": [
+        -0.27859213250517595,
+        0.05833874458874452
+      ],
+      "undefined": 1
+    },
+    "incremental": false
+  }
+}

@@ -4,6 +4,10 @@ The registry has 16 live records. The scene gallery shows the 15 Sentinel-2 over
 
 These are exploratory tests, not independent validation. Every record stays below V1.
 
+## December 21 water correction failures
+
+[Derwent and St Georges Basin diagnosis with two years of warnings](water-loss/README.md). Interior deletions flagged severe damage more consistently than darkness alone. The review rule needs fresh geographic testing.
+
 ## December 21 same-day Landsat comparison
 
 [Same-day water test and maps](water-date/README.md). On 30 matched pairs, unconditional removal reduced wet recall beyond the allowed margin. Only two warnings qualified for scoring. Keep the original SCL mask as the default.

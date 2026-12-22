@@ -1,5 +1,13 @@
 # Session Log
 
+## 2026-12-21 — Predict water loss
+Agent: OpenAI Codex
+Goal: diagnose Derwent and St Georges losses and test advance warnings.
+Status: 9ba6499 frozen before new search. aa3b802 sealed 47 forecasts before DEA reference retrieval. Both original L1C and L2A acquisitions recovered. Temporal replication f31f9eb and 1c182a8 sealed 42 forecasts. Independent checks matched. 178 tests passed. Eight replay outputs matched bytewise. Alignment reviewed. Local only.
+Handoff: docs/evidence/water-loss/README.md. Removed duplicate grids and inspected captures. Retain evidence/originals-water-loss-20261221/ (206 MiB private) for acquisition audits. The archived minimum explains most Derwent losses. St Georges mostly failed earlier. Dark warning caught 3/4 then 3/6. Freeze the distance-only comparator as primary on fresh sites before considering use.
+S.D.G.: Helps water mappers recognize when a correction could erase mapped water.
+Feynman gap: What drove the low signed surface values, and will the distance warning transfer outside southern Australia?
+
 ## 2026-12-21 — Matched water
 Agent: OpenAI Codex
 Goal: compare SCL and both corrections with Landsat DEA water within one hour.
@@ -667,3 +675,8 @@ See `task.md` for the atomic pass/fail criteria this session is scored against.
 - 2026-12-21 18:56 — commit: Freeze 24 Australian locations and one-hour Landsat comparison before retrieval | docs/evidence/water-date/protocol.md,execution/water_date.py
 - 2026-12-21 18:58 — commit: Lock paired scores and shoreline sensitivity before acquiring Landsat masks | .gitattributes,execution/score_water_date.py,tests/test_water_date.py
 - 2026-12-21 18:59 — commit: Seal 47 paired Sentinel decisions before Landsat classification retrieval | docs/evidence/water-date/predictions.json,evidence/water-date/W01-H1.npz,evidence/water-date/W01-H2.npz,evidence/water-date/W02-H1.npz,evidence/water-date/W02-H2.npz
+- 2026-12-21 19:02 — commit: Report same-day Landsat comparison and water removed near and beyond boundaries | docs/evidence/README.md,docs/evidence/water-date/README.md,docs/evidence/water-date/changes.svg,docs/evidence/water-date/references.json,docs/evidence/water-date/scores.csv
+- 2026-12-21 19:13 — commit: Freeze water-loss predictions and southern cool-season sites before retrieval | docs/evidence/water-loss/protocol.md,execution/water_date.py,execution/water_loss.py
+- 2026-12-21 19:16 — commit: Seal damage forecasts and original case bands before same-day reference retrieval | .gitattributes,docs/evidence/water-loss/case-sources.json,docs/evidence/water-loss/predictions.json,evidence/water-loss/W01-H1.npz,evidence/water-loss/W05-H1.npz
+- 2026-12-21 19:18 — commit: Freeze unchanged temporal replication for 2025 after initial geography results | .gitattributes,docs/evidence/water-loss-2025/protocol.md,execution/score_water_loss.py,execution/water_date.py,execution/water_loss.py
+- 2026-12-21 19:21 — commit: Seal second-year predictions before collecting any 2025 Landsat labels | docs/evidence/water-loss-2025/predictions.json,evidence/water-loss-2025/W01-H1.npz,evidence/water-loss-2025/W02-H1.npz,evidence/water-loss-2025/W02-H2.npz,evidence/water-loss-2025/W05-H1.npz

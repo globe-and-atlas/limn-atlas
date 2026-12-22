@@ -1,0 +1,832 @@
+{
+  "sites": [
+    "Port Davey",
+    "Macquarie Harbour",
+    "Great Lake",
+    "Lake St Clair",
+    "Tamar estuary",
+    "Great Oyster Bay",
+    "Norfolk Bay",
+    "Corner Inlet",
+    "Port Phillip",
+    "Lake Purrumbete",
+    "Lake Eucumbene",
+    "Batemans Bay",
+    "Jervis Bay",
+    "Tuggerah Lake",
+    "Port Stephens",
+    "Lake Glenbawn",
+    "Boston Bay",
+    "King George Sound",
+    "Esperance Bay"
+  ],
+  "scenes": 28,
+  "excluded": {
+    "W01-H2": "No qualifying pair",
+    "W03-H1": "No qualifying pair",
+    "W03-H2": "No qualifying pair",
+    "W04-H1": "No qualifying pair",
+    "W04-H2": "No qualifying pair",
+    "W05-H1": {
+      "joint": 0.440484,
+      "wet": 30536,
+      "dry": 71797
+    },
+    "W06-H1": {
+      "joint": 0.447892,
+      "wet": 24214,
+      "dry": 80847
+    },
+    "W08-H1": "No qualifying pair",
+    "W08-H2": {
+      "joint": 0.201868,
+      "wet": 27855,
+      "dry": 19308
+    },
+    "W09-H1": {
+      "joint": 0.0,
+      "wet": 0,
+      "dry": 0
+    },
+    "W10-H2": "No qualifying pair",
+    "W11-H1": {
+      "joint": 0.0,
+      "wet": 0,
+      "dry": 0
+    },
+    "W11-H2": {
+      "joint": 0.0,
+      "wet": 0,
+      "dry": 0
+    },
+    "W12-H1": "No qualifying pair",
+    "W12-H2": "No qualifying pair",
+    "W14-H1": "No qualifying pair",
+    "W14-H2": {
+      "joint": 0.275772,
+      "wet": 30094,
+      "dry": 31420
+    },
+    "W15-H1": {
+      "joint": 0.0,
+      "wet": 0,
+      "dry": 0
+    },
+    "W15-H2": "No qualifying pair",
+    "W17-H2": "No qualifying pair",
+    "W18-H1": {
+      "joint": 0.0,
+      "wet": 0,
+      "dry": 0
+    },
+    "W18-H2": {
+      "joint": 0.142516,
+      "wet": 8046,
+      "dry": 25883
+    },
+    "W20-H1": {
+      "joint": 0.436976,
+      "wet": 28394,
+      "dry": 75786
+    },
+    "W20-H2": {
+      "joint": 0.435228,
+      "wet": 32367,
+      "dry": 73828
+    },
+    "W21-H1": "No qualifying pair",
+    "W21-H2": "No qualifying pair",
+    "W23-H1": "No qualifying pair",
+    "W24-H1": "No qualifying pair",
+    "W24-H2": "No qualifying pair",
+    "W26-H2": {
+      "joint": 0.0,
+      "wet": 0,
+      "dry": 0
+    },
+    "W27-H1": "No qualifying pair",
+    "W30-H1": {
+      "joint": 0.0,
+      "wet": 0,
+      "dry": 0
+    }
+  },
+  "interior": {
+    "harm": 6,
+    "severe": 3,
+    "affected": [
+      "Batemans Bay",
+      "Lake St Clair",
+      "Macquarie Harbour",
+      "Port Davey",
+      "Tuggerah Lake"
+    ],
+    "promising": false,
+    "rules": {
+      "dark": {
+        "tp": 3.0,
+        "fp": 0.0,
+        "fn": 3.0,
+        "tn": 22.0,
+        "precision": 1.0,
+        "recall": 0.5,
+        "fpr": 0.0,
+        "auc": 1.0,
+        "intervals": {
+          "precision": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "undefined": 728
+          },
+          "recall": {
+            "bounds": [
+              0.0,
+              1.0
+            ],
+            "undefined": 49
+          },
+          "fpr": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "undefined": 0
+          },
+          "auc": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "undefined": 49
+          }
+        },
+        "severe_caught": 3
+      },
+      "anywhere": {
+        "tp": 6.0,
+        "fp": 13.0,
+        "fn": 0.0,
+        "tn": 9.0,
+        "precision": 0.3157894736842105,
+        "recall": 1.0,
+        "fpr": 0.5909090909090909,
+        "auc": 0.9242424242424242,
+        "intervals": {
+          "precision": {
+            "bounds": [
+              0.1,
+              0.5652173913043478
+            ],
+            "undefined": 0
+          },
+          "recall": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "undefined": 49
+          },
+          "fpr": {
+            "bounds": [
+              0.34782608695652173,
+              0.8260869565217391
+            ],
+            "undefined": 0
+          },
+          "auc": {
+            "bounds": [
+              0.7857142857142857,
+              1.0
+            ],
+            "undefined": 49
+          }
+        },
+        "severe_caught": 3
+      },
+      "deep": {
+        "tp": 6.0,
+        "fp": 2.0,
+        "fn": 0.0,
+        "tn": 20.0,
+        "precision": 0.75,
+        "recall": 1.0,
+        "fpr": 0.09090909090909091,
+        "auc": 0.9696969696969697,
+        "intervals": {
+          "precision": {
+            "bounds": [
+              0.3333333333333333,
+              1.0
+            ],
+            "undefined": 5
+          },
+          "recall": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "undefined": 49
+          },
+          "fpr": {
+            "bounds": [
+              0.0,
+              0.22727272727272727
+            ],
+            "undefined": 0
+          },
+          "auc": {
+            "bounds": [
+              0.8846153846153846,
+              1.0
+            ],
+            "undefined": 49
+          }
+        },
+        "severe_caught": 3
+      },
+      "floor": {
+        "tp": 3.0,
+        "fp": 0.0,
+        "fn": 3.0,
+        "tn": 22.0,
+        "precision": 1.0,
+        "recall": 0.5,
+        "fpr": 0.0,
+        "auc": 0.7424242424242424,
+        "intervals": {
+          "precision": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "undefined": 728
+          },
+          "recall": {
+            "bounds": [
+              0.0,
+              1.0
+            ],
+            "undefined": 49
+          },
+          "fpr": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "undefined": 0
+          },
+          "auc": {
+            "bounds": [
+              0.468347423510467,
+              1.0
+            ],
+            "undefined": 49
+          }
+        },
+        "severe_caught": 3
+      }
+    },
+    "methods": {
+      "scl": {
+        "passes": 17,
+        "means": {
+          "passed": 0.631578947368421,
+          "balanced": 0.9529009015603869,
+          "recall": 0.9737583494885031,
+          "fpr": 0.0679565463677292
+        },
+        "gain": {
+          "passed": 0.0,
+          "balanced": 0.0,
+          "recall": 0.0,
+          "fpr": 0.0
+        },
+        "intervals": {
+          "passed": [
+            0.0,
+            0.0
+          ],
+          "balanced": [
+            0.0,
+            0.0
+          ],
+          "recall": [
+            0.0,
+            0.0
+          ],
+          "fpr": [
+            0.0,
+            0.0
+          ]
+        },
+        "supported": false
+      },
+      "always": {
+        "passes": 20,
+        "means": {
+          "passed": 0.7368421052631579,
+          "balanced": 0.9356026823918979,
+          "recall": 0.9226707419169756,
+          "fpr": 0.05146537713317998
+        },
+        "gain": {
+          "passed": 0.10526315789473684,
+          "balanced": -0.017298219168489035,
+          "recall": -0.051087607571527284,
+          "fpr": -0.01649116923454922
+        },
+        "intervals": {
+          "passed": [
+            -0.02631578947368421,
+            0.2631578947368421
+          ],
+          "balanced": [
+            -0.04242895799026826,
+            0.0015801515423074077
+          ],
+          "recall": [
+            -0.11091587214201647,
+            -0.00209555698128243
+          ],
+          "fpr": [
+            -0.03426554887607826,
+            -0.003504531366140549
+          ]
+        },
+        "supported": false
+      },
+      "dark": {
+        "passes": 21,
+        "means": {
+          "passed": 0.7631578947368421,
+          "balanced": 0.9543199413302235,
+          "recall": 0.9711505253695676,
+          "fpr": 0.06251064270912045
+        },
+        "gain": {
+          "passed": 0.13157894736842105,
+          "balanced": 0.001419039769836565,
+          "recall": -0.0026078241189356347,
+          "fpr": -0.005445903658608753
+        },
+        "intervals": {
+          "passed": [
+            0.02631578947368421,
+            0.2631578947368421
+          ],
+          "balanced": [
+            -0.0010072215714445444,
+            0.0046969722611669125
+          ],
+          "recall": [
+            -0.005163101205159033,
+            -0.0008147571503066742
+          ],
+          "fpr": [
+            -0.01146054513201677,
+            -0.0015416317213000044
+          ]
+        },
+        "supported": true
+      },
+      "anywhere": {
+        "passes": 18,
+        "means": {
+          "passed": 0.6842105263157895,
+          "balanced": 0.9546654125400003,
+          "recall": 0.9737005237701063,
+          "fpr": 0.06436969869010536
+        },
+        "gain": {
+          "passed": 0.05263157894736842,
+          "balanced": 0.001764510979613516,
+          "recall": -5.7825718396806604e-05,
+          "fpr": -0.0035868476776238396
+        },
+        "intervals": {
+          "passed": [
+            0.0,
+            0.15789473684210525
+          ],
+          "balanced": [
+            0.00010934122914211428,
+            0.004684638978412993
+          ],
+          "recall": [
+            -0.0001227713489503476,
+            -1.0544826051859713e-05
+          ],
+          "fpr": [
+            -0.009435566312072704,
+            -0.00025366140665861636
+          ]
+        },
+        "supported": false
+      },
+      "old_warning": {
+        "passes": 18,
+        "means": {
+          "passed": 0.6842105263157895,
+          "balanced": 0.9459024435756803,
+          "recall": 0.9481383903040496,
+          "fpr": 0.05633350315268878
+        },
+        "gain": {
+          "passed": 0.05263157894736842,
+          "balanced": -0.006998457984706558,
+          "recall": -0.02561995918445353,
+          "fpr": -0.011623043215040433
+        },
+        "intervals": {
+          "passed": [
+            -0.05263157894736842,
+            0.18421052631578946
+          ],
+          "balanced": [
+            -0.021879108280549887,
+            0.0034052732510350668
+          ],
+          "recall": [
+            -0.06430136408269464,
+            -6.537840621834548e-05
+          ],
+          "fpr": [
+            -0.028720373495209183,
+            -0.0009842502314527418
+          ]
+        },
+        "supported": false
+      }
+    },
+    "auc_gain": {
+      "bounds": [
+        0.0,
+        0.2142857142857143
+      ],
+      "undefined": 49
+    },
+    "incremental": false
+  },
+  "full": {
+    "harm": 8,
+    "severe": 3,
+    "affected": [
+      "Batemans Bay",
+      "Lake Purrumbete",
+      "Lake St Clair",
+      "Macquarie Harbour",
+      "Port Davey",
+      "Tamar estuary",
+      "Tuggerah Lake"
+    ],
+    "promising": false,
+    "rules": {
+      "dark": {
+        "tp": 3.0,
+        "fp": 0.0,
+        "fn": 5.0,
+        "tn": 20.0,
+        "precision": 1.0,
+        "recall": 0.375,
+        "fpr": 0.0,
+        "auc": 0.85,
+        "intervals": {
+          "precision": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "undefined": 728
+          },
+          "recall": {
+            "bounds": [
+              0.0,
+              0.6666666666666666
+            ],
+            "undefined": 5
+          },
+          "fpr": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "undefined": 0
+          },
+          "auc": {
+            "bounds": [
+              0.5971346872082166,
+              1.0
+            ],
+            "undefined": 5
+          }
+        },
+        "severe_caught": 3
+      },
+      "anywhere": {
+        "tp": 8.0,
+        "fp": 11.0,
+        "fn": 0.0,
+        "tn": 9.0,
+        "precision": 0.42105263157894735,
+        "recall": 1.0,
+        "fpr": 0.55,
+        "auc": 0.975,
+        "intervals": {
+          "precision": {
+            "bounds": [
+              0.1875,
+              0.6666666666666666
+            ],
+            "undefined": 0
+          },
+          "recall": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "undefined": 5
+          },
+          "fpr": {
+            "bounds": [
+              0.3,
+              0.8
+            ],
+            "undefined": 0
+          },
+          "auc": {
+            "bounds": [
+              0.8909090909090909,
+              1.0
+            ],
+            "undefined": 5
+          }
+        },
+        "severe_caught": 3
+      },
+      "deep": {
+        "tp": 8.0,
+        "fp": 0.0,
+        "fn": 0.0,
+        "tn": 20.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "auc": 1.0,
+        "intervals": {
+          "precision": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "undefined": 5
+          },
+          "recall": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "undefined": 5
+          },
+          "fpr": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "undefined": 0
+          },
+          "auc": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "undefined": 5
+          }
+        },
+        "severe_caught": 3
+      },
+      "floor": {
+        "tp": 3.0,
+        "fp": 0.0,
+        "fn": 5.0,
+        "tn": 20.0,
+        "precision": 1.0,
+        "recall": 0.375,
+        "fpr": 0.0,
+        "auc": 0.684375,
+        "intervals": {
+          "precision": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "undefined": 728
+          },
+          "recall": {
+            "bounds": [
+              0.0,
+              0.6666666666666666
+            ],
+            "undefined": 5
+          },
+          "fpr": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "undefined": 0
+          },
+          "auc": {
+            "bounds": [
+              0.43333333333333335,
+              0.9196964285714277
+            ],
+            "undefined": 5
+          }
+        },
+        "severe_caught": 3
+      }
+    },
+    "methods": {
+      "scl": {
+        "passes": 6,
+        "means": {
+          "passed": 0.2631578947368421,
+          "balanced": 0.9326384153614524,
+          "recall": 0.9720075572566941,
+          "fpr": 0.10673072653378897
+        },
+        "gain": {
+          "passed": 0.0,
+          "balanced": 0.0,
+          "recall": 0.0,
+          "fpr": 0.0
+        },
+        "intervals": {
+          "passed": [
+            0.0,
+            0.0
+          ],
+          "balanced": [
+            0.0,
+            0.0
+          ],
+          "recall": [
+            0.0,
+            0.0
+          ],
+          "fpr": [
+            0.0,
+            0.0
+          ]
+        },
+        "supported": false
+      },
+      "always": {
+        "passes": 13,
+        "means": {
+          "passed": 0.5,
+          "balanced": 0.9185812687364824,
+          "recall": 0.9120634177008268,
+          "fpr": 0.07490088022786216
+        },
+        "gain": {
+          "passed": 0.23684210526315788,
+          "balanced": -0.014057146624970221,
+          "recall": -0.05994413955586717,
+          "fpr": -0.03182984630592678
+        },
+        "intervals": {
+          "passed": [
+            0.07894736842105263,
+            0.42105263157894735
+          ],
+          "balanced": [
+            -0.03869743859547849,
+            0.0037414949767434055
+          ],
+          "recall": [
+            -0.13059474472685473,
+            -0.006146429110520219
+          ],
+          "fpr": [
+            -0.06002496385152857,
+            -0.0110630618775309
+          ]
+        },
+        "supported": false
+      },
+      "dark": {
+        "passes": 13,
+        "means": {
+          "passed": 0.5,
+          "balanced": 0.935395065993287,
+          "recall": 0.9660985622097007,
+          "fpr": 0.09530843022312666
+        },
+        "gain": {
+          "passed": 0.23684210526315788,
+          "balanced": 0.0027566506318344773,
+          "recall": -0.005908995046993311,
+          "fpr": -0.011422296310662314
+        },
+        "intervals": {
+          "passed": [
+            0.07894736842105263,
+            0.42105263157894735
+          ],
+          "balanced": [
+            -0.00018736049047524405,
+            0.006331405841247162
+          ],
+          "recall": [
+            -0.009075254864300041,
+            -0.0032026893218213524
+          ],
+          "fpr": [
+            -0.01740311605038368,
+            -0.006782468199223984
+          ]
+        },
+        "supported": false
+      },
+      "anywhere": {
+        "passes": 8,
+        "means": {
+          "passed": 0.34210526315789475,
+          "balanced": 0.935423633039747,
+          "recall": 0.9715479555632297,
+          "fpr": 0.10070068948373594
+        },
+        "gain": {
+          "passed": 0.07894736842105263,
+          "balanced": 0.0027852176782943334,
+          "recall": -0.00045960169346433226,
+          "fpr": -0.006030037050053042
+        },
+        "intervals": {
+          "passed": [
+            0.0,
+            0.21052631578947367
+          ],
+          "balanced": [
+            0.0005840968433254814,
+            0.005959835615835607
+          ],
+          "recall": [
+            -0.0009284891311800773,
+            -0.00011566762192931273
+          ],
+          "fpr": [
+            -0.012465155331966906,
+            -0.0014487956945065325
+          ]
+        },
+        "supported": false
+      },
+      "old_warning": {
+        "passes": 9,
+        "means": {
+          "passed": 0.34210526315789475,
+          "balanced": 0.928472104199245,
+          "recall": 0.9465029725622364,
+          "fpr": 0.08955876416374658
+        },
+        "gain": {
+          "passed": 0.07894736842105263,
+          "balanced": -0.004166311162207612,
+          "recall": -0.025504584694457606,
+          "fpr": -0.01717196237004238
+        },
+        "intervals": {
+          "passed": [
+            0.0,
+            0.15789473684210525
+          ],
+          "balanced": [
+            -0.017592140338982844,
+            0.004748193721533076
+          ],
+          "recall": [
+            -0.06337418922321485,
+            -0.00025808731402336037
+          ],
+          "fpr": [
+            -0.04034537137048674,
+            -0.0028624205944535724
+          ]
+        },
+        "supported": false
+      }
+    },
+    "auc_gain": {
+      "bounds": [
+        -0.3909090909090909,
+        0.06593406593406592
+      ],
+      "undefined": 5
+    },
+    "incremental": false
+  }
+}

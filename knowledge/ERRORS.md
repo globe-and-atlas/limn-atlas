@@ -2,6 +2,10 @@
 
 Record deterministic errors, root causes, and fixes here.
 
+## 2026-12-21 — Native no-data and signed reflectance
+
+Subtracting offsets from native zero no-data contaminated signed block means. Mask zero before applying offsets or averaging. Preserve valid negative values for diagnosis. Fixed in water_loss_diagnosis.on_grid with test_water_loss coverage. See procedural/reference_map_scoring.md.
+
 ## 2026-12-21 — Component ranking checks
 
 A common score field produced identical AUROCs for the two individual signals and the combined rule even though the threshold counts were correct. Use the individual ratios for their own rankings. A regression test now reverses their order on two observations. Independent review confirmed the recomputed ranks. See procedural/reference_map_scoring.md.

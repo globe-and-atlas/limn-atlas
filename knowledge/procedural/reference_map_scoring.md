@@ -102,3 +102,7 @@ Replay score_water_warning.py, render_water_warning.py and water_warning_sensiti
 ## 2026-12-21 Same-day DEA reference
 
 Use the commands in docs/evidence/water-date/README.md. Keep acquisition separate from scoring. DEA STAC timestamps are UTC, so Australian morning overpasses can straddle midnight UTC. Use exact timestamps and check local date. Score only 128 (clear wet) and 0 (clear dry), leaving 1 as no data. Catalog intersection alone did not guarantee scene coverage. Nine frames returned only no data. Keep coverage and exclusion logs. No replacement after reference access.
+
+## 2026-12-21 — Trace water deletion through processing
+
+Follow docs/evidence/water-loss/README.md for both offline replays. Compare identical final lost cells across native L1C, signed L2A, floored native archive and delivered 20 m grids. Exclude native no-data before offsets. Verify product time and scale per band. Keep the Sentinel interior predictor separate from the Landsat shoreline exclusion. Separate years if development and evaluation scenes share passes.
