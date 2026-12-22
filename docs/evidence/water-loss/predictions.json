@@ -1,0 +1,4383 @@
+{
+  "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+  "sites": {
+    "W01": {
+      "site": "Port Davey",
+      "crs": "EPSG:32755",
+      "bounds": [
+        411500,
+        5195900,
+        421500,
+        5205900
+      ]
+    },
+    "W02": {
+      "site": "Macquarie Harbour",
+      "crs": "EPSG:32755",
+      "bounds": [
+        356400,
+        5316080,
+        366400,
+        5326080
+      ]
+    },
+    "W03": {
+      "site": "Lake Gordon",
+      "crs": "EPSG:32755",
+      "bounds": [
+        416440,
+        5260380,
+        426440,
+        5270380
+      ]
+    },
+    "W04": {
+      "site": "Lake Pedder",
+      "crs": "EPSG:32755",
+      "bounds": [
+        428160,
+        5233840,
+        438160,
+        5243840
+      ]
+    },
+    "W05": {
+      "site": "Great Lake",
+      "crs": "EPSG:32755",
+      "bounds": [
+        469300,
+        5350720,
+        479300,
+        5360720
+      ]
+    },
+    "W06": {
+      "site": "Lake St Clair",
+      "crs": "EPSG:32755",
+      "bounds": [
+        427160,
+        5336000,
+        437160,
+        5346000
+      ]
+    },
+    "W07": {
+      "site": "Tamar estuary",
+      "crs": "EPSG:32755",
+      "bounds": [
+        485760,
+        5438460,
+        495760,
+        5448460
+      ]
+    },
+    "W08": {
+      "site": "Georges Bay",
+      "crs": "EPSG:32755",
+      "bounds": [
+        602980,
+        5421020,
+        612980,
+        5431020
+      ]
+    },
+    "W09": {
+      "site": "Great Oyster Bay",
+      "crs": "EPSG:32755",
+      "bounds": [
+        598280,
+        5328920,
+        608280,
+        5338920
+      ]
+    },
+    "W10": {
+      "site": "Norfolk Bay",
+      "crs": "EPSG:32755",
+      "bounds": [
+        561060,
+        5238300,
+        571060,
+        5248300
+      ]
+    },
+    "W11": {
+      "site": "Huon estuary",
+      "crs": "EPSG:32755",
+      "bounds": [
+        495800,
+        5210860,
+        505800,
+        5220860
+      ]
+    },
+    "W12": {
+      "site": "D\u2019Entrecasteaux Channel",
+      "crs": "EPSG:32755",
+      "bounds": [
+        509580,
+        5200840,
+        519580,
+        5210840
+      ]
+    },
+    "W13": {
+      "site": "Corner Inlet",
+      "crs": "EPSG:32755",
+      "bounds": [
+        437660,
+        5702420,
+        447660,
+        5712420
+      ]
+    },
+    "W14": {
+      "site": "Mallacoota Inlet",
+      "crs": "EPSG:32755",
+      "bounds": [
+        738880,
+        5837740,
+        748880,
+        5847740
+      ]
+    },
+    "W15": {
+      "site": "Corio Bay",
+      "crs": "EPSG:32755",
+      "bounds": [
+        267040,
+        5773780,
+        277040,
+        5783780
+      ]
+    },
+    "W16": {
+      "site": "Port Phillip",
+      "crs": "EPSG:32755",
+      "bounds": [
+        328260,
+        5783040,
+        338260,
+        5793040
+      ]
+    },
+    "W17": {
+      "site": "Lake Purrumbete",
+      "crs": "EPSG:32754",
+      "bounds": [
+        690040,
+        5755760,
+        700040,
+        5765760
+      ]
+    },
+    "W18": {
+      "site": "Lake Dartmouth",
+      "crs": "EPSG:32755",
+      "bounds": [
+        542400,
+        5946580,
+        552400,
+        5956580
+      ]
+    },
+    "W19": {
+      "site": "Lake Eucumbene",
+      "crs": "EPSG:32755",
+      "bounds": [
+        643500,
+        5997580,
+        653500,
+        6007580
+      ]
+    },
+    "W20": {
+      "site": "Lake Burrinjuck",
+      "crs": "EPSG:32755",
+      "bounds": [
+        643740,
+        6120740,
+        653740,
+        6130740
+      ]
+    },
+    "W21": {
+      "site": "Twofold Bay",
+      "crs": "EPSG:32755",
+      "bounds": [
+        754540,
+        5886700,
+        764540,
+        5896700
+      ]
+    },
+    "W22": {
+      "site": "Batemans Bay",
+      "crs": "EPSG:32756",
+      "bounds": [
+        243560,
+        6037420,
+        253560,
+        6047420
+      ]
+    },
+    "W23": {
+      "site": "Jervis Bay",
+      "crs": "EPSG:32756",
+      "bounds": [
+        289700,
+        6117420,
+        299700,
+        6127420
+      ]
+    },
+    "W24": {
+      "site": "Lake Conjola",
+      "crs": "EPSG:32756",
+      "bounds": [
+        264840,
+        6090180,
+        274840,
+        6100180
+      ]
+    },
+    "W25": {
+      "site": "Tuggerah Lake",
+      "crs": "EPSG:32756",
+      "bounds": [
+        354440,
+        6307200,
+        364440,
+        6317200
+      ]
+    },
+    "W26": {
+      "site": "Port Stephens",
+      "crs": "EPSG:32756",
+      "bounds": [
+        408760,
+        6375480,
+        418760,
+        6385480
+      ]
+    },
+    "W27": {
+      "site": "Lake Glenbawn",
+      "crs": "EPSG:32756",
+      "bounds": [
+        306220,
+        6443940,
+        316220,
+        6453940
+      ]
+    },
+    "W28": {
+      "site": "Boston Bay",
+      "crs": "EPSG:32753",
+      "bounds": [
+        577400,
+        6152620,
+        587400,
+        6162620
+      ]
+    },
+    "W29": {
+      "site": "King George Sound",
+      "crs": "EPSG:32750",
+      "bounds": [
+        594440,
+        6120300,
+        604440,
+        6130300
+      ]
+    },
+    "W30": {
+      "site": "Esperance Bay",
+      "crs": "EPSG:32751",
+      "bounds": [
+        395120,
+        6245620,
+        405120,
+        6255620
+      ]
+    }
+  },
+  "scenes": {
+    "W01-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W01-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_55GDN_20240511_0_L2A",
+            "time": "2024-05-11T00:18:54.657000Z",
+            "cloud": 7.303405
+          },
+          "l": {
+            "id": "a7c1c593-e84e-5251-9634-ae478ed08f26",
+            "time": "2024-05-10T23:52:17.476102Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090090_2024-05-10_final",
+            "cloud": 21.36975423296031,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/05/10/ga_ls_wo_3_090090_2024-05-10_final_water.tif"
+          },
+          "kept": 0.89104,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 10,
+      "found": true,
+      "source": "772bf862d006a8e5ec86ab2d818bfb1ad708eb4fe614cd42e0d36d6ec6a00d97",
+      "digest": "0341aebb3bea0df5a90a9f9fcaa3f588ec81fe67c9b893fb8c1a4503ed280729",
+      "prediction": {
+        "water": 134513,
+        "counts": {
+          "dark": 111048,
+          "anywhere": 116145,
+          "deep": 111507,
+          "floor": 112113
+        },
+        "flags": {
+          "dark": true,
+          "anywhere": true,
+          "deep": true,
+          "floor": true
+        },
+        "old_warning": true
+      }
+    },
+    "W01-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W01-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55GDN_20240722_0_L2A",
+            "time": "2024-07-22T00:08:52.691000Z",
+            "cloud": 75.085062
+          },
+          "l": {
+            "id": "26fad40c-e95c-5966-9d69-ae6f1500392e",
+            "time": "2024-07-21T23:52:17.364143Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-07-21_final",
+            "cloud": 31.28898534567184,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/07/21/ga_ls_wo_3_090090_2024-07-21_final_water.tif"
+          },
+          "kept": 0.0,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240831_0_L2A",
+            "time": "2024-08-31T00:08:51.953000Z",
+            "cloud": 83.172762
+          },
+          "l": {
+            "id": "a7b35360-f78d-59a5-8977-b27489a7662b",
+            "time": "2024-08-30T23:52:28.021628Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090090_2024-08-30_final",
+            "cloud": 46.13603074905602,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/08/30/ga_ls_wo_3_090090_2024-08-30_final_water.tif"
+          },
+          "kept": 0.46094,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240730_0_L2A",
+            "time": "2024-07-30T00:18:48.244000Z",
+            "cloud": 83.219224
+          },
+          "l": {
+            "id": "c245db28-923b-5ba3-b584-e487522eef8d",
+            "time": "2024-07-29T23:52:09.954129Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090090_2024-07-29_final",
+            "cloud": 62.48343249294906,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/07/29/ga_ls_wo_3_090090_2024-07-29_final_water.tif"
+          },
+          "kept": 0.294936,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240705_1_L2A",
+            "time": "2024-07-05T00:18:49.072000Z",
+            "cloud": 86.312848
+          },
+          "l": {
+            "id": "db71ddee-3db9-5de9-9368-46a227b06ec4",
+            "time": "2024-07-04T23:58:08.905123Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091090_2024-07-04_final",
+            "cloud": 57.871469338517855,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/07/04/ga_ls_wo_3_091090_2024-07-04_final_water.tif"
+          },
+          "kept": 0.002776,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240915_0_L2A",
+            "time": "2024-09-15T00:08:48.245000Z",
+            "cloud": 81.197965
+          },
+          "l": {
+            "id": "8fd0b90d-a99a-5665-87da-b618953aebe9",
+            "time": "2024-09-14T23:58:47.645133Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091090_2024-09-14_final",
+            "cloud": 86.48774697854664,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/09/14/ga_ls_wo_3_091090_2024-09-14_final_water.tif"
+          },
+          "kept": 0.0,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240814_0_L2A",
+            "time": "2024-08-14T00:18:49.650000Z",
+            "cloud": 89.136255
+          },
+          "l": {
+            "id": "6fd2b1cf-da29-5ae4-9468-c1bfbd1b18de",
+            "time": "2024-08-13T23:58:31.451090Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091090_2024-08-13_final",
+            "cloud": 83.67679650567669,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/08/13/ga_ls_wo_3_091090_2024-08-13_final_water.tif"
+          },
+          "kept": 0.007132,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240705_0_L2A",
+            "time": "2024-07-05T00:18:56.862000Z",
+            "cloud": 98.598641
+          },
+          "l": {
+            "id": "db71ddee-3db9-5de9-9368-46a227b06ec4",
+            "time": "2024-07-04T23:58:08.905123Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091090_2024-07-04_final",
+            "cloud": 57.871469338517855,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/07/04/ga_ls_wo_3_091090_2024-07-04_final_water.tif"
+          },
+          "kept": 0.012108,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240908_0_L2A",
+            "time": "2024-09-08T00:18:45.296000Z",
+            "cloud": 99.99966
+          },
+          "l": {
+            "id": "cace63d2-ae8b-5759-b6b7-bc6a411a3b26",
+            "time": "2024-09-07T23:52:35.809480Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-09-07_final",
+            "cloud": 79.25103540085703,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/09/07/ga_ls_wo_3_090090_2024-09-07_final_water.tif"
+          },
+          "kept": 0.0,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 8,
+      "found": false,
+      "source": "b1295a2b8b7c959c358408c5e1a3c68ea5cdb1206bcad5db37759a3c25571312"
+    },
+    "W02-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W02-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55GCP_20240526_0_L2A",
+            "time": "2024-05-26T00:18:34.793000Z",
+            "cloud": 50.128609
+          },
+          "l": {
+            "id": "787d4649-8faa-5bef-b2f7-e68976982949",
+            "time": "2024-05-25T23:57:31.670850Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091089_2024-05-25_final",
+            "cloud": 29.838482459858696,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/05/25/ga_ls_wo_3_091089_2024-05-25_final_water.tif"
+          },
+          "kept": 0.68824,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GCP_20240526_0_L2A",
+            "time": "2024-05-26T00:18:34.793000Z",
+            "cloud": 50.128609
+          },
+          "l": {
+            "id": "1d767c69-88cd-5333-b69a-30b3ef4ecf1b",
+            "time": "2024-05-25T23:57:55.625430Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091090_2024-05-25_final",
+            "cloud": 74.04433373149796,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/05/25/ga_ls_wo_3_091090_2024-05-25_final_water.tif"
+          },
+          "kept": 0.68824,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GCP_20240501_0_L2A",
+            "time": "2024-05-01T00:18:37.723000Z",
+            "cloud": 76.846129
+          },
+          "l": {
+            "id": "e69a437b-b108-51e3-8fbb-e37e41a81c7b",
+            "time": "2024-05-01T00:04:00.014298Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_092089_2024-05-01_final",
+            "cloud": 72.8501892941412,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/092/089/2024/05/01/ga_ls_wo_3_092089_2024-05-01_final_water.tif"
+          },
+          "kept": 0.009536,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GCP_20240416_0_L2A",
+            "time": "2024-04-16T00:18:35.941000Z",
+            "cloud": 87.223202
+          },
+          "l": {
+            "id": "96c6e276-ce7f-5399-bf80-07b4f22bcc7f",
+            "time": "2024-04-15T23:58:44.860736Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091090_2024-04-15_final",
+            "cloud": 77.35639858562682,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/04/15/ga_ls_wo_3_091090_2024-04-15_final_water.tif"
+          },
+          "kept": 0.001408,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GCP_20240416_0_L2A",
+            "time": "2024-04-16T00:18:35.941000Z",
+            "cloud": 87.223202
+          },
+          "l": {
+            "id": "999c5db1-b345-5320-9616-fec6299a41f1",
+            "time": "2024-04-15T23:58:20.893473Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091089_2024-04-15_final",
+            "cloud": 78.05242513599772,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/04/15/ga_ls_wo_3_091089_2024-04-15_final_water.tif"
+          },
+          "kept": 0.001408,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 5,
+      "found": false,
+      "source": "87462e3b324b53c1f7e530673a41d69bcea215d133404a553429e72308cc82fe"
+    },
+    "W02-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W02-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_55GCP_20240829_0_L2A",
+            "time": "2024-08-29T00:18:33.196000Z",
+            "cloud": 65.197009
+          },
+          "l": {
+            "id": "9988ca4b-e7b4-5be5-bfae-722e7da16254",
+            "time": "2024-08-29T00:04:26.201014Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_092089_2024-08-29_final",
+            "cloud": 52.406794305947315,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/092/089/2024/08/29/ga_ls_wo_3_092089_2024-08-29_final_water.tif"
+          },
+          "kept": 0.104728,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GCP_20240705_0_L2A",
+            "time": "2024-07-05T00:18:38.436000Z",
+            "cloud": 79.583371
+          },
+          "l": {
+            "id": "5d50f339-279c-5f34-a83e-1ec4bfe5f767",
+            "time": "2024-07-04T23:57:44.937860Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091089_2024-07-04_final",
+            "cloud": 36.59334105692862,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/07/04/ga_ls_wo_3_091089_2024-07-04_final_water.tif"
+          },
+          "kept": 0.0,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GCP_20240705_0_L2A",
+            "time": "2024-07-05T00:18:38.436000Z",
+            "cloud": 79.583371
+          },
+          "l": {
+            "id": "db71ddee-3db9-5de9-9368-46a227b06ec4",
+            "time": "2024-07-04T23:58:08.905123Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091090_2024-07-04_final",
+            "cloud": 57.871469338517855,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/07/04/ga_ls_wo_3_091090_2024-07-04_final_water.tif"
+          },
+          "kept": 0.0,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GCP_20240923_0_L2A",
+            "time": "2024-09-23T00:18:32.349000Z",
+            "cloud": 84.42952
+          },
+          "l": {
+            "id": "d2228d86-18bb-5056-8d33-2fcc33989d3b",
+            "time": "2024-09-22T23:58:13.827709Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091089_2024-09-22_final",
+            "cloud": 78.07393951404632,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/09/22/ga_ls_wo_3_091089_2024-09-22_final_water.tif"
+          },
+          "kept": 0.017336,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GCP_20240814_0_L2A",
+            "time": "2024-08-14T00:18:38.962000Z",
+            "cloud": 87.159747
+          },
+          "l": {
+            "id": "534f8b5e-84cd-5f23-a5e7-6dbb2e9ed04e",
+            "time": "2024-08-13T23:58:07.483802Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091089_2024-08-13_final",
+            "cloud": 68.86265879885735,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/08/13/ga_ls_wo_3_091089_2024-08-13_final_water.tif"
+          },
+          "kept": 0.0,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GCP_20240814_0_L2A",
+            "time": "2024-08-14T00:18:38.962000Z",
+            "cloud": 87.159747
+          },
+          "l": {
+            "id": "6fd2b1cf-da29-5ae4-9468-c1bfbd1b18de",
+            "time": "2024-08-13T23:58:31.451090Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091090_2024-08-13_final",
+            "cloud": 83.67679650567669,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/08/13/ga_ls_wo_3_091090_2024-08-13_final_water.tif"
+          },
+          "kept": 0.0,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 6,
+      "found": false,
+      "source": "ac9e7dfacc978dc45164c3fa5b907bb8ba954242e85bb4d4c141acdffd97d1a0"
+    },
+    "W03-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W03-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_55GDN_20240511_1_L2A",
+            "time": "2024-05-11T00:18:47.439000Z",
+            "cloud": 27.893758
+          },
+          "l": {
+            "id": "a7c1c593-e84e-5251-9634-ae478ed08f26",
+            "time": "2024-05-10T23:52:17.476102Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090090_2024-05-10_final",
+            "cloud": 21.36975423296031,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/05/10/ga_ls_wo_3_090090_2024-05-10_final_water.tif"
+          },
+          "kept": 0.7388,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240526_1_L2A",
+            "time": "2024-05-26T00:18:42.646000Z",
+            "cloud": 18.63756
+          },
+          "l": {
+            "id": "787d4649-8faa-5bef-b2f7-e68976982949",
+            "time": "2024-05-25T23:57:31.670850Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091089_2024-05-25_final",
+            "cloud": 29.838482459858696,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/05/25/ga_ls_wo_3_091089_2024-05-25_final_water.tif"
+          },
+          "kept": 0.541872,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240620_0_L2A",
+            "time": "2024-06-20T00:18:50.778000Z",
+            "cloud": 20.888712
+          },
+          "l": {
+            "id": "638feec2-6e50-550a-b8ee-bfcc8c1eaae4",
+            "time": "2024-06-19T23:51:54.089347Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-06-19_final",
+            "cloud": 44.895328425742505,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/06/19/ga_ls_wo_3_090090_2024-06-19_final_water.tif"
+          },
+          "kept": 0.546532,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240503_0_L2A",
+            "time": "2024-05-03T00:08:49.633000Z",
+            "cloud": 22.947013
+          },
+          "l": {
+            "id": "3922974d-edda-5d35-82f4-d98c0a524f1a",
+            "time": "2024-05-02T23:52:01.225125Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-05-02_final",
+            "cloud": 46.63186152601414,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/05/02/ga_ls_wo_3_090090_2024-05-02_final_water.tif"
+          },
+          "kept": 0.24082,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240612_0_L2A",
+            "time": "2024-06-12T00:08:52.486000Z",
+            "cloud": 58.022016
+          },
+          "l": {
+            "id": "31465f7f-8025-5d53-9cb7-1dbb665d1f29",
+            "time": "2024-06-11T23:51:58.935173Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090090_2024-06-11_final",
+            "cloud": 49.230278191546255,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/06/11/ga_ls_wo_3_090090_2024-06-11_final_water.tif"
+          },
+          "kept": 0.275668,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240518_0_L2A",
+            "time": "2024-05-18T00:08:51.259000Z",
+            "cloud": 65.06682
+          },
+          "l": {
+            "id": "bf04ceed-b6b2-57d4-8af3-216c97dfe561",
+            "time": "2024-05-17T23:57:56.716998Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091089_2024-05-17_final",
+            "cloud": 49.30628711745096,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/05/17/ga_ls_wo_3_091089_2024-05-17_final_water.tif"
+          },
+          "kept": 0.004656,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240518_0_L2A",
+            "time": "2024-05-18T00:08:51.259000Z",
+            "cloud": 65.06682
+          },
+          "l": {
+            "id": "d3830cba-884b-5bba-8ac8-78860497bf35",
+            "time": "2024-05-17T23:58:20.680025Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091090_2024-05-17_final",
+            "cloud": 63.61949944573525,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/05/17/ga_ls_wo_3_091090_2024-05-17_final_water.tif"
+          },
+          "kept": 0.004656,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240627_0_L2A",
+            "time": "2024-06-27T00:08:52.181000Z",
+            "cloud": 68.625504
+          },
+          "l": {
+            "id": "713604c7-d85c-5f7f-a5a7-a2970f2f8e8d",
+            "time": "2024-06-26T23:58:09.375573Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091090_2024-06-26_final",
+            "cloud": 31.107309659727246,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/06/26/ga_ls_wo_3_091090_2024-06-26_final_water.tif"
+          },
+          "kept": 0.0,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240627_0_L2A",
+            "time": "2024-06-27T00:08:52.181000Z",
+            "cloud": 68.625504
+          },
+          "l": {
+            "id": "36a0142c-50bd-5553-b50d-7276924e7c77",
+            "time": "2024-06-26T23:57:45.412519Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091089_2024-06-26_final",
+            "cloud": 51.49770492192993,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/06/26/ga_ls_wo_3_091089_2024-06-26_final_water.tif"
+          },
+          "kept": 0.0,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240526_1_L2A",
+            "time": "2024-05-26T00:18:42.646000Z",
+            "cloud": 18.63756
+          },
+          "l": {
+            "id": "1d767c69-88cd-5333-b69a-30b3ef4ecf1b",
+            "time": "2024-05-25T23:57:55.625430Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091090_2024-05-25_final",
+            "cloud": 74.04433373149796,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/05/25/ga_ls_wo_3_091090_2024-05-25_final_water.tif"
+          },
+          "kept": 0.541872,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240416_1_L2A",
+            "time": "2024-04-16T00:18:43.726000Z",
+            "cloud": 87.175345
+          },
+          "l": {
+            "id": "96c6e276-ce7f-5399-bf80-07b4f22bcc7f",
+            "time": "2024-04-15T23:58:44.860736Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091090_2024-04-15_final",
+            "cloud": 77.35639858562682,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/04/15/ga_ls_wo_3_091090_2024-04-15_final_water.tif"
+          },
+          "kept": 0.05198,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240416_1_L2A",
+            "time": "2024-04-16T00:18:43.726000Z",
+            "cloud": 87.175345
+          },
+          "l": {
+            "id": "999c5db1-b345-5320-9616-fec6299a41f1",
+            "time": "2024-04-15T23:58:20.893473Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091089_2024-04-15_final",
+            "cloud": 78.05242513599772,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/04/15/ga_ls_wo_3_091089_2024-04-15_final_water.tif"
+          },
+          "kept": 0.05198,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240408_0_L2A",
+            "time": "2024-04-08T00:08:48.346000Z",
+            "cloud": 93.899518
+          },
+          "l": {
+            "id": "3644f730-3978-5e00-91cb-1556ca786b0f",
+            "time": "2024-04-07T23:58:04.532614Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091089_2024-04-07_final",
+            "cloud": 69.76575384816368,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/04/07/ga_ls_wo_3_091089_2024-04-07_final_water.tif"
+          },
+          "kept": 0.0022,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240401_0_L2A",
+            "time": "2024-04-01T00:18:44.386000Z",
+            "cloud": 95.036489
+          },
+          "l": {
+            "id": "831c1c78-f5e7-5bf8-9dcb-5b4b71a2610d",
+            "time": "2024-03-31T23:52:18.261804Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-03-31_final",
+            "cloud": 94.58193112320141,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/03/31/ga_ls_wo_3_090090_2024-03-31_final_water.tif"
+          },
+          "kept": 0.0,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240408_0_L2A",
+            "time": "2024-04-08T00:08:48.346000Z",
+            "cloud": 93.899518
+          },
+          "l": {
+            "id": "f006f3ad-df1a-543e-90c4-b17baefb35b8",
+            "time": "2024-04-07T23:58:28.491431Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091090_2024-04-07_final",
+            "cloud": 95.31548000164302,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/04/07/ga_ls_wo_3_091090_2024-04-07_final_water.tif"
+          },
+          "kept": 0.0022,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 15,
+      "found": false,
+      "source": "cdc50319eab1e08cf0375c24178edf4e017a404033299a525dd62a0459f41f39"
+    },
+    "W03-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W03-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55GDN_20240722_0_L2A",
+            "time": "2024-07-22T00:08:52.691000Z",
+            "cloud": 75.085062
+          },
+          "l": {
+            "id": "26fad40c-e95c-5966-9d69-ae6f1500392e",
+            "time": "2024-07-21T23:52:17.364143Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-07-21_final",
+            "cloud": 31.28898534567184,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/07/21/ga_ls_wo_3_090090_2024-07-21_final_water.tif"
+          },
+          "kept": 0.041692,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240915_0_L2A",
+            "time": "2024-09-15T00:08:48.245000Z",
+            "cloud": 81.197965
+          },
+          "l": {
+            "id": "83f91a26-0c49-5e78-b869-862687ad62e3",
+            "time": "2024-09-14T23:58:23.677845Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091089_2024-09-14_final",
+            "cloud": 48.13606988079167,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/09/14/ga_ls_wo_3_091089_2024-09-14_final_water.tif"
+          },
+          "kept": 0.000436,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240831_0_L2A",
+            "time": "2024-08-31T00:08:51.953000Z",
+            "cloud": 83.172762
+          },
+          "l": {
+            "id": "a7b35360-f78d-59a5-8977-b27489a7662b",
+            "time": "2024-08-30T23:52:28.021628Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090090_2024-08-30_final",
+            "cloud": 46.13603074905602,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/08/30/ga_ls_wo_3_090090_2024-08-30_final_water.tif"
+          },
+          "kept": 0.0,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240730_0_L2A",
+            "time": "2024-07-30T00:18:48.244000Z",
+            "cloud": 83.219224
+          },
+          "l": {
+            "id": "c245db28-923b-5ba3-b584-e487522eef8d",
+            "time": "2024-07-29T23:52:09.954129Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090090_2024-07-29_final",
+            "cloud": 62.48343249294906,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/07/29/ga_ls_wo_3_090090_2024-07-29_final_water.tif"
+          },
+          "kept": 0.010276,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240923_0_L2A",
+            "time": "2024-09-23T00:18:43.030000Z",
+            "cloud": 84.755272
+          },
+          "l": {
+            "id": "d2228d86-18bb-5056-8d33-2fcc33989d3b",
+            "time": "2024-09-22T23:58:13.827709Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091089_2024-09-22_final",
+            "cloud": 78.07393951404632,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/09/22/ga_ls_wo_3_091089_2024-09-22_final_water.tif"
+          },
+          "kept": 0.001568,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240705_1_L2A",
+            "time": "2024-07-05T00:18:49.072000Z",
+            "cloud": 86.312848
+          },
+          "l": {
+            "id": "5d50f339-279c-5f34-a83e-1ec4bfe5f767",
+            "time": "2024-07-04T23:57:44.937860Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091089_2024-07-04_final",
+            "cloud": 36.59334105692862,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/07/04/ga_ls_wo_3_091089_2024-07-04_final_water.tif"
+          },
+          "kept": 0.042112,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240705_1_L2A",
+            "time": "2024-07-05T00:18:49.072000Z",
+            "cloud": 86.312848
+          },
+          "l": {
+            "id": "db71ddee-3db9-5de9-9368-46a227b06ec4",
+            "time": "2024-07-04T23:58:08.905123Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091090_2024-07-04_final",
+            "cloud": 57.871469338517855,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/07/04/ga_ls_wo_3_091090_2024-07-04_final_water.tif"
+          },
+          "kept": 0.042112,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240915_0_L2A",
+            "time": "2024-09-15T00:08:48.245000Z",
+            "cloud": 81.197965
+          },
+          "l": {
+            "id": "8fd0b90d-a99a-5665-87da-b618953aebe9",
+            "time": "2024-09-14T23:58:47.645133Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091090_2024-09-14_final",
+            "cloud": 86.48774697854664,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/09/14/ga_ls_wo_3_091090_2024-09-14_final_water.tif"
+          },
+          "kept": 0.000436,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240814_0_L2A",
+            "time": "2024-08-14T00:18:49.650000Z",
+            "cloud": 89.136255
+          },
+          "l": {
+            "id": "534f8b5e-84cd-5f23-a5e7-6dbb2e9ed04e",
+            "time": "2024-08-13T23:58:07.483802Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091089_2024-08-13_final",
+            "cloud": 68.86265879885735,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/08/13/ga_ls_wo_3_091089_2024-08-13_final_water.tif"
+          },
+          "kept": 0.021028,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240814_0_L2A",
+            "time": "2024-08-14T00:18:49.650000Z",
+            "cloud": 89.136255
+          },
+          "l": {
+            "id": "6fd2b1cf-da29-5ae4-9468-c1bfbd1b18de",
+            "time": "2024-08-13T23:58:31.451090Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091090_2024-08-13_final",
+            "cloud": 83.67679650567669,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/08/13/ga_ls_wo_3_091090_2024-08-13_final_water.tif"
+          },
+          "kept": 0.021028,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240806_0_L2A",
+            "time": "2024-08-06T00:08:51.016000Z",
+            "cloud": 98.27866
+          },
+          "l": {
+            "id": "fc5c78c4-f269-547d-9f3b-49caa2b894f6",
+            "time": "2024-08-05T23:57:59.374418Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091089_2024-08-05_final",
+            "cloud": 97.07474018719444,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/08/05/ga_ls_wo_3_091089_2024-08-05_final_water.tif"
+          },
+          "kept": 0.002512,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240908_0_L2A",
+            "time": "2024-09-08T00:18:45.296000Z",
+            "cloud": 99.99966
+          },
+          "l": {
+            "id": "cace63d2-ae8b-5759-b6b7-bc6a411a3b26",
+            "time": "2024-09-07T23:52:35.809480Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-09-07_final",
+            "cloud": 79.25103540085703,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/09/07/ga_ls_wo_3_090090_2024-09-07_final_water.tif"
+          },
+          "kept": 0.0,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 12,
+      "found": false,
+      "source": "b353c912073bbac94a1901efb367829355cccc5d45284ed56408bebac1988610"
+    },
+    "W04-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W04-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_55GDN_20240511_1_L2A",
+            "time": "2024-05-11T00:18:47.439000Z",
+            "cloud": 27.893758
+          },
+          "l": {
+            "id": "a7c1c593-e84e-5251-9634-ae478ed08f26",
+            "time": "2024-05-10T23:52:17.476102Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090090_2024-05-10_final",
+            "cloud": 21.36975423296031,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/05/10/ga_ls_wo_3_090090_2024-05-10_final_water.tif"
+          },
+          "kept": 0.644144,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240620_0_L2A",
+            "time": "2024-06-20T00:18:50.778000Z",
+            "cloud": 20.888712
+          },
+          "l": {
+            "id": "638feec2-6e50-550a-b8ee-bfcc8c1eaae4",
+            "time": "2024-06-19T23:51:54.089347Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-06-19_final",
+            "cloud": 44.895328425742505,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/06/19/ga_ls_wo_3_090090_2024-06-19_final_water.tif"
+          },
+          "kept": 0.565432,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240503_0_L2A",
+            "time": "2024-05-03T00:08:49.633000Z",
+            "cloud": 22.947013
+          },
+          "l": {
+            "id": "3922974d-edda-5d35-82f4-d98c0a524f1a",
+            "time": "2024-05-02T23:52:01.225125Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-05-02_final",
+            "cloud": 46.63186152601414,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/05/02/ga_ls_wo_3_090090_2024-05-02_final_water.tif"
+          },
+          "kept": 0.751996,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240612_0_L2A",
+            "time": "2024-06-12T00:08:52.486000Z",
+            "cloud": 58.022016
+          },
+          "l": {
+            "id": "31465f7f-8025-5d53-9cb7-1dbb665d1f29",
+            "time": "2024-06-11T23:51:58.935173Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090090_2024-06-11_final",
+            "cloud": 49.230278191546255,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/06/11/ga_ls_wo_3_090090_2024-06-11_final_water.tif"
+          },
+          "kept": 0.10526,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240518_0_L2A",
+            "time": "2024-05-18T00:08:51.259000Z",
+            "cloud": 65.06682
+          },
+          "l": {
+            "id": "d3830cba-884b-5bba-8ac8-78860497bf35",
+            "time": "2024-05-17T23:58:20.680025Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091090_2024-05-17_final",
+            "cloud": 63.61949944573525,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/05/17/ga_ls_wo_3_091090_2024-05-17_final_water.tif"
+          },
+          "kept": 0.0,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240627_0_L2A",
+            "time": "2024-06-27T00:08:52.181000Z",
+            "cloud": 68.625504
+          },
+          "l": {
+            "id": "713604c7-d85c-5f7f-a5a7-a2970f2f8e8d",
+            "time": "2024-06-26T23:58:09.375573Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091090_2024-06-26_final",
+            "cloud": 31.107309659727246,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/06/26/ga_ls_wo_3_091090_2024-06-26_final_water.tif"
+          },
+          "kept": 0.000172,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240526_1_L2A",
+            "time": "2024-05-26T00:18:42.646000Z",
+            "cloud": 18.63756
+          },
+          "l": {
+            "id": "1d767c69-88cd-5333-b69a-30b3ef4ecf1b",
+            "time": "2024-05-25T23:57:55.625430Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091090_2024-05-25_final",
+            "cloud": 74.04433373149796,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/05/25/ga_ls_wo_3_091090_2024-05-25_final_water.tif"
+          },
+          "kept": 0.427548,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240526_0_L2A",
+            "time": "2024-05-26T00:18:49.569000Z",
+            "cloud": 68.101943
+          },
+          "l": {
+            "id": "1d767c69-88cd-5333-b69a-30b3ef4ecf1b",
+            "time": "2024-05-25T23:57:55.625430Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091090_2024-05-25_final",
+            "cloud": 74.04433373149796,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/05/25/ga_ls_wo_3_091090_2024-05-25_final_water.tif"
+          },
+          "kept": 0.433148,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240416_1_L2A",
+            "time": "2024-04-16T00:18:43.726000Z",
+            "cloud": 87.175345
+          },
+          "l": {
+            "id": "96c6e276-ce7f-5399-bf80-07b4f22bcc7f",
+            "time": "2024-04-15T23:58:44.860736Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091090_2024-04-15_final",
+            "cloud": 77.35639858562682,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/04/15/ga_ls_wo_3_091090_2024-04-15_final_water.tif"
+          },
+          "kept": 0.005816,
+          "cover": 0.989112
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240401_0_L2A",
+            "time": "2024-04-01T00:18:44.386000Z",
+            "cloud": 95.036489
+          },
+          "l": {
+            "id": "831c1c78-f5e7-5bf8-9dcb-5b4b71a2610d",
+            "time": "2024-03-31T23:52:18.261804Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-03-31_final",
+            "cloud": 94.58193112320141,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/03/31/ga_ls_wo_3_090090_2024-03-31_final_water.tif"
+          },
+          "kept": 0.0,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240408_0_L2A",
+            "time": "2024-04-08T00:08:48.346000Z",
+            "cloud": 93.899518
+          },
+          "l": {
+            "id": "f006f3ad-df1a-543e-90c4-b17baefb35b8",
+            "time": "2024-04-07T23:58:28.491431Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091090_2024-04-07_final",
+            "cloud": 95.31548000164302,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/04/07/ga_ls_wo_3_091090_2024-04-07_final_water.tif"
+          },
+          "kept": 0.0,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240416_0_L2A",
+            "time": "2024-04-16T00:18:50.645000Z",
+            "cloud": 98.758334
+          },
+          "l": {
+            "id": "96c6e276-ce7f-5399-bf80-07b4f22bcc7f",
+            "time": "2024-04-15T23:58:44.860736Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091090_2024-04-15_final",
+            "cloud": 77.35639858562682,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/04/15/ga_ls_wo_3_091090_2024-04-15_final_water.tif"
+          },
+          "kept": 0.007032,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 12,
+      "found": false,
+      "source": "ed0a0095f5ea65e04ee4fc365d2a9deb5fc3787693414c20df35e349af605f35"
+    },
+    "W04-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W04-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55GDN_20240722_0_L2A",
+            "time": "2024-07-22T00:08:52.691000Z",
+            "cloud": 75.085062
+          },
+          "l": {
+            "id": "26fad40c-e95c-5966-9d69-ae6f1500392e",
+            "time": "2024-07-21T23:52:17.364143Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-07-21_final",
+            "cloud": 31.28898534567184,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/07/21/ga_ls_wo_3_090090_2024-07-21_final_water.tif"
+          },
+          "kept": 0.0,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240831_0_L2A",
+            "time": "2024-08-31T00:08:51.953000Z",
+            "cloud": 83.172762
+          },
+          "l": {
+            "id": "a7b35360-f78d-59a5-8977-b27489a7662b",
+            "time": "2024-08-30T23:52:28.021628Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090090_2024-08-30_final",
+            "cloud": 46.13603074905602,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/08/30/ga_ls_wo_3_090090_2024-08-30_final_water.tif"
+          },
+          "kept": 0.235244,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240730_0_L2A",
+            "time": "2024-07-30T00:18:48.244000Z",
+            "cloud": 83.219224
+          },
+          "l": {
+            "id": "c245db28-923b-5ba3-b584-e487522eef8d",
+            "time": "2024-07-29T23:52:09.954129Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090090_2024-07-29_final",
+            "cloud": 62.48343249294906,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/07/29/ga_ls_wo_3_090090_2024-07-29_final_water.tif"
+          },
+          "kept": 0.000708,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240705_1_L2A",
+            "time": "2024-07-05T00:18:49.072000Z",
+            "cloud": 86.312848
+          },
+          "l": {
+            "id": "db71ddee-3db9-5de9-9368-46a227b06ec4",
+            "time": "2024-07-04T23:58:08.905123Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091090_2024-07-04_final",
+            "cloud": 57.871469338517855,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/07/04/ga_ls_wo_3_091090_2024-07-04_final_water.tif"
+          },
+          "kept": 0.028656,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240915_0_L2A",
+            "time": "2024-09-15T00:08:48.245000Z",
+            "cloud": 81.197965
+          },
+          "l": {
+            "id": "8fd0b90d-a99a-5665-87da-b618953aebe9",
+            "time": "2024-09-14T23:58:47.645133Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091090_2024-09-14_final",
+            "cloud": 86.48774697854664,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/09/14/ga_ls_wo_3_091090_2024-09-14_final_water.tif"
+          },
+          "kept": 0.0,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240814_0_L2A",
+            "time": "2024-08-14T00:18:49.650000Z",
+            "cloud": 89.136255
+          },
+          "l": {
+            "id": "6fd2b1cf-da29-5ae4-9468-c1bfbd1b18de",
+            "time": "2024-08-13T23:58:31.451090Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091090_2024-08-13_final",
+            "cloud": 83.67679650567669,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/08/13/ga_ls_wo_3_091090_2024-08-13_final_water.tif"
+          },
+          "kept": 0.005716,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240908_0_L2A",
+            "time": "2024-09-08T00:18:45.296000Z",
+            "cloud": 99.99966
+          },
+          "l": {
+            "id": "cace63d2-ae8b-5759-b6b7-bc6a411a3b26",
+            "time": "2024-09-07T23:52:35.809480Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-09-07_final",
+            "cloud": 79.25103540085703,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/09/07/ga_ls_wo_3_090090_2024-09-07_final_water.tif"
+          },
+          "kept": 0.0,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 7,
+      "found": false,
+      "source": "329c01f866c3294088a8b146c40d3a2bf3ec5bc17cc96a3c8bc34428c71998de"
+    },
+    "W05-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W05-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55GDP_20240503_0_L2A",
+            "time": "2024-05-03T00:08:35.285000Z",
+            "cloud": 11.78541
+          },
+          "l": {
+            "id": "07c6fd63-84f9-55b1-90a6-6778fda1fea0",
+            "time": "2024-05-02T23:51:37.262073Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090089_2024-05-02_final",
+            "cloud": 28.776995572987634,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/089/2024/05/02/ga_ls_wo_3_090089_2024-05-02_final_water.tif"
+          },
+          "kept": 0.958076,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 10,
+      "found": true,
+      "source": "c6392397ec2e378af058e717d26e157c8682a6908f7ea3966715cdad51c73a25",
+      "digest": "e298140d696f4582db8bf5ee468cf0b8e5d0fca5c5c0f8a2666391c3fd404f35",
+      "prediction": {
+        "water": 92091,
+        "counts": {
+          "dark": 0,
+          "anywhere": 39225,
+          "deep": 36027,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": true,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W05-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W05-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55GDP_20240705_0_L2A",
+            "time": "2024-07-05T00:18:34.470000Z",
+            "cloud": 38.811326
+          },
+          "l": {
+            "id": "5d50f339-279c-5f34-a83e-1ec4bfe5f767",
+            "time": "2024-07-04T23:57:44.937860Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091089_2024-07-04_final",
+            "cloud": 36.59334105692862,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/07/04/ga_ls_wo_3_091089_2024-07-04_final_water.tif"
+          },
+          "kept": 0.955336,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 9,
+      "found": true,
+      "source": "1db5d02a2e2f39b6ba85c5e683e9c0ae7f8e60205bba5c87e3a8a513eedff2b0",
+      "digest": "b275363bcb251c8d1d7d2dc610f82e059fd0dc44df1dbe03e7c4b2e5591f65c8",
+      "prediction": {
+        "water": 91691,
+        "counts": {
+          "dark": 0,
+          "anywhere": 2026,
+          "deep": 506,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W06-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W06-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55GDP_20240526_0_L2A",
+            "time": "2024-05-26T00:18:30.828000Z",
+            "cloud": 10.690324
+          },
+          "l": {
+            "id": "787d4649-8faa-5bef-b2f7-e68976982949",
+            "time": "2024-05-25T23:57:31.670850Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091089_2024-05-25_final",
+            "cloud": 29.838482459858696,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/05/25/ga_ls_wo_3_091089_2024-05-25_final_water.tif"
+          },
+          "kept": 0.426028,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDP_20240518_0_L2A",
+            "time": "2024-05-18T00:08:36.913000Z",
+            "cloud": 48.055404
+          },
+          "l": {
+            "id": "bf04ceed-b6b2-57d4-8af3-216c97dfe561",
+            "time": "2024-05-17T23:57:56.716998Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091089_2024-05-17_final",
+            "cloud": 49.30628711745096,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/05/17/ga_ls_wo_3_091089_2024-05-17_final_water.tif"
+          },
+          "kept": 0.717808,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDP_20240408_0_L2A",
+            "time": "2024-04-08T00:08:33.995000Z",
+            "cloud": 69.297701
+          },
+          "l": {
+            "id": "3644f730-3978-5e00-91cb-1556ca786b0f",
+            "time": "2024-04-07T23:58:04.532614Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091089_2024-04-07_final",
+            "cloud": 69.76575384816368,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/04/07/ga_ls_wo_3_091089_2024-04-07_final_water.tif"
+          },
+          "kept": 0.002892,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDP_20240627_0_L2A",
+            "time": "2024-06-27T00:08:37.833000Z",
+            "cloud": 71.74505
+          },
+          "l": {
+            "id": "36a0142c-50bd-5553-b50d-7276924e7c77",
+            "time": "2024-06-26T23:57:45.412519Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091089_2024-06-26_final",
+            "cloud": 51.49770492192993,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/06/26/ga_ls_wo_3_091089_2024-06-26_final_water.tif"
+          },
+          "kept": 0.005792,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDP_20240416_0_L2A",
+            "time": "2024-04-16T00:18:31.977000Z",
+            "cloud": 84.078699
+          },
+          "l": {
+            "id": "999c5db1-b345-5320-9616-fec6299a41f1",
+            "time": "2024-04-15T23:58:20.893473Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091089_2024-04-15_final",
+            "cloud": 78.05242513599772,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/04/15/ga_ls_wo_3_091089_2024-04-15_final_water.tif"
+          },
+          "kept": 0.004804,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 5,
+      "found": false,
+      "source": "15ac6ed8f6612e5b9958fefae644250464b18c7351c724255a9e9541f3ce2cfe"
+    },
+    "W06-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W06-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55GDP_20240705_0_L2A",
+            "time": "2024-07-05T00:18:34.470000Z",
+            "cloud": 38.811326
+          },
+          "l": {
+            "id": "5d50f339-279c-5f34-a83e-1ec4bfe5f767",
+            "time": "2024-07-04T23:57:44.937860Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091089_2024-07-04_final",
+            "cloud": 36.59334105692862,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/07/04/ga_ls_wo_3_091089_2024-07-04_final_water.tif"
+          },
+          "kept": 0.667872,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDP_20240915_0_L2A",
+            "time": "2024-09-15T00:08:33.897000Z",
+            "cloud": 59.423339
+          },
+          "l": {
+            "id": "83f91a26-0c49-5e78-b869-862687ad62e3",
+            "time": "2024-09-14T23:58:23.677845Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091089_2024-09-14_final",
+            "cloud": 48.13606988079167,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/09/14/ga_ls_wo_3_091089_2024-09-14_final_water.tif"
+          },
+          "kept": 0.041276,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDP_20240814_0_L2A",
+            "time": "2024-08-14T00:18:34.994000Z",
+            "cloud": 61.472058
+          },
+          "l": {
+            "id": "534f8b5e-84cd-5f23-a5e7-6dbb2e9ed04e",
+            "time": "2024-08-13T23:58:07.483802Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091089_2024-08-13_final",
+            "cloud": 68.86265879885735,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/08/13/ga_ls_wo_3_091089_2024-08-13_final_water.tif"
+          },
+          "kept": 0.131952,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDP_20240923_0_L2A",
+            "time": "2024-09-23T00:18:28.383000Z",
+            "cloud": 70.599544
+          },
+          "l": {
+            "id": "d2228d86-18bb-5056-8d33-2fcc33989d3b",
+            "time": "2024-09-22T23:58:13.827709Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091089_2024-09-22_final",
+            "cloud": 78.07393951404632,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/09/22/ga_ls_wo_3_091089_2024-09-22_final_water.tif"
+          },
+          "kept": 4e-06,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDP_20240806_0_L2A",
+            "time": "2024-08-06T00:08:36.676000Z",
+            "cloud": 96.413547
+          },
+          "l": {
+            "id": "fc5c78c4-f269-547d-9f3b-49caa2b894f6",
+            "time": "2024-08-05T23:57:59.374418Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091089_2024-08-05_final",
+            "cloud": 97.07474018719444,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/089/2024/08/05/ga_ls_wo_3_091089_2024-08-05_final_water.tif"
+          },
+          "kept": 0.000112,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 5,
+      "found": false,
+      "source": "eaeb4ebee4e36bca4683b805e6ed4d4a6c8fbfb20c56a42ea43b1f9117e54fa3"
+    },
+    "W07-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W07-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_55GDQ_20240627_0_L2A",
+            "time": "2024-06-27T00:08:23.395000Z",
+            "cloud": 23.091729
+          },
+          "l": {
+            "id": "e010d83b-b936-54b8-b5c2-4cb7fd9d8674",
+            "time": "2024-06-26T23:57:21.453704Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091088_2024-06-26_final",
+            "cloud": 15.725381986300254,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/088/2024/06/26/ga_ls_wo_3_091088_2024-06-26_final_water.tif"
+          },
+          "kept": 0.800908,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 20,
+      "found": true,
+      "source": "8761b6c365b36b016eafdd9dc99caf40e84d02b631b3c39b446536df169a8170",
+      "digest": "7b5c2e90f2f4656196787577de3eab772d3682a2b158c021785c075af98d3f9b",
+      "prediction": {
+        "water": 64957,
+        "counts": {
+          "dark": 13,
+          "anywhere": 10128,
+          "deep": 6711,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": true,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W07-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W07-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_55GDQ_20240915_0_L2A",
+            "time": "2024-09-15T00:08:19.459000Z",
+            "cloud": 14.328675
+          },
+          "l": {
+            "id": "91f776f4-e7b8-50f7-806e-43c8ed0b8ec4",
+            "time": "2024-09-14T23:57:59.714792Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091088_2024-09-14_final",
+            "cloud": 0.9915245355713176,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/088/2024/09/14/ga_ls_wo_3_091088_2024-09-14_final_water.tif"
+          },
+          "kept": 0.999552,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 17,
+      "found": true,
+      "source": "479bc6f6e9cfaa0365fd98735b9364c4c2312e8c486e6744350fbe4d917c8c35",
+      "digest": "536a9b67272de3ff3389f139a70be85e28096cf7d16f0bde9ae61a1ad7acfab9",
+      "prediction": {
+        "water": 69620,
+        "counts": {
+          "dark": 0,
+          "anywhere": 1852,
+          "deep": 128,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W08-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W08-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55GEQ_20240612_0_L2A",
+            "time": "2024-06-12T00:08:19.906000Z",
+            "cloud": 4.110073
+          },
+          "l": {
+            "id": "ecb30b38-07b7-5579-86cf-375613fcd1a2",
+            "time": "2024-06-11T23:51:11.013353Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090088_2024-06-11_final",
+            "cloud": 3.698938513896138,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/088/2024/06/11/ga_ls_wo_3_090088_2024-06-11_final_water.tif"
+          },
+          "kept": 0.665424,
+          "cover": 0.68
+        },
+        {
+          "s": {
+            "id": "S2B_55GFQ_20240612_0_L2A",
+            "time": "2024-06-12T00:08:15.947000Z",
+            "cloud": 19.748999
+          },
+          "l": {
+            "id": "ecb30b38-07b7-5579-86cf-375613fcd1a2",
+            "time": "2024-06-11T23:51:11.013353Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090088_2024-06-11_final",
+            "cloud": 3.698938513896138,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/088/2024/06/11/ga_ls_wo_3_090088_2024-06-11_final_water.tif"
+          },
+          "kept": 0.980936,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 12,
+      "found": true,
+      "source": "18a8cd7b72e5bdd0b7f786deb8118ad554a9ab44982d38813d67fc4eea99d233",
+      "digest": "fb93d398e6b7f071887192316c3454717998776c94801659df33abbf20efe147",
+      "prediction": {
+        "water": 89940,
+        "counts": {
+          "dark": 124,
+          "anywhere": 3999,
+          "deep": 1417,
+          "floor": 279
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": true,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W08-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W08-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55GFQ_20240831_0_L2A",
+            "time": "2024-08-31T00:08:15.413000Z",
+            "cloud": 6.039532
+          },
+          "l": {
+            "id": "34aed538-161d-5b2d-86ed-6a35b15f0d63",
+            "time": "2024-08-30T23:51:40.095572Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090088_2024-08-30_final",
+            "cloud": 19.07397163048062,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/088/2024/08/30/ga_ls_wo_3_090088_2024-08-30_final_water.tif"
+          },
+          "kept": 0.981628,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 12,
+      "found": true,
+      "source": "bf73b12d503616dd43fcc4437c31169e6114cf29f93d21ac3bf8b8d236fbab09",
+      "digest": "86e434fe25d4e6c8b2120cdc7ca999ed9a855e36c9ce9ec812f3f6785698f978",
+      "prediction": {
+        "water": 90995,
+        "counts": {
+          "dark": 39,
+          "anywhere": 1765,
+          "deep": 322,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W09-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W09-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55GEP_20240409_0_L2A",
+            "time": "2024-04-09T23:58:37.986000Z",
+            "cloud": 0.244222
+          },
+          "l": {
+            "id": "09ad0388-7388-5fd5-b910-728217f46941",
+            "time": "2024-04-09T23:45:42.186761Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_089089_2024-04-09_final",
+            "cloud": 14.034285728746939,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/089/089/2024/04/09/ga_ls_wo_3_089089_2024-04-09_final_water.tif"
+          },
+          "kept": 0.509316,
+          "cover": 0.528768
+        },
+        {
+          "s": {
+            "id": "S2B_55GFP_20240409_0_L2A",
+            "time": "2024-04-09T23:58:30.664000Z",
+            "cloud": 7.474991
+          },
+          "l": {
+            "id": "09ad0388-7388-5fd5-b910-728217f46941",
+            "time": "2024-04-09T23:45:42.186761Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_089089_2024-04-09_final",
+            "cloud": 14.034285728746939,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/089/089/2024/04/09/ga_ls_wo_3_089089_2024-04-09_final_water.tif"
+          },
+          "kept": 0.511152,
+          "cover": 0.528768
+        },
+        {
+          "s": {
+            "id": "S2A_55GEP_20240603_0_L2A",
+            "time": "2024-06-03T23:58:42.710000Z",
+            "cloud": 17.317253
+          },
+          "l": {
+            "id": "467003ea-821e-5e05-8010-b6b1d110413d",
+            "time": "2024-06-03T23:51:46.426214Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-06-03_final",
+            "cloud": 27.816784656749473,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/06/03/ga_ls_wo_3_090090_2024-06-03_final_water.tif"
+          },
+          "kept": 0.410696,
+          "cover": 0.659124
+        },
+        {
+          "s": {
+            "id": "S2B_55GEP_20240612_0_L2A",
+            "time": "2024-06-12T00:08:34.392000Z",
+            "cloud": 28.236002
+          },
+          "l": {
+            "id": "183b18d3-8642-5c51-b391-91c3e2b14742",
+            "time": "2024-06-11T23:51:34.976382Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090089_2024-06-11_final",
+            "cloud": 28.60401862695698,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/089/2024/06/11/ga_ls_wo_3_090089_2024-06-11_final_water.tif"
+          },
+          "kept": 0.826404,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 32,
+      "found": true,
+      "source": "d1361031d0799dcb4c24c72efc8314c14e6a66098270b0e011dbc74846d9ba64",
+      "digest": "c9d383f38773edfdd8983b21ea5a851cb84104d63483a732d5c100fa280fea5e",
+      "prediction": {
+        "water": 162051,
+        "counts": {
+          "dark": 8,
+          "anywhere": 713,
+          "deep": 164,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": false,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W09-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W09-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55GFP_20240831_0_L2A",
+            "time": "2024-08-31T00:08:29.550000Z",
+            "cloud": 12.226091
+          },
+          "l": {
+            "id": "224cd867-8de8-514b-9a48-014ef14b186b",
+            "time": "2024-08-30T23:52:04.058599Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090089_2024-08-30_final",
+            "cloud": 22.992460719625406,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/089/2024/08/30/ga_ls_wo_3_090089_2024-08-30_final_water.tif"
+          },
+          "kept": 0.562668,
+          "cover": 0.828
+        },
+        {
+          "s": {
+            "id": "S2B_55GEP_20240831_0_L2A",
+            "time": "2024-08-31T00:08:33.854000Z",
+            "cloud": 22.799745
+          },
+          "l": {
+            "id": "224cd867-8de8-514b-9a48-014ef14b186b",
+            "time": "2024-08-30T23:52:04.058599Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090089_2024-08-30_final",
+            "cloud": 22.992460719625406,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/089/2024/08/30/ga_ls_wo_3_090089_2024-08-30_final_water.tif"
+          },
+          "kept": 0.599128,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GEP_20240707_0_L2A",
+            "time": "2024-07-07T00:08:34.673000Z",
+            "cloud": 1.85223
+          },
+          "l": {
+            "id": "7881c42d-cf36-5ac0-986e-f4cdb4d1b822",
+            "time": "2024-07-06T23:45:25.946978Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_089089_2024-07-06_final",
+            "cloud": 31.101932204496464,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/089/089/2024/07/06/ga_ls_wo_3_089089_2024-07-06_final_water.tif"
+          },
+          "kept": 0.92674,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 20,
+      "found": true,
+      "source": "aa70767d20511b7496824650289f447df7b9425fcb9a9bddc570b78ca9258c0e",
+      "digest": "ac9893fe40a80f1f13cad3d503492394d6e481f5d0b086f107716ebd1c859845",
+      "prediction": {
+        "water": 173160,
+        "counts": {
+          "dark": 2,
+          "anywhere": 888,
+          "deep": 158,
+          "floor": 3
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": false,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W10-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W10-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55GEN_20240503_0_L2A",
+            "time": "2024-05-03T00:08:45.933000Z",
+            "cloud": 42.583758
+          },
+          "l": {
+            "id": "3922974d-edda-5d35-82f4-d98c0a524f1a",
+            "time": "2024-05-02T23:52:01.225125Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-05-02_final",
+            "cloud": 46.63186152601414,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/05/02/ga_ls_wo_3_090090_2024-05-02_final_water.tif"
+          },
+          "kept": 0.490888,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GEN_20240612_0_L2A",
+            "time": "2024-06-12T00:08:48.786000Z",
+            "cloud": 50.036901
+          },
+          "l": {
+            "id": "31465f7f-8025-5d53-9cb7-1dbb665d1f29",
+            "time": "2024-06-11T23:51:58.935173Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090090_2024-06-11_final",
+            "cloud": 49.230278191546255,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/06/11/ga_ls_wo_3_090090_2024-06-11_final_water.tif"
+          },
+          "kept": 0.192768,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GEN_20240528_0_L2A",
+            "time": "2024-05-28T00:08:46.996000Z",
+            "cloud": 75.640678
+          },
+          "l": {
+            "id": "0ea7b1ca-d5ec-55d2-befa-ef63a8ce4e2a",
+            "time": "2024-05-27T23:45:33.737533Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_089090_2024-05-27_final",
+            "cloud": 48.304731048123166,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/089/090/2024/05/27/ga_ls_wo_3_089090_2024-05-27_final_water.tif"
+          },
+          "kept": 0.898632,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 4,
+      "found": true,
+      "source": "c0428ca5d87a0caecc8adefa57ff01fa0c2db602c837b02dab8a81e56738dfac",
+      "digest": "efb6f857c31320d46d2073bddd5db50cf31c081e33d9e91885dbcc15de4a057c",
+      "prediction": {
+        "water": 158774,
+        "counts": {
+          "dark": 0,
+          "anywhere": 1481,
+          "deep": 252,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": false,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W10-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W10-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55GEN_20240722_0_L2A",
+            "time": "2024-07-22T00:08:48.989000Z",
+            "cloud": 7.305301
+          },
+          "l": {
+            "id": "26fad40c-e95c-5966-9d69-ae6f1500392e",
+            "time": "2024-07-21T23:52:17.364143Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-07-21_final",
+            "cloud": 31.28898534567184,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/07/21/ga_ls_wo_3_090090_2024-07-21_final_water.tif"
+          },
+          "kept": 0.984972,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 4,
+      "found": true,
+      "source": "01dd3375569a451f167f0bc5d41bc3dc30caeb5b2168bf7b6960c7ef180aa9ac",
+      "digest": "d1f244e8d5d8f62f05fd7a7d1a1d3346da8f0ee1c96de2f183b204108bbec076",
+      "prediction": {
+        "water": 173811,
+        "counts": {
+          "dark": 8,
+          "anywhere": 1114,
+          "deep": 26,
+          "floor": 18
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": false,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W11-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W11-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55GDN_20240503_0_L2A",
+            "time": "2024-05-03T00:08:49.633000Z",
+            "cloud": 22.947013
+          },
+          "l": {
+            "id": "3922974d-edda-5d35-82f4-d98c0a524f1a",
+            "time": "2024-05-02T23:52:01.225125Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-05-02_final",
+            "cloud": 46.63186152601414,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/05/02/ga_ls_wo_3_090090_2024-05-02_final_water.tif"
+          },
+          "kept": 0.078788,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GEN_20240503_0_L2A",
+            "time": "2024-05-03T00:08:45.933000Z",
+            "cloud": 42.583758
+          },
+          "l": {
+            "id": "3922974d-edda-5d35-82f4-d98c0a524f1a",
+            "time": "2024-05-02T23:52:01.225125Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-05-02_final",
+            "cloud": 46.63186152601414,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/05/02/ga_ls_wo_3_090090_2024-05-02_final_water.tif"
+          },
+          "kept": 0.033372,
+          "cover": 0.582
+        },
+        {
+          "s": {
+            "id": "S2B_55GEN_20240612_0_L2A",
+            "time": "2024-06-12T00:08:48.786000Z",
+            "cloud": 50.036901
+          },
+          "l": {
+            "id": "31465f7f-8025-5d53-9cb7-1dbb665d1f29",
+            "time": "2024-06-11T23:51:58.935173Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090090_2024-06-11_final",
+            "cloud": 49.230278191546255,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/06/11/ga_ls_wo_3_090090_2024-06-11_final_water.tif"
+          },
+          "kept": 0.244008,
+          "cover": 0.582
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240612_0_L2A",
+            "time": "2024-06-12T00:08:52.486000Z",
+            "cloud": 58.022016
+          },
+          "l": {
+            "id": "31465f7f-8025-5d53-9cb7-1dbb665d1f29",
+            "time": "2024-06-11T23:51:58.935173Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090090_2024-06-11_final",
+            "cloud": 49.230278191546255,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/06/11/ga_ls_wo_3_090090_2024-06-11_final_water.tif"
+          },
+          "kept": 0.429964,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GEN_20240518_0_L2A",
+            "time": "2024-05-18T00:08:47.552000Z",
+            "cloud": 28.235981
+          },
+          "l": {
+            "id": "d3830cba-884b-5bba-8ac8-78860497bf35",
+            "time": "2024-05-17T23:58:20.680025Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091090_2024-05-17_final",
+            "cloud": 63.61949944573525,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/05/17/ga_ls_wo_3_091090_2024-05-17_final_water.tif"
+          },
+          "kept": 0.12162,
+          "cover": 0.582
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240518_0_L2A",
+            "time": "2024-05-18T00:08:51.259000Z",
+            "cloud": 65.06682
+          },
+          "l": {
+            "id": "d3830cba-884b-5bba-8ac8-78860497bf35",
+            "time": "2024-05-17T23:58:20.680025Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091090_2024-05-17_final",
+            "cloud": 63.61949944573525,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/05/17/ga_ls_wo_3_091090_2024-05-17_final_water.tif"
+          },
+          "kept": 0.308288,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240627_0_L2A",
+            "time": "2024-06-27T00:08:52.181000Z",
+            "cloud": 68.625504
+          },
+          "l": {
+            "id": "713604c7-d85c-5f7f-a5a7-a2970f2f8e8d",
+            "time": "2024-06-26T23:58:09.375573Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091090_2024-06-26_final",
+            "cloud": 31.107309659727246,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/06/26/ga_ls_wo_3_091090_2024-06-26_final_water.tif"
+          },
+          "kept": 0.000888,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55GEN_20240627_0_L2A",
+            "time": "2024-06-27T00:08:48.478000Z",
+            "cloud": 86.520547
+          },
+          "l": {
+            "id": "713604c7-d85c-5f7f-a5a7-a2970f2f8e8d",
+            "time": "2024-06-26T23:58:09.375573Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091090_2024-06-26_final",
+            "cloud": 31.107309659727246,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/06/26/ga_ls_wo_3_091090_2024-06-26_final_water.tif"
+          },
+          "kept": 4e-06,
+          "cover": 0.582
+        },
+        {
+          "s": {
+            "id": "S2A_55GEN_20240408_0_L2A",
+            "time": "2024-04-08T00:08:44.642000Z",
+            "cloud": 92.703593
+          },
+          "l": {
+            "id": "f006f3ad-df1a-543e-90c4-b17baefb35b8",
+            "time": "2024-04-07T23:58:28.491431Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091090_2024-04-07_final",
+            "cloud": 95.31548000164302,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/04/07/ga_ls_wo_3_091090_2024-04-07_final_water.tif"
+          },
+          "kept": 0.0,
+          "cover": 0.582
+        },
+        {
+          "s": {
+            "id": "S2A_55GDN_20240408_0_L2A",
+            "time": "2024-04-08T00:08:48.346000Z",
+            "cloud": 93.899518
+          },
+          "l": {
+            "id": "f006f3ad-df1a-543e-90c4-b17baefb35b8",
+            "time": "2024-04-07T23:58:28.491431Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091090_2024-04-07_final",
+            "cloud": 95.31548000164302,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/090/2024/04/07/ga_ls_wo_3_091090_2024-04-07_final_water.tif"
+          },
+          "kept": 0.006088,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 10,
+      "found": false,
+      "source": "9463372b975faaeec92a5657c8a65ea8f18ecbf737ecd8c565e0611d2e4e4253"
+    },
+    "W11-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W11-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55GEN_20240722_0_L2A",
+            "time": "2024-07-22T00:08:48.989000Z",
+            "cloud": 7.305301
+          },
+          "l": {
+            "id": "26fad40c-e95c-5966-9d69-ae6f1500392e",
+            "time": "2024-07-21T23:52:17.364143Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-07-21_final",
+            "cloud": 31.28898534567184,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/07/21/ga_ls_wo_3_090090_2024-07-21_final_water.tif"
+          },
+          "kept": 0.4247,
+          "cover": 0.582
+        },
+        {
+          "s": {
+            "id": "S2B_55GEN_20240831_0_L2A",
+            "time": "2024-08-31T00:08:48.253000Z",
+            "cloud": 21.194379
+          },
+          "l": {
+            "id": "a7b35360-f78d-59a5-8977-b27489a7662b",
+            "time": "2024-08-30T23:52:28.021628Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090090_2024-08-30_final",
+            "cloud": 46.13603074905602,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/08/30/ga_ls_wo_3_090090_2024-08-30_final_water.tif"
+          },
+          "kept": 0.561612,
+          "cover": 0.582
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240722_0_L2A",
+            "time": "2024-07-22T00:08:52.691000Z",
+            "cloud": 75.085062
+          },
+          "l": {
+            "id": "26fad40c-e95c-5966-9d69-ae6f1500392e",
+            "time": "2024-07-21T23:52:17.364143Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-07-21_final",
+            "cloud": 31.28898534567184,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/07/21/ga_ls_wo_3_090090_2024-07-21_final_water.tif"
+          },
+          "kept": 0.730008,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GDN_20240831_0_L2A",
+            "time": "2024-08-31T00:08:51.953000Z",
+            "cloud": 83.172762
+          },
+          "l": {
+            "id": "a7b35360-f78d-59a5-8977-b27489a7662b",
+            "time": "2024-08-30T23:52:28.021628Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090090_2024-08-30_final",
+            "cloud": 46.13603074905602,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/08/30/ga_ls_wo_3_090090_2024-08-30_final_water.tif"
+          },
+          "kept": 0.969948,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 6,
+      "found": true,
+      "source": "ea1b37ddaa4d1cf586ace288721b20f3cf2edde8adcedf57f8819cfb213c6342",
+      "digest": "fb94b93e37ed11cf84039fc11df5f805af4e619bc4d7992ce0f478c873f25e0e",
+      "prediction": {
+        "water": 66500,
+        "counts": {
+          "dark": 3701,
+          "anywhere": 6640,
+          "deep": 4810,
+          "floor": 1444
+        },
+        "flags": {
+          "dark": true,
+          "anywhere": true,
+          "deep": true,
+          "floor": true
+        },
+        "old_warning": false
+      }
+    },
+    "W12-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W12-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55GEN_20240503_0_L2A",
+            "time": "2024-05-03T00:08:45.933000Z",
+            "cloud": 42.583758
+          },
+          "l": {
+            "id": "3922974d-edda-5d35-82f4-d98c0a524f1a",
+            "time": "2024-05-02T23:52:01.225125Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-05-02_final",
+            "cloud": 46.63186152601414,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/05/02/ga_ls_wo_3_090090_2024-05-02_final_water.tif"
+          },
+          "kept": 0.030624,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55GEN_20240612_0_L2A",
+            "time": "2024-06-12T00:08:48.786000Z",
+            "cloud": 50.036901
+          },
+          "l": {
+            "id": "31465f7f-8025-5d53-9cb7-1dbb665d1f29",
+            "time": "2024-06-11T23:51:58.935173Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090090_2024-06-11_final",
+            "cloud": 49.230278191546255,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/06/11/ga_ls_wo_3_090090_2024-06-11_final_water.tif"
+          },
+          "kept": 0.390224,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 2,
+      "found": false,
+      "source": "6518b872f38b6ae9ccaf029f5dc9f68b6c976893a44842f4d4249087e1ab025d"
+    },
+    "W12-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W12-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55GEN_20240722_0_L2A",
+            "time": "2024-07-22T00:08:48.989000Z",
+            "cloud": 7.305301
+          },
+          "l": {
+            "id": "26fad40c-e95c-5966-9d69-ae6f1500392e",
+            "time": "2024-07-21T23:52:17.364143Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-07-21_final",
+            "cloud": 31.28898534567184,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/07/21/ga_ls_wo_3_090090_2024-07-21_final_water.tif"
+          },
+          "kept": 0.953256,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 2,
+      "found": true,
+      "source": "58cbb4a338506df54cbec34837664699be688445235c90450a58916525287fd3",
+      "digest": "876a10ae46966b06f1176ae4c7b7865b96ff06e3afd14ad31305fb709742a42d",
+      "prediction": {
+        "water": 190952,
+        "counts": {
+          "dark": 4472,
+          "anywhere": 7598,
+          "deep": 6034,
+          "floor": 4299
+        },
+        "flags": {
+          "dark": true,
+          "anywhere": true,
+          "deep": true,
+          "floor": true
+        },
+        "old_warning": false
+      }
+    },
+    "W13-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W13-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_55HDT_20240501_0_L2A",
+            "time": "2024-05-01T00:17:36.102000Z",
+            "cloud": 16.105185
+          },
+          "l": {
+            "id": "a68b0d36-621e-5909-83d1-b91cbb6e85b6",
+            "time": "2024-05-01T00:03:12.105137Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_092087_2024-05-01_final",
+            "cloud": 4.794224669594398,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/092/087/2024/05/01/ga_ls_wo_3_092087_2024-05-01_final_water.tif"
+          },
+          "kept": 0.997792,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 3,
+      "found": true,
+      "source": "e331f7dafdcb9535e1ed463666c897aaee743eb822a9a0d0fc535e8fc1533e6e",
+      "digest": "8cb6cdaf8dcbbcdbb8d4c7285b00f7105100e02af28864d0d34d49da0594f2f4",
+      "prediction": {
+        "water": 249365,
+        "counts": {
+          "dark": 0,
+          "anywhere": 106,
+          "deep": 58,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": false,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": true
+      }
+    },
+    "W13-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W13-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55HDT_20240923_0_L2A",
+            "time": "2024-09-23T00:17:30.735000Z",
+            "cloud": 41.263583
+          },
+          "l": {
+            "id": "9d717911-88ac-5274-8d68-13b18429ff97",
+            "time": "2024-09-22T23:57:25.901654Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091087_2024-09-22_final",
+            "cloud": 51.116273314000104,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/087/2024/09/22/ga_ls_wo_3_091087_2024-09-22_final_water.tif"
+          },
+          "kept": 0.000136,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55HDT_20240814_0_L2A",
+            "time": "2024-08-14T00:17:37.348000Z",
+            "cloud": 58.192295
+          },
+          "l": {
+            "id": "d2ed0b62-f8fc-5e47-876b-ea4aeaba7ca6",
+            "time": "2024-08-13T23:57:19.561933Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091087_2024-08-13_final",
+            "cloud": 56.296950570936644,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/087/2024/08/13/ga_ls_wo_3_091087_2024-08-13_final_water.tif"
+          },
+          "kept": 0.253736,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55HDT_20240829_0_L2A",
+            "time": "2024-08-29T00:17:31.591000Z",
+            "cloud": 41.054103
+          },
+          "l": {
+            "id": "5af303de-9ffc-5331-825f-be48baf16c80",
+            "time": "2024-08-29T00:03:38.279195Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_092087_2024-08-29_final",
+            "cloud": 68.32663081285189,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/092/087/2024/08/29/ga_ls_wo_3_092087_2024-08-29_final_water.tif"
+          },
+          "kept": 0.59722,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 3,
+      "found": false,
+      "source": "b37b0cd9214a68dd52ebe1511a23c3a6c2bde82564c609274121c7f59d1ab7c1"
+    },
+    "W14-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W14-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_56HKD_20240528_0_L2A",
+            "time": "2024-05-28T00:07:11.243000Z",
+            "cloud": 0.002382
+          },
+          "l": {
+            "id": "fea64198-b6d3-59bf-b54c-d744818b2e43",
+            "time": "2024-05-27T23:43:57.910741Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_089086_2024-05-27_final",
+            "cloud": 0.03340125661233535,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/089/086/2024/05/27/ga_ls_wo_3_089086_2024-05-27_final_water.tif"
+          },
+          "kept": 0.993436,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 8,
+      "found": true,
+      "source": "73efb50448fe851a940e1ba8b4e8f43be40b041ff36aa25dd98e9711101b3d5f",
+      "digest": "70bc03b46bcebf3ad8dbbcf35b2739cfc917df76eddb7e6fee846accaa8293a1",
+      "prediction": {
+        "water": 93742,
+        "counts": {
+          "dark": 57,
+          "anywhere": 2885,
+          "deep": 339,
+          "floor": 95
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W14-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W14-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_56HKD_20240831_0_L2A",
+            "time": "2024-08-31T00:07:12.499000Z",
+            "cloud": 0.003499
+          },
+          "l": {
+            "id": "d013f214-dcc3-5afd-8aed-638f7709ac66",
+            "time": "2024-08-30T23:50:52.177990Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090086_2024-08-30_final",
+            "cloud": 5.137891936624481,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/086/2024/08/30/ga_ls_wo_3_090086_2024-08-30_final_water.tif"
+          },
+          "kept": 0.99846,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 8,
+      "found": true,
+      "source": "6f4dea8f2893b56d06682d38a1ccfb8b2ab876bb28b18036bc12cbc9b8dd4ffa",
+      "digest": "ed2dfbe44c65a0e602cd4b7a17f7734e527661ea809a60df430a1459cfc82d75",
+      "prediction": {
+        "water": 94046,
+        "counts": {
+          "dark": 0,
+          "anywhere": 1542,
+          "deep": 96,
+          "floor": 9
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W15-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W15-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55HBT_20240509_0_L2A",
+            "time": "2024-05-09T00:27:36.841000Z",
+            "cloud": 27.156126
+          },
+          "l": {
+            "id": "ee6e6412-0701-5b42-ab29-abc2c1c5c4cc",
+            "time": "2024-05-09T00:03:27.729550Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_092087_2024-05-09_final",
+            "cloud": 22.167137506306,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/092/087/2024/05/09/ga_ls_wo_3_092087_2024-05-09_final_water.tif"
+          },
+          "kept": 0.979336,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 12,
+      "found": true,
+      "source": "81262f8131e4a1cd3134303ac27fe05b7061c39ae084706b51c53f3786f5082b",
+      "digest": "e7adbb07860be303099bc540ee21c071331455ad433e1d21fdef97923d0704d7",
+      "prediction": {
+        "water": 150606,
+        "counts": {
+          "dark": 0,
+          "anywhere": 7414,
+          "deep": 2956,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": true,
+          "floor": false
+        },
+        "old_warning": true
+      }
+    },
+    "W15-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W15-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_55HBT_20240703_0_L2A",
+            "time": "2024-07-03T00:27:39.562000Z",
+            "cloud": 3.062687
+          },
+          "l": {
+            "id": "8589371c-fc6f-59bb-bd55-60563e2c8021",
+            "time": "2024-07-03T00:08:51.700853Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_093086_2024-07-03_final",
+            "cloud": 1.2619187413341948,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/093/086/2024/07/03/ga_ls_wo_3_093086_2024-07-03_final_water.tif"
+          },
+          "kept": 0.998368,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 16,
+      "found": true,
+      "source": "53736d8b8210e2e5e4859e5306d1de7f5de9a1f2defc29871924235d30f20a1f",
+      "digest": "5081ddf15950c594f347173902ccb71a1e902f8736d00109833a9520675d935d",
+      "prediction": {
+        "water": 154072,
+        "counts": {
+          "dark": 34,
+          "anywhere": 7612,
+          "deep": 4018,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": true,
+          "floor": false
+        },
+        "old_warning": true
+      }
+    },
+    "W16-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W16-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_55HCT_20240501_0_L2A",
+            "time": "2024-05-01T00:17:39.425000Z",
+            "cloud": 1.43674
+          },
+          "l": {
+            "id": "ec3f3aa1-28a2-5174-98e8-89374de04115",
+            "time": "2024-05-01T00:02:48.146320Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_092086_2024-05-01_final",
+            "cloud": 1.8249186378768008,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/092/086/2024/05/01/ga_ls_wo_3_092086_2024-05-01_final_water.tif"
+          },
+          "kept": 0.999212,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 17,
+      "found": true,
+      "source": "8a611c461171edaa919fb1ebe9bc5568b6a73903565322b01de736020fb8b7f0",
+      "digest": "898cef3eae9f235e899e589b685c87109814c766dffa5e98a2e321d9c46a6c7d",
+      "prediction": {
+        "water": 134995,
+        "counts": {
+          "dark": 0,
+          "anywhere": 415,
+          "deep": 4,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": false,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W16-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W16-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_55HCT_20240703_0_L2A",
+            "time": "2024-07-03T00:27:36.123000Z",
+            "cloud": 0.010872
+          },
+          "l": {
+            "id": "8589371c-fc6f-59bb-bd55-60563e2c8021",
+            "time": "2024-07-03T00:08:51.700853Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_093086_2024-07-03_final",
+            "cloud": 1.2619187413341948,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/093/086/2024/07/03/ga_ls_wo_3_093086_2024-07-03_final_water.tif"
+          },
+          "kept": 0.999128,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 15,
+      "found": true,
+      "source": "fe0c5d4551fcf5f5a324d98c909ce670c9c5d2bcb94fb3421366be6330029e8c",
+      "digest": "34ad2f3bc74e4863349a526163123d65b2ebbb91be40849724d1067d5de8c829",
+      "prediction": {
+        "water": 135547,
+        "counts": {
+          "dark": 5,
+          "anywhere": 574,
+          "deep": 12,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": false,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W17-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W17-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_54HXC_20240429_0_L2A",
+            "time": "2024-04-29T00:27:40.423000Z",
+            "cloud": 63.51971
+          },
+          "l": {
+            "id": "a5eb86d3-283c-50f2-9012-6db0a28d6265",
+            "time": "2024-04-29T00:15:36.229996Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_094087_2024-04-29_final",
+            "cloud": 41.32046432083468,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/094/087/2024/04/29/ga_ls_wo_3_094087_2024-04-29_final_water.tif"
+          },
+          "kept": 0.473632,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_54HXC_20240429_0_L2A",
+            "time": "2024-04-29T00:27:40.423000Z",
+            "cloud": 63.51971
+          },
+          "l": {
+            "id": "d4829c55-c4b8-5e5f-bdfc-17981e517352",
+            "time": "2024-04-29T00:15:12.275416Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_094086_2024-04-29_final",
+            "cloud": 51.55096052881962,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/094/086/2024/04/29/ga_ls_wo_3_094086_2024-04-29_final_water.tif"
+          },
+          "kept": 0.473632,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_54HXC_20240414_0_L2A",
+            "time": "2024-04-14T00:27:42.949000Z",
+            "cloud": 75.640136
+          },
+          "l": {
+            "id": "19f7e600-0501-5cf4-ab40-2fdef5f5fa5f",
+            "time": "2024-04-14T00:09:32.748176Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_093086_2024-04-14_final",
+            "cloud": 56.75531987370955,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/093/086/2024/04/14/ga_ls_wo_3_093086_2024-04-14_final_water.tif"
+          },
+          "kept": 0.007144,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_54HXC_20240414_0_L2A",
+            "time": "2024-04-14T00:27:42.949000Z",
+            "cloud": 75.640136
+          },
+          "l": {
+            "id": "f4fa6ded-a4f1-52e0-885f-e3ff50687c49",
+            "time": "2024-04-14T00:09:56.711203Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_093087_2024-04-14_final",
+            "cloud": 61.23392618129833,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/093/087/2024/04/14/ga_ls_wo_3_093087_2024-04-14_final_water.tif"
+          },
+          "kept": 0.007144,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_54HXC_20240608_0_L2A",
+            "time": "2024-06-08T00:27:43.867000Z",
+            "cloud": 72.250706
+          },
+          "l": {
+            "id": "8029c8b8-a25f-5351-9819-577749b7a346",
+            "time": "2024-06-08T00:15:09.655539Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_094086_2024-06-08_final",
+            "cloud": 78.00502690760098,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/094/086/2024/06/08/ga_ls_wo_3_094086_2024-06-08_final_water.tif"
+          },
+          "kept": 0.036632,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_54HXC_20240608_0_L2A",
+            "time": "2024-06-08T00:27:43.867000Z",
+            "cloud": 72.250706
+          },
+          "l": {
+            "id": "0ee9b42d-08ee-5dad-aa57-d1cc27e85f39",
+            "time": "2024-06-08T00:15:33.610094Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_094087_2024-06-08_final",
+            "cloud": 94.89445082523417,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/094/087/2024/06/08/ga_ls_wo_3_094087_2024-06-08_final_water.tif"
+          },
+          "kept": 0.036632,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_54HXC_20240524_0_L2A",
+            "time": "2024-05-24T00:27:39.862000Z",
+            "cloud": 96.717197
+          },
+          "l": {
+            "id": "f0030317-548d-56de-b05b-c5fce8b62adf",
+            "time": "2024-05-24T00:09:06.018056Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_093087_2024-05-24_final",
+            "cloud": 71.06351103161538,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/093/087/2024/05/24/ga_ls_wo_3_093087_2024-05-24_final_water.tif"
+          },
+          "kept": 0.0,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_54HXC_20240524_0_L2A",
+            "time": "2024-05-24T00:27:39.862000Z",
+            "cloud": 96.717197
+          },
+          "l": {
+            "id": "364f4cf1-fefe-52c3-b603-539d7e57ec1f",
+            "time": "2024-05-24T00:08:42.063476Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_093086_2024-05-24_final",
+            "cloud": 96.90864354227962,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/093/086/2024/05/24/ga_ls_wo_3_093086_2024-05-24_final_water.tif"
+          },
+          "kept": 0.0,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 8,
+      "found": false,
+      "source": "1915ca21381edd7c003bd521ec3c19218b9b1a79e937c00a3f99b2c22d1362e2"
+    },
+    "W17-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W17-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_54HXC_20240703_0_L2A",
+            "time": "2024-07-03T00:27:44.421000Z",
+            "cloud": 6.413487
+          },
+          "l": {
+            "id": "8589371c-fc6f-59bb-bd55-60563e2c8021",
+            "time": "2024-07-03T00:08:51.700853Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_093086_2024-07-03_final",
+            "cloud": 1.2619187413341948,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/093/086/2024/07/03/ga_ls_wo_3_093086_2024-07-03_final_water.tif"
+          },
+          "kept": 0.99758,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 10,
+      "found": true,
+      "source": "e381c9a373780edbceb3f3f41e8ef414fd6da4ba18f5c616219b08b6ecbb7d79",
+      "digest": "44d779b07a2e6f17490c4925e278205a3218d4ba884bd88dbfc38a50609ef6fc",
+      "prediction": {
+        "water": 12922,
+        "counts": {
+          "dark": 1798,
+          "anywhere": 2904,
+          "deep": 1924,
+          "floor": 369
+        },
+        "flags": {
+          "dark": true,
+          "anywhere": true,
+          "deep": true,
+          "floor": true
+        },
+        "old_warning": false
+      }
+    },
+    "W18-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W18-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55HEV_20240416_0_L2A",
+            "time": "2024-04-16T00:17:01.616000Z",
+            "cloud": 1.610366
+          },
+          "l": {
+            "id": "c0048bf9-482d-5ecd-9a71-afce92577b26",
+            "time": "2024-04-15T23:56:45.066777Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091085_2024-04-15_final",
+            "cloud": 1.4036238117083133,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/085/2024/04/15/ga_ls_wo_3_091085_2024-04-15_final_water.tif"
+          },
+          "kept": 0.896668,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 6,
+      "found": true,
+      "source": "fdc7d081397411793d8b24c45a6aa2d59dcadb36d7df964b5f06d4b7190749e6",
+      "digest": "107368e010b571e8896fb11fc15a28e50bf7b2c51fb84d10173f6de767b77686",
+      "prediction": {
+        "water": 52599,
+        "counts": {
+          "dark": 0,
+          "anywhere": 51,
+          "deep": 0,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": false,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W18-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W18-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55HEV_20240705_0_L2A",
+            "time": "2024-07-05T00:17:04.106000Z",
+            "cloud": 1.096108
+          },
+          "l": {
+            "id": "33ad0532-9f37-5c54-9051-3bab30d0ec7c",
+            "time": "2024-07-04T23:56:09.094221Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091085_2024-07-04_final",
+            "cloud": 6.871198867963993,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/085/2024/07/04/ga_ls_wo_3_091085_2024-07-04_final_water.tif"
+          },
+          "kept": 0.879992,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 7,
+      "found": true,
+      "source": "ee23c4a5a47d4002cb8d29d2cef199a552f10eb8c68a7c7a34210f207c6c3574",
+      "digest": "6cef3afd7ceb4c643474dc545e08546e2cbdf4a7d50661beeb4e06288c9c30d8",
+      "prediction": {
+        "water": 51745,
+        "counts": {
+          "dark": 38552,
+          "anywhere": 41705,
+          "deep": 38556,
+          "floor": 40111
+        },
+        "flags": {
+          "dark": true,
+          "anywhere": true,
+          "deep": true,
+          "floor": true
+        },
+        "old_warning": false
+      }
+    },
+    "W19-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W19-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55HFA_20240416_0_L2A",
+            "time": "2024-04-16T00:16:43.296000Z",
+            "cloud": 0.100982
+          },
+          "l": {
+            "id": "c0048bf9-482d-5ecd-9a71-afce92577b26",
+            "time": "2024-04-15T23:56:45.066777Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091085_2024-04-15_final",
+            "cloud": 1.4036238117083133,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/085/2024/04/15/ga_ls_wo_3_091085_2024-04-15_final_water.tif"
+          },
+          "kept": 0.991496,
+          "cover": 0.992616
+        }
+      ],
+      "candidates": 9,
+      "found": true,
+      "source": "ff87e2daf1884a712365c8872af2b7c53917fbfa36200feb77f412140b889901",
+      "digest": "97fdbb0c1f6f2175fcd59e483bf77c2949d96973b9083bea059baabc39ed68b8",
+      "prediction": {
+        "water": 62382,
+        "counts": {
+          "dark": 0,
+          "anywhere": 1072,
+          "deep": 5,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W19-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W19-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55HFA_20240705_0_L2A",
+            "time": "2024-07-05T00:16:45.791000Z",
+            "cloud": 5.061967
+          },
+          "l": {
+            "id": "33ad0532-9f37-5c54-9051-3bab30d0ec7c",
+            "time": "2024-07-04T23:56:09.094221Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091085_2024-07-04_final",
+            "cloud": 6.871198867963993,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/085/2024/07/04/ga_ls_wo_3_091085_2024-07-04_final_water.tif"
+          },
+          "kept": 0.961828,
+          "cover": 0.993144
+        }
+      ],
+      "candidates": 10,
+      "found": true,
+      "source": "3e48ca85e17cc683c628b67eb7e7f2a088f1b5130fffb39ac149be243d75d402",
+      "digest": "4c94f2b5073df3a9b0d17fee0674df1fda5efc5dcbd60c9f0ca8c5bcc7d69b90",
+      "prediction": {
+        "water": 59833,
+        "counts": {
+          "dark": 3,
+          "anywhere": 3464,
+          "deep": 653,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": true,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W20-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W20-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55HFB_20240416_0_L2A",
+            "time": "2024-04-16T00:16:28.578000Z",
+            "cloud": 0.035668
+          },
+          "l": {
+            "id": "8f9ba94f-7d51-5f87-8a77-c3189618dc8e",
+            "time": "2024-04-15T23:56:21.116459Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091084_2024-04-15_final",
+            "cloud": 0.03034030889361109,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/084/2024/04/15/ga_ls_wo_3_091084_2024-04-15_final_water.tif"
+          },
+          "kept": 0.98564,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 18,
+      "found": true,
+      "source": "55f945fa1c97e4b89087b6af0fb9aeac2f22eff1b043d8040cde8051525bc6e1",
+      "digest": "4d5d590e7af07602b39557c89b66b34015ac5503f37c9d440ab9e9cd2b186866",
+      "prediction": {
+        "water": 37467,
+        "counts": {
+          "dark": 0,
+          "anywhere": 224,
+          "deep": 13,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": false,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W20-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W20-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55HFB_20240923_0_L2A",
+            "time": "2024-09-23T00:16:24.989000Z",
+            "cloud": 0.002034
+          },
+          "l": {
+            "id": "192a7308-5d6e-5256-8de7-423efe55439d",
+            "time": "2024-09-22T23:56:14.033751Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091084_2024-09-22_final",
+            "cloud": 0.017693271289837772,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/084/2024/09/22/ga_ls_wo_3_091084_2024-09-22_final_water.tif"
+          },
+          "kept": 0.9776,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 17,
+      "found": true,
+      "source": "e8a51148d224f37fca280928132efbc3ef7a41bf54df7864ecb5a2827607a6df",
+      "digest": "c895e226c9f42a99f413b0242d6e3dc119fe43c0cc5e498b544bc3181b9724df",
+      "prediction": {
+        "water": 36776,
+        "counts": {
+          "dark": 0,
+          "anywhere": 341,
+          "deep": 10,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": false,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W21-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W21-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_56HKD_20240528_0_L2A",
+            "time": "2024-05-28T00:07:11.243000Z",
+            "cloud": 0.002382
+          },
+          "l": {
+            "id": "bf19c26d-f686-5210-bf8f-4d582d796dfc",
+            "time": "2024-05-27T23:43:33.956161Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_089085_2024-05-27_final",
+            "cloud": 0.0176257304544624,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/089/085/2024/05/27/ga_ls_wo_3_089085_2024-05-27_final_water.tif"
+          },
+          "kept": 0.993632,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 32,
+      "found": true,
+      "source": "1d60ee5422c51ed325d334d394a2882eec6d9b4729e8e33db4ec153545c20f79",
+      "digest": "c70dc6fbeb04fd44b1da38dd33ac69ce6874b1c72fe92e35a61543a4acee011a",
+      "prediction": {
+        "water": 135542,
+        "counts": {
+          "dark": 0,
+          "anywhere": 2418,
+          "deep": 397,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W21-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W21-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_56HKD_20240831_0_L2A",
+            "time": "2024-08-31T00:07:12.499000Z",
+            "cloud": 0.003499
+          },
+          "l": {
+            "id": "d013f214-dcc3-5afd-8aed-638f7709ac66",
+            "time": "2024-08-30T23:50:52.177990Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090086_2024-08-30_final",
+            "cloud": 5.137891936624481,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/086/2024/08/30/ga_ls_wo_3_090086_2024-08-30_final_water.tif"
+          },
+          "kept": 0.999552,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 36,
+      "found": true,
+      "source": "d92dee8bddd9d6a4456e37d0ca3a6b5d87793942f8d5a36c582a17948e31afb6",
+      "digest": "a97e1c26dbfea80a8a7c76d4f840240411cae5163cebdd59541d8ed4a73ae710",
+      "prediction": {
+        "water": 136055,
+        "counts": {
+          "dark": 0,
+          "anywhere": 1717,
+          "deep": 246,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W22-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W22-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_56HKF_20240528_0_L2A",
+            "time": "2024-05-28T00:06:42.306000Z",
+            "cloud": 0.002415
+          },
+          "l": {
+            "id": "bf19c26d-f686-5210-bf8f-4d582d796dfc",
+            "time": "2024-05-27T23:43:33.956161Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_089085_2024-05-27_final",
+            "cloud": 0.0176257304544624,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/089/085/2024/05/27/ga_ls_wo_3_089085_2024-05-27_final_water.tif"
+          },
+          "kept": 0.997212,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 8,
+      "found": true,
+      "source": "0af85016d63846b4122989330c5ee337bd98345c89e1799c473faefefff6a75d",
+      "digest": "29942fdcab43cd6d75908bbeeee272819d25a40f9fe8c41bfe476e5af0370656",
+      "prediction": {
+        "water": 115583,
+        "counts": {
+          "dark": 6,
+          "anywhere": 932,
+          "deep": 77,
+          "floor": 29
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": false,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W22-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W22-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_56HKF_20240831_0_L2A",
+            "time": "2024-08-31T00:06:43.569000Z",
+            "cloud": 0.99078
+          },
+          "l": {
+            "id": "c8073d65-6433-529c-b9a6-2da4141999b1",
+            "time": "2024-08-30T23:50:28.214963Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090085_2024-08-30_final",
+            "cloud": 11.452827541556838,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/085/2024/08/30/ga_ls_wo_3_090085_2024-08-30_final_water.tif"
+          },
+          "kept": 0.999808,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 10,
+      "found": true,
+      "source": "3f78484e62038f98c2e99438bdc376cd1a88dbf8557693340461ed2888f15cb1",
+      "digest": "143d632b66fd2ae7da13e2db4c877b09d33ea05bd020520bf44a612c12351d37",
+      "prediction": {
+        "water": 115487,
+        "counts": {
+          "dark": 1,
+          "anywhere": 983,
+          "deep": 100,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": false,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W23-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W23-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_56HKG_20240424_0_L2A",
+            "time": "2024-04-24T23:56:34.118000Z",
+            "cloud": 0.042941
+          },
+          "l": {
+            "id": "fd7739e3-b98d-5781-8917-9ca39320c625",
+            "time": "2024-04-24T23:49:55.251451Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090084_2024-04-24_final",
+            "cloud": 0.07577260711103431,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/084/2024/04/24/ga_ls_wo_3_090084_2024-04-24_final_water.tif"
+          },
+          "kept": 0.967768,
+          "cover": 0.971032
+        },
+        {
+          "s": {
+            "id": "S2A_56HKG_20240528_0_L2A",
+            "time": "2024-05-28T00:06:27.631000Z",
+            "cloud": 0.508665
+          },
+          "l": {
+            "id": "bf19c26d-f686-5210-bf8f-4d582d796dfc",
+            "time": "2024-05-27T23:43:33.956161Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_089085_2024-05-27_final",
+            "cloud": 0.0176257304544624,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/089/085/2024/05/27/ga_ls_wo_3_089085_2024-05-27_final_water.tif"
+          },
+          "kept": 0.998732,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 13,
+      "found": true,
+      "source": "790fdaf2c1ba12ed3bd1c4e98f29604a722eb7274c4add8797d7931f9e6675b7",
+      "digest": "bb3dcea434a41c00c78c9b9303a25b4259dd954e8690b6688150467b86fc46a4",
+      "prediction": {
+        "water": 152794,
+        "counts": {
+          "dark": 2,
+          "anywhere": 625,
+          "deep": 122,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": false,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W23-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W23-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_56HKG_20240807_0_L2A",
+            "time": "2024-08-07T23:56:35.377000Z",
+            "cloud": 0.029081
+          },
+          "l": {
+            "id": "8c0ec471-d376-5cb5-9b6c-96ee0756b028",
+            "time": "2024-08-07T23:43:37.560789Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_089084_2024-08-07_final",
+            "cloud": 1.1667322745352502,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/089/084/2024/08/07/ga_ls_wo_3_089084_2024-08-07_final_water.tif"
+          },
+          "kept": 0.904448,
+          "cover": 0.905096
+        },
+        {
+          "s": {
+            "id": "S2B_56HKG_20240831_0_L2A",
+            "time": "2024-08-31T00:06:28.887000Z",
+            "cloud": 0.741749
+          },
+          "l": {
+            "id": "d187e8cc-d7b2-576f-a46a-c5517bb176bb",
+            "time": "2024-08-30T23:50:04.264644Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090084_2024-08-30_final",
+            "cloud": 9.394730295210294,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/084/2024/08/30/ga_ls_wo_3_090084_2024-08-30_final_water.tif"
+          },
+          "kept": 0.998356,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 14,
+      "found": true,
+      "source": "82a00a41e3555bad66b95a41c9175301ed9de60d49c0fc9432fb78f919faa175",
+      "digest": "fbc1f573f98b1f03a79f27c02644daf187fbf27f0d2e499b158a3c23ba4f561c",
+      "prediction": {
+        "water": 152828,
+        "counts": {
+          "dark": 0,
+          "anywhere": 279,
+          "deep": 30,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": false,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W24-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W24-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_56HKF_20240528_0_L2A",
+            "time": "2024-05-28T00:06:42.306000Z",
+            "cloud": 0.002415
+          },
+          "l": {
+            "id": "bf19c26d-f686-5210-bf8f-4d582d796dfc",
+            "time": "2024-05-27T23:43:33.956161Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_089085_2024-05-27_final",
+            "cloud": 0.0176257304544624,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/089/085/2024/05/27/ga_ls_wo_3_089085_2024-05-27_final_water.tif"
+          },
+          "kept": 0.97256,
+          "cover": 0.982
+        },
+        {
+          "s": {
+            "id": "S2A_56HKG_20240528_0_L2A",
+            "time": "2024-05-28T00:06:27.631000Z",
+            "cloud": 0.508665
+          },
+          "l": {
+            "id": "bf19c26d-f686-5210-bf8f-4d582d796dfc",
+            "time": "2024-05-27T23:43:33.956161Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_089085_2024-05-27_final",
+            "cloud": 0.0176257304544624,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/089/085/2024/05/27/ga_ls_wo_3_089085_2024-05-27_final_water.tif"
+          },
+          "kept": 0.98458,
+          "cover": 0.996
+        }
+      ],
+      "candidates": 16,
+      "found": true,
+      "source": "6934a9c4081b1a7acfd172e652658664ff126e56062b7143ffc880ae4e02c9f4",
+      "digest": "4be7fbe759f9a44c4d940d9c6fd23a74c22626c2e1b17002ffc0cbb7a1b120e8",
+      "prediction": {
+        "water": 53491,
+        "counts": {
+          "dark": 105,
+          "anywhere": 2085,
+          "deep": 428,
+          "floor": 153
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W24-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W24-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_56HKG_20240831_0_L2A",
+            "time": "2024-08-31T00:06:28.887000Z",
+            "cloud": 0.741749
+          },
+          "l": {
+            "id": "d187e8cc-d7b2-576f-a46a-c5517bb176bb",
+            "time": "2024-08-30T23:50:04.264644Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090084_2024-08-30_final",
+            "cloud": 9.394730295210294,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/084/2024/08/30/ga_ls_wo_3_090084_2024-08-30_final_water.tif"
+          },
+          "kept": 0.994216,
+          "cover": 0.996
+        }
+      ],
+      "candidates": 20,
+      "found": true,
+      "source": "85a84447ab537d9ec13bcbb0aa9688efa52e13e649f13e318ce1fc696af12427",
+      "digest": "675184d94d95252817cbe704343df6879bbbd2ff50779506b4b99ba62e84b6a1",
+      "prediction": {
+        "water": 53825,
+        "counts": {
+          "dark": 0,
+          "anywhere": 835,
+          "deep": 138,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W25-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W25-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_56HLJ_20240528_0_L2A",
+            "time": "2024-05-28T00:05:55.098000Z",
+            "cloud": 0.00608
+          },
+          "l": {
+            "id": "dd1b31f4-6ef4-5ab2-9f15-5b8d71a2ff75",
+            "time": "2024-05-27T23:42:46.055472Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_089083_2024-05-27_final",
+            "cloud": 3.2123749327403637,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/089/083/2024/05/27/ga_ls_wo_3_089083_2024-05-27_final_water.tif"
+          },
+          "kept": 0.997668,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 6,
+      "found": true,
+      "source": "4b190def3a2bfa5e2bb8c5b1fd399fc6165abb6a5f7f027766c1fc7b248092c2",
+      "digest": "7e91414a38b0b8b9875108aa9bfcf7177a7275b135439dc3faab5f55e89c3a68",
+      "prediction": {
+        "water": 179232,
+        "counts": {
+          "dark": 0,
+          "anywhere": 1655,
+          "deep": 60,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": false,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": true
+      }
+    },
+    "W25-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W25-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_56HLJ_20240807_0_L2A",
+            "time": "2024-08-07T23:56:01.215000Z",
+            "cloud": 1.758933
+          },
+          "l": {
+            "id": "368dabd8-4ecc-5fa0-a6aa-411e1b9b0147",
+            "time": "2024-08-07T23:43:13.606233Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_089083_2024-08-07_final",
+            "cloud": 8.262909664120546,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/089/083/2024/08/07/ga_ls_wo_3_089083_2024-08-07_final_water.tif"
+          },
+          "kept": 0.995156,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 5,
+      "found": true,
+      "source": "6e4ba84b07b04acf69840080c1d3ebe6aefff6af0882f7f2538a284c836f5f6d",
+      "digest": "28ddd404634a359a870874ebe8a41428a3b6ce13f4bd8a32d60abb09663d06d8",
+      "prediction": {
+        "water": 178676,
+        "counts": {
+          "dark": 0,
+          "anywhere": 1170,
+          "deep": 30,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": false,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W26-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W26-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_56HMJ_20240528_0_L2A",
+            "time": "2024-05-28T00:05:49.991000Z",
+            "cloud": 0.013059
+          },
+          "l": {
+            "id": "dd1b31f4-6ef4-5ab2-9f15-5b8d71a2ff75",
+            "time": "2024-05-27T23:42:46.055472Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_089083_2024-05-27_final",
+            "cloud": 3.2123749327403637,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/089/083/2024/05/27/ga_ls_wo_3_089083_2024-05-27_final_water.tif"
+          },
+          "kept": 0.998484,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 12,
+      "found": true,
+      "source": "a736ead57acf892d746c8a149c1a27b6d4d446a27c7a9e122a927c3616d9eff9",
+      "digest": "466f697aa325504b53ba8d8d9d5d6f2ca9deecb71ddd6b33a014114f5ff99763",
+      "prediction": {
+        "water": 131524,
+        "counts": {
+          "dark": 4082,
+          "anywhere": 5738,
+          "deep": 4187,
+          "floor": 2776
+        },
+        "flags": {
+          "dark": true,
+          "anywhere": true,
+          "deep": true,
+          "floor": true
+        },
+        "old_warning": true
+      }
+    },
+    "W26-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W26-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_56HMJ_20240901_0_L2A",
+            "time": "2024-09-01T23:55:54.263000Z",
+            "cloud": 0.132564
+          },
+          "l": {
+            "id": "5cd4aca5-889f-5657-aae6-d0620f824126",
+            "time": "2024-09-01T23:37:17.392640Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_088083_2024-09-01_final",
+            "cloud": 0.11243427512260874,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/088/083/2024/09/01/ga_ls_wo_3_088083_2024-09-01_final_water.tif"
+          },
+          "kept": 0.99884,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 14,
+      "found": true,
+      "source": "0774c93c572c8691a3590b629f6f4b858477f8ffe2428e20b0fb0c13adfe5b3b",
+      "digest": "41bd292f625e9d3134297b4246b8d1a12f1f8154e19ad9ef41632fbd7647cb9c",
+      "prediction": {
+        "water": 132141,
+        "counts": {
+          "dark": 0,
+          "anywhere": 605,
+          "deep": 9,
+          "floor": 21
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": false,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W27-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W27-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_56HLK_20240528_0_L2A",
+            "time": "2024-05-28T00:05:40.708000Z",
+            "cloud": 0.116765
+          },
+          "l": {
+            "id": "ffdb86d4-a4d9-5686-83d7-78ff8cf26e64",
+            "time": "2024-05-27T23:42:22.100891Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_089082_2024-05-27_final",
+            "cloud": 4.421855392835089,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/089/082/2024/05/27/ga_ls_wo_3_089082_2024-05-27_final_water.tif"
+          },
+          "kept": 0.962516,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 4,
+      "found": true,
+      "source": "fba0911544d861fd3c5187bd84445baf61d43be2101688f287149ad884149e4c",
+      "digest": "2cab6fc8398c20e21f3645b9cfacb10a02b6508d609ec3bd981a06d00dfb0a57",
+      "prediction": {
+        "water": 47013,
+        "counts": {
+          "dark": 1,
+          "anywhere": 4685,
+          "deep": 3133,
+          "floor": 2
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": true,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W27-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W27-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_56HLK_20240831_0_L2A",
+            "time": "2024-08-31T00:05:41.965000Z",
+            "cloud": 0.006098
+          },
+          "l": {
+            "id": "93f19114-c343-51a8-9374-ad7682d2b1f5",
+            "time": "2024-08-30T23:49:16.355533Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090082_2024-08-30_final",
+            "cloud": 0.004511201347046671,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/082/2024/08/30/ga_ls_wo_3_090082_2024-08-30_final_water.tif"
+          },
+          "kept": 0.999184,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 5,
+      "found": true,
+      "source": "ee1fd31d2581d39f080059cf9fe816fca5a8f0d630ca5e96b3bd2f14c7dfa310",
+      "digest": "e7a4ef7b2b972848a4ca5f854aa247a23a0f4edc73368caa379c61baf33e68ad",
+      "prediction": {
+        "water": 46903,
+        "counts": {
+          "dark": 0,
+          "anywhere": 722,
+          "deep": 6,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W28-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W28-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_53HNB_20240526_0_L2A",
+            "time": "2024-05-26T01:06:50.895000Z",
+            "cloud": 0.03935
+          },
+          "l": {
+            "id": "1fe415a3-f725-535c-980b-ea3093f2c374",
+            "time": "2024-05-26T00:45:19.437724Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_099084_2024-05-26_final",
+            "cloud": 0.5258892882232958,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/099/084/2024/05/26/ga_ls_wo_3_099084_2024-05-26_final_water.tif"
+          },
+          "kept": 0.998848,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 5,
+      "found": true,
+      "source": "3848d36f673f0330846c3385f0d5af0f08b65085391ded1d76d037e4f67be9d4",
+      "digest": "a1d01ac63c296104408b1a00edec2f190b2615b9f9d1ba9b302d17d60d7fd83a",
+      "prediction": {
+        "water": 180896,
+        "counts": {
+          "dark": 0,
+          "anywhere": 2304,
+          "deep": 272,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": true
+      }
+    },
+    "W28-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W28-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_53HNB_20240814_0_L2A",
+            "time": "2024-08-14T01:06:52.045000Z",
+            "cloud": 3.41619
+          },
+          "l": {
+            "id": "92eaae22-2307-5eff-af0e-526d3a4c7136",
+            "time": "2024-08-14T00:45:30.795553Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_099084_2024-08-14_final",
+            "cloud": 25.191725612521072,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/099/084/2024/08/14/ga_ls_wo_3_099084_2024-08-14_final_water.tif"
+          },
+          "kept": 0.902048,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 5,
+      "found": true,
+      "source": "e1a9ff5d4354e9b8f46cbcbc999cff5a046e2edee71bb21cd769596a7f61a6be",
+      "digest": "bb5b7046f754db4db35cdaf673d9c8f87852336a9a2278eca3132beb4989beb3",
+      "prediction": {
+        "water": 158594,
+        "counts": {
+          "dark": 0,
+          "anywhere": 4604,
+          "deep": 2027,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": true,
+          "floor": false
+        },
+        "old_warning": true
+      }
+    },
+    "W29-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W29-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_50HNG_20240514_0_L2A",
+            "time": "2024-05-14T02:07:29.760000Z",
+            "cloud": 3.852644
+          },
+          "l": {
+            "id": "ae4a5bd9-4386-5fb1-8e68-8ce99f1e16af",
+            "time": "2024-05-14T01:59:37.388221Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_111084_2024-05-14_final",
+            "cloud": 5.481619012760257,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/111/084/2024/05/14/ga_ls_wo_3_111084_2024-05-14_final_water.tif"
+          },
+          "kept": 0.992116,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 11,
+      "found": true,
+      "source": "532ee41bed15dc6255c358336750bb0577c2d06cdd0d15a8e5e170a5d8456744",
+      "digest": "b529a328e17860ad8b0c247f45fec1bc17d430b7fd8bd870d8f00060fd97efeb",
+      "prediction": {
+        "water": 170036,
+        "counts": {
+          "dark": 1149,
+          "anywhere": 4667,
+          "deep": 1975,
+          "floor": 1118
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": true,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W29-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W29-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_50HNG_20240810_0_L2A",
+            "time": "2024-08-10T02:17:25.285000Z",
+            "cloud": 6.752446
+          },
+          "l": {
+            "id": "22a57c4f-5c66-5593-8238-2eb65d4576fe",
+            "time": "2024-08-10T01:59:40.377434Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_111084_2024-08-10_final",
+            "cloud": 3.9921249302179795,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/111/084/2024/08/10/ga_ls_wo_3_111084_2024-08-10_final_water.tif"
+          },
+          "kept": 0.99546,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 10,
+      "found": true,
+      "source": "78ebf528bd593ceabde4f3a86cb192450b26ff8fffc5545c35e403714fb61b95",
+      "digest": "4195f6481c767506609e3203d3f2b80c15f87a7eef87d7f07836b08eb90a515a",
+      "prediction": {
+        "water": 170239,
+        "counts": {
+          "dark": 208,
+          "anywhere": 4155,
+          "deep": 1727,
+          "floor": 45
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": true,
+          "deep": true,
+          "floor": false
+        },
+        "old_warning": false
+      }
+    },
+    "W30-H1": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W30-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_51HVC_20240501_0_L2A",
+            "time": "2024-05-01T01:57:01.560000Z",
+            "cloud": 30.968633
+          },
+          "l": {
+            "id": "07daf49f-5ffa-5dd3-8e00-3d3b03ce840b",
+            "time": "2024-05-01T01:40:29.215754Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_108083_2024-05-01_final",
+            "cloud": 34.43284985799362,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/108/083/2024/05/01/ga_ls_wo_3_108083_2024-05-01_final_water.tif"
+          },
+          "kept": 0.515832,
+          "cover": 0.516
+        },
+        {
+          "s": {
+            "id": "S2A_51HUC_20240501_0_L2A",
+            "time": "2024-05-01T01:57:04.918000Z",
+            "cloud": 35.018396
+          },
+          "l": {
+            "id": "07daf49f-5ffa-5dd3-8e00-3d3b03ce840b",
+            "time": "2024-05-01T01:40:29.215754Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_108083_2024-05-01_final",
+            "cloud": 34.43284985799362,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/108/083/2024/05/01/ga_ls_wo_3_108083_2024-05-01_final_water.tif"
+          },
+          "kept": 0.998876,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 8,
+      "found": true,
+      "source": "67318def169efb0707db8f248df58e27f969a3d5f6a491ad6d07bd9c44786c01",
+      "digest": "bd8badfcf09cbd16c11afe25f54193965384ae5a15528f46622ae7da8f21d545",
+      "prediction": {
+        "water": 204698,
+        "counts": {
+          "dark": 0,
+          "anywhere": 1031,
+          "deep": 89,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": false,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": true
+      }
+    },
+    "W30-H2": {
+      "plan": "646505615ecdb57663c70e7a07d86bb8f9d8c4269afd58d6ef82b9e9d787203e",
+      "key": "W30-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_51HVC_20240804_0_L2A",
+            "time": "2024-08-04T01:57:00.453000Z",
+            "cloud": 0.003633
+          },
+          "l": {
+            "id": "94d6ba17-afe1-525a-be28-1ebe2ce6566e",
+            "time": "2024-08-04T01:46:50.174351Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_109083_2024-08-04_final",
+            "cloud": 0.04040452908415492,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/109/083/2024/08/04/ga_ls_wo_3_109083_2024-08-04_final_water.tif"
+          },
+          "kept": 0.515824,
+          "cover": 0.516
+        },
+        {
+          "s": {
+            "id": "S2B_51HUC_20240804_0_L2A",
+            "time": "2024-08-04T01:57:03.828000Z",
+            "cloud": 0.005092
+          },
+          "l": {
+            "id": "94d6ba17-afe1-525a-be28-1ebe2ce6566e",
+            "time": "2024-08-04T01:46:50.174351Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_109083_2024-08-04_final",
+            "cloud": 0.04040452908415492,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/109/083/2024/08/04/ga_ls_wo_3_109083_2024-08-04_final_water.tif"
+          },
+          "kept": 0.998408,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 12,
+      "found": true,
+      "source": "0fc4a3f8f0f510a03a7f0a2705ca0e8907ba1a022bd7e546c3647875585c130b",
+      "digest": "ae90879b4255bbbe6544015f79db205a823773daad7a09c66aaef606f1ac1b26",
+      "prediction": {
+        "water": 205048,
+        "counts": {
+          "dark": 0,
+          "anywhere": 1076,
+          "deep": 128,
+          "floor": 0
+        },
+        "flags": {
+          "dark": false,
+          "anywhere": false,
+          "deep": false,
+          "floor": false
+        },
+        "old_warning": true
+      }
+    }
+  }
+}

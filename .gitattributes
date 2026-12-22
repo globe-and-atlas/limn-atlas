@@ -43,3 +43,5 @@ evidence/water-warning/*.npz binary
 docs/evidence/water-warning/*.csv -text
 evidence/water-date/*.npz binary
 docs/evidence/water-date/*.csv -text
+evidence/water-loss/*.npz binary
+docs/evidence/water-loss/*.csv -text

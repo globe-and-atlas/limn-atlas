@@ -1,0 +1,36 @@
+{
+  "W08-H2": {
+    "l1c": {
+      "time": "2024-07-22T00:08:48.989Z",
+      "product": "https://sentinel-s2-l1c.s3.eu-central-1.amazonaws.com/products/2024/7/22/S2B_MSIL1C_20240722T000229_N0510_R030_T55GEN_20240722T005553/metadata.xml",
+      "scale": 10000,
+      "offset": -1000,
+      "base": "https://sentinel-s2-l1c.s3.eu-central-1.amazonaws.com/tiles/55/G/EN/2024/7/22/0/"
+    },
+    "l2a": {
+      "time": "2024-07-22T00:08:48.989Z",
+      "product": "https://sentinel-s2-l2a.s3.eu-central-1.amazonaws.com/products/2024/7/22/S2B_MSIL2A_20240722T000229_N0510_R030_T55GEN_20240722T012235/metadata.xml",
+      "scale": 10000,
+      "offset": -1000,
+      "base": "https://sentinel-s2-l2a.s3.eu-central-1.amazonaws.com/tiles/55/G/EN/2024/7/22/0/"
+    },
+    "digest": "f5dd76d7500884f42be1b07d621d7114c032c47404d429dc80b472313c060478"
+  },
+  "W09-H1": {
+    "l1c": {
+      "time": "2024-05-28T00:06:27.631Z",
+      "product": "https://sentinel-s2-l1c.s3.eu-central-1.amazonaws.com/products/2024/5/28/S2A_MSIL1C_20240528T000241_N0510_R030_T56HKG_20240528T030436/metadata.xml",
+      "scale": 10000,
+      "offset": -1000,
+      "base": "https://sentinel-s2-l1c.s3.eu-central-1.amazonaws.com/tiles/56/H/KG/2024/5/28/0/"
+    },
+    "l2a": {
+      "time": "2024-05-28T00:06:27.631Z",
+      "product": "https://sentinel-s2-l2a.s3.eu-central-1.amazonaws.com/products/2024/5/28/S2A_MSIL2A_20240528T000241_N0510_R030_T56HKG_20240528T041249/metadata.xml",
+      "scale": 10000,
+      "offset": -1000,
+      "base": "https://sentinel-s2-l2a.s3.eu-central-1.amazonaws.com/tiles/56/H/KG/2024/5/28/0/"
+    },
+    "digest": "32e3220d4daf276d76844c10d1892a14e1ca78fb236310154abec2de94fd4fb3"
+  }
+}

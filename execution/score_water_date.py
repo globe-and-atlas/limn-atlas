@@ -12,9 +12,9 @@ METHODS = ('scl','conditional','always')
 METRICS = ('passed','balanced','recall','fpr')
 
 
-def acquire(cache):
-    inv = verify()
-    dest = OUT/'references.json'
+def acquire(cache, *, out=OUT, data=DATA, roster=ROSTER, check=verify):
+    inv = check()
+    dest = out/'references.json'
     if dest.exists():
         raise FileExistsError('References sealed')
 
@@ -43,12 +43,12 @@ def acquire(cache):
             tmp.replace(path)
             print(name,'DEA',flush=True)
 
-    remote(cache,fetch)
-    refs = dict(lock=w.sha(OUT/'predictions.json'),files={})
+    remote(cache,fetch,roster)
+    refs = dict(lock=w.sha(out/'predictions.json'),files={})
     for name,item in inv['scenes'].items():
         if item['found']:
             src = cache/(name+'-dea.npz')
-            path = DATA/src.name
+            path = data/src.name
             with np.load(src) as z:
                 np.savez_compressed(path,grid=z['grid'])
             refs['files'][name] = dict(digest=w.sha(path),source=w.sha(src))
