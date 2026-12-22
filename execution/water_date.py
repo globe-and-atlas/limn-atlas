@@ -96,12 +96,12 @@ def matches(sent,landsat,half):
                    if (int(s['time'][5:7])<=6)==(half=='H1') and gap(s,l)<=3600),key=rank)
 
 
-def search(k,spec,root):
+def search(k,spec,root,*,sites=SITES,months=(1,12),lock=None):
     from pystac_client import Client
     from cctti_ranges import open_band
     if all((root/f'{k}-{q}.npz').exists() for q in HALVES):
         return
-    _,lat,lon = SITES[int(k[1:])-1]
+    _,lat,lon = sites[int(k[1:])-1]
     box = [round(x,5) for x in (lon-.001,lat-.001,lon+.001,lat+.001)]
     landsat = catalog(box)
     items = {i.id:i for i in Client.open(w.ref.STAC).search(collections=['sentinel-2-l2a'],
@@ -109,7 +109,7 @@ def search(k,spec,root):
     if not items:
         raise ValueError('No Sentinel metadata')
     sent = [dict(id=i.id,time=i.properties['datetime'],cloud=i.properties.get('eo:cloud_cover'))
-            for i in items.values()]
+            for i in items.values() if months[0]<=int(i.properties["datetime"][5:7])<=months[1]]
     for q in HALVES:
         key = k+'-'+q
         dest = root/(key+'.npz')
@@ -129,14 +129,14 @@ def search(k,spec,root):
                 if used!=[tile.id]:
                     raise ValueError('Band mismatch')
                 break
-        meta = dict(plan=plan(),key=key,trials=trials,candidates=len(candidates),found=bool(arrays))
+        meta = dict(plan=lock or plan(),key=key,trials=trials,candidates=len(candidates),found=bool(arrays))
         temp = root/(key+'.part.npz')
         np.savez_compressed(temp,meta=json.dumps(meta),**arrays)
         temp.replace(dest)
         print(key,len(candidates),len(trials),bool(arrays),flush=True)
 
 
-def remote(root,fn):
+def remote(root,fn,roster=ROSTER):
     root.mkdir(parents=True,exist_ok=True)
     w.transfer.configure_remote()
     def job(jobinfo):
@@ -150,7 +150,7 @@ def remote(root,fn):
                 time.sleep(2*(i+1))
         return False
     with ThreadPoolExecutor(8) as pool:
-        if not all(list(pool.map(job,ROSTER.items()))):
+        if not all(list(pool.map(job,roster.items()))):
             raise RuntimeError('Resume with the same archive')
 
 
