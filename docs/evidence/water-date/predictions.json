@@ -1,0 +1,2373 @@
+{
+  "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+  "sites": {
+    "W01": {
+      "site": "Shark Bay",
+      "crs": "EPSG:32749",
+      "bounds": [
+        749380,
+        7124600,
+        759380,
+        7134600
+      ]
+    },
+    "W02": {
+      "site": "Swan estuary",
+      "crs": "EPSG:32750",
+      "bounds": [
+        383540,
+        6453060,
+        393540,
+        6463060
+      ]
+    },
+    "W03": {
+      "site": "Princess Royal Harbour",
+      "crs": "EPSG:32750",
+      "bounds": [
+        574340,
+        6116500,
+        584340,
+        6126500
+      ]
+    },
+    "W04": {
+      "site": "Coffin Bay",
+      "crs": "EPSG:32753",
+      "bounds": [
+        538080,
+        6165100,
+        548080,
+        6175100
+      ]
+    },
+    "W05": {
+      "site": "Port Adelaide",
+      "crs": "EPSG:32754",
+      "bounds": [
+        267160,
+        6142400,
+        277160,
+        6152400
+      ]
+    },
+    "W06": {
+      "site": "Western Port",
+      "crs": "EPSG:32755",
+      "bounds": [
+        342060,
+        5750000,
+        352060,
+        5760000
+      ]
+    },
+    "W07": {
+      "site": "Gippsland Lakes",
+      "crs": "EPSG:32755",
+      "bounds": [
+        558280,
+        5798920,
+        568280,
+        5808920
+      ]
+    },
+    "W08": {
+      "site": "Derwent estuary",
+      "crs": "EPSG:32755",
+      "bounds": [
+        523560,
+        5246340,
+        533560,
+        5256340
+      ]
+    },
+    "W09": {
+      "site": "St Georges Basin",
+      "crs": "EPSG:32756",
+      "bounds": [
+        276260,
+        6107120,
+        286260,
+        6117120
+      ]
+    },
+    "W10": {
+      "site": "Wallis Lake",
+      "crs": "EPSG:32756",
+      "bounds": [
+        446000,
+        6430040,
+        456000,
+        6440040
+      ]
+    },
+    "W11": {
+      "site": "Moreton Bay",
+      "crs": "EPSG:32756",
+      "bounds": [
+        514760,
+        6960920,
+        524760,
+        6970920
+      ]
+    },
+    "W12": {
+      "site": "Darwin Harbour",
+      "crs": "EPSG:32752",
+      "bounds": [
+        694960,
+        8614660,
+        704960,
+        8624660
+      ]
+    },
+    "W13": {
+      "site": "Lake Argyle",
+      "crs": "EPSG:32752",
+      "bounds": [
+        467200,
+        8208340,
+        477200,
+        8218340
+      ]
+    },
+    "W14": {
+      "site": "Lake Kununurra",
+      "crs": "EPSG:32752",
+      "bounds": [
+        467140,
+        8248160,
+        477140,
+        8258160
+      ]
+    },
+    "W15": {
+      "site": "Lake Dumbleyung",
+      "crs": "EPSG:32750",
+      "bounds": [
+        557360,
+        6308020,
+        567360,
+        6318020
+      ]
+    },
+    "W16": {
+      "site": "Lake Bonney",
+      "crs": "EPSG:32754",
+      "bounds": [
+        442480,
+        6208300,
+        452480,
+        6218300
+      ]
+    },
+    "W17": {
+      "site": "Lake Victoria",
+      "crs": "EPSG:32754",
+      "bounds": [
+        519900,
+        6226140,
+        529900,
+        6236140
+      ]
+    },
+    "W18": {
+      "site": "Lake Hume",
+      "crs": "EPSG:32755",
+      "bounds": [
+        500400,
+        5999940,
+        510400,
+        6009940
+      ]
+    },
+    "W19": {
+      "site": "Lake Eildon",
+      "crs": "EPSG:32755",
+      "bounds": [
+        402680,
+        5879640,
+        412680,
+        5889640
+      ]
+    },
+    "W20": {
+      "site": "Lake Jindabyne",
+      "crs": "EPSG:32755",
+      "bounds": [
+        641180,
+        5966540,
+        651180,
+        5976540
+      ]
+    },
+    "W21": {
+      "site": "Lake Burragorang",
+      "crs": "EPSG:32756",
+      "bounds": [
+        254800,
+        6232000,
+        264800,
+        6242000
+      ]
+    },
+    "W22": {
+      "site": "Lake Keepit",
+      "crs": "EPSG:32756",
+      "bounds": [
+        258880,
+        6574960,
+        268880,
+        6584960
+      ]
+    },
+    "W23": {
+      "site": "Lake Wivenhoe",
+      "crs": "EPSG:32756",
+      "bounds": [
+        455420,
+        6974160,
+        465420,
+        6984160
+      ]
+    },
+    "W24": {
+      "site": "Lake Tinaroo",
+      "crs": "EPSG:32755",
+      "bounds": [
+        342900,
+        8096060,
+        352900,
+        8106060
+      ]
+    }
+  },
+  "scenes": {
+    "W01-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W01-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_49JGM_20240526_0_L2A",
+            "time": "2024-05-26T02:44:56.759000Z",
+            "cloud": 0.041918
+          },
+          "l": {
+            "id": "3f145802-b159-5b5f-b1c2-761e63c38937",
+            "time": "2024-05-26T02:21:48.768738Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_115078_2024-05-26_final",
+            "cloud": 0.05378046218425924,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/115/078/2024/05/26/ga_ls_wo_3_115078_2024-05-26_final_water.tif"
+          },
+          "kept": 0.998472,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 9,
+      "found": true,
+      "source": "fc6f771d4a134d03562bfcdda38a9ca282573e87b4742e110732078b26de555e",
+      "digest": "4a96edf08e22de968ac4ce3c7ec705fc0effa83ec5b0a3080d0ce861a3e93270",
+      "prediction": {
+        "land": 123824,
+        "disputed": 87,
+        "edges": 964,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.035130507817547486
+      }
+    },
+    "W01-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W01-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_49JGM_20240705_0_L2A",
+            "time": "2024-07-05T02:45:00.023000Z",
+            "cloud": 0.042453
+          },
+          "l": {
+            "id": "6cd67ebe-a4c9-54e3-9292-8763fe16c00c",
+            "time": "2024-07-05T02:21:44.345454Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_115078_2024-07-05_final",
+            "cloud": 0.019239153835305507,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/115/078/2024/07/05/ga_ls_wo_3_115078_2024-07-05_final_water.tif"
+          },
+          "kept": 0.98578,
+          "cover": 0.986776
+        },
+        {
+          "s": {
+            "id": "S2B_49JGM_20240915_0_L2A",
+            "time": "2024-09-15T02:35:00.123000Z",
+            "cloud": 0.124519
+          },
+          "l": {
+            "id": "46379699-3fc9-5832-9d27-e820bb51bff3",
+            "time": "2024-09-15T02:22:14.844350Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_115078_2024-09-15_final",
+            "cloud": 0.11336234057651377,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/115/078/2024/09/15/ga_ls_wo_3_115078_2024-09-15_final_water.tif"
+          },
+          "kept": 0.997592,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 10,
+      "found": true,
+      "source": "aa5e38795af09de8284ad395c9502a9e19f450b89291f2e7f501a7f1b0a5f8ac",
+      "digest": "a049ff365106bbee5408533c3b50f4ddbd634b44dff6aadeda9827c99af12458",
+      "prediction": {
+        "land": 123864,
+        "disputed": 150,
+        "edges": 830,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.06055028095330362
+      }
+    },
+    "W02-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W02-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_50HLK_20240106_0_L2A",
+            "time": "2024-01-06T02:26:40.256000Z",
+            "cloud": 0.011503
+          },
+          "l": {
+            "id": "1931f9b1-a98e-5cfb-bf48-140d0ba6e088",
+            "time": "2024-01-06T02:05:32.620887Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_112082_2024-01-06_final",
+            "cloud": 0.0063728473581320935,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/112/082/2024/01/06/ga_ls_wo_3_112082_2024-01-06_final_water.tif"
+          },
+          "kept": 0.998892,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 10,
+      "found": true,
+      "source": "8acc987bbbf3174948577f90063b66d99ed7faf99161155c4f0e335afa390e96",
+      "digest": "3614b743311dd970bc042be13982287b92c19cbc0067d8226674ff946c6ac729",
+      "prediction": {
+        "land": 176882,
+        "disputed": 1828,
+        "edges": 4346,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.5167286665686729
+      }
+    },
+    "W02-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W02-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_50HLK_20241231_0_L2A",
+            "time": "2024-12-31T02:26:41.592000Z",
+            "cloud": 0.023583
+          },
+          "l": {
+            "id": "85874c94-66fc-5905-8b3b-67b1b41016ef",
+            "time": "2024-12-31T02:05:35.725559Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_112082_2024-12-31_final",
+            "cloud": 0.004341105390704726,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/112/082/2024/12/31/ga_ls_wo_3_112082_2024-12-31_final_water.tif"
+          },
+          "kept": 0.999648,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 10,
+      "found": true,
+      "source": "39e689bd44458cc5a26e12328823a417e2ec2ae01ca07f1241c1ad1c3776b3d9",
+      "digest": "b883129e4ff151c5701fad82c7f04f8535b127ee24d3404a477ff0681dab3d1a",
+      "prediction": {
+        "land": 176896,
+        "disputed": 1990,
+        "edges": 4341,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.5624773878437048
+      }
+    },
+    "W03-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W03-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_50HNG_20240328_0_L2A",
+            "time": "2024-03-28T02:17:21.488000Z",
+            "cloud": 0.014808
+          },
+          "l": {
+            "id": "f31a997b-1978-5f72-b9ac-001e6b51e44b",
+            "time": "2024-03-28T01:53:53.530242Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_110085_2024-03-28_final",
+            "cloud": 0.011424469657898843,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/110/085/2024/03/28/ga_ls_wo_3_110085_2024-03-28_final_water.tif"
+          },
+          "kept": 0.993724,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 12,
+      "found": true,
+      "source": "712da6f067d0a65233b1cf8c35647ab9d89c9fa6f2f2a60643681ce3e9764c1a",
+      "digest": "4dcde660b713035309a181e4d1074c575d76176a49b2f253166265842de7e0f4",
+      "prediction": {
+        "land": 166961,
+        "disputed": 688,
+        "edges": 2130,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.2060361401764484
+      }
+    },
+    "W03-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W03-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_50HNG_20241029_0_L2A",
+            "time": "2024-10-29T02:17:21.773000Z",
+            "cloud": 5.883255
+          },
+          "l": {
+            "id": "ceca0010-f0db-5ba6-b70e-0524b7d2fefd",
+            "time": "2024-10-29T02:00:04.029743Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_111084_2024-10-29_final",
+            "cloud": 3.192798205998558,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/111/084/2024/10/29/ga_ls_wo_3_111084_2024-10-29_final_water.tif"
+          },
+          "kept": 0.99046,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 11,
+      "found": true,
+      "source": "3fd10d3eb164d89fb4a3ea28c388849ea2def54cd286a66ed91ba7b03fccc67c",
+      "digest": "8290e2ac3bd77a32f671ea5d98cf14dc68dbd5823a7bb36b848792a70096f0ad",
+      "prediction": {
+        "land": 167224,
+        "disputed": 832,
+        "edges": 1798,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.2487681194086973
+      }
+    },
+    "W04-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W04-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_53HNB_20240526_0_L2A",
+            "time": "2024-05-26T01:06:50.895000Z",
+            "cloud": 0.03935
+          },
+          "l": {
+            "id": "1fe415a3-f725-535c-980b-ea3093f2c374",
+            "time": "2024-05-26T00:45:19.437724Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_099084_2024-05-26_final",
+            "cloud": 0.5258892882232958,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/099/084/2024/05/26/ga_ls_wo_3_099084_2024-05-26_final_water.tif"
+          },
+          "kept": 0.999268,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 8,
+      "found": true,
+      "source": "788a039ee7f5fd1abb642815f70dd5a961f71d0957496460ea57e60d8c7c5b93",
+      "digest": "6650f5558ffcc3afd9f0216e41eadc177a07d625e6f3e4b3b221228cb185b367",
+      "prediction": {
+        "land": 166866,
+        "disputed": 1207,
+        "edges": 2611,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.36166744573490106
+      }
+    },
+    "W04-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W04-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_53HNB_20240829_0_L2A",
+            "time": "2024-08-29T01:06:52.812000Z",
+            "cloud": 0.087501
+          },
+          "l": {
+            "id": "4c274b78-16f9-5352-8dde-147e735332ed",
+            "time": "2024-08-29T00:51:50.623414Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_100084_2024-08-29_final",
+            "cloud": 0.043099804328597204,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/100/084/2024/08/29/ga_ls_wo_3_100084_2024-08-29_final_water.tif"
+          },
+          "kept": 0.99926,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 11,
+      "found": true,
+      "source": "a8216f4e38080d7704da84a77c16d9c1026c2dd15ca2c704400961f3fc9aac43",
+      "digest": "5646e42be91a68b8d514d459452874b81b3a950b9afd91a8e9ead915839493fd",
+      "prediction": {
+        "land": 166333,
+        "disputed": 680,
+        "edges": 2550,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.20440922727300054
+      }
+    },
+    "W05-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W05-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_54HTG_20240309_0_L2A",
+            "time": "2024-03-09T00:56:40.071000Z",
+            "cloud": 0.017268
+          },
+          "l": {
+            "id": "ded974df-54c7-5e83-90d4-2bada594af0b",
+            "time": "2024-03-09T00:33:44.624799Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_097084_2024-03-09_final",
+            "cloud": 0.07957472712893042,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/097/084/2024/03/09/ga_ls_wo_3_097084_2024-03-09_final_water.tif"
+          },
+          "kept": 0.98698,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 13,
+      "found": true,
+      "source": "d8d7024154f0d9cf23cbd44cf69c6b3a235a029c833211f6626a10a6b63375d8",
+      "digest": "3df2374ad2947aa73d842953d32bf5df0382de5635d7d90c20b2a4c1964ebd7f",
+      "prediction": {
+        "land": 119716,
+        "disputed": 6386,
+        "edges": 7798,
+        "disagreement": true,
+        "boundary": true,
+        "warning": true,
+        "risk": 1.6284373016138194
+      }
+    },
+    "W05-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W05-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_54HTG_20241002_0_L2A",
+            "time": "2024-10-02T00:46:50.308000Z",
+            "cloud": 0.009485
+          },
+          "l": {
+            "id": "9883b69d-74af-5d00-ab36-598caf9fa190",
+            "time": "2024-10-02T00:39:35.024503Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_098084_2024-10-02_final",
+            "cloud": 0.1662611815296614,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/098/084/2024/10/02/ga_ls_wo_3_098084_2024-10-02_final_water.tif"
+          },
+          "kept": 0.98292,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 19,
+      "found": true,
+      "source": "a57f2e691177d5c5feafbf90eabcef70cb04d20accba9a1bc37fa01fc5e8873f",
+      "digest": "2f75eab422a2c5546fb20dccd91fdd289521bc2a0ea21561a9345528ba670b93",
+      "prediction": {
+        "land": 121953,
+        "disputed": 5664,
+        "edges": 10158,
+        "disagreement": true,
+        "boundary": true,
+        "warning": true,
+        "risk": 2.0823595975498757
+      }
+    },
+    "W06-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W06-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_55HCT_20240211_0_L2A",
+            "time": "2024-02-11T00:17:33.300000Z",
+            "cloud": 0.040743
+          },
+          "l": {
+            "id": "66eddb19-6a5a-548e-8da9-ca43d8f779b3",
+            "time": "2024-02-11T00:03:57.414582Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_092087_2024-02-11_final",
+            "cloud": 0.023124305999708297,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/092/087/2024/02/11/ga_ls_wo_3_092087_2024-02-11_final_water.tif"
+          },
+          "kept": 0.993568,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 35,
+      "found": true,
+      "source": "badfee0362e8f202a653371d3c3018b1441209dfd1fbc4fe0ebc224d7affafff",
+      "digest": "99a2fefd8d8757f8c7f2a679cdaefbedf3f55c9aa925346a2a3851ddea1096c6",
+      "prediction": {
+        "land": 95037,
+        "disputed": 1527,
+        "edges": 2225,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.5852983574818229
+      }
+    },
+    "W06-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W06-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_55HCT_20240703_0_L2A",
+            "time": "2024-07-03T00:27:36.123000Z",
+            "cloud": 0.010872
+          },
+          "l": {
+            "id": "8589371c-fc6f-59bb-bd55-60563e2c8021",
+            "time": "2024-07-03T00:08:51.700853Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_093086_2024-07-03_final",
+            "cloud": 1.2619187413341948,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/093/086/2024/07/03/ga_ls_wo_3_093086_2024-07-03_final_water.tif"
+          },
+          "kept": 0.999808,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 27,
+      "found": true,
+      "source": "75224d738a4035dc745f275b408941c8f2375bf1fddbadc60f039ec90ea8f6e9",
+      "digest": "7d3ccda19f9e486e35bebcee50dcd29055c6b448b28caabed62a668976ba04f0",
+      "prediction": {
+        "land": 94672,
+        "disputed": 2421,
+        "edges": 2581,
+        "disagreement": true,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.6815637147202974
+      }
+    },
+    "W07-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W07-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_55HEU_20240228_0_L2A",
+            "time": "2024-02-28T00:07:18.375000Z",
+            "cloud": 0.006504
+          },
+          "l": {
+            "id": "341fe01b-8508-520d-bdf4-fc6ad982de16",
+            "time": "2024-02-27T23:57:24.863809Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091086_2024-02-27_final",
+            "cloud": 1.1712268041681113,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/086/2024/02/27/ga_ls_wo_3_091086_2024-02-27_final_water.tif"
+          },
+          "kept": 0.992688,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 34,
+      "found": true,
+      "source": "277868878b788f606dd7e51da7d925ca6b1e6b1791ed9379d5d24b2514d4aa42",
+      "digest": "d0c25b9f7166aeed9ba0ae3c9b58f74d5a6f1e8dfb660297bf28e8d3e336c25d",
+      "prediction": {
+        "land": 95473,
+        "disputed": 1649,
+        "edges": 4139,
+        "disagreement": false,
+        "boundary": true,
+        "warning": false,
+        "risk": 0.8635949430729106
+      }
+    },
+    "W07-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W07-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55HEU_20241102_0_L2A",
+            "time": "2024-11-02T00:17:13.572000Z",
+            "cloud": 0.022745
+          },
+          "l": {
+            "id": "824318aa-d803-57c0-bcff-0e68eb45a463",
+            "time": "2024-11-01T23:57:12.177871Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091086_2024-11-01_final",
+            "cloud": 0.16815369324196605,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/086/2024/11/01/ga_ls_wo_3_091086_2024-11-01_final_water.tif"
+          },
+          "kept": 0.99046,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 31,
+      "found": true,
+      "source": "f4ba53244aa2a33a30a3e7d452f324b01836dfa098de7640e1b611e390b25545",
+      "digest": "e326bd29888476f1f6bded41052006a376cf0e289faae1249709215ad89bf807",
+      "prediction": {
+        "land": 95256,
+        "disputed": 1536,
+        "edges": 4329,
+        "disagreement": false,
+        "boundary": true,
+        "warning": false,
+        "risk": 0.8062484252960443
+      }
+    },
+    "W08-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W08-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_55GEN_20240129_0_L2A",
+            "time": "2024-01-29T00:08:40.581000Z",
+            "cloud": 24.171612
+          },
+          "l": {
+            "id": "9a438b97-1a3a-5748-ab8e-f238c59fabbb",
+            "time": "2024-01-28T23:46:47.031070Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_089090_2024-01-28_final",
+            "cloud": 14.21212565927093,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/089/090/2024/01/28/ga_ls_wo_3_089090_2024-01-28_final_water.tif"
+          },
+          "kept": 0.892308,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 9,
+      "found": true,
+      "source": "de6157783960ac68d8e9804dc7f31645c797fed39666754d9b384990979290bf",
+      "digest": "a780bd51aaac5ec45155c6a47310f71eab12d2a40bda9b44125f177a52cbb0fc",
+      "prediction": {
+        "land": 133374,
+        "disputed": 2263,
+        "edges": 2527,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.4736680312504686
+      }
+    },
+    "W08-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W08-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55GEN_20240722_0_L2A",
+            "time": "2024-07-22T00:08:48.989000Z",
+            "cloud": 7.305301
+          },
+          "l": {
+            "id": "26fad40c-e95c-5966-9d69-ae6f1500392e",
+            "time": "2024-07-21T23:52:17.364143Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090090_2024-07-21_final",
+            "cloud": 31.28898534567184,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/090/2024/07/21/ga_ls_wo_3_090090_2024-07-21_final_water.tif"
+          },
+          "kept": 0.92914,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 10,
+      "found": true,
+      "source": "ac2ab265c92042cb6ff4a0fbc8b9173ba0d0bfeaaaf7925ad123dbbe6b0ad3e3",
+      "digest": "f0216f032e850e9283a36cdeac2ff0734f85264acea6475939aa2da704e91a92",
+      "prediction": {
+        "land": 138168,
+        "disputed": 12834,
+        "edges": 4728,
+        "disagreement": true,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.8554802848705924
+      }
+    },
+    "W09-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W09-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_56HKG_20240528_0_L2A",
+            "time": "2024-05-28T00:06:27.631000Z",
+            "cloud": 0.508665
+          },
+          "l": {
+            "id": "bf19c26d-f686-5210-bf8f-4d582d796dfc",
+            "time": "2024-05-27T23:43:33.956161Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_089085_2024-05-27_final",
+            "cloud": 0.0176257304544624,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/089/085/2024/05/27/ga_ls_wo_3_089085_2024-05-27_final_water.tif"
+          },
+          "kept": 0.999644,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 18,
+      "found": true,
+      "source": "1420f215b28bde9abdac02b4e44e78cc876fee594b574f91475f84317d82edd2",
+      "digest": "b42fcef2db07a8e6701b27ab5a6a5d930f83bafd5c42812d1eeff3ef7ff5ca35",
+      "prediction": {
+        "land": 159242,
+        "disputed": 8663,
+        "edges": 4085,
+        "disagreement": true,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.6413195011366348
+      }
+    },
+    "W09-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W09-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_56HKG_20241010_0_L2A",
+            "time": "2024-10-10T00:06:24.179000Z",
+            "cloud": 0.947774
+          },
+          "l": {
+            "id": "f2946841-4045-5c6d-8e62-f21abe2c066b",
+            "time": "2024-10-09T23:50:38.611625Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090085_2024-10-09_final",
+            "cloud": 0.23013112735497904,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/085/2024/10/09/ga_ls_wo_3_090085_2024-10-09_final_water.tif"
+          },
+          "kept": 0.981116,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 18,
+      "found": true,
+      "source": "d907a8be784e6b61eb4767a3d8689154357b9eca6abaa183d21000f6c37460ab",
+      "digest": "5dcee809b8d00600028b48f1037355ad6184fe5d2af5b5c2ac3669331122fb78",
+      "prediction": {
+        "land": 154900,
+        "disputed": 757,
+        "edges": 3048,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.24435119431891542
+      }
+    },
+    "W10-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W10-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_56HMK_20240120_0_L2A",
+            "time": "2024-01-20T23:55:39.201000Z",
+            "cloud": 0.292886
+          },
+          "l": {
+            "id": "112162f1-a04f-531a-918e-facfde1ba1cc",
+            "time": "2024-01-20T23:43:48.336157Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_089083_2024-01-20_final",
+            "cloud": 0.2828553094400492,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/089/083/2024/01/20/ga_ls_wo_3_089083_2024-01-20_final_water.tif"
+          },
+          "kept": 0.977108,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 14,
+      "found": true,
+      "source": "8171ef485776097fdc889404ba7a1d76fc0149febd44a75f5d9c8f86e4ea491c",
+      "digest": "8278cd9c061b5d764b5cb1ea0d216739f0ac40bae31db6c817bf5f258234016b",
+      "prediction": {
+        "land": 143495,
+        "disputed": 2199,
+        "edges": 5798,
+        "disagreement": false,
+        "boundary": true,
+        "warning": false,
+        "risk": 0.7662287884595282
+      }
+    },
+    "W10-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W10-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_56HMK_20240901_0_L2A",
+            "time": "2024-09-01T23:55:39.576000Z",
+            "cloud": 0.368781
+          },
+          "l": {
+            "id": "249a35e1-987d-53a6-a32f-bf7cb6fff95d",
+            "time": "2024-09-01T23:36:53.446558Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_088082_2024-09-01_final",
+            "cloud": 0.08454651420401907,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/088/082/2024/09/01/ga_ls_wo_3_088082_2024-09-01_final_water.tif"
+          },
+          "kept": 0.999972,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 14,
+      "found": true,
+      "source": "68c714162dff4c2dd473c94008092d530ed9a620157ef1d030510882d1d49fff",
+      "digest": "5e887df035f8da1cf31a58f1831ddd8e69c6bd471c0f761a1d6ebcc9bcef5ec8",
+      "prediction": {
+        "land": 148172,
+        "disputed": 1695,
+        "edges": 8871,
+        "disagreement": false,
+        "boundary": true,
+        "warning": false,
+        "risk": 0.5719704127635451
+      }
+    },
+    "W11-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W11-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_56JNQ_20240409_0_L2A",
+            "time": "2024-04-09T23:54:23.742000Z",
+            "cloud": 0.018545
+          },
+          "l": {
+            "id": "98dcd750-b322-57e0-ab35-aa62d3fb5f2e",
+            "time": "2024-04-09T23:41:42.670611Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_089079_2024-04-09_final",
+            "cloud": 0.020730702662832556,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/089/079/2024/04/09/ga_ls_wo_3_089079_2024-04-09_final_water.tif"
+          },
+          "kept": 0.99652,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 8,
+      "found": true,
+      "source": "5b79cf291170fd4dc0702bf3f78f5cc2f75220d8d018c357c4de65c32a810606",
+      "digest": "edce4260e83717fb640de378e1780d72fa0133c01e8ca7ab7223e174b05e1e70",
+      "prediction": {
+        "land": 75382,
+        "disputed": 698,
+        "edges": 3333,
+        "disagreement": false,
+        "boundary": true,
+        "warning": false,
+        "risk": 0.46297524607996604
+      }
+    },
+    "W11-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W11-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_56JNQ_20240925_0_L2A",
+            "time": "2024-09-25T00:04:21.391000Z",
+            "cloud": 2.00607
+          },
+          "l": {
+            "id": "d719bd9d-690b-5445-ae2d-d556fdbda536",
+            "time": "2024-09-24T23:41:54.867866Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_089079_2024-09-24_final",
+            "cloud": 8.023975304206564,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/089/079/2024/09/24/ga_ls_wo_3_089079_2024-09-24_final_water.tif"
+          },
+          "kept": 0.996436,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 9,
+      "found": true,
+      "source": "fb9a272d03323a1576b2f1f3dc5966f8d7b7f834a8051af5787130fdf11c6094",
+      "digest": "8d09b6e1f357c89573d3bfa890bf2b4b166d2f68cae3ca0e8099244b52a524bd",
+      "prediction": {
+        "land": 76778,
+        "disputed": 3422,
+        "edges": 3383,
+        "disagreement": true,
+        "boundary": true,
+        "warning": true,
+        "risk": 1.1015525280679361
+      }
+    },
+    "W12-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W12-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_52LGM_20240612_0_L2A",
+            "time": "2024-06-12T01:40:46.800000Z",
+            "cloud": 0.006089
+          },
+          "l": {
+            "id": "3b05ab53-9bc6-5d7c-a354-6d8f0020ce5f",
+            "time": "2024-06-12T01:22:29.036811Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_106069_2024-06-12_final",
+            "cloud": 0.0015808855689583878,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/106/069/2024/06/12/ga_ls_wo_3_106069_2024-06-12_final_water.tif"
+          },
+          "kept": 0.495804,
+          "cover": 0.5
+        },
+        {
+          "s": {
+            "id": "S2B_52LFM_20240612_0_L2A",
+            "time": "2024-06-12T01:40:50.506000Z",
+            "cloud": 0.011845
+          },
+          "l": {
+            "id": "3b05ab53-9bc6-5d7c-a354-6d8f0020ce5f",
+            "time": "2024-06-12T01:22:29.036811Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_106069_2024-06-12_final",
+            "cloud": 0.0015808855689583878,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/106/069/2024/06/12/ga_ls_wo_3_106069_2024-06-12_final_water.tif"
+          },
+          "kept": 0.993624,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 16,
+      "found": true,
+      "source": "080a3523fa43fd0d2ec20f989da76e88498f49a4619b71d025ead3a028573753",
+      "digest": "4a82e0ec96d44b361431c91411b24258a68072577935041411a14a4d0c45fc90",
+      "prediction": {
+        "land": 53091,
+        "disputed": 545,
+        "edges": 2188,
+        "disagreement": false,
+        "boundary": true,
+        "warning": false,
+        "risk": 0.5132696690587859
+      }
+    },
+    "W12-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W12-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_52LGM_20240722_0_L2A",
+            "time": "2024-07-22T01:40:46.999000Z",
+            "cloud": 0.002868
+          },
+          "l": {
+            "id": "3e1f3969-fe58-56bc-8a6a-a87153d37b0a",
+            "time": "2024-07-22T01:22:47.518025Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_106069_2024-07-22_final",
+            "cloud": 0.006953135180454512,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/106/069/2024/07/22/ga_ls_wo_3_106069_2024-07-22_final_water.tif"
+          },
+          "kept": 0.496204,
+          "cover": 0.5
+        },
+        {
+          "s": {
+            "id": "S2B_52LFM_20240722_0_L2A",
+            "time": "2024-07-22T01:40:50.698000Z",
+            "cloud": 0.012588
+          },
+          "l": {
+            "id": "3e1f3969-fe58-56bc-8a6a-a87153d37b0a",
+            "time": "2024-07-22T01:22:47.518025Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_106069_2024-07-22_final",
+            "cloud": 0.006953135180454512,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/106/069/2024/07/22/ga_ls_wo_3_106069_2024-07-22_final_water.tif"
+          },
+          "kept": 0.99498,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 22,
+      "found": true,
+      "source": "bcbc9ee80686a402cac7791780e89e304e120bd50b2c96d7975fa08e40f6145d",
+      "digest": "e5b2cc03101c2cbd5c291b42b0a1c118800215d3b15760578777b399b7a59719",
+      "prediction": {
+        "land": 54072,
+        "disputed": 979,
+        "edges": 2462,
+        "disagreement": false,
+        "boundary": true,
+        "warning": false,
+        "risk": 0.9052744488829708
+      }
+    },
+    "W13-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W13-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_52LDH_20240612_0_L2A",
+            "time": "2024-06-12T01:41:55.191000Z",
+            "cloud": 1.5e-05
+          },
+          "l": {
+            "id": "a1e25509-4ca1-5882-8e0a-5909c14256fd",
+            "time": "2024-06-12T01:23:16.895090Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_106071_2024-06-12_final",
+            "cloud": 7.106255202728351e-05,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/106/071/2024/06/12/ga_ls_wo_3_106071_2024-06-12_final_water.tif"
+          },
+          "kept": 0.989004,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 9,
+      "found": true,
+      "source": "920ffb05e95dcd93ce141ee98554857c7a2f8394b227494e9d81e0b8e00f0f67",
+      "digest": "262dbd0b096de57ba3626e8fde02c6d4c380efd58dfb481b6016207be1f17ac1",
+      "prediction": {
+        "land": 75485,
+        "disputed": 2108,
+        "edges": 6210,
+        "disagreement": true,
+        "boundary": true,
+        "warning": true,
+        "risk": 1.3963039014373717
+      }
+    },
+    "W13-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W13-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_52LDH_20240722_0_L2A",
+            "time": "2024-07-22T01:41:55.385000Z",
+            "cloud": 0.000942
+          },
+          "l": {
+            "id": "a681341b-e89f-5c9f-8d78-69039ba92b26",
+            "time": "2024-07-22T01:23:35.380590Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_106071_2024-07-22_final",
+            "cloud": 0.0012166749654550337,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/106/071/2024/07/22/ga_ls_wo_3_106071_2024-07-22_final_water.tif"
+          },
+          "kept": 0.990932,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 9,
+      "found": true,
+      "source": "65d504fb443370f039e911f75b20ee1f5044c5fa86157da4f5e9436c01d0e01b",
+      "digest": "fb84e7ce65dfb326f8ab49d9c4ef1bb765b3d0720ed067fa8bc89de2418dbac2",
+      "prediction": {
+        "land": 77168,
+        "disputed": 1832,
+        "edges": 6354,
+        "disagreement": true,
+        "boundary": true,
+        "warning": true,
+        "risk": 1.1870205266431682
+      }
+    },
+    "W14-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W14-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_52LDH_20240612_0_L2A",
+            "time": "2024-06-12T01:41:55.191000Z",
+            "cloud": 1.5e-05
+          },
+          "l": {
+            "id": "a1e25509-4ca1-5882-8e0a-5909c14256fd",
+            "time": "2024-06-12T01:23:16.895090Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_106071_2024-06-12_final",
+            "cloud": 7.106255202728351e-05,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/106/071/2024/06/12/ga_ls_wo_3_106071_2024-06-12_final_water.tif"
+          },
+          "kept": 0.999996,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 9,
+      "found": true,
+      "source": "d2a890ddf7818f384db9019f0b7690a8b21612cb76b99af63abf741803947cd8",
+      "digest": "476f2b5c4465e374f21a64f74f5134fa316131c0aad75d81e9c7d3999b076dc0",
+      "prediction": {
+        "land": 236480,
+        "disputed": 484,
+        "edges": 3093,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.1023342354533153
+      }
+    },
+    "W14-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W14-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_52LDH_20240722_0_L2A",
+            "time": "2024-07-22T01:41:55.385000Z",
+            "cloud": 0.000942
+          },
+          "l": {
+            "id": "a681341b-e89f-5c9f-8d78-69039ba92b26",
+            "time": "2024-07-22T01:23:35.380590Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_106071_2024-07-22_final",
+            "cloud": 0.0012166749654550337,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/106/071/2024/07/22/ga_ls_wo_3_106071_2024-07-22_final_water.tif"
+          },
+          "kept": 0.999984,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 9,
+      "found": true,
+      "source": "fda91afa1424badd85b855b27ef65a7ecd0d360e7e218f9019622cc8df0d1529",
+      "digest": "2a77739c62e3585f96f745dd9dd0ccf7f6bec14606123f9a0e7917c5b90ccc2b",
+      "prediction": {
+        "land": 236867,
+        "disputed": 371,
+        "edges": 2841,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.07831399055165979
+      }
+    },
+    "W15-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W15-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_50HNJ_20240123_0_L2A",
+            "time": "2024-01-23T02:16:51.403000Z",
+            "cloud": 0.606823
+          },
+          "l": {
+            "id": "729fc698-3b28-56be-8906-9fb47821c428",
+            "time": "2024-01-23T01:59:54.133575Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_111083_2024-01-23_final",
+            "cloud": 3.1464965434006515,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/111/083/2024/01/23/ga_ls_wo_3_111083_2024-01-23_final_water.tif"
+          },
+          "kept": 0.99696,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 4,
+      "found": true,
+      "source": "84db825b865c9af0e3a0850d97930fdebeb28df21310b5fa39c49d9486ef3ba5",
+      "digest": "2d3f09b588435a520ac51a8b076bb94112bf2ec5e87a351d6c2c387f15c9b725",
+      "prediction": {
+        "land": 162871,
+        "disputed": 2518,
+        "edges": 1865,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.28626950163012443
+      }
+    },
+    "W15-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W15-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_50HNJ_20241029_0_L2A",
+            "time": "2024-10-29T02:16:52.803000Z",
+            "cloud": 0.00286
+          },
+          "l": {
+            "id": "8753ecd1-3768-5c6e-9a8d-12808f5450a4",
+            "time": "2024-10-29T01:59:40.083634Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_111083_2024-10-29_final",
+            "cloud": 0.0014833543328572345,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/111/083/2024/10/29/ga_ls_wo_3_111083_2024-10-29_final_water.tif"
+          },
+          "kept": 0.997784,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 5,
+      "found": true,
+      "source": "a9a92e6ed42d58a303dd74e792d57e2eefb340772fbcb5f265e61964a4672242",
+      "digest": "ce0a288394e7253f37deacc8f6e75548055d924c7b4d0cc966e386c310495af6",
+      "prediction": {
+        "land": 165335,
+        "disputed": 3339,
+        "edges": 1899,
+        "disagreement": true,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.28714428281972965
+      }
+    },
+    "W16-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W16-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_54HVH_20240121_0_L2A",
+            "time": "2024-01-21T00:46:20.167000Z",
+            "cloud": 0.000902
+          },
+          "l": {
+            "id": "509c6251-35d3-5bff-8dff-6e8410cf537c",
+            "time": "2024-01-21T00:33:24.348945Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_097083_2024-01-21_final",
+            "cloud": 0.0010105788120585186,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/097/083/2024/01/21/ga_ls_wo_3_097083_2024-01-21_final_water.tif"
+          },
+          "kept": 0.992472,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 14,
+      "found": true,
+      "source": "1eb99ae9a13e80af816b985be4c6e1f5a2cb86c49be9e0c945c31b06b8fcec60",
+      "digest": "5e72a25e01bc301953fd5c759efe3ad162f706a5a540606956815061e1b54c5f",
+      "prediction": {
+        "land": 189910,
+        "disputed": 863,
+        "edges": 4179,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.2272128903164657
+      }
+    },
+    "W16-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W16-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_54HVH_20241231_0_L2A",
+            "time": "2024-12-31T00:46:29.135000Z",
+            "cloud": 0.000246
+          },
+          "l": {
+            "id": "33123558-b20f-5522-ae1b-8a9cd9f5865c",
+            "time": "2024-12-31T00:27:30.648330Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_096084_2024-12-31_final",
+            "cloud": 0.00435239152595212,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/096/084/2024/12/31/ga_ls_wo_3_096084_2024-12-31_final_water.tif"
+          },
+          "kept": 0.995584,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 15,
+      "found": true,
+      "source": "008c6ff43393d31c7acdc4546a9486ab87e878a773a103ccb62b346f2e1a987b",
+      "digest": "598444a6f36641968b3fcbac19bab55ee4c7e0e966680db5adc5644db4d27551",
+      "prediction": {
+        "land": 190311,
+        "disputed": 683,
+        "edges": 4462,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.17944312204759577
+      }
+    },
+    "W17-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W17-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_54HWH_20240522_0_L2A",
+            "time": "2024-05-22T00:36:28.116000Z",
+            "cloud": 0.004955
+          },
+          "l": {
+            "id": "168047be-17be-569a-a093-74e475e4ebfe",
+            "time": "2024-05-22T00:19:53.485522Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_095083_2024-05-22_final",
+            "cloud": 0.007712540948146276,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/095/083/2024/05/22/ga_ls_wo_3_095083_2024-05-22_final_water.tif"
+          },
+          "kept": 0.999976,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 31,
+      "found": true,
+      "source": "f11761c9920a6827d60b6b0495ddb3f408eca7d20c2ed1b5166d85ba718a67a2",
+      "digest": "c65ca9ec9b972e3aa823dbbfc0cb9482fcca9965bce43112ac9784c092bd193b",
+      "prediction": {
+        "land": 192893,
+        "disputed": 1409,
+        "edges": 4079,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.36522839086954945
+      }
+    },
+    "W17-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W17-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_54HWH_20241029_0_L2A",
+            "time": "2024-10-29T00:36:29.208000Z",
+            "cloud": 0.006113
+          },
+          "l": {
+            "id": "7e952031-7e3b-52f5-ae18-f00c99cc1192",
+            "time": "2024-10-29T00:21:11.100755Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_095084_2024-10-29_final",
+            "cloud": 0.01248481480080898,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/095/084/2024/10/29/ga_ls_wo_3_095084_2024-10-29_final_water.tif"
+          },
+          "kept": 0.986608,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 42,
+      "found": true,
+      "source": "8d69ab262e3058d709e1dc9d81737096507c56cc85b3c54ae4e2e013e277fdf2",
+      "digest": "a95fc5948dd3dda1a6aa97c28f2cc1171c9161d61911e996f6b3093322369fd0",
+      "prediction": {
+        "land": 183162,
+        "disputed": 910,
+        "edges": 3626,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.24841397233050524
+      }
+    },
+    "W18-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W18-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_55HEA_20240322_0_L2A",
+            "time": "2024-03-22T00:16:47.195000Z",
+            "cloud": 0.000392
+          },
+          "l": {
+            "id": "a5508340-0dd7-5271-ae21-ff50c133990f",
+            "time": "2024-03-22T00:03:11.544409Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_092085_2024-03-22_final",
+            "cloud": 0.007926788695566971,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/092/085/2024/03/22/ga_ls_wo_3_092085_2024-03-22_final_water.tif"
+          },
+          "kept": 0.99998,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 18,
+      "found": true,
+      "source": "dfe22bc8238f9b8a1ccc4572d53703e5e4b4dfd3a82e27ac448a361d44798012",
+      "digest": "459c63e50e29039826c9449e775993a0f11a36e87f23586550e5d24f6667a8af",
+      "prediction": {
+        "land": 195955,
+        "disputed": 114,
+        "edges": 3490,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.029088311091832308
+      }
+    },
+    "W18-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W18-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55HEA_20241212_0_L2A",
+            "time": "2024-12-12T00:16:47.267000Z",
+            "cloud": 0
+          },
+          "l": {
+            "id": "c9116cbb-65b1-51fd-a9ed-a0f82ccd39ef",
+            "time": "2024-12-11T23:56:59.158298Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091085_2024-12-11_final",
+            "cloud": 5.1125370436783755e-05,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/085/2024/12/11/ga_ls_wo_3_091085_2024-12-11_final_water.tif"
+          },
+          "kept": 0.994868,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 16,
+      "found": true,
+      "source": "593414695f9d539605a0d5912fdbe8c97344c38d68f60f727d0fdded3d74c412",
+      "digest": "8189d231a02c4727d827a3d65a5389b30365e2f847f5b7f96f79a50cd2f245b6",
+      "prediction": {
+        "land": 196715,
+        "disputed": 41,
+        "edges": 2695,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.010421167679129706
+      }
+    },
+    "W19-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W19-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_55HCU_20240322_0_L2A",
+            "time": "2024-03-22T00:17:23.368000Z",
+            "cloud": 0.00875
+          },
+          "l": {
+            "id": "ccf5814e-580b-5309-b62c-c32731420695",
+            "time": "2024-03-22T00:03:35.503201Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_092086_2024-03-22_final",
+            "cloud": 0.02793281075507337,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/092/086/2024/03/22/ga_ls_wo_3_092086_2024-03-22_final_water.tif"
+          },
+          "kept": 0.711728,
+          "cover": 0.712
+        },
+        {
+          "s": {
+            "id": "S2A_55HDU_20240322_0_L2A",
+            "time": "2024-03-22T00:17:19.815000Z",
+            "cloud": 0.078626
+          },
+          "l": {
+            "id": "ccf5814e-580b-5309-b62c-c32731420695",
+            "time": "2024-03-22T00:03:35.503201Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_092086_2024-03-22_final",
+            "cloud": 0.02793281075507337,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/092/086/2024/03/22/ga_ls_wo_3_092086_2024-03-22_final_water.tif"
+          },
+          "kept": 0.999716,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 10,
+      "found": true,
+      "source": "52896610dc7307675243020cac9621d285adcfd702fc1311ccac41e60c270dc8",
+      "digest": "980d20d1b8ec6377193850d510f4b834ccf83d6eafddb467058526a8aede3158",
+      "prediction": {
+        "land": 214973,
+        "disputed": 54,
+        "edges": 4112,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.012559716801644858
+      }
+    },
+    "W19-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W19-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_55HDU_20241008_0_L2A",
+            "time": "2024-10-08T00:17:17.064000Z",
+            "cloud": 67.619151
+          },
+          "l": {
+            "id": "6d41f074-cca5-5c81-82d2-95f48b6f52fd",
+            "time": "2024-10-08T00:03:19.992532Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_092086_2024-10-08_final",
+            "cloud": 51.47305151967332,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/092/086/2024/10/08/ga_ls_wo_3_092086_2024-10-08_final_water.tif"
+          },
+          "kept": 0.65016,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55HCU_20241008_0_L2A",
+            "time": "2024-10-08T00:17:20.632000Z",
+            "cloud": 71.272224
+          },
+          "l": {
+            "id": "6d41f074-cca5-5c81-82d2-95f48b6f52fd",
+            "time": "2024-10-08T00:03:19.992532Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_092086_2024-10-08_final",
+            "cloud": 51.47305151967332,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/092/086/2024/10/08/ga_ls_wo_3_092086_2024-10-08_final_water.tif"
+          },
+          "kept": 0.530444,
+          "cover": 0.712
+        },
+        {
+          "s": {
+            "id": "S2A_55HDU_20240829_0_L2A",
+            "time": "2024-08-29T00:17:16.952000Z",
+            "cloud": 45.160726
+          },
+          "l": {
+            "id": "c163b6f2-8de9-5ced-8696-31488ad5012f",
+            "time": "2024-08-29T00:03:14.320403Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_092086_2024-08-29_final",
+            "cloud": 78.72917957072937,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/092/086/2024/08/29/ga_ls_wo_3_092086_2024-08-29_final_water.tif"
+          },
+          "kept": 0.06454,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55HDU_20241227_0_L2A",
+            "time": "2024-12-27T00:17:19.666000Z",
+            "cloud": 90.727341
+          },
+          "l": {
+            "id": "0052ad75-2fd1-57ee-b32c-e4057987b77b",
+            "time": "2024-12-27T00:03:30.198903Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_092086_2024-12-27_final",
+            "cloud": 90.52611084354282,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/092/086/2024/12/27/ga_ls_wo_3_092086_2024-12-27_final_water.tif"
+          },
+          "kept": 0.084456,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55HCU_20240829_0_L2A",
+            "time": "2024-08-29T00:17:20.523000Z",
+            "cloud": 91.686779
+          },
+          "l": {
+            "id": "c163b6f2-8de9-5ced-8696-31488ad5012f",
+            "time": "2024-08-29T00:03:14.320403Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_092086_2024-08-29_final",
+            "cloud": 78.72917957072937,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/092/086/2024/08/29/ga_ls_wo_3_092086_2024-08-29_final_water.tif"
+          },
+          "kept": 0.01568,
+          "cover": 0.712
+        },
+        {
+          "s": {
+            "id": "S2A_55HCU_20241227_1_L2A",
+            "time": "2024-12-27T00:17:23.229000Z",
+            "cloud": 95.797151
+          },
+          "l": {
+            "id": "0052ad75-2fd1-57ee-b32c-e4057987b77b",
+            "time": "2024-12-27T00:03:30.198903Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_092086_2024-12-27_final",
+            "cloud": 90.52611084354282,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/092/086/2024/12/27/ga_ls_wo_3_092086_2024-12-27_final_water.tif"
+          },
+          "kept": 0.053176,
+          "cover": 0.712
+        }
+      ],
+      "candidates": 6,
+      "found": false,
+      "source": "cb9a2b72dbbee87dad0e8c401e7e0ff542cce61ba692edbf30bf78ac036510db"
+    },
+    "W20-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W20-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55HFV_20240127_0_L2A",
+            "time": "2024-01-27T00:16:55.235000Z",
+            "cloud": 0.124125
+          },
+          "l": {
+            "id": "5bdcd9d0-13b4-57b5-a554-0d622bc609d4",
+            "time": "2024-01-26T23:57:07.435445Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091085_2024-01-26_final",
+            "cloud": 0.17518368735391876,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/085/2024/01/26/ga_ls_wo_3_091085_2024-01-26_final_water.tif"
+          },
+          "kept": 0.6209,
+          "cover": 0.622972
+        },
+        {
+          "s": {
+            "id": "S2B_55HFV_20240307_1_L2A",
+            "time": "2024-03-07T00:16:51.219000Z",
+            "cloud": 0.317992
+          },
+          "l": {
+            "id": "c5b01542-bcbf-54b7-9177-79220dcf0862",
+            "time": "2024-03-06T23:56:44.383577Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091085_2024-03-06_final",
+            "cloud": 1.227895171859084,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/085/2024/03/06/ga_ls_wo_3_091085_2024-03-06_final_water.tif"
+          },
+          "kept": 0.789944,
+          "cover": 0.793668
+        },
+        {
+          "s": {
+            "id": "S2A_55HFV_20240119_0_L2A",
+            "time": "2024-01-19T00:06:51.576000Z",
+            "cloud": 1.479849
+          },
+          "l": {
+            "id": "84f3ab96-bb43-547e-bb4c-46e25227df83",
+            "time": "2024-01-18T23:56:59.104285Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_091085_2024-01-18_final",
+            "cloud": 0.7917931169850536,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/085/2024/01/18/ga_ls_wo_3_091085_2024-01-18_final_water.tif"
+          },
+          "kept": 0.997256,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 18,
+      "found": true,
+      "source": "56f1a06dce8304edbe444fddb71cb540f33b819bcd439405c9d8ad56a5fff297",
+      "digest": "8f9bbb12b2658dc2bce831cbad798cbba19cd82240dbf0b6fad55f5b712b621f",
+      "prediction": {
+        "land": 198118,
+        "disputed": 897,
+        "edges": 3094,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.226380238039956
+      }
+    },
+    "W20-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W20-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55HFV_20241212_0_L2A",
+            "time": "2024-12-12T00:16:57.892000Z",
+            "cloud": 0
+          },
+          "l": {
+            "id": "c9116cbb-65b1-51fd-a9ed-a0f82ccd39ef",
+            "time": "2024-12-11T23:56:59.158298Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_091085_2024-12-11_final",
+            "cloud": 5.1125370436783755e-05,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/091/085/2024/12/11/ga_ls_wo_3_091085_2024-12-11_final_water.tif"
+          },
+          "kept": 0.520556,
+          "cover": 0.521068
+        },
+        {
+          "s": {
+            "id": "S2B_55HFV_20241010_0_L2A",
+            "time": "2024-10-10T00:06:58.578000Z",
+            "cloud": 1.779775
+          },
+          "l": {
+            "id": "f2946841-4045-5c6d-8e62-f21abe2c066b",
+            "time": "2024-10-09T23:50:38.611625Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090085_2024-10-09_final",
+            "cloud": 0.23013112735497904,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/085/2024/10/09/ga_ls_wo_3_090085_2024-10-09_final_water.tif"
+          },
+          "kept": 0.992152,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 16,
+      "found": true,
+      "source": "4091583fc2f3bce2d655c21faf6cdbdb593cbd3304e70f0dfffc336016820c24",
+      "digest": "6a811013d8ee0be7d6fc91481f49de948e105f0776532175d78bcd6535f08df2",
+      "prediction": {
+        "land": 200283,
+        "disputed": 279,
+        "edges": 1424,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.06965144320786087
+      }
+    },
+    "W21-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W21-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2A_56HKH_20240528_0_L2A",
+            "time": "2024-05-28T00:06:13.215000Z",
+            "cloud": 0.198072
+          },
+          "l": {
+            "id": "6005d02c-afcb-5639-88e0-eecd3bea90d7",
+            "time": "2024-05-27T23:43:10.010053Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_089084_2024-05-27_final",
+            "cloud": 0.724622007776186,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/089/084/2024/05/27/ga_ls_wo_3_089084_2024-05-27_final_water.tif"
+          },
+          "kept": 0.9255,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 14,
+      "found": true,
+      "source": "c2a149a7a9853753b9fcdfa6f4847a5066b980768ef8dd71c0682d13a8fc5a59",
+      "digest": "cf5438795904c668e40895a37f33a3b262ae23b98a77c4ee95bb4d89404f7352",
+      "prediction": {
+        "land": 186273,
+        "disputed": 482,
+        "edges": 3281,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.1293799960273362
+      }
+    },
+    "W21-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W21-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_56HKH_20240831_0_L2A",
+            "time": "2024-08-31T00:06:14.476000Z",
+            "cloud": 5.794967
+          },
+          "l": {
+            "id": "da53dcc3-60bf-59b7-a264-0dcd4e0f14fd",
+            "time": "2024-08-30T23:49:40.310088Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090083_2024-08-30_final",
+            "cloud": 3.082513906060394,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/083/2024/08/30/ga_ls_wo_3_090083_2024-08-30_final_water.tif"
+          },
+          "kept": 0.98894,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 13,
+      "found": true,
+      "source": "6787cde0e5b66a459d5836ae1c8d15d1cb9909f015ecfe71fa10a83f80fa17cb",
+      "digest": "eea33c36090a6d69530dac8c937656bf94947d2a11ccff0c3dd1498a4f6b5d52",
+      "prediction": {
+        "land": 202098,
+        "disputed": 256,
+        "edges": 3629,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.06333560945679818
+      }
+    },
+    "W22-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W22-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_56JKL_20240213_0_L2A",
+            "time": "2024-02-13T00:05:28.862000Z",
+            "cloud": 0.456395
+          },
+          "l": {
+            "id": "45ad1e85-802f-5147-9b0c-93a32695009f",
+            "time": "2024-02-12T23:49:35.291140Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090082_2024-02-12_final",
+            "cloud": 0.6428014269608653,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/082/2024/02/12/ga_ls_wo_3_090082_2024-02-12_final_water.tif"
+          },
+          "kept": 0.996152,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 14,
+      "found": true,
+      "source": "0de69d70628e0cba36fbf3f7ea5678ea60e2dd8d9a6872c9b46532f6950b7c1b",
+      "digest": "e5829c6ca437fe160d886860980ce6b25b570831acd9d80f812bd3c70d515b4d",
+      "prediction": {
+        "land": 220972,
+        "disputed": 504,
+        "edges": 2040,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.1140415980305197
+      }
+    },
+    "W22-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W22-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_56JKL_20240831_0_L2A",
+            "time": "2024-08-31T00:05:30.577000Z",
+            "cloud": 1e-05
+          },
+          "l": {
+            "id": "eba55fbf-7380-509d-8bbc-ac3b8e63a3f1",
+            "time": "2024-08-30T23:48:52.405213Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090081_2024-08-30_final",
+            "cloud": 0.0016093488930386248,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/081/2024/08/30/ga_ls_wo_3_090081_2024-08-30_final_water.tif"
+          },
+          "kept": 0.999972,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 12,
+      "found": true,
+      "source": "8f137c18950d754d4612a05d0dce756ba92766fe48e3c598dab1882125b9db02",
+      "digest": "63f4492d2e548cb4e9243f4fea82dc382ca009fa865772323c33212d9b4f9e06",
+      "prediction": {
+        "land": 218027,
+        "disputed": 274,
+        "edges": 2183,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.0628362542253941
+      }
+    },
+    "W23-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W23-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_56JMQ_20240612_0_L2A",
+            "time": "2024-06-12T00:04:26.419000Z",
+            "cloud": 1.963185
+          },
+          "l": {
+            "id": "675971d5-5657-5bca-b30a-12aecf29608b",
+            "time": "2024-06-11T23:47:35.464715Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_090079_2024-06-11_final",
+            "cloud": 0.30913464053844997,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/079/2024/06/11/ga_ls_wo_3_090079_2024-06-11_final_water.tif"
+          },
+          "kept": 0.997568,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 7,
+      "found": true,
+      "source": "bb66e8dc42d0e45b8ff0e459545e9e8e621e36142085bfe5bec4be4f4a059576",
+      "digest": "a344f11589b5fe7888efb8304dfb0c2dac925d5b0e0c1706f25f0b2933402ecf",
+      "prediction": {
+        "land": 173117,
+        "disputed": 2348,
+        "edges": 4772,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.678154080766187
+      }
+    },
+    "W23-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W23-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_56JMQ_20240722_0_L2A",
+            "time": "2024-07-22T00:04:26.620000Z",
+            "cloud": 0.000116
+          },
+          "l": {
+            "id": "fad3c39e-0924-5f3c-87c8-63496ad89c71",
+            "time": "2024-07-21T23:47:53.859524Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_090079_2024-07-21_final",
+            "cloud": 0.008108206526183031,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/090/079/2024/07/21/ga_ls_wo_3_090079_2024-07-21_final_water.tif"
+          },
+          "kept": 0.999656,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 8,
+      "found": true,
+      "source": "67535b71d73b52b58d8949547dbf0fd02ab971e2a735b244c2363ec3803db953",
+      "digest": "3ac77c322fe31bb4a63d9b4394d2fe7895c94148fd946c09435c03d295e0fff8",
+      "prediction": {
+        "land": 173878,
+        "disputed": 2194,
+        "edges": 4830,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.6309021267785458
+      }
+    },
+    "W24-H1": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W24-H1",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55KCB_20240123_0_L2A",
+            "time": "2024-01-23T00:31:37.902000Z",
+            "cloud": 17.162432
+          },
+          "l": {
+            "id": "dd1421ef-b7e2-54ee-b0aa-d1832033853f",
+            "time": "2024-01-23T00:16:37.769986Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_095072_2024-01-23_final",
+            "cloud": 21.955621062976576,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/095/072/2024/01/23/ga_ls_wo_3_095072_2024-01-23_final_water.tif"
+          },
+          "kept": 0.907864,
+          "cover": 0.921928
+        },
+        {
+          "s": {
+            "id": "S2B_55KCB_20240614_0_L2A",
+            "time": "2024-06-14T00:41:37.216000Z",
+            "cloud": 26.596919
+          },
+          "l": {
+            "id": "3d32d708-fda7-5e64-af25-c1a40be1b6b8",
+            "time": "2024-06-14T00:21:41.322193Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_096072_2024-06-14_final",
+            "cloud": 9.520847566584372,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/096/072/2024/06/14/ga_ls_wo_3_096072_2024-06-14_final_water.tif"
+          },
+          "kept": 0.441888,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55KCB_20240207_0_L2A",
+            "time": "2024-02-07T00:31:34.576000Z",
+            "cloud": 13.61023
+          },
+          "l": {
+            "id": "cf790d39-ff96-5c27-bed9-c1f53470fc5f",
+            "time": "2024-02-07T00:22:41.648936Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_096072_2024-02-07_final",
+            "cloud": 29.044713914484515,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/096/072/2024/02/07/ga_ls_wo_3_096072_2024-02-07_final_water.tif"
+          },
+          "kept": 0.673676,
+          "cover": 0.85916
+        },
+        {
+          "s": {
+            "id": "S2A_55KCB_20240530_0_L2A",
+            "time": "2024-05-30T00:41:36.600000Z",
+            "cloud": 30.71903
+          },
+          "l": {
+            "id": "7ce89c15-3593-5d4b-ab1a-97c18e417f3e",
+            "time": "2024-05-30T00:15:46.368027Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_095072_2024-05-30_final",
+            "cloud": 28.62728056169825,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/095/072/2024/05/30/ga_ls_wo_3_095072_2024-05-30_final_water.tif"
+          },
+          "kept": 0.404124,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55KCB_20240412_0_L2A",
+            "time": "2024-04-12T00:31:39.017000Z",
+            "cloud": 47.821748
+          },
+          "l": {
+            "id": "5eaea235-fbe9-5b0d-b71c-71becae5a6e4",
+            "time": "2024-04-12T00:16:20.857157Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_095072_2024-04-12_final",
+            "cloud": 27.575899843390477,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/095/072/2024/04/12/ga_ls_wo_3_095072_2024-04-12_final_water.tif"
+          },
+          "kept": 0.691848,
+          "cover": 0.954
+        },
+        {
+          "s": {
+            "id": "S2B_55KCB_20240505_0_L2A",
+            "time": "2024-05-05T00:41:34.713000Z",
+            "cloud": 47.888318
+          },
+          "l": {
+            "id": "a1ab58e6-8f74-50e6-add1-41225a386cad",
+            "time": "2024-05-05T00:22:11.645962Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_096072_2024-05-05_final",
+            "cloud": 38.1615749039464,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/096/072/2024/05/05/ga_ls_wo_3_096072_2024-05-05_final_water.tif"
+          },
+          "kept": 0.570116,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55KCB_20240522_0_L2A",
+            "time": "2024-05-22T00:31:38.194000Z",
+            "cloud": 44.00337
+          },
+          "l": {
+            "id": "b2da8f66-1ed2-5adf-a419-319d6f55b149",
+            "time": "2024-05-22T00:15:30.129164Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_095072_2024-05-22_final",
+            "cloud": 50.848709927048354,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/095/072/2024/05/22/ga_ls_wo_3_095072_2024-05-22_final_water.tif"
+          },
+          "kept": 0.202828,
+          "cover": 0.899928
+        },
+        {
+          "s": {
+            "id": "S2A_55KCB_20240311_0_L2A",
+            "time": "2024-03-11T00:41:34.381000Z",
+            "cloud": 52.780968
+          },
+          "l": {
+            "id": "1e53a45d-549a-57fb-8aec-b067ddc57fd3",
+            "time": "2024-03-11T00:16:35.218190Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_095072_2024-03-11_final",
+            "cloud": 37.32017298894908,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/095/072/2024/03/11/ga_ls_wo_3_095072_2024-03-11_final_water.tif"
+          },
+          "kept": 0.484908,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55KCB_20240420_0_L2A",
+            "time": "2024-04-20T00:41:37.449000Z",
+            "cloud": 51.385772
+          },
+          "l": {
+            "id": "cd25a71b-4223-5854-9185-3f7b8e78b70a",
+            "time": "2024-04-20T00:15:52.275216Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_095072_2024-04-20_final",
+            "cloud": 54.03971035783022,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/095/072/2024/04/20/ga_ls_wo_3_095072_2024-04-20_final_water.tif"
+          },
+          "kept": 0.450076,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2B_55KCB_20240303_0_L2A",
+            "time": "2024-03-03T00:31:35.502000Z",
+            "cloud": 54.890501
+          },
+          "l": {
+            "id": "ca5650c5-49e1-596c-af9d-ba6044e7ac84",
+            "time": "2024-03-03T00:16:21.097752Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_095072_2024-03-03_final",
+            "cloud": 41.6157766215211,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/095/072/2024/03/03/ga_ls_wo_3_095072_2024-03-03_final_water.tif"
+          },
+          "kept": 0.060404,
+          "cover": 0.80264
+        },
+        {
+          "s": {
+            "id": "S2A_55KCB_20240606_0_L2A",
+            "time": "2024-06-06T00:31:44.004000Z",
+            "cloud": 56.046247
+          },
+          "l": {
+            "id": "5258a462-f081-5b51-841d-5e746c3fc0d2",
+            "time": "2024-06-06T00:21:57.010313Z",
+            "platform": "landsat-9",
+            "title": "ga_ls_wo_3_096072_2024-06-06_final",
+            "cloud": 68.88127349212795,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/096/072/2024/06/06/ga_ls_wo_3_096072_2024-06-06_final_water.tif"
+          },
+          "kept": 0.749564,
+          "cover": 0.99934
+        },
+        {
+          "s": {
+            "id": "S2B_55KCB_20240106_0_L2A",
+            "time": "2024-01-06T00:41:33.824000Z",
+            "cloud": 68.904483
+          },
+          "l": {
+            "id": "3ff0ff07-7850-54f7-a9e4-1873c2b4b2d0",
+            "time": "2024-01-06T00:22:40.074155Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_096072_2024-01-06_final",
+            "cloud": 34.59578757831254,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/096/072/2024/01/06/ga_ls_wo_3_096072_2024-01-06_final_water.tif"
+          },
+          "kept": 0.703352,
+          "cover": 1.0
+        },
+        {
+          "s": {
+            "id": "S2A_55KCB_20240427_0_L2A",
+            "time": "2024-04-27T00:31:41.069000Z",
+            "cloud": 79.359078
+          },
+          "l": {
+            "id": "bd6347b5-d3bd-5d02-89f0-2e6d5a9c16da",
+            "time": "2024-04-27T00:22:00.790458Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_096072_2024-04-27_final",
+            "cloud": 26.24693670023387,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/096/072/2024/04/27/ga_ls_wo_3_096072_2024-04-27_final_water.tif"
+          },
+          "kept": 0.830572,
+          "cover": 0.994112
+        }
+      ],
+      "candidates": 16,
+      "found": true,
+      "source": "1fd43d110a7b51a153cd2a02a6fdc12509aa7d0d3ab14a2ce6f1a0263aa1e6bd",
+      "digest": "58758d1d9575b9a068cfc9cee4e9c3ccea517725ab787a871e1b36cdb0f99cab",
+      "prediction": {
+        "land": 163643,
+        "disputed": 4225,
+        "edges": 2207,
+        "disagreement": true,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.33716688156535873
+      }
+    },
+    "W24-H2": {
+      "plan": "27cd297a614c0b89fe350eb6fac96fbe7facf5088f66fcd1ae60c1f2b0238125",
+      "key": "W24-H2",
+      "trials": [
+        {
+          "s": {
+            "id": "S2B_55KCB_20240902_0_L2A",
+            "time": "2024-09-02T00:41:36.980000Z",
+            "cloud": 0.292481
+          },
+          "l": {
+            "id": "03a8f9c8-e7ce-5ea7-941e-ff33cac02011",
+            "time": "2024-09-02T00:22:26.154588Z",
+            "platform": "landsat-8",
+            "title": "ga_ls_wo_3_096072_2024-09-02_final",
+            "cloud": 0.4221841654565096,
+            "href": "s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/096/072/2024/09/02/ga_ls_wo_3_096072_2024-09-02_final_water.tif"
+          },
+          "kept": 0.989892,
+          "cover": 1.0
+        }
+      ],
+      "candidates": 20,
+      "found": true,
+      "source": "48b26541a395672727f83663f2adfd087be92d4435f262e0228f3a1fb9a947f4",
+      "digest": "c42b4fff4be8bc2ba4de9f0a3664d4542c39e1279b0712f6ff1abf0a29b7f9ac",
+      "prediction": {
+        "land": 193557,
+        "disputed": 1090,
+        "edges": 4948,
+        "disagreement": false,
+        "boundary": false,
+        "warning": false,
+        "risk": 0.28157080343258056
+      }
+    }
+  }
+}
