@@ -50,8 +50,8 @@ ROSTER = seasons.roster(SITES)
 RULES = ('dark','anywhere','deep','floor')
 
 
-def plan():
-    return hash_plan(OUT,ROSTER)
+def plan(out=OUT):
+    return hash_plan(out,ROSTER)
 
 
 def risks(valid,scl,g,n,m):
@@ -68,27 +68,27 @@ def risks(valid,scl,g,n,m):
                 old_warning=forecast(valid,g>n,g>m,scl)['warning'])
 
 
-def predict(name,item):
-    path = DATA/(name+'.npz')
+def predict(name,item,data=DATA):
+    path = data/(name+'.npz')
     if w.sha(path)!=item['digest']:
         raise ValueError(name)
     with np.load(path) as z:
         return risks(z['valid'],z['scl'],z['B03'],z['B08'],z['B11'])
 
 
-def freeze(root):
-    path = OUT/'predictions.json'
+def freeze(root,out=OUT,data=DATA):
+    path = out/'predictions.json'
     if path.exists():
         raise FileExistsError(path)
-    DATA.mkdir(parents=True,exist_ok=True)
-    inv = dict(plan=plan(),sites=ROSTER,scenes={})
+    data.mkdir(parents=True,exist_ok=True)
+    inv = dict(plan=plan(out),sites=ROSTER,scenes={})
     for k in ROSTER:
         for q in HALVES:
             name = k+'-'+q
             src = root/(name+'.npz')
             with np.load(src) as z:
                 it = json.loads(str(z['meta']))
-                if it['key']!=name or it['plan']!=plan():
+                if it['key']!=name or it['plan']!=plan(out):
                     raise ValueError(name)
                 inv['scenes'][name] = it
                 it['source'] = w.sha(src)
@@ -97,29 +97,29 @@ def freeze(root):
                 v = np.isin(z['SCL'],w.ref.KEEP_SCL)
                 for a in w.ref.ASSETS:
                     v &= z[a]>0
-                dest = DATA/src.name
+                dest = data/src.name
                 np.savez_compressed(dest,valid=v,scl=z['SCL'][v]==6,
                                     **{a:w.prior.pack(z[a][v]) for a in ('B03','B08','B11')})
                 it['digest'] = w.sha(dest)
-                it['prediction'] = predict(name,it)
+                it['prediction'] = predict(name,it,data)
     w.prior.write_json(path,inv)
 
 
-def verify():
-    inv = w.prior.read_json(OUT/'predictions.json')
+def verify(out=OUT,data=DATA,year=2024):
+    inv = w.prior.read_json(out/'predictions.json')
     expected = {k+'-'+q for k in ROSTER for q in HALVES}
-    if inv['plan']!=plan() or inv['sites']!=ROSTER or set(inv['scenes'])!=expected:
+    if inv['plan']!=plan(out) or inv['sites']!=ROSTER or set(inv['scenes'])!=expected:
         raise ValueError('Study drift')
     for name,item in inv['scenes'].items():
         trials = item['trials']
         ranks = [prior.rank((t['s'],t['l'])) for t in trials]
         months = range(4,7) if name.endswith('H1') else range(7,10)
-        if any(int(t['s']['time'][5:7]) not in months or gap(t['s'],t['l'])>3600 for t in trials):
+        if any(int(t['s']['time'][:4])!=year or int(t['s']['time'][5:7]) not in months or gap(t['s'],t['l'])>3600 for t in trials):
             raise ValueError(name)
         hits = [i for i,t in enumerate(trials) if t['cover']>=.99 and t['kept']>=.80]
         if ranks!=sorted(ranks) or hits!=([len(trials)-1] if item['found'] else []):
             raise ValueError(name)
-        if item['found'] and predict(name,item)!=item['prediction']:
+        if item['found'] and predict(name,item,data)!=item['prediction']:
             raise ValueError(name)
         if not item['found'] and len(trials)!=item['candidates']:
             raise ValueError(name)

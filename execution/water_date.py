@@ -50,8 +50,8 @@ def plan():
     return hashlib.sha256((OUT/'protocol.md').read_bytes()+json.dumps(ROSTER).encode()).hexdigest()
 
 
-def catalog(box):
-    url = DEA+'?collections=ga_ls_wo_3&bbox='+','.join(map(str,box))+'&datetime=2023-12-31/2025-01-02&limit=100'
+def catalog(box, year=2024):
+    url = DEA+'?collections=ga_ls_wo_3&bbox='+','.join(map(str,box))+f'&datetime={year-1}-12-31/{year+1}-01-02&limit=100'
     seen = set()
     records = {}
     while url:
@@ -96,16 +96,16 @@ def matches(sent,landsat,half):
                    if (int(s['time'][5:7])<=6)==(half=='H1') and gap(s,l)<=3600),key=rank)
 
 
-def search(k,spec,root,*,sites=SITES,months=(1,12),lock=None):
+def search(k,spec,root,*,sites=SITES,months=(1,12),lock=None,year=2024):
     from pystac_client import Client
     from cctti_ranges import open_band
     if all((root/f'{k}-{q}.npz').exists() for q in HALVES):
         return
     _,lat,lon = sites[int(k[1:])-1]
     box = [round(x,5) for x in (lon-.001,lat-.001,lon+.001,lat+.001)]
-    landsat = catalog(box)
+    landsat = catalog(box,year)
     items = {i.id:i for i in Client.open(w.ref.STAC).search(collections=['sentinel-2-l2a'],
-             bbox=box,datetime='2024-01-01T00:00:00Z/2024-12-31T23:59:59Z').items()}
+             bbox=box,datetime=f'{year}-01-01T00:00:00Z/{year}-12-31T23:59:59Z').items()}
     if not items:
         raise ValueError('No Sentinel metadata')
     sent = [dict(id=i.id,time=i.properties['datetime'],cloud=i.properties.get('eo:cloud_cover'))

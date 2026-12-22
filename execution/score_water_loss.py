@@ -41,20 +41,20 @@ def evaluate(name,item,valid,scl,n,m,grid):
     return rows,None
 
 
-def replay():
-    inv = verify()
-    refs = w.prior.read_json(OUT/'references.json')
-    if refs['lock']!=w.sha(OUT/'predictions.json'):
+def replay(out=OUT,data=DATA,year=2024):
+    inv = verify(out,data,year)
+    refs = w.prior.read_json(out/'references.json')
+    if refs['lock']!=w.sha(out/'predictions.json'):
         raise ValueError('Forecast drift')
     rows,excluded = [],{}
     for name,item in inv['scenes'].items():
         if not item['found']:
             excluded[name] = 'No qualifying pair'
             continue
-        path = DATA/(name+'-dea.npz')
+        path = data/(name+'-dea.npz')
         if w.sha(path)!=refs['files'][name]['digest']:
             raise ValueError(name)
-        with np.load(path) as z, np.load(DATA/(name+'.npz')) as b:
+        with np.load(path) as z, np.load(data/(name+'.npz')) as b:
             g = b['B03']
             pair,reason = evaluate(name,item,b['valid'],b['scl'],g>b['B08'],g>b['B11'],z['grid'])
         if reason:
@@ -135,8 +135,8 @@ def summarize(rows,excluded):
     return result
 
 
-def write(folder):
-    rows,excluded = replay()
+def write(folder,out=OUT,data=DATA,year=2024):
+    rows,excluded = replay(out,data,year)
     result = summarize(rows,excluded)
     folder.mkdir(exist_ok=True,parents=True)
     with (folder/'scores.csv').open('w',newline='') as f:

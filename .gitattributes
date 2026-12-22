@@ -45,3 +45,5 @@ evidence/water-date/*.npz binary
 docs/evidence/water-date/*.csv -text
 evidence/water-loss/*.npz binary
 docs/evidence/water-loss/*.csv -text
+evidence/water-loss-2025/*.npz binary
+docs/evidence/water-loss-2025/*.csv -text
